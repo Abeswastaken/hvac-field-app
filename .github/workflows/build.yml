@@ -3,6 +3,7 @@ name: Build APK
 on:
   push:
     branches: [main]
+    paths-ignore: ['README.md', 'docs/**']
   workflow_dispatch:
 
 permissions:
@@ -28,6 +29,13 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/fieldapp.jks"
             echo "FIELDAPP_KEYSTORE=$RUNNER_TEMP/fieldapp.jks" >> "$GITHUB_ENV"
+            echo "APK_TAG=latest" >> "$GITHUB_ENV"
+            echo "APK_NOTE=Signed with the release key: installs over the previous build and keeps your data." >> "$GITHUB_ENV"
+          else
+            # Without the release key each runner makes a new debug key, so this APK can't update an earlier one (review C1).
+            echo "APK_TAG=debug-build" >> "$GITHUB_ENV"
+            echo "APK_NOTE=DEBUG KEY: the repo's signing secrets are not set. Installing this needs an uninstall first, which deletes the app's data." >> "$GITHUB_ENV"
+            echo "::warning::FIELDAPP_KEYSTORE_B64 not set: publishing to the debug-build release, not latest"
           fi
       - name: Build release APK
         env:
@@ -43,16 +51,17 @@ jobs:
         run: |
           mkdir -p dist
           cp app/build/outputs/apk/release/*.apk dist/field-checks.apk
-      - name: Publish to the "latest" release (download this on the phone)
+      - name: Publish the release (download this on the phone)
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: latest
-          name: Field Checks (latest build)
+          tag_name: ${{ env.APK_TAG }}
+          name: Field Checks (${{ env.APK_TAG }})
           prerelease: true
-          make_latest: true
+          make_latest: ${{ env.APK_TAG == 'latest' }}
           body: |
             Build ${{ github.run_number }} from ${{ github.sha }}.
+            ${{ env.APK_NOTE }}
             Open this page on the phone, tap the .apk under Assets, and allow installs from your browser if Android asks.
           files: dist/field-checks.apk
           overwrite_files: true

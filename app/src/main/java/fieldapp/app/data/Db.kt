@@ -13,6 +13,8 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.Update
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import kotlinx.coroutines.flow.Flow
 
 @Entity(tableName = "site")
@@ -48,6 +50,8 @@ data class AssetEntity(
     val currentRevision: Int = 1,
     val createdAt: Long,
     val updatedAt: Long,
+    /** Template version the attrs were saved under ("" = before v2 of the database: treat as major 1). */
+    val templateVersion: String = "",
 )
 
 @Entity(tableName = "asset_revision", indices = [Index("assetId")])
@@ -82,6 +86,10 @@ data class CheckEntity(
     val reportSnapshot: String = "",
     val summary: String = "",
     val topFlags: String = "",
+    /** Gauge setting when the check was started (review C2); null = older check, use the current setting. */
+    val gaugeReadsLocal: Boolean? = null,
+    /** Refrigerant file used when the check was started (review C2); "" = older check, use the library. */
+    val refrigerantJson: String = "",
 )
 
 @Entity(tableName = "photo", indices = [Index("ownerId")])
@@ -125,12 +133,21 @@ interface FieldDao {
 
     @Query("SELECT * FROM asset_revision WHERE assetId = :assetId ORDER BY revision DESC") fun revisions(assetId: String): Flow<List<AssetRevisionEntity>>
     @Insert suspend fun insertRevision(r: AssetRevisionEntity)
+    @Query("SELECT * FROM asset_revision WHERE assetId = :assetId AND revision = :rev LIMIT 1") suspend fun revision(assetId: String, rev: Int): AssetRevisionEntity?
 
     @Query("SELECT * FROM check_record WHERE assetId = :assetId ORDER BY startedAt DESC") fun checks(assetId: String): Flow<List<CheckEntity>>
     @Query("SELECT * FROM check_record WHERE id = :id") suspend fun checkNow(id: String): CheckEntity?
     @Query("SELECT MAX(startedAt) FROM check_record WHERE assetId = :assetId") suspend fun lastCheckAt(assetId: String): Long?
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun upsertCheck(c: CheckEntity)
     @Delete suspend fun deleteCheck(c: CheckEntity)
+    // Targeted updates, so a late autosave can never roll back the mode, overlays or revision (review H4).
+    @Query("UPDATE check_record SET valuesJson = :values, overridesJson = :overrides, repeatCountsJson = :counts, summary = :summary, topFlags = :flags WHERE id = :id")
+    suspend fun updateCheckValues(id: String, values: String, overrides: String, counts: String, summary: String, flags: String)
+    @Query("UPDATE check_record SET mode = :mode WHERE id = :id") suspend fun updateCheckMode(id: String, mode: String)
+    @Query("UPDATE check_record SET overlaysJson = :overlays, mergeLog = :log WHERE id = :id") suspend fun updateCheckOverlays(id: String, overlays: String, log: String)
+    @Query("UPDATE check_record SET assetRevision = :rev WHERE id = :id") suspend fun updateCheckRevision(id: String, rev: Int)
+    @Query("UPDATE check_record SET completedAt = :at, reportSnapshot = :report WHERE id = :id") suspend fun updateCheckCompleted(id: String, at: Long?, report: String)
+    @Query("UPDATE check_record SET assetId = :assetId WHERE id = :id") suspend fun moveCheck(id: String, assetId: String)
 
     @Query("SELECT * FROM photo WHERE ownerId = :ownerId ORDER BY takenAt DESC") fun photos(ownerId: String): Flow<List<PhotoEntity>>
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun upsertPhoto(p: PhotoEntity)
@@ -144,13 +161,24 @@ interface FieldDao {
 
 @Database(
     entities = [SiteEntity::class, AssetEntity::class, AssetRevisionEntity::class, CheckEntity::class, PhotoEntity::class, LibraryItemEntity::class],
-    version = 1,
-    exportSchema = false,
+    version = 2,
+    exportSchema = true,
 )
 abstract class FieldDb : RoomDatabase() {
     abstract fun dao(): FieldDao
 
     companion object {
-        fun create(ctx: Context): FieldDb = Room.databaseBuilder(ctx, FieldDb::class.java, "field.db").build()
+        /** Never destructive: every version step has a migration (review H2). */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE asset ADD COLUMN templateVersion TEXT NOT NULL DEFAULT ''")
+                db.execSQL("ALTER TABLE check_record ADD COLUMN gaugeReadsLocal INTEGER")
+                db.execSQL("ALTER TABLE check_record ADD COLUMN refrigerantJson TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
+        fun create(ctx: Context): FieldDb = Room.databaseBuilder(ctx, FieldDb::class.java, "field.db")
+            .addMigrations(MIGRATION_1_2)
+            .build()
     }
 }

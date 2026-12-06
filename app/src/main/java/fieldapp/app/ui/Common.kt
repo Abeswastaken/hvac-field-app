@@ -1,5 +1,11 @@
 package fieldapp.app.ui
 
+import androidx.compose.material.icons.filled.ExpandMore
+
+import androidx.compose.material.icons.filled.ExpandLess
+
+import androidx.compose.foundation.clickable
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -101,6 +107,29 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: @Compos
         trailing()
     }
 }
+
+/** Header that folds its content away (Jake's R2: all headers collapsible, expanded by default). */
+@Composable
+fun CollapsibleHeader(text: String, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}) {
+    Row(
+        modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)).clickable(onClick = onToggle)
+            .padding(horizontal = 8.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, if (expanded) "Collapse" else "Expand",
+            tint = MaterialTheme.colorScheme.primary)
+        Text(text, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f).padding(start = 4.dp))
+        trailing()
+    }
+}
+
+/** Collapsed header ids, kept across rotation. */
+@Composable
+fun rememberCollapsed(key: String = ""): androidx.compose.runtime.snapshots.SnapshotStateList<String> =
+    androidx.compose.runtime.saveable.rememberSaveable(key, saver = androidx.compose.runtime.saveable.listSaver(
+        save = { it.toList() }, restore = { androidx.compose.runtime.mutableStateListOf<String>().apply { addAll(it) } })) {
+        androidx.compose.runtime.mutableStateListOf()
+    }
 
 @Composable
 fun LabelValue(label: String, value: String?) {

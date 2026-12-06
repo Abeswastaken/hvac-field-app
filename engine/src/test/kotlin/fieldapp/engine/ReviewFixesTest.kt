@@ -87,4 +87,22 @@ class ReviewFixesTest {
         c.setEntered("cb_hx_ok", null, "pass")
         assertNull(c.failNote("cb_hx_ok", null))
     }
+
+    /** H8 / C9 / R6: short report: no nameplate copies, no passed items, fail notes, unit lines, complaint on its own line. */
+    @Test fun shortReport() {
+        val t = TestData.template("split-ac-hp")
+        val asset = mapOf("tag" to "AC-2", "refrigerant" to "R-410A", "outdoor.make" to "Trane", "outdoor.model" to "4TWR4036",
+            "indoor.type" to "air_handler", "indoor.make" to "Trane", "indoor.blw_fla" to 4.1, "outdoor.nameplate_volts_min" to 197.0, "outdoor.nameplate_volts_max" to 253.0)
+        val c = CheckEngine(t, asset, mapOf("site_elevation_ft" to 5000.0),
+            mapOf("complaint" to "No cooling", "pw_v_l1_l2" to 231.0, "ls_insulation_ok" to "fail", "ls_insulation_ok__note" to "torn at wall", "ts_calls_ok" to "pass"),
+            computer = TestData.computer)
+        val h = ReportHeader("Jake", "2026-12-06 14:20", "Troubleshooting", "Site", null, "AC-2", t.title, null, null, null, "R-410A", 5000.0,
+            Components.unitLines(t, asset))
+        val r = ReportBuilder.build(c, h, ReportToggles())
+        assertTrue("Complaint: No cooling" in r, r)
+        assertTrue("FAIL (torn at wall)" in r, r)
+        assertTrue("Outdoor unit: Trane 4TWR4036" in r, r)
+        assertTrue("4.1" !in r, r)              // blower FLA is nameplate, not a reading
+        assertTrue("pass" !in r.lowercase().replace("bypass", ""), r)
+    }
 }

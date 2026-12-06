@@ -30,6 +30,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import coil.request.ImageRequest
+import coil.size.Size
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -48,7 +67,10 @@ import java.io.File
 import kotlin.coroutines.resume
 
 object PhotoFiles {
-    fun newFile(ctx: Context): File = File(ctx.filesDir, "photos").apply { mkdirs() }.let { File(it, "${newId()}.jpg") }
+    fun dir(ctx: Context): File = File(ctx.filesDir, "photos").apply { mkdirs() }
+    fun newFile(ctx: Context): File = File(dir(ctx), "${newId()}.jpg")
+    /** Photos are stored by file name (relative), so a backup restores on another phone; older rows hold absolute paths. */
+    fun file(ctx: Context, path: String): File = if (path.startsWith("/")) File(path).let { if (it.exists()) it else File(dir(ctx), it.name) } else File(dir(ctx), path)
     fun uriFor(ctx: Context, f: File): Uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
 
     /** On-device OCR (ML Kit, bundled model). Returns "" on failure. */
@@ -68,15 +90,16 @@ object PhotoFiles {
 @Composable
 fun rememberCamera(onPhoto: (File) -> Unit): () -> Unit {
     val ctx = LocalContext.current
-    var pending by remember { mutableStateOf<File?>(null) }
+    // Saved across rotation and process death while the camera app is open (review H3).
+    var pending by rememberSaveable { mutableStateOf<String?>(null) }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        val f = pending
+        val f = pending?.let { File(it) }
         if (ok && f != null && f.exists() && f.length() > 0) onPhoto(f) else f?.delete()
         pending = null
     }
     return {
         val f = PhotoFiles.newFile(ctx)
-        pending = f
+        pending = f.absolutePath
         launcher.launch(PhotoFiles.uriFor(ctx, f))
     }
 }
@@ -84,13 +107,14 @@ fun rememberCamera(onPhoto: (File) -> Unit): () -> Unit {
 @Composable
 fun PhotoStrip(ownerType: String, ownerId: String, fieldId: String? = null, caption: String = "", onTaken: ((PhotoEntity, File) -> Unit)? = null) {
     val r = repo()
+    val ctx = LocalContext.current
     val scope = rememberCoroutineScope()
     val photos by r.dao.photos(ownerId).collectAsState(initial = emptyList())
     val shown = photos.filter { fieldId == null || it.fieldId == fieldId }
     var big by remember { mutableStateOf<PhotoEntity?>(null) }
     val camera = rememberCamera { f ->
         scope.launch {
-            val p = PhotoEntity(newId(), ownerType, ownerId, fieldId, f.absolutePath, now(), caption)
+            val p = PhotoEntity(newId(), ownerType, ownerId, fieldId, f.name, now(), caption)
             r.dao.upsertPhoto(p)
             onTaken?.invoke(p, f)
         }
@@ -102,21 +126,57 @@ fun PhotoStrip(ownerType: String, ownerId: String, fieldId: String? = null, capt
             }
         }
         items(shown, key = { it.id }) { p ->
-            AsyncImage(model = File(p.path), contentDescription = p.caption, contentScale = ContentScale.Crop,
+            AsyncImage(model = PhotoFiles.file(ctx, p.path), contentDescription = p.caption, contentScale = ContentScale.Crop,
                 modifier = Modifier.size(84.dp).clickable { big = p })
         }
     }
-    big?.let { p ->
-        AlertDialog(onDismissRequest = { big = null }, confirmButton = { TextButton(onClick = { big = null }) { Text("Close") } },
-            dismissButton = {
-                IconButton(onClick = { scope.launch { r.dao.deletePhoto(p); big = null } }) { Icon(Icons.Default.Delete, "Delete photo") }
-            },
-            text = {
-                Column {
-                    AsyncImage(model = File(p.path), contentDescription = null, modifier = Modifier.fillMaxWidth())
-                    Row { Text(listOf(p.caption, fmtDate(p.takenAt)).filter { it.isNotBlank() }.joinToString(" · ")) }
-                    if (p.ocrText.isNotBlank()) Text("OCR: " + p.ocrText.take(400))
+    big?.let { p -> PhotoViewer(p, onClose = { big = null }, onDelete = { scope.launch { r.dao.deletePhoto(p); PhotoFiles.file(ctx, p.path).delete(); big = null } }) }
+}
+
+/** Full-screen photo with pinch-zoom, pan and double-tap zoom (Jake's R5), OCR text below, delete behind a confirm. */
+@Composable
+fun PhotoViewer(p: PhotoEntity, onClose: () -> Unit, onDelete: () -> Unit) {
+    val ctx = LocalContext.current
+    var scale by remember { mutableStateOf(1f) }
+    var offset by remember { mutableStateOf(Offset.Zero) }
+    var confirm by remember { mutableStateOf(false) }
+    var showText by remember { mutableStateOf(false) }
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize(), color = Color.Black) {
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f).fillMaxWidth().clipToBounds()
+                    .pointerInput(p.id) {
+                        detectTapGestures(onDoubleTap = { if (scale > 1.5f) { scale = 1f; offset = Offset.Zero } else scale = 3f })
+                    }
+                    .pointerInput(p.id) {
+                        detectTransformGestures { _, pan, zoom, _ ->
+                            scale = (scale * zoom).coerceIn(1f, 8f)
+                            offset = if (scale == 1f) Offset.Zero else offset + pan
+                        }
+                    }) {
+                    AsyncImage(
+                        model = ImageRequest.Builder(ctx).data(PhotoFiles.file(ctx, p.path)).size(Size.ORIGINAL).build(),
+                        contentDescription = p.caption, contentScale = ContentScale.Fit,
+                        modifier = Modifier.fillMaxSize().graphicsLayer(scaleX = scale, scaleY = scale, translationX = offset.x, translationY = offset.y),
+                    )
                 }
-            })
+                Surface(color = MaterialTheme.colorScheme.surface) {
+                    Column(Modifier.fillMaxWidth().padding(8.dp)) {
+                        Text(listOf(p.caption, fmtDate(p.takenAt)).filter { it.isNotBlank() }.joinToString(" · "), fontSize = 13.sp)
+                        if (showText && p.ocrText.isNotBlank()) Text(p.ocrText, fontSize = 12.sp, modifier = Modifier.heightIn(max = 200.dp).verticalScroll(rememberScrollState()))
+                        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                            if (p.ocrText.isNotBlank()) TextButton(onClick = { showText = !showText }) { Text(if (showText) "Hide text" else "Text read") }
+                            TextButton(onClick = { confirm = true }) { Text("Delete") }
+                            Spacer(Modifier.weight(1f))
+                            TextButton(onClick = onClose) { Text("Close") }
+                        }
+                    }
+                }
+            }
+        }
     }
+    if (confirm) AlertDialog(onDismissRequest = { confirm = false }, title = { Text("Delete this photo?") },
+        text = { Text("The photo file is removed from the phone.") },
+        confirmButton = { TextButton(onClick = { confirm = false; onDelete() }) { Text("Delete") } },
+        dismissButton = { TextButton(onClick = { confirm = false }) { Text("Keep") } })
 }

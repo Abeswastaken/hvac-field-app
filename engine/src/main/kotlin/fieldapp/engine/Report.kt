@@ -11,7 +11,11 @@ data class ReportToggles(
     val steps: Boolean = true,
     val fault: Boolean = true,
     val causes: Boolean = false,
-    val flags: Boolean = true,
+    val flags: Boolean = false,
+    /** Nameplate values the check read from the asset (not typed in the check). Off: they are on the asset line already. */
+    val nameplate: Boolean = false,
+    /** Passed items ("Filters: pass"). Off by default: the report lists what was found, not every tick (review H8). */
+    val passed: Boolean = false,
 )
 
 data class ReportHeader(
@@ -27,6 +31,8 @@ data class ReportHeader(
     val serial: String?,
     val refrigerant: String?,
     val elevationFt: Double?,
+    /** Phase 3 C9: one identity line per unit of a system asset. */
+    val unitLines: List<String> = emptyList(),
 )
 
 /** Short bullet report (APP-SPEC §11). Plain text for copy; the print view renders the same lines. */
@@ -54,8 +60,9 @@ object ReportBuilder {
         }
     }
 
-    private fun item(f: Field, v: Any?, eval: Evaluation?): String? {
+    private fun item(f: Field, v: Any?, eval: Evaluation?, note: String? = null): String? {
         val dv = displayValue(f, v) ?: return null
+        if (note != null) return "${f.shortLabel ?: f.label}: FAIL ($note)"
         val label = f.shortLabel ?: f.label
         val unit = if (f.isNumeric && !f.unit.isNullOrBlank()) (if (f.unit == "%") "%" else " ${f.unit}") else ""
         val flag = eval?.severity?.takeIf { it != Severity.OK }?.let { " (${it.word})" } ?: ""
@@ -72,31 +79,51 @@ object ReportBuilder {
         if (tg.asset) {
             val mm = listOfNotNull(h.make, h.model).filter { it.isNotBlank() }.joinToString(" ") +
                 (h.serial?.takeIf { it.isNotBlank() }?.let { " s/n $it" } ?: "")
-            line(listOfNotNull(h.assetTag?.takeIf { it.isNotBlank() }, h.equipmentTitle, mm.trim().takeIf { it.isNotBlank() },
-                h.refrigerant?.takeIf { it.isNotBlank() }).joinToString(" · "))
+            line(listOfNotNull(h.assetTag?.takeIf { it.isNotBlank() }, h.equipmentTitle,
+                mm.trim().takeIf { it.isNotBlank() && h.unitLines.isEmpty() }, h.refrigerant?.takeIf { it.isNotBlank() }).joinToString(" · "))
+            h.unitLines.forEach(::line)
         }
 
+        engine.get("complaint")?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let { line("Complaint: $it") }
+
         if (tg.readings) {
-            val lines = mutableListOf<String>()
+            // Lines grouped by unit (phase 3 C9): each component's sections, then the whole-system ones.
+            val groups = LinkedHashMap<String?, MutableList<String>>()
+            t.components.forEach { groups[it.role] = mutableListOf() }
+            groups[null] = mutableListOf()
             for (s in t.sections) {
                 if (s.id == FINDINGS || s.id == STEPS) continue
                 val insts: List<Int?> = s.repeatGroup?.let { engine.instances(it) } ?: listOf(null)
                 for (inst in insts) {
+                    if (!engine.cond(s.showIf, inst)) continue
                     val items = s.fields.mapNotNull { fid ->
                         val f = t.fieldById[fid] ?: return@mapNotNull null
-                        if (!f.report || fid in STEP_FIELDS) return@mapNotNull null
+                        if (!f.report || fid in STEP_FIELDS || fid == "complaint") return@mapNotNull null
+                        if (!engine.cond(f.showIf, inst)) return@mapNotNull null          // hidden by a choice (WF4)
+                        if (!tg.nameplate && engine.isFromAsset(fid, inst)) return@mapNotNull null
+                        if (engine.isAuto(fid, inst)) return@mapNotNull null
+                        if (f.compute != null && f.compute.args.none { isFieldRef(t, it) }) return@mapNotNull null
                         val v = engine.get(fid, inst)
-                        item(f, v, if (f.isNumeric) engine.evaluate(fid, inst) else null)
+                        if (!tg.passed && f.type == "passfail" && v?.toString() in setOf("pass", "na")) return@mapNotNull null
+                        item(f, v, if (f.isNumeric) engine.evaluate(fid, inst) else null, engine.failNote(fid, inst))
                     }
                     if (items.isEmpty()) continue
                     val title = if (inst != null && insts.size > 1) "${s.repeat?.label ?: "Unit"} $inst ${s.title.replaceFirstChar { it.lowercase() }}" else s.title
-                    lines += "- $title: ${items.joinToString(", ")}"
+                    val g = s.component?.takeIf { groups.containsKey(it) }
+                    groups[g]!! += "- $title: ${items.joinToString("; ")}"
                 }
             }
-            if (lines.isNotEmpty()) {
+            val total = groups.values.sumOf { it.size }
+            if (total > 0) {
                 line("")
-                line("Readings" + (h.elevationFt?.let { " (saturation at ${formatNumber(it, 0).let(::thousands)} ft)" } ?: ""))
-                lines.forEach(::line)
+                val sat = t.fields.any { f -> f.compute?.fn in setOf("sat_temp", "superheat", "subcooling") }
+                line("Readings" + (h.elevationFt?.takeIf { sat }?.let { " (saturation at ${formatNumber(it, 0).let(::thousands)} ft)" } ?: ""))
+                val labelled = t.components.isNotEmpty() && groups.count { it.value.isNotEmpty() } > 1
+                for ((role, ls) in groups) {
+                    if (ls.isEmpty()) continue
+                    if (labelled) line(role?.let { r -> t.componentByRole[r]?.label } ?: "System")
+                    ls.forEach(::line)
+                }
             }
         }
 
@@ -127,8 +154,7 @@ object ReportBuilder {
                     val inst = f.instance?.let { i -> t.sectionOf[f.fieldId]?.repeat?.label?.let { "$it $i " } } ?: ""
                     val v = displayValue(fd, f.value)
                     val unit = fd.unit?.let { if (it == "%") "%" else " $it" } ?: ""
-                    val st = f.eval.target?.status?.takeIf { it != "verified" }?.let { ", $it" } ?: ""
-                    line("- $inst${fd.shortLabel ?: fd.label} $v$unit: ${f.eval.severity!!.word}${f.eval.bandText?.let { " ($it)" } ?: ""}$st")
+                    line("- $inst${fd.shortLabel ?: fd.label} $v$unit: ${f.eval.bandText ?: f.eval.severity!!.word}")
                 }
             }
         }
@@ -152,6 +178,13 @@ object ReportBuilder {
             if (ls.isNotEmpty()) { line(""); ls.forEach(::line) }
         }
         return out.toString().trimEnd() + "\n"
+    }
+
+    /** True when a compute argument reads a check field (not only asset, setting, literal or table values). */
+    private fun isFieldRef(t: Template, a: kotlinx.serialization.json.JsonElement): Boolean {
+        val p = a as? kotlinx.serialization.json.JsonPrimitive ?: return false
+        if (!p.isString) return false
+        return p.content.split('|', '+').any { it in t.fieldById }
     }
 
     private fun thousands(s: String): String = s.toLongOrNull()?.let { "%,d".format(it) } ?: s

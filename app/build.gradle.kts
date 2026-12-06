@@ -75,3 +75,6 @@ dependencies {
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }
+
+// Room schema JSON per version, for migrations and their tests (review H2).
+ksp { arg("room.schemaLocation", "$projectDir/schemas") }
