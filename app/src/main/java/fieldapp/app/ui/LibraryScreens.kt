@@ -38,7 +38,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import fieldapp.app.data.Backup
 import fieldapp.app.data.Repo
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import androidx.compose.material3.OutlinedButton
 import fieldapp.engine.Template
 import kotlinx.coroutines.launch
 
@@ -139,7 +143,7 @@ fun SettingsScreen(onBack: () -> Unit) {
     var elev by remember { mutableStateOf(fmtNum(r.settings.defaultElevationFt)) }
     var local by remember { mutableStateOf(r.settings.gaugeReadsLocal) }
     Scaffold(topBar = { BackBar("Settings", onBack) }) { pad ->
-        Column(Modifier.padding(pad).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(pad).verticalScroll(rememberScrollState()).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OutlinedTextField(name, { name = it; r.settings.techName = it }, label = { Text("Your name (report header)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
             OutlinedTextField(elev, { elev = it; it.toDoubleOrNull()?.let { v -> r.settings.defaultElevationFt = v } }, label = { Text("Default elevation, ft") },
                 singleLine = true, modifier = Modifier.fillMaxWidth(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -153,6 +157,53 @@ fun SettingsScreen(onBack: () -> Unit) {
             }
             Text("Normal values come from the sheet's sources. Each shows its status: verified, secondary, training sheet, practice, unverified or conflicting. Unverified and conflicting items never flag above watch.",
                 fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            HorizontalDivider()
+            BackupSection(r)
         }
+    }
+}
+
+/** Back up / restore everything (review H1). */
+@Composable
+private fun BackupSection(r: Repo) {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var status by remember { mutableStateOf("") }
+    var busy by remember { mutableStateOf(false) }
+    var pendingRestore by remember { mutableStateOf<android.net.Uri?>(null) }
+    var undoFile by remember { mutableStateOf<java.io.File?>(null) }
+    val previous = remember { Backup.preRestoreFiles(ctx) }
+    val save = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        if (uri != null) { busy = true; scope.launch {
+            status = try { val n = withContext(Dispatchers.IO) { Backup.exportTo(ctx, r.db, uri) }; "Backup saved ($n photos)." }
+                     catch (e: Exception) { "Backup failed: ${e.message}" }
+            busy = false } }
+    }
+    val open = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> if (uri != null) pendingRestore = uri }
+    fun doRestore(block: () -> Unit) { busy = true; scope.launch {
+        try { withContext(Dispatchers.IO) { block() } } catch (e: Exception) { status = "Restore failed, nothing changed: ${e.message}" }
+        busy = false } }
+
+    Text("Backup", fontWeight = FontWeight.Bold)
+    Text("Saves every site, unit, check, photo, imported file and setting to one .zip. Save it to Drive or your PC; " +
+        "a reinstall or a new signing key starts the app empty.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(onClick = { save.launch(Backup.suggestedName()) }, enabled = !busy) { Text("Back up now") }
+        OutlinedButton(onClick = { open.launch(arrayOf("application/zip", "application/octet-stream", "application/x-zip-compressed")) }, enabled = !busy) { Text("Restore…") }
+    }
+    if (previous.isNotEmpty()) TextButton(onClick = { undoFile = previous.first() }, enabled = !busy) { Text("Undo last restore") }
+    if (status.isNotEmpty()) Text(status, fontSize = 13.sp)
+
+    pendingRestore?.let { uri ->
+        AlertDialog(onDismissRequest = { pendingRestore = null }, title = { Text("Restore this backup?") },
+            text = { Text("Everything in the app now is replaced by the backup. Your current data is kept on the phone first, so \"Undo last restore\" can bring it back. The app restarts.") },
+            confirmButton = { TextButton(onClick = { pendingRestore = null; doRestore { Backup.restoreFrom(ctx, r.db, uri) } }) { Text("Restore") } },
+            dismissButton = { TextButton(onClick = { pendingRestore = null }) { Text("Cancel") } })
+    }
+    undoFile?.let { f ->
+        AlertDialog(onDismissRequest = { undoFile = null }, title = { Text("Undo last restore?") },
+            text = { Text("Puts back the data the app had before the last restore. The app restarts.") },
+            confirmButton = { TextButton(onClick = { undoFile = null; doRestore { Backup.restoreFromFile(ctx, r.db, f) } }) { Text("Undo") } },
+            dismissButton = { TextButton(onClick = { undoFile = null }) { Text("Cancel") } })
     }
 }
