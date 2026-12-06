@@ -42,7 +42,7 @@ jobs:
       - name: Rename APK
         run: |
           mkdir -p dist
-          cp app/build/outputs/apk/release/*.apk "dist/field-checks-0.1.${{ github.run_number }}.apk"
+          cp app/build/outputs/apk/release/*.apk dist/field-checks.apk
       - name: Publish to the "latest" release (download this on the phone)
         if: github.ref == 'refs/heads/main'
         uses: softprops/action-gh-release@v2
@@ -54,7 +54,8 @@ jobs:
           body: |
             Build ${{ github.run_number }} from ${{ github.sha }}.
             Open this page on the phone, tap the .apk under Assets, and allow installs from your browser if Android asks.
-          files: dist/*.apk
+          files: dist/field-checks.apk
+          overwrite_files: true
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
