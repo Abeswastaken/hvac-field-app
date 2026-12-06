@@ -1,0 +1,254 @@
+{
+ "format": "fieldapp.altitude",
+ "schema_version": "1.0.0",
+ "formula": "p_atm_psia = 14.696 * (1 - 6.8754e-6 * Z_ft) ^ 5.2559  (ASHRAE Handbook Fundamentals standard atmosphere; SI form p = 101.325 (1 - 2.25577e-5 Z_m)^5.2559 kPa)",
+ "use": "Saturation lookups: psia = gauge_psig + p_atm_local. Most analog gauges and many digital manifolds read relative to local atmosphere. Some digital manifolds have a barometric/altitude setting or an absolute sensor; if the gauge already compensates, do not correct twice. Weather-service barometric readings are corrected to sea level and must NOT be used as p_atm.",
+ "validation": "Arkema's Forane 5,000 ft chart matches sea-level CoolProp values shifted by 12.23 psia within 0.05 psi (R-22, R-410A, R-32, R-134a, R-404A, R-407C, R-507A).",
+ "rows": [
+  {
+   "elevation_ft": 0,
+   "p_atm_psia": 14.696,
+   "offset_vs_sea_level_psi": 0.0
+  },
+  {
+   "elevation_ft": 250,
+   "p_atm_psia": 14.564,
+   "offset_vs_sea_level_psi": 0.132
+  },
+  {
+   "elevation_ft": 500,
+   "p_atm_psia": 14.432,
+   "offset_vs_sea_level_psi": 0.264
+  },
+  {
+   "elevation_ft": 750,
+   "p_atm_psia": 14.302,
+   "offset_vs_sea_level_psi": 0.394
+  },
+  {
+   "elevation_ft": 1000,
+   "p_atm_psia": 14.173,
+   "offset_vs_sea_level_psi": 0.523
+  },
+  {
+   "elevation_ft": 1250,
+   "p_atm_psia": 14.044,
+   "offset_vs_sea_level_psi": 0.652
+  },
+  {
+   "elevation_ft": 1500,
+   "p_atm_psia": 13.917,
+   "offset_vs_sea_level_psi": 0.779
+  },
+  {
+   "elevation_ft": 1750,
+   "p_atm_psia": 13.79,
+   "offset_vs_sea_level_psi": 0.906
+  },
+  {
+   "elevation_ft": 2000,
+   "p_atm_psia": 13.664,
+   "offset_vs_sea_level_psi": 1.031
+  },
+  {
+   "elevation_ft": 2250,
+   "p_atm_psia": 13.54,
+   "offset_vs_sea_level_psi": 1.156
+  },
+  {
+   "elevation_ft": 2500,
+   "p_atm_psia": 13.416,
+   "offset_vs_sea_level_psi": 1.28
+  },
+  {
+   "elevation_ft": 2750,
+   "p_atm_psia": 13.293,
+   "offset_vs_sea_level_psi": 1.403
+  },
+  {
+   "elevation_ft": 3000,
+   "p_atm_psia": 13.171,
+   "offset_vs_sea_level_psi": 1.525
+  },
+  {
+   "elevation_ft": 3250,
+   "p_atm_psia": 13.05,
+   "offset_vs_sea_level_psi": 1.646
+  },
+  {
+   "elevation_ft": 3500,
+   "p_atm_psia": 12.93,
+   "offset_vs_sea_level_psi": 1.766
+  },
+  {
+   "elevation_ft": 3750,
+   "p_atm_psia": 12.811,
+   "offset_vs_sea_level_psi": 1.885
+  },
+  {
+   "elevation_ft": 4000,
+   "p_atm_psia": 12.692,
+   "offset_vs_sea_level_psi": 2.004
+  },
+  {
+   "elevation_ft": 4250,
+   "p_atm_psia": 12.575,
+   "offset_vs_sea_level_psi": 2.121
+  },
+  {
+   "elevation_ft": 4500,
+   "p_atm_psia": 12.458,
+   "offset_vs_sea_level_psi": 2.238
+  },
+  {
+   "elevation_ft": 4750,
+   "p_atm_psia": 12.343,
+   "offset_vs_sea_level_psi": 2.353
+  },
+  {
+   "elevation_ft": 5000,
+   "p_atm_psia": 12.228,
+   "offset_vs_sea_level_psi": 2.468
+  },
+  {
+   "elevation_ft": 5250,
+   "p_atm_psia": 12.114,
+   "offset_vs_sea_level_psi": 2.582
+  },
+  {
+   "elevation_ft": 5500,
+   "p_atm_psia": 12.001,
+   "offset_vs_sea_level_psi": 2.695
+  },
+  {
+   "elevation_ft": 5750,
+   "p_atm_psia": 11.888,
+   "offset_vs_sea_level_psi": 2.807
+  },
+  {
+   "elevation_ft": 6000,
+   "p_atm_psia": 11.777,
+   "offset_vs_sea_level_psi": 2.919
+  },
+  {
+   "elevation_ft": 6250,
+   "p_atm_psia": 11.667,
+   "offset_vs_sea_level_psi": 3.029
+  },
+  {
+   "elevation_ft": 6500,
+   "p_atm_psia": 11.557,
+   "offset_vs_sea_level_psi": 3.139
+  },
+  {
+   "elevation_ft": 6750,
+   "p_atm_psia": 11.448,
+   "offset_vs_sea_level_psi": 3.248
+  },
+  {
+   "elevation_ft": 7000,
+   "p_atm_psia": 11.34,
+   "offset_vs_sea_level_psi": 3.356
+  },
+  {
+   "elevation_ft": 7250,
+   "p_atm_psia": 11.233,
+   "offset_vs_sea_level_psi": 3.463
+  },
+  {
+   "elevation_ft": 7500,
+   "p_atm_psia": 11.126,
+   "offset_vs_sea_level_psi": 3.57
+  },
+  {
+   "elevation_ft": 7750,
+   "p_atm_psia": 11.021,
+   "offset_vs_sea_level_psi": 3.675
+  },
+  {
+   "elevation_ft": 8000,
+   "p_atm_psia": 10.916,
+   "offset_vs_sea_level_psi": 3.78
+  },
+  {
+   "elevation_ft": 8250,
+   "p_atm_psia": 10.812,
+   "offset_vs_sea_level_psi": 3.884
+  },
+  {
+   "elevation_ft": 8500,
+   "p_atm_psia": 10.709,
+   "offset_vs_sea_level_psi": 3.987
+  },
+  {
+   "elevation_ft": 8750,
+   "p_atm_psia": 10.607,
+   "offset_vs_sea_level_psi": 4.089
+  },
+  {
+   "elevation_ft": 9000,
+   "p_atm_psia": 10.505,
+   "offset_vs_sea_level_psi": 4.191
+  },
+  {
+   "elevation_ft": 9250,
+   "p_atm_psia": 10.404,
+   "offset_vs_sea_level_psi": 4.292
+  },
+  {
+   "elevation_ft": 9500,
+   "p_atm_psia": 10.304,
+   "offset_vs_sea_level_psi": 4.392
+  },
+  {
+   "elevation_ft": 9750,
+   "p_atm_psia": 10.205,
+   "offset_vs_sea_level_psi": 4.491
+  },
+  {
+   "elevation_ft": 10000,
+   "p_atm_psia": 10.107,
+   "offset_vs_sea_level_psi": 4.589
+  },
+  {
+   "elevation_ft": 10250,
+   "p_atm_psia": 10.009,
+   "offset_vs_sea_level_psi": 4.687
+  },
+  {
+   "elevation_ft": 10500,
+   "p_atm_psia": 9.912,
+   "offset_vs_sea_level_psi": 4.784
+  },
+  {
+   "elevation_ft": 10750,
+   "p_atm_psia": 9.816,
+   "offset_vs_sea_level_psi": 4.88
+  },
+  {
+   "elevation_ft": 11000,
+   "p_atm_psia": 9.72,
+   "offset_vs_sea_level_psi": 4.975
+  },
+  {
+   "elevation_ft": 11250,
+   "p_atm_psia": 9.626,
+   "offset_vs_sea_level_psi": 5.07
+  },
+  {
+   "elevation_ft": 11500,
+   "p_atm_psia": 9.532,
+   "offset_vs_sea_level_psi": 5.164
+  },
+  {
+   "elevation_ft": 11750,
+   "p_atm_psia": 9.439,
+   "offset_vs_sea_level_psi": 5.257
+  },
+  {
+   "elevation_ft": 12000,
+   "p_atm_psia": 9.346,
+   "offset_vs_sea_level_psi": 5.349
+  }
+ ]
+}

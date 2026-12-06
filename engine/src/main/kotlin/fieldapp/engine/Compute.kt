@@ -1,0 +1,91 @@
+package fieldapp.engine
+
+import kotlin.math.abs
+import kotlin.math.sqrt
+
+/** Compute functions named in template.schema.json. Any missing input -> null (never zero). */
+class Computer(private val refrigerants: RefrigerantProvider, private val gaugeReadsLocal: Boolean = true) {
+
+    fun satTemp(psig: Double, side: Side, refId: String, elevFt: Double): Double? {
+        val r = refrigerants.get(refId) ?: return null
+        return r.satTempF(GaugeConverter(elevFt, gaugeReadsLocal).toAbs(psig), side)
+    }
+
+    fun satPressurePsig(tF: Double, side: Side, refId: String, elevFt: Double): Double? {
+        val r = refrigerants.get(refId) ?: return null
+        return r.satPressurePsia(tF, side)?.let { GaugeConverter(elevFt, gaugeReadsLocal).toGauge(it) }
+    }
+
+    fun call(fn: String, a: List<Any?>): Double? {
+        if (a.any { it == null }) return null
+        fun d(i: Int): Double = when (val v = a[i]) {
+            is Number -> v.toDouble()
+            is String -> v.toDoubleOrNull() ?: throw IllegalArgumentException("not a number: $v")
+            else -> throw IllegalArgumentException("not a number: $v")
+        }
+        fun s(i: Int): String = a[i].toString()
+        return try {
+            val r: Double? = when (fn) {
+                "difference" -> d(0) - d(1)
+                "abs_difference" -> abs(d(0) - d(1))
+                "sum" -> a.indices.sumOf { d(it) }
+                "ratio_pct" -> if (d(1) == 0.0) null else 100.0 * abs(d(0)) / abs(d(1))
+                "deviation_pct" -> if (d(1) == 0.0) null else 100.0 * (d(0) - d(1)) / d(1)
+                "abs_deviation_pct" -> if (d(1) == 0.0) null else abs(100.0 * (d(0) - d(1)) / d(1))
+                "sat_temp" -> satTemp(d(0), side(s(1)), s(2), d(3))
+                "superheat" -> satTemp(d(0), Side.DEW, s(2), d(3))?.let { d(1) - it }
+                "subcooling" -> satTemp(d(0), Side.BUBBLE, s(2), d(3))?.let { it - d(1) }
+                "imbalance_pct" -> imbalancePct(a.indices.map { d(it) })
+                "tesp" -> abs(d(0)) + abs(d(1))
+                "cfm_per_ton" -> if (d(1) == 0.0) null else d(0) / d(1)
+                "expected_amps_resistive" -> expectedAmpsResistive(d(0), d(1), d(2), s(3))
+                "transformer_load_pct" -> if (d(2) == 0.0) null else 100.0 * d(0) * d(1) / d(2)
+                "hydronic_fill_psig" -> d(0) / 2.31 + 4.0
+                "max_operating_psig_for_relief" -> d(0) - maxOf(0.10 * d(0), 5.0)
+                "dc_bus_expected" -> 1.414 * d(0)
+                "bpi_min_draft_pa" -> bpiMinDraftPa(d(0))
+                "psy_dewpoint" -> Psychro.dewPointF(d(0), d(1))
+                "psy_rh_from_wb" -> Psychro.rhFromWb(d(0), d(1), d(2))
+                "psy_enthalpy" -> Psychro.enthalpyBtuLb(d(0), d(1))
+                "scale" -> d(0) * d(1)
+                "abs_plus" -> abs(d(0)) + d(1)
+                else -> null
+            }
+            r?.takeIf { it.isFinite() }
+        } catch (e: IllegalArgumentException) {
+            null
+        } catch (e: IndexOutOfBoundsException) {
+            null
+        }
+    }
+
+    companion object {
+        val KNOWN_FUNCTIONS = setOf(
+            "difference", "abs_difference", "sum", "ratio_pct", "deviation_pct", "abs_deviation_pct", "sat_temp",
+            "superheat", "subcooling", "imbalance_pct", "tesp", "cfm_per_ton", "expected_amps_resistive",
+            "transformer_load_pct", "hydronic_fill_psig", "max_operating_psig_for_relief", "dc_bus_expected",
+            "bpi_min_draft_pa", "psy_dewpoint", "psy_rh_from_wb", "psy_enthalpy", "scale", "abs_plus",
+        )
+
+        fun side(s: String) = if (s.equals("bubble", true)) Side.BUBBLE else Side.DEW
+
+        fun imbalancePct(v: List<Double>): Double? {
+            if (v.size < 2) return null
+            val avg = v.average()
+            if (avg == 0.0) return null
+            return 100.0 * v.maxOf { abs(it - avg) } / avg
+        }
+
+        fun expectedAmpsResistive(power: Double, volts: Double, phase: Double, unit: String): Double? {
+            if (volts == 0.0) return null
+            val watts = if (unit == "kW") power * 1000.0 else power
+            return if (phase.toInt() == 3) watts / (sqrt(3.0) * volts) else watts / volts
+        }
+
+        fun bpiMinDraftPa(tOutF: Double): Double = when {
+            tOutF < 10 -> -2.5
+            tOutF > 90 -> -0.5
+            else -> tOutF / 40.0 - 2.75
+        }
+    }
+}

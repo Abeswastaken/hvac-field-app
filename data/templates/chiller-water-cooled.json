@@ -1,0 +1,3216 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.0.0",
+ "id": "chiller-water-cooled",
+ "version": "1.0.0",
+ "title": "Water-cooled chiller",
+ "equipment_types": [
+  "chiller_water_cooled"
+ ],
+ "description": "Water-cooled scroll, screw or centrifugal chiller with cooling tower. Readings follow the York YK log sheet fields (which publish no ranges); approach targets use Trane's published screw-chiller values as examples.",
+ "units_system": "IP",
+ "asset_fields": [
+  {
+   "key": "nameplate_volts_min",
+   "label": "Minimum operating voltage (from tag; else rated -10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MIN VOLTS",
+    "VOLTAGE RANGE MIN"
+   ]
+  },
+  {
+   "key": "nameplate_volts_max",
+   "label": "Maximum operating voltage (from tag; else upper rating +10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MAX VOLTS",
+    "VOLTAGE RANGE MAX"
+   ]
+  },
+  {
+   "key": "phase",
+   "label": "Phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "ocr_keys": [
+    "PH",
+    "PHASE"
+   ]
+  },
+  {
+   "key": "mocp",
+   "label": "Max overcurrent protection (MOCP / max fuse)",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "MOCP",
+    "MOP",
+    "MAX FUSE",
+    "MAX OCPD",
+    "MAX BREAKER"
+   ]
+  },
+  {
+   "key": "transformer_va",
+   "label": "Control transformer rating",
+   "type": "number",
+   "unit": "VA",
+   "ocr_keys": [
+    "VA"
+   ]
+  },
+  {
+   "key": "refrigerant",
+   "label": "Refrigerant",
+   "type": "refrigerant",
+   "ocr_keys": [
+    "REFRIGERANT",
+    "REFRIG",
+    "REFRIG."
+   ]
+  },
+  {
+   "key": "compressor_rla",
+   "label": "Compressor RLA",
+   "type": "number",
+   "unit": "A",
+   "per_instance_of": "compressor",
+   "ocr_keys": [
+    "RLA",
+    "R.L.A.",
+    "COMP RLA"
+   ]
+  },
+  {
+   "key": "chwp_fla",
+   "label": "Chilled water pump FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ]
+  },
+  {
+   "key": "cwp_fla",
+   "label": "Condenser water pump FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ]
+  },
+  {
+   "key": "tfm_fla",
+   "label": "Tower fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ]
+  },
+  {
+   "key": "chiller_type",
+   "label": "Chiller type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "scroll",
+     "label": "Scroll"
+    },
+    {
+     "value": "screw",
+     "label": "Screw"
+    },
+    {
+     "value": "centrifugal_lp",
+     "label": "Centrifugal, low-pressure refrigerant (purge)"
+    },
+    {
+     "value": "centrifugal_hp",
+     "label": "Centrifugal, positive-pressure"
+    },
+    {
+     "value": "recip",
+     "label": "Reciprocating"
+    }
+   ]
+  },
+  {
+   "key": "circuit_count",
+   "label": "Number of refrigerant circuits",
+   "type": "integer"
+  },
+  {
+   "key": "compressor_count",
+   "label": "Number of compressors",
+   "type": "integer"
+  }
+ ],
+ "modes": [
+  {
+   "id": "troubleshooting",
+   "title": "Troubleshooting",
+   "description": "Complaint-driven. Power, controls and the readings that narrow the fault, plus steps taken and most likely fault."
+  },
+  {
+   "id": "comprehensive",
+   "title": "Comprehensive",
+   "description": "Full inspection / PM / startup. Every section."
+  },
+  {
+   "id": "operational",
+   "title": "Operational",
+   "description": "Quick running check: key electrical, airflow and refrigerant or combustion readings."
+  }
+ ],
+ "sections": [
+  {
+   "id": "job",
+   "title": "Job and conditions",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "visit_type",
+    "complaint",
+    "status_on_arrival",
+    "alarms_on_arrival",
+    "outdoor_db",
+    "space_temp",
+    "space_setpoint"
+   ]
+  },
+  {
+   "id": "pw_power",
+   "title": "Incoming power (at unit disconnect)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "pw_v_l1_l2",
+    "pw_v_l2_l3",
+    "pw_v_l1_l3",
+    "pw_v_imbalance",
+    "pw_v_l1_g",
+    "pw_v_l2_g",
+    "pw_v_l3_g",
+    "pw_v_drop_start",
+    "pw_ocpd_a",
+    "pw_disconnect_ok",
+    "pw_ground_ok"
+   ]
+  },
+  {
+   "id": "ctl_power",
+   "title": "Low voltage / control power",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "ctl_xfmr_va",
+    "ctl_v_primary",
+    "ctl_v_rc",
+    "ctl_v_coil",
+    "ctl_amps",
+    "ctl_load_pct",
+    "ctl_fuse_ok",
+    "ctl_calls",
+    "ctl_safety_open"
+   ]
+  },
+  {
+   "id": "chw",
+   "title": "Chilled water (evaporator water side)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "chw_ewt",
+    "chw_lwt",
+    "chw_setpoint",
+    "chw_dt",
+    "chw_p_in",
+    "chw_p_out",
+    "chw_wpd",
+    "chw_gpm",
+    "chw_flow_ok",
+    "chw_glycol_pct"
+   ]
+  },
+  {
+   "id": "cond_water",
+   "title": "Condenser water side",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "cw_ewt",
+    "cw_lwt",
+    "cw_dt",
+    "cw_p_in",
+    "cw_p_out",
+    "cw_wpd",
+    "cw_gpm",
+    "cw_flow_ok",
+    "cw_eddy_date",
+    "cw_tubes_cleaned"
+   ]
+  },
+  {
+   "id": "chiller_circuit",
+   "title": "Refrigerant circuit",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "chc_suct_psig",
+    "chc_sst",
+    "chc_evap_approach",
+    "chc_disch_psig",
+    "chc_sct",
+    "chc_cond_approach",
+    "chc_disch_temp",
+    "chc_liq_temp",
+    "chc_sc",
+    "chc_ref_level",
+    "chc_valve_pos"
+   ],
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "chiller_compressor",
+   "title": "Compressors",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "chcp_rla",
+    "chcp_a_l1",
+    "chcp_a_l2",
+    "chcp_a_l3",
+    "chcp_a_pct",
+    "chcp_a_imb",
+    "chcp_load",
+    "chcp_oil_level",
+    "chcp_oil_psi",
+    "chcp_oil_temp",
+    "chcp_hours",
+    "chcp_starts",
+    "chcp_megger",
+    "chcp_starter_ok",
+    "chcp_alarms"
+   ],
+   "group": "Compressors",
+   "repeat": {
+    "label": "Compressor",
+    "group": "compressor",
+    "min": 1,
+    "max": 6,
+    "count_from_asset": "compressor_count"
+   }
+  },
+  {
+   "id": "purge",
+   "title": "Purge (low-pressure centrifugal)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "pg_daily_min",
+    "pg_7day_avg",
+    "pg_baseline",
+    "pg_moisture",
+    "pg_alarms"
+   ],
+   "show_if": {
+    "field": "asset:chiller_type",
+    "op": "eq",
+    "value": "centrifugal_lp"
+   }
+  },
+  {
+   "id": "tower",
+   "title": "Cooling tower",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "ct_oa_wb",
+    "ct_range",
+    "ct_approach",
+    "ct_fill_ok",
+    "ct_nozzles_ok",
+    "ct_sump_ok",
+    "ct_blowdown_ok",
+    "ct_conductivity",
+    "ct_treatment_ok"
+   ]
+  },
+  {
+   "id": "chwp_motor",
+   "title": "Chilled water pump",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "chwp_phase",
+    "chwp_type",
+    "chwp_fla",
+    "chwp_a_l1",
+    "chwp_a_l2",
+    "chwp_a_l3",
+    "chwp_a_pct",
+    "chwp_cap_rated",
+    "chwp_cap_tol",
+    "chwp_cap_meas",
+    "chwp_cap_dev",
+    "chwp_setting",
+    "chwp_bearings_ok",
+    "chwp_wheel_ok"
+   ],
+   "group": "Pumps",
+   "repeat": {
+    "label": "CHW pump",
+    "group": "chw_pump",
+    "min": 1,
+    "max": 4
+   }
+  },
+  {
+   "id": "cwp_motor",
+   "title": "Condenser water pump",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "cwp_phase",
+    "cwp_type",
+    "cwp_fla",
+    "cwp_a_l1",
+    "cwp_a_l2",
+    "cwp_a_l3",
+    "cwp_a_pct",
+    "cwp_cap_rated",
+    "cwp_cap_tol",
+    "cwp_cap_meas",
+    "cwp_cap_dev",
+    "cwp_setting",
+    "cwp_bearings_ok",
+    "cwp_wheel_ok"
+   ],
+   "group": "Pumps",
+   "repeat": {
+    "label": "CW pump",
+    "group": "cw_pump",
+    "min": 1,
+    "max": 4
+   }
+  },
+  {
+   "id": "tfm_motor",
+   "title": "Tower fan",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "tfm_phase",
+    "tfm_type",
+    "tfm_fla",
+    "tfm_a_l1",
+    "tfm_a_l2",
+    "tfm_a_l3",
+    "tfm_a_pct",
+    "tfm_cap_rated",
+    "tfm_cap_tol",
+    "tfm_cap_meas",
+    "tfm_cap_dev",
+    "tfm_setting",
+    "tfm_drive",
+    "tfm_belt_span",
+    "tfm_belt_defl_target",
+    "tfm_belt_ok",
+    "tfm_belt_size",
+    "tfm_bearings_ok",
+    "tfm_wheel_ok"
+   ],
+   "group": "Cooling tower",
+   "repeat": {
+    "label": "Tower fan",
+    "group": "tower_fan",
+    "min": 1,
+    "max": 4
+   }
+  },
+  {
+   "id": "chiller_maint",
+   "title": "Log, leak and maintenance records",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "cm_refrig_lb_full",
+    "cm_leak_insp_date",
+    "cm_added_lb",
+    "cm_leak_found",
+    "cm_oil_analysis",
+    "cm_vibration",
+    "cm_controls_ok"
+   ],
+   "description": "EPA leak-repair thresholds: comfort cooling 10%, commercial refrigeration 20%, industrial process 30% annual leak rate; repair within 30 days."
+  },
+  {
+   "id": "steps",
+   "title": "Troubleshooting steps",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "st_action",
+    "st_result"
+   ],
+   "description": "One row per test or action, in order. Feeds the report's 'steps' block.",
+   "repeat": {
+    "label": "Step",
+    "group": "step",
+    "min": 1,
+    "max": 40
+   }
+  },
+  {
+   "id": "findings",
+   "title": "Findings and close-out",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "fd_most_likely",
+    "fd_repairs",
+    "fd_parts",
+    "fd_recommend",
+    "fd_mfr_notes",
+    "fd_photos",
+    "fd_left_status",
+    "fd_followup"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "visit_type",
+   "label": "Visit type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "service",
+     "label": "Service call"
+    },
+    {
+     "value": "pm",
+     "label": "Preventive maintenance"
+    },
+    {
+     "value": "startup",
+     "label": "Startup / commissioning"
+    },
+    {
+     "value": "followup",
+     "label": "Follow-up"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "complaint",
+   "label": "Complaint / reason for call",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "status_on_arrival",
+   "label": "Unit status on arrival",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running"
+    },
+    {
+     "value": "off",
+     "label": "Off, no call"
+    },
+    {
+     "value": "off_call",
+     "label": "Off with a call present"
+    },
+    {
+     "value": "tripped",
+     "label": "Tripped on a safety"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out by control"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "id": "alarms_on_arrival",
+   "label": "Alarm / fault codes on arrival",
+   "type": "text",
+   "short_label": "Codes on arrival"
+  },
+  {
+   "id": "outdoor_db",
+   "label": "Outdoor air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "OAT",
+   "decimals": 1,
+   "help": "Shaded dry bulb near the unit's air inlet. Used for condenser split, charging limits and draft."
+  },
+  {
+   "id": "space_temp",
+   "label": "Space temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "space_setpoint",
+   "label": "Thermostat / BAS setpoint",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_v_l1_l2",
+   "label": "Voltage L1-L2 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L2",
+   "decimals": 0,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ],
+   "help": "Measure at the load side of the disconnect with the unit running at full load (all stages called).",
+   "safety": "Verify absence of voltage with a rated tester checked on a known live source before and after (live-dead-live) before touching terminals."
+  },
+  {
+   "id": "pw_v_l2_l3",
+   "label": "Voltage L2-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L2-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw_v_l1_l3",
+   "label": "Voltage L1-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw_v_imbalance",
+   "label": "Voltage imbalance",
+   "type": "computed",
+   "unit": "%",
+   "short_label": "V imbalance",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "pw_v_l1_l2",
+     "pw_v_l2_l3",
+     "pw_v_l1_l3"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "NEMA: % unbalance = max deviation from average / average x 100; above 1% motors need derating; do not operate above 5%. Trane Foundation RTU limit 2%. Use the equipment IOM limit where given.",
+    "status": "verified",
+    "refs": [
+     "A3"
+    ],
+    "max": 2,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "1% or less",
+      "max": 1
+     },
+     {
+      "severity": "watch",
+      "text": "Above 1%: NEMA motor derating applies",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "severity": "alert",
+      "text": "Above 2% (Trane RTU limit); check supply and connections",
+      "min": 2,
+      "max": 5
+     },
+     {
+      "severity": "critical",
+      "text": "Above 5%: NEMA does not recommend operating",
+      "min": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "pw_v_l1_g",
+   "label": "Voltage L1-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   },
+   "help": "Leg-to-ground readings show a corner-grounded or high-leg delta service; matters for VFDs and single-phase loads."
+  },
+  {
+   "id": "pw_v_l2_g",
+   "label": "Voltage L2-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_l3_g",
+   "label": "Voltage L3-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_drop_start",
+   "label": "Lowest voltage during compressor/motor start",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No numeric limit verified in this pass; compare with the running reading and the nameplate minimum.",
+    "status": "unverified"
+   },
+   "help": "Min/max capture on the meter while the largest motor starts."
+  },
+  {
+   "id": "pw_ocpd_a",
+   "label": "Breaker / fuse size feeding the unit",
+   "type": "number",
+   "unit": "A",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Not larger than the nameplate MOCP / max fuse.",
+    "status": "practice",
+    "max_from": "asset:mocp"
+   }
+  },
+  {
+   "id": "pw_disconnect_ok",
+   "label": "Disconnect, fuses and lugs: no heat damage, tight",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_ground_ok",
+   "label": "Equipment ground conductor landed and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No universal ohm limit was found. Under load, neutral-to-ground of about 2 V or less is typical (not pass/fail); 0 V N-G under load suggests an improper downstream bond.",
+    "status": "secondary",
+    "refs": [
+     "A12"
+    ]
+   }
+  },
+  {
+   "id": "ctl_xfmr_va",
+   "label": "Control transformer VA",
+   "type": "number",
+   "unit": "VA",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "transformer_va",
+   "target": {
+    "kind": "info",
+    "text": "A single NEC/UL Class 2 source at 24 V is limited to 100 VA.",
+    "status": "secondary",
+    "refs": [
+     "A5-NEC"
+    ]
+   }
+  },
+  {
+   "id": "ctl_v_primary",
+   "label": "Transformer primary voltage",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Confirm the primary tap matches the measured supply voltage.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "ctl_v_rc",
+   "label": "Control voltage R-C (secondary)",
+   "type": "number",
+   "unit": "VAC",
+   "short_label": "24 V R-C",
+   "decimals": 1,
+   "target": {
+    "kind": "manufacturer",
+    "text": "Device-specific. Example: Resideo FocusPRO N100 thermostat 20-30 VAC. The app uses 20-30 VAC as a soft (watch) flag until the tech enters the control's own range.",
+    "status": "verified",
+    "refs": [
+     "A5"
+    ],
+    "min": 20,
+    "max": 30,
+    "severity_when_out": "watch",
+    "examples": [
+     {
+      "text": "Resideo/Honeywell FocusPRO N100: 24 VAC nominal, 20-30 VAC",
+      "min": 20,
+      "max": 30,
+      "ref": "A5"
+     }
+    ]
+   },
+   "help": "At the unit control board / terminal strip with the system calling."
+  },
+  {
+   "id": "ctl_v_coil",
+   "label": "Voltage at contactor coil during a call",
+   "type": "number",
+   "unit": "VAC",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Should be within the coil's rated range (contactor data sheet); no general value verified.",
+    "status": "unverified",
+    "refs": [
+     "A9"
+    ]
+   }
+  },
+  {
+   "id": "ctl_amps",
+   "label": "Transformer secondary current",
+   "type": "number",
+   "unit": "A",
+   "decimals": 2,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ctl_load_pct",
+   "label": "Transformer load",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "transformer_load_pct",
+    "args": [
+     "ctl_amps",
+     "ctl_v_rc",
+     "ctl_xfmr_va"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below the transformer's VA rating.",
+    "status": "practice",
+    "max": 100
+   }
+  },
+  {
+   "id": "ctl_fuse_ok",
+   "label": "Control fuse / breaker intact",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ctl_calls",
+   "label": "Calls confirmed at unit terminals",
+   "type": "multichoice",
+   "choices": [
+    {
+     "value": "g",
+     "label": "G"
+    },
+    {
+     "value": "y1",
+     "label": "Y1"
+    },
+    {
+     "value": "y2",
+     "label": "Y2"
+    },
+    {
+     "value": "w1",
+     "label": "W1"
+    },
+    {
+     "value": "w2",
+     "label": "W2"
+    },
+    {
+     "value": "ob",
+     "label": "O/B"
+    },
+    {
+     "value": "bas",
+     "label": "BAS enable"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ctl_safety_open",
+   "label": "Safety or limit found open (which)",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chw_ewt",
+   "label": "Chilled water entering (return)",
+   "type": "number",
+   "unit": "F",
+   "short_label": "CHW in",
+   "decimals": 1
+  },
+  {
+   "id": "chw_lwt",
+   "label": "Chilled water leaving (supply)",
+   "type": "number",
+   "unit": "F",
+   "short_label": "CHW out",
+   "decimals": 1
+  },
+  {
+   "id": "chw_setpoint",
+   "label": "Leaving chilled water set point",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1
+  },
+  {
+   "id": "chw_dt",
+   "label": "Evaporator water delta T",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "chw_ewt",
+     "chw_lwt"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "AHRI 550/590 rating point: 54 F in / 44 F out (10 F). Site design is on the equipment schedule; ratings are not site conditions.",
+    "status": "verified",
+    "refs": [
+     "D1"
+    ]
+   }
+  },
+  {
+   "id": "chw_p_in",
+   "label": "Evaporator water pressure in",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chw_p_out",
+   "label": "Evaporator water pressure out",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chw_wpd",
+   "label": "Evaporator water pressure drop",
+   "type": "computed",
+   "unit": "psi",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "chw_p_in",
+     "chw_p_out"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Compare with the design pressure drop; the manufacturer's pressure-drop curve converts it to flow.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "chw_gpm",
+   "label": "Chilled water flow (meter or from pressure drop)",
+   "type": "number",
+   "unit": "gpm",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chw_flow_ok",
+   "label": "Chilled water flow switch / proving tested",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "chw_glycol_pct",
+   "label": "Glycol in chilled water loop",
+   "type": "number",
+   "unit": "%",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Glycol changes expected approach (the Trane 1-2 F figure is for no glycol). Concentration targets not verified.",
+    "status": "unverified",
+    "refs": [
+     "D2"
+    ]
+   }
+  },
+  {
+   "id": "cw_ewt",
+   "label": "Condenser water entering (from tower)",
+   "type": "number",
+   "unit": "F",
+   "short_label": "CW in",
+   "decimals": 1
+  },
+  {
+   "id": "cw_lwt",
+   "label": "Condenser water leaving (to tower)",
+   "type": "number",
+   "unit": "F",
+   "short_label": "CW out",
+   "decimals": 1
+  },
+  {
+   "id": "cw_dt",
+   "label": "Condenser water delta T",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cw_lwt",
+     "cw_ewt"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "AHRI 550/590 rating point: 85.00 F in / 94.30 F out; site design per schedule.",
+    "status": "verified",
+    "refs": [
+     "D1"
+    ]
+   }
+  },
+  {
+   "id": "cw_p_in",
+   "label": "Condenser water pressure in",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cw_p_out",
+   "label": "Condenser water pressure out",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cw_wpd",
+   "label": "Condenser water pressure drop",
+   "type": "computed",
+   "unit": "psi",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cw_p_in",
+     "cw_p_out"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Compare with design; converts to flow on the manufacturer's curve.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "cw_gpm",
+   "label": "Condenser water flow",
+   "type": "number",
+   "unit": "gpm",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cw_flow_ok",
+   "label": "Condenser water flow switch tested",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cw_eddy_date",
+   "label": "Last eddy current test / tube inspection",
+   "type": "date",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "York YK maintenance page: eddy current testing and tube inspection every 2 to 5 years.",
+    "status": "verified",
+    "refs": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "cw_tubes_cleaned",
+   "label": "Condenser tubes last cleaned",
+   "type": "date",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "chc_suct_psig",
+   "label": "Evaporator / suction pressure",
+   "type": "number",
+   "unit": "psig",
+   "short_label": "Suct",
+   "decimals": 1,
+   "help": "Low-pressure machines run below atmosphere: enter negative psig (1 in. Hg vacuum = 0.491 psi). The app converts with the site barometric pressure."
+  },
+  {
+   "id": "chc_sst",
+   "label": "Saturated evaporator temperature",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "SST",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "chc_suct_psig",
+     "dew",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   }
+  },
+  {
+   "id": "chc_evap_approach",
+   "label": "Evaporator approach (leaving CHW - saturated evaporator)",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "Evap approach",
+   "decimals": 1,
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "chw_lwt",
+     "chc_sst"
+    ]
+   },
+   "target": {
+    "kind": "manufacturer",
+    "text": "Manufacturer- and model-specific. Trane water-cooled screw (RTHA/RTHB/RTHD/RTWA/RTWD, no glycol): 1-2 F expected; above 5 F warrants tube cleaning. Rising approach means worse heat transfer: check water flow at design first. Soft flag above 5 F.",
+    "status": "verified",
+    "refs": [
+     "D2"
+    ],
+    "max": 5,
+    "severity_when_out": "watch",
+    "examples": [
+     {
+      "text": "Trane water-cooled screw, no glycol: 1-2 F",
+      "min": 1,
+      "max": 2,
+      "ref": "D2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chc_disch_psig",
+   "label": "Condenser / discharge pressure",
+   "type": "number",
+   "unit": "psig",
+   "short_label": "Cond",
+   "decimals": 1
+  },
+  {
+   "id": "chc_sct",
+   "label": "Saturated condensing temperature",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "SCT",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "chc_disch_psig",
+     "bubble",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   },
+   "help": "Bubble point; the same as dew for single-component refrigerants (R-134a, R-123, R-1233zd)."
+  },
+  {
+   "id": "chc_cond_approach",
+   "label": "Condenser approach (saturated condensing - leaving CW)",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "Cond approach",
+   "decimals": 1,
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "chc_sct",
+     "cw_lwt"
+    ]
+   },
+   "target": {
+    "kind": "manufacturer",
+    "text": "Trane water-cooled screw (no glycol): 1-2 F expected; above 5 F warrants tube cleaning. A link between high condenser approach and non-condensables was not verified. Soft flag above 5 F.",
+    "status": "verified",
+    "refs": [
+     "D2"
+    ],
+    "max": 5,
+    "severity_when_out": "watch",
+    "examples": [
+     {
+      "text": "Trane water-cooled screw: 1-2 F",
+      "min": 1,
+      "max": 2,
+      "ref": "D2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "chc_disch_temp",
+   "label": "Compressor discharge temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Logged on the York YK sheet; no normal range is printed there. Use the compressor service manual.",
+    "status": "verified",
+    "refs": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "chc_liq_temp",
+   "label": "Liquid / subcooler leaving temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chc_sc",
+   "label": "Subcooling",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "subcooling",
+    "args": [
+     "chc_disch_psig",
+     "chc_liq_temp",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Manufacturer-specific; compare with the start-up log.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "chc_ref_level",
+   "label": "Refrigerant level / sight glass",
+   "type": "text",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "help": "York logs 'refrigerant level' on the condenser."
+  },
+  {
+   "id": "chc_valve_pos",
+   "label": "Expansion valve / orifice position",
+   "type": "text",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chcp_rla",
+   "label": "Compressor RLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "compressor_rla",
+   "target": {
+    "kind": "info",
+    "text": "Rated load amps: a rating, not the expected running current.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "chcp_a_l1",
+   "label": "Motor amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Comp A",
+   "decimals": 1
+  },
+  {
+   "id": "chcp_a_l2",
+   "label": "Motor amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "chcp_a_l3",
+   "label": "Motor amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "chcp_a_pct",
+   "label": "Motor amps, % of RLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "chcp_a_l1",
+     "chcp_rla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below RLA.",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "chcp_a_imb",
+   "label": "Current imbalance",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "chcp_a_l1",
+     "chcp_a_l2",
+     "chcp_a_l3"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Use the chiller maker's limit. NEMA-based sources: current imbalance typically runs 6-10x the voltage imbalance.",
+    "status": "verified",
+    "refs": [
+     "A4"
+    ]
+   }
+  },
+  {
+   "id": "chcp_load",
+   "label": "Capacity: PRV / slide valve / stages (%)",
+   "type": "text",
+   "short_label": "Load",
+   "help": "York logs PRV % open."
+  },
+  {
+   "id": "chcp_oil_level",
+   "label": "Oil level",
+   "type": "text",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Logged on the York YK sheet against the sight-glass marks; no range printed.",
+    "status": "verified",
+    "refs": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "chcp_oil_psi",
+   "label": "Oil pressure / net oil differential",
+   "type": "number",
+   "unit": "psi",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Logged on the York YK sheet; the normal range is in the compressor service manual (not on the sheet).",
+    "status": "verified",
+    "refs": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "chcp_oil_temp",
+   "label": "Oil temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Logged on the York YK sheet; no range printed.",
+    "status": "verified",
+    "refs": [
+     "D4"
+    ]
+   }
+  },
+  {
+   "id": "chcp_hours",
+   "label": "Run hours",
+   "type": "number",
+   "unit": "h",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "chcp_starts",
+   "label": "Starts",
+   "type": "number",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "chcp_megger",
+   "label": "Motor insulation resistance to ground",
+   "type": "number",
+   "unit": "Mohm",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "manufacturer",
+    "text": "Use the chiller / motor maker's minimum. Refrigerant-cooled hermetic motors legitimately read lower than air-cooled motors (Copeland hermetic scroll: as low as 0.5 Mohm acceptable); IEEE 43 values do not fit them. Trend readings.",
+    "status": "secondary",
+    "refs": [
+     "A7-compressor",
+     "A7-IEEE43"
+    ]
+   },
+   "safety": "Copeland: never megger a hermetic compressor while the system is under vacuum (evacuated). Follow the chiller maker's motor insulation procedure and any starter / VFD isolation steps."
+  },
+  {
+   "id": "chcp_starter_ok",
+   "label": "Starter / contactor / VFD condition and terminations",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ASHRAE 180-2008 Addendum a: motor contactor, control box and terminations annually.",
+    "status": "secondary",
+    "refs": [
+     "D6"
+    ]
+   }
+  },
+  {
+   "id": "chcp_alarms",
+   "label": "Compressor alarms / safeties tripped",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pg_daily_min",
+   "label": "Purge pump-out, last 24 h",
+   "type": "number",
+   "unit": "min",
+   "short_label": "Purge",
+   "decimals": 0,
+   "target": {
+    "kind": "manufacturer",
+    "text": "Trane EarthWise purge (R-123 CenTraVac): baseline about 7 min/day varies by machine, so set a site baseline over a week or more; Daily Pumpout Limit adjustable 1-50 min, default 10. Exceeding it means air infiltration: leak check. Soft flag above 10 min.",
+    "status": "verified",
+    "refs": [
+     "D5"
+    ],
+    "max": 10,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "pg_7day_avg",
+   "label": "Purge 7-day average daily pump-out",
+   "type": "number",
+   "unit": "min",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "pg_baseline",
+   "label": "Site baseline daily pump-out",
+   "type": "number",
+   "unit": "min",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pg_moisture",
+   "label": "Purge moisture indicator",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "dry",
+     "label": "Dry"
+    },
+    {
+     "value": "wet",
+     "label": "Wet / caution"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Persistent wet indicator or frequent filter-drier changes point to air or water (tube) leaks (Trane).",
+    "status": "verified",
+    "refs": [
+     "D5"
+    ]
+   }
+  },
+  {
+   "id": "pg_alarms",
+   "label": "Purge diagnostics",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ct_oa_wb",
+   "label": "Outdoor wet bulb",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ct_range",
+   "label": "Tower range (water in - water out)",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cw_lwt",
+     "cw_ewt"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Range = entering (hot) water minus leaving (cold) water (BAC). Nominal tower ton: 3 gpm from 95 to 85 F at 78 F wet bulb.",
+    "status": "verified",
+    "refs": [
+     "D3"
+    ]
+   }
+  },
+  {
+   "id": "ct_approach",
+   "label": "Tower approach (cold water - wet bulb)",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cw_ewt",
+     "ct_oa_wb"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Approach = leaving water minus entering wet bulb (BAC). Marley: approaches under 5 F are not customarily guaranteed. Compare with the tower's design approach.",
+    "status": "verified",
+    "refs": [
+     "D3"
+    ]
+   }
+  },
+  {
+   "id": "ct_fill_ok",
+   "label": "Fill, louvers and drift eliminators clean",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ct_nozzles_ok",
+   "label": "Distribution nozzles / basin even",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ct_sump_ok",
+   "label": "Sump and strainer clean; makeup valve works",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ASHRAE 180-2008 Addendum a: sump and strainer quarterly; fill, nozzles, fan blades and motors annually.",
+    "status": "secondary",
+    "refs": [
+     "D6"
+    ]
+   }
+  },
+  {
+   "id": "ct_blowdown_ok",
+   "label": "Blowdown (bleed) valve / conductivity controller works",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Bleed = evaporation / (cycles - 1). Conductivity-controlled blowdown holds closer to set point than timed (BAC). ASHRAE 180: blowdown valve and chemical injector quarterly.",
+    "status": "verified",
+    "refs": [
+     "D3",
+     "D6"
+    ]
+   }
+  },
+  {
+   "id": "ct_conductivity",
+   "label": "Tower water conductivity",
+   "type": "number",
+   "unit": "uS/cm",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Water-quality limits are in the tower O&M and the water treater's program; not verified here.",
+    "status": "unverified",
+    "refs": [
+     "D3"
+    ]
+   }
+  },
+  {
+   "id": "ct_treatment_ok",
+   "label": "Water treatment program current",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ASHRAE 180-2008 Addendum a: chemical testing monthly on open systems.",
+    "status": "secondary",
+    "refs": [
+     "D6"
+    ]
+   }
+  },
+  {
+   "id": "chwp_phase",
+   "label": "Chilled water pump: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chwp_type",
+   "label": "Chilled water pump: motor type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "psc",
+     "label": "PSC"
+    },
+    {
+     "value": "ecm",
+     "label": "ECM / EC"
+    },
+    {
+     "value": "3ph",
+     "label": "Three-phase induction"
+    },
+    {
+     "value": "vfd",
+     "label": "On a VFD"
+    },
+    {
+     "value": "sp",
+     "label": "Shaded pole"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chwp_fla",
+   "label": "Chilled water pump FLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "chwp_fla"
+  },
+  {
+   "id": "chwp_a_l1",
+   "label": "Chilled water pump amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Chilled water pump A",
+   "decimals": 1
+  },
+  {
+   "id": "chwp_a_l2",
+   "label": "Chilled water pump amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "chwp_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "chwp_a_l3",
+   "label": "Chilled water pump amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "chwp_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "chwp_a_pct",
+   "label": "Chilled water pump amps, % of FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "chwp_a_l1",
+     "chwp_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate FLA (service factor amps, if marked, are the absolute limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "chwp_cap_rated",
+   "label": "Chilled water pump capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "chwp_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "chwp_cap_tol",
+   "label": "Chilled water pump capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "chwp_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the label (Supco +/-5%, Genteq +/-6% examples).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "chwp_cap_meas",
+   "label": "Chilled water pump capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "chwp_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "chwp_cap_dev",
+   "label": "Chilled water pump capacitor deviation",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "chwp_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "chwp_cap_meas",
+     "chwp_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "chwp_cap_tol"
+   }
+  },
+  {
+   "id": "chwp_setting",
+   "label": "Chilled water pump: speed tap / ECM program / VFD Hz",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "chwp_bearings_ok",
+   "label": "Chilled water pump: bearings quiet, no play; rotation correct",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "chwp_wheel_ok",
+   "label": "Chilled water pump: wheel / blade clean and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cwp_phase",
+   "label": "Condenser water pump: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cwp_type",
+   "label": "Condenser water pump: motor type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "psc",
+     "label": "PSC"
+    },
+    {
+     "value": "ecm",
+     "label": "ECM / EC"
+    },
+    {
+     "value": "3ph",
+     "label": "Three-phase induction"
+    },
+    {
+     "value": "vfd",
+     "label": "On a VFD"
+    },
+    {
+     "value": "sp",
+     "label": "Shaded pole"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cwp_fla",
+   "label": "Condenser water pump FLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "cwp_fla"
+  },
+  {
+   "id": "cwp_a_l1",
+   "label": "Condenser water pump amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Condenser water pump A",
+   "decimals": 1
+  },
+  {
+   "id": "cwp_a_l2",
+   "label": "Condenser water pump amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cwp_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "cwp_a_l3",
+   "label": "Condenser water pump amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cwp_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "cwp_a_pct",
+   "label": "Condenser water pump amps, % of FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "cwp_a_l1",
+     "cwp_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate FLA (service factor amps, if marked, are the absolute limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "cwp_cap_rated",
+   "label": "Condenser water pump capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cwp_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "cwp_cap_tol",
+   "label": "Condenser water pump capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cwp_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the label (Supco +/-5%, Genteq +/-6% examples).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "cwp_cap_meas",
+   "label": "Condenser water pump capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cwp_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "cwp_cap_dev",
+   "label": "Condenser water pump capacitor deviation",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cwp_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "cwp_cap_meas",
+     "cwp_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "cwp_cap_tol"
+   }
+  },
+  {
+   "id": "cwp_setting",
+   "label": "Condenser water pump: speed tap / ECM program / VFD Hz",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cwp_bearings_ok",
+   "label": "Condenser water pump: bearings quiet, no play; rotation correct",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cwp_wheel_ok",
+   "label": "Condenser water pump: wheel / blade clean and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "tfm_phase",
+   "label": "Tower fan: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "tfm_type",
+   "label": "Tower fan: motor type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "psc",
+     "label": "PSC"
+    },
+    {
+     "value": "ecm",
+     "label": "ECM / EC"
+    },
+    {
+     "value": "3ph",
+     "label": "Three-phase induction"
+    },
+    {
+     "value": "vfd",
+     "label": "On a VFD"
+    },
+    {
+     "value": "sp",
+     "label": "Shaded pole"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "tfm_fla",
+   "label": "Tower fan FLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "tfm_fla"
+  },
+  {
+   "id": "tfm_a_l1",
+   "label": "Tower fan amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Tower fan A",
+   "decimals": 1
+  },
+  {
+   "id": "tfm_a_l2",
+   "label": "Tower fan amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "tfm_a_l3",
+   "label": "Tower fan amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "tfm_a_pct",
+   "label": "Tower fan amps, % of FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "tfm_a_l1",
+     "tfm_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate FLA (service factor amps, if marked, are the absolute limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "tfm_cap_rated",
+   "label": "Tower fan capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "tfm_cap_tol",
+   "label": "Tower fan capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the label (Supco +/-5%, Genteq +/-6% examples).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "tfm_cap_meas",
+   "label": "Tower fan capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "tfm_cap_dev",
+   "label": "Tower fan capacitor deviation",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "tfm_cap_meas",
+     "tfm_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "tfm_cap_tol"
+   }
+  },
+  {
+   "id": "tfm_setting",
+   "label": "Tower fan: speed tap / ECM program / VFD Hz",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "tfm_drive",
+   "label": "Tower fan: drive",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "direct",
+     "label": "Direct"
+    },
+    {
+     "value": "belt",
+     "label": "Belt"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "tfm_belt_span",
+   "label": "Tower fan: belt span length",
+   "type": "number",
+   "unit": "in",
+   "decimals": 1,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_drive",
+    "op": "eq",
+    "value": "belt"
+   }
+  },
+  {
+   "id": "tfm_belt_defl_target",
+   "label": "Tower fan: target deflection (span / 64)",
+   "type": "computed",
+   "unit": "in",
+   "decimals": 2,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_drive",
+    "op": "eq",
+    "value": "belt"
+   },
+   "compute": {
+    "fn": "scale",
+    "args": [
+     "tfm_belt_span",
+     0.015625
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Gates: 1/64 in. deflection per inch of span, at the belt maker's deflection force for that belt (new belts need more tension).",
+    "status": "verified",
+    "refs": [
+     "B12a"
+    ]
+   }
+  },
+  {
+   "id": "tfm_belt_ok",
+   "label": "Tower fan: belt condition, tension and sheave alignment",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_drive",
+    "op": "eq",
+    "value": "belt"
+   },
+   "target": {
+    "kind": "info",
+    "text": "Gates alignment limit 0.5 degree for V-belts (about 8.7 thousandths per inch), 0.25 degree for synchronous belts.",
+    "status": "verified",
+    "refs": [
+     "B12a"
+    ]
+   }
+  },
+  {
+   "id": "tfm_belt_size",
+   "label": "Tower fan: belt size / quantity",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "tfm_drive",
+    "op": "eq",
+    "value": "belt"
+   }
+  },
+  {
+   "id": "tfm_bearings_ok",
+   "label": "Tower fan: bearings quiet, no play; rotation correct",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "tfm_wheel_ok",
+   "label": "Tower fan: wheel / blade clean and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cm_refrig_lb_full",
+   "label": "Full charge (for leak-rate rules)",
+   "type": "number",
+   "unit": "lb",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cm_leak_insp_date",
+   "label": "Last leak inspection",
+   "type": "date",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "AIM Act 40 CFR 84.106 (15 lb+ HFC): commercial and industrial process refrigeration 500 lb+ quarterly, 15 to under 500 lb annually; comfort cooling annually. Section 608 (50 lb+ ODS) has its own rules.",
+    "status": "verified",
+    "refs": [
+     "D13"
+    ]
+   }
+  },
+  {
+   "id": "cm_added_lb",
+   "label": "Refrigerant added this visit",
+   "type": "number",
+   "unit": "lb",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cm_leak_found",
+   "label": "Leak found (location) / repaired",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cm_oil_analysis",
+   "label": "Last oil analysis",
+   "type": "date",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "York lists oil, refrigerant and vibration analysis but their frequency was not readable; the ASHRAE 180 addendum read has no oil-analysis task.",
+    "status": "secondary",
+    "refs": [
+     "D6"
+    ]
+   }
+  },
+  {
+   "id": "cm_vibration",
+   "label": "Last vibration analysis",
+   "type": "date",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cm_controls_ok",
+   "label": "Safeties and controls checked (per manufacturer)",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ASHRAE 180-2008 Addendum a: check controls semiannually; refrigerant pressures/temperatures, heat-exchanger fouling, flow and leaks, oil level/pressure, VFD and bearings annually.",
+    "status": "secondary",
+    "refs": [
+     "D6"
+    ]
+   }
+  },
+  {
+   "id": "st_action",
+   "label": "Step / test performed",
+   "type": "text"
+  },
+  {
+   "id": "st_result",
+   "label": "Result",
+   "type": "text"
+  },
+  {
+   "id": "fd_most_likely",
+   "label": "Most likely fault",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ],
+   "help": "Your call. The app shows ranked possible causes from the hints next to this field; pick or type."
+  },
+  {
+   "id": "fd_repairs",
+   "label": "Repairs made",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_parts",
+   "label": "Parts used / needed",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_recommend",
+   "label": "Recommendations",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_mfr_notes",
+   "label": "Manufacturer-specific notes",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_photos",
+   "label": "Photos",
+   "type": "photo",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_left_status",
+   "label": "Unit left",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running, normal"
+    },
+    {
+     "value": "running_issue",
+     "label": "Running, issue noted"
+    },
+    {
+     "value": "off",
+     "label": "Off"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out / tagged"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_followup",
+   "label": "Follow-up needed",
+   "type": "boolean",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "pw_r_volt_range",
+   "title": "Supply voltage outside the nameplate range",
+   "when": {
+    "any": [
+     {
+      "field": "pw_v_l1_l2",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l2_l3",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l1_l3",
+      "op": "out_of_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Measure at the service / panel to see whether the drop is in the building or the utility supply",
+    "Check for loose or heat-damaged lugs and undersized or long feeders",
+    "Confirm the transformer tap / utility voltage before condemning components"
+   ],
+   "possible_causes": [
+    "Utility supply voltage",
+    "Voltage drop in feeders or connections",
+    "Wrong transformer tap"
+   ],
+   "refs": [
+    "A1",
+    "A2"
+   ],
+   "notes": "Running outside the nameplate range voids the motor tolerance assumption (NEMA MG 1 +/-10%)."
+  },
+  {
+   "id": "pw_r_v_imb",
+   "title": "Voltage imbalance above 2%",
+   "when": {
+    "field": "pw_v_imbalance",
+    "op": "gt",
+    "value": 2
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Re-measure all three legs at the panel and at the unit",
+    "Check each phase connection and fuse for heat or high resistance",
+    "If the imbalance is at the service, it is a utility issue: document readings"
+   ],
+   "possible_causes": [
+    "Loose / corroded connection on one leg",
+    "Uneven single-phase loads on the building service",
+    "Utility supply"
+   ],
+   "refs": [
+    "A3",
+    "A4"
+   ],
+   "notes": "Current imbalance on motors typically runs several times the voltage imbalance (Trane: 2% voltage can mean up to 20% current)."
+  },
+  {
+   "id": "ctl_r_low",
+   "title": "Control voltage low",
+   "when": {
+    "field": "ctl_v_rc",
+    "op": "below_target"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check transformer primary voltage and tap",
+    "Measure transformer load; disconnect loads one at a time to find a shorted coil or valve",
+    "Check for voltage drop across safeties and long thermostat wire runs"
+   ],
+   "possible_causes": [
+    "Overloaded or failing transformer",
+    "Wrong primary tap / low supply voltage",
+    "Partial short in a control load"
+   ]
+  },
+  {
+   "id": "ch_r_evap_approach",
+   "title": "Evaporator approach above 5 F",
+   "when": {
+    "field": "chc_evap_approach",
+    "op": "gt",
+    "value": 5
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Confirm chilled water flow is at design (pressure drop vs design)",
+    "Then plan tube cleaning / inspection",
+    "Check refrigerant level / charge per the manufacturer"
+   ],
+   "possible_causes": [
+    "Low chilled water flow",
+    "Fouled evaporator tubes",
+    "Low refrigerant charge (not verified as tied to approach)"
+   ],
+   "refs": [
+    "D2"
+   ],
+   "notes": "Threshold from Trane's water-cooled screw note; other models differ."
+  },
+  {
+   "id": "ch_r_cond_approach",
+   "title": "Condenser approach above 5 F",
+   "when": {
+    "field": "chc_cond_approach",
+    "op": "gt",
+    "value": 5
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Confirm condenser water flow is at design",
+    "Plan tube cleaning / inspection; check water treatment",
+    "Check for non-condensables per the manufacturer (link to approach not verified)"
+   ],
+   "possible_causes": [
+    "Fouled condenser tubes",
+    "Low condenser water flow",
+    "Non-condensables"
+   ],
+   "refs": [
+    "D2"
+   ]
+  },
+  {
+   "id": "pg_r_high",
+   "title": "Purge pump-out above limit",
+   "when": {
+    "any": [
+     {
+      "field": "pg_daily_min",
+      "op": "above_target"
+     },
+     {
+      "field": "pg_moisture",
+      "op": "eq",
+      "value": "wet"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Leak check the low-pressure side and repair",
+    "If the moisture indicator stays wet, check for a tube leak"
+   ],
+   "possible_causes": [
+    "Air infiltration (leak)",
+    "Water tube leak"
+   ],
+   "refs": [
+    "D5"
+   ],
+   "notes": "Trane-specific defaults; other purge units differ."
+  }
+ ],
+ "pattern_tables": [],
+ "known_issues": [
+  {
+   "id": "ki_lp_purge",
+   "title": "Low-pressure machines: purge run time is the leak indicator",
+   "text": "Trane EarthWise purge: Daily Pumpout Limit default 10 min (adjustable 1-50); baseline about 7 min/day varies by machine. R-123 carbon tank counts as saturated after 500 min of pump-out.",
+   "status": "verified",
+   "applies_to": {
+    "make": "Trane"
+   },
+   "refs": [
+    "D5"
+   ]
+  },
+  {
+   "id": "ki_york_no_ranges",
+   "title": "York YK log sheet has no normal ranges",
+   "text": "York's log sheet (Form 160.54-MR1) lists the readings but no normal ranges; York points to the unit service manuals, which were not found publicly.",
+   "status": "verified",
+   "applies_to": {
+    "make": "York"
+   },
+   "refs": [
+    "D4"
+   ]
+  }
+ ],
+ "manufacturer_notes": [],
+ "references": [
+  "A1",
+  "A1-compressor",
+  "A12",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A5-NEC",
+  "A6-run",
+  "A7-IEEE43",
+  "A7-compressor",
+  "A9",
+  "B12a",
+  "D1",
+  "D13",
+  "D2",
+  "D3",
+  "D4",
+  "D5",
+  "D6"
+ ],
+ "status_note": "Normal values by status: verified 29, secondary 8, practice 14, unverified 4. Hints by status: verified 5, practice 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+}

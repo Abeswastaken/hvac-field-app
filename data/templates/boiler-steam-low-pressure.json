@@ -1,0 +1,2795 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.0.0",
+ "id": "boiler-steam-low-pressure",
+ "version": "1.0.0",
+ "title": "Low-pressure steam boiler",
+ "equipment_types": [
+  "boiler_steam"
+ ],
+ "description": "Gas-fired low-pressure (15 psig or less) steam heating boiler, one- or two-pipe.",
+ "units_system": "IP",
+ "asset_fields": [
+  {
+   "key": "nameplate_volts_min",
+   "label": "Minimum operating voltage (from tag; else rated -10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MIN VOLTS",
+    "VOLTAGE RANGE MIN"
+   ]
+  },
+  {
+   "key": "nameplate_volts_max",
+   "label": "Maximum operating voltage (from tag; else upper rating +10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MAX VOLTS",
+    "VOLTAGE RANGE MAX"
+   ]
+  },
+  {
+   "key": "phase",
+   "label": "Phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "ocr_keys": [
+    "PH",
+    "PHASE"
+   ]
+  },
+  {
+   "key": "mocp",
+   "label": "Max overcurrent protection (MOCP / max fuse)",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "MOCP",
+    "MOP",
+    "MAX FUSE",
+    "MAX OCPD",
+    "MAX BREAKER"
+   ]
+  },
+  {
+   "key": "transformer_va",
+   "label": "Control transformer rating",
+   "type": "number",
+   "unit": "VA",
+   "ocr_keys": [
+    "VA"
+   ]
+  },
+  {
+   "key": "fuel",
+   "label": "Fuel",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "ng",
+     "label": "Natural gas"
+    },
+    {
+     "value": "lp",
+     "label": "LP / propane"
+    }
+   ]
+  },
+  {
+   "key": "gas_inlet_min_inwc",
+   "label": "Gas inlet pressure, minimum (rating plate)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "ocr_keys": [
+    "MIN INLET",
+    "MIN SUPPLY PRESS"
+   ]
+  },
+  {
+   "key": "gas_inlet_max_inwc",
+   "label": "Gas inlet pressure, maximum (rating plate)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "ocr_keys": [
+    "MAX INLET",
+    "MAX SUPPLY PRESS"
+   ]
+  },
+  {
+   "key": "manifold_high_inwc",
+   "label": "Manifold pressure, high fire / single stage (spec at this altitude)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "ocr_keys": [
+    "MANIFOLD",
+    "MANIFOLD PRESS"
+   ]
+  },
+  {
+   "key": "manifold_low_inwc",
+   "label": "Manifold pressure, low fire (spec at this altitude)",
+   "type": "number",
+   "unit": "in. w.c."
+  },
+  {
+   "key": "flame_control",
+   "label": "Ignition / flame control",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "wr_50e47",
+     "label": "White-Rodgers 50E47 universal HSI"
+    },
+    {
+     "value": "hon_s8610u",
+     "label": "Honeywell/Resideo S8610U (intermittent pilot)"
+    },
+    {
+     "value": "lennox_surelight",
+     "label": "Lennox SureLight"
+    },
+    {
+     "value": "other",
+     "label": "Other (enter spec)"
+    }
+   ]
+  },
+  {
+   "key": "heat_type",
+   "label": "Burner / venting type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "atmospheric",
+     "label": "Atmospheric (natural draft)"
+    },
+    {
+     "value": "induced",
+     "label": "Induced draft, non-condensing (80%)"
+    },
+    {
+     "value": "condensing",
+     "label": "Condensing / sealed combustion (90%+)"
+    },
+    {
+     "value": "power",
+     "label": "Power burner"
+    }
+   ]
+  }
+ ],
+ "modes": [
+  {
+   "id": "troubleshooting",
+   "title": "Troubleshooting",
+   "description": "Complaint-driven. Power, controls and the readings that narrow the fault, plus steps taken and most likely fault."
+  },
+  {
+   "id": "comprehensive",
+   "title": "Comprehensive",
+   "description": "Full inspection / PM / startup. Every section."
+  },
+  {
+   "id": "operational",
+   "title": "Operational",
+   "description": "Quick running check: key electrical, airflow and refrigerant or combustion readings."
+  }
+ ],
+ "sections": [
+  {
+   "id": "job",
+   "title": "Job and conditions",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "visit_type",
+    "complaint",
+    "status_on_arrival",
+    "alarms_on_arrival",
+    "outdoor_db",
+    "space_temp",
+    "space_setpoint"
+   ]
+  },
+  {
+   "id": "pw_power",
+   "title": "Power at boiler",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "pw_v_l1_l2",
+    "pw_v_l2_l3",
+    "pw_v_l1_l3",
+    "pw_v_imbalance",
+    "pw_v_l1_g",
+    "pw_v_l2_g",
+    "pw_v_l3_g",
+    "pw_v_drop_start",
+    "pw_ocpd_a",
+    "pw_disconnect_ok",
+    "pw_ground_ok"
+   ]
+  },
+  {
+   "id": "ctl_power",
+   "title": "Low voltage / control power",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "ctl_xfmr_va",
+    "ctl_v_primary",
+    "ctl_v_rc",
+    "ctl_v_coil",
+    "ctl_amps",
+    "ctl_load_pct",
+    "ctl_fuse_ok",
+    "ctl_calls",
+    "ctl_safety_open"
+   ]
+  },
+  {
+   "id": "gas_heat",
+   "title": "Gas heat and combustion",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "gh_fuel",
+    "gh_inlet_static",
+    "gh_inlet_run",
+    "gh_manifold_high",
+    "gh_manifold_low",
+    "gh_altitude_ok",
+    "gh_flame_control",
+    "gh_flame_ua",
+    "gh_igniter_type",
+    "gh_igniter_ohms",
+    "gh_ps_close_s",
+    "gh_sequence_ok",
+    "gh_sequence_fail_step",
+    "gh_flash_code",
+    "gh_limits_ok",
+    "cb_type",
+    "cb_o2",
+    "cb_co2",
+    "cb_co_asmeasured",
+    "cb_co_airfree",
+    "cb_stack",
+    "cb_draft_min",
+    "cb_draft_pa",
+    "cb_draft_inwc",
+    "cb_spillage_ok",
+    "cb_ambient_co",
+    "cb_hx_ok",
+    "cb_o2_shift_on_blower",
+    "cb_vent_ok",
+    "gh_leak_ok"
+   ],
+   "group": "Heating"
+  },
+  {
+   "id": "steam",
+   "title": "Steam side (low pressure)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "st_operating_psig",
+    "st_ptrol_main",
+    "st_ptrol_diff",
+    "st_ptrol_pigtail_ok",
+    "st_limit_ok",
+    "st_glass_level",
+    "st_lwco_type",
+    "st_lwco_blowdown_ok",
+    "st_lwco_last_service",
+    "st_lwco2_ok",
+    "st_blowdown_line_ok",
+    "st_feeder_ok",
+    "st_makeup",
+    "st_header_in",
+    "st_hartford_ok",
+    "st_vents_ok",
+    "st_traps_ok",
+    "st_water_condition",
+    "st_skim_needed"
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Troubleshooting steps",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "st_action",
+    "st_result"
+   ],
+   "description": "One row per test or action, in order. Feeds the report's 'steps' block.",
+   "repeat": {
+    "label": "Step",
+    "group": "step",
+    "min": 1,
+    "max": 40
+   }
+  },
+  {
+   "id": "findings",
+   "title": "Findings and close-out",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "fd_most_likely",
+    "fd_repairs",
+    "fd_parts",
+    "fd_recommend",
+    "fd_mfr_notes",
+    "fd_photos",
+    "fd_left_status",
+    "fd_followup"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "visit_type",
+   "label": "Visit type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "service",
+     "label": "Service call"
+    },
+    {
+     "value": "pm",
+     "label": "Preventive maintenance"
+    },
+    {
+     "value": "startup",
+     "label": "Startup / commissioning"
+    },
+    {
+     "value": "followup",
+     "label": "Follow-up"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "complaint",
+   "label": "Complaint / reason for call",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "status_on_arrival",
+   "label": "Unit status on arrival",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running"
+    },
+    {
+     "value": "off",
+     "label": "Off, no call"
+    },
+    {
+     "value": "off_call",
+     "label": "Off with a call present"
+    },
+    {
+     "value": "tripped",
+     "label": "Tripped on a safety"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out by control"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "id": "alarms_on_arrival",
+   "label": "Alarm / fault codes on arrival",
+   "type": "text",
+   "short_label": "Codes on arrival"
+  },
+  {
+   "id": "outdoor_db",
+   "label": "Outdoor air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "OAT",
+   "decimals": 1,
+   "help": "Shaded dry bulb near the unit's air inlet. Used for condenser split, charging limits and draft."
+  },
+  {
+   "id": "space_temp",
+   "label": "Space temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "space_setpoint",
+   "label": "Thermostat / BAS setpoint",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_v_l1_l2",
+   "label": "Voltage L1-L2 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L2",
+   "decimals": 0,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ],
+   "help": "Measure at the load side of the disconnect with the unit running at full load (all stages called).",
+   "safety": "Verify absence of voltage with a rated tester checked on a known live source before and after (live-dead-live) before touching terminals."
+  },
+  {
+   "id": "pw_v_l2_l3",
+   "label": "Voltage L2-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L2-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw_v_l1_l3",
+   "label": "Voltage L1-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw_v_imbalance",
+   "label": "Voltage imbalance",
+   "type": "computed",
+   "unit": "%",
+   "short_label": "V imbalance",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "pw_v_l1_l2",
+     "pw_v_l2_l3",
+     "pw_v_l1_l3"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "NEMA: % unbalance = max deviation from average / average x 100; above 1% motors need derating; do not operate above 5%. Trane Foundation RTU limit 2%. Use the equipment IOM limit where given.",
+    "status": "verified",
+    "refs": [
+     "A3"
+    ],
+    "max": 2,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "1% or less",
+      "max": 1
+     },
+     {
+      "severity": "watch",
+      "text": "Above 1%: NEMA motor derating applies",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "severity": "alert",
+      "text": "Above 2% (Trane RTU limit); check supply and connections",
+      "min": 2,
+      "max": 5
+     },
+     {
+      "severity": "critical",
+      "text": "Above 5%: NEMA does not recommend operating",
+      "min": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "pw_v_l1_g",
+   "label": "Voltage L1-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   },
+   "help": "Leg-to-ground readings show a corner-grounded or high-leg delta service; matters for VFDs and single-phase loads."
+  },
+  {
+   "id": "pw_v_l2_g",
+   "label": "Voltage L2-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_l3_g",
+   "label": "Voltage L3-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_drop_start",
+   "label": "Lowest voltage during compressor/motor start",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No numeric limit verified in this pass; compare with the running reading and the nameplate minimum.",
+    "status": "unverified"
+   },
+   "help": "Min/max capture on the meter while the largest motor starts."
+  },
+  {
+   "id": "pw_ocpd_a",
+   "label": "Breaker / fuse size feeding the unit",
+   "type": "number",
+   "unit": "A",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Not larger than the nameplate MOCP / max fuse.",
+    "status": "practice",
+    "max_from": "asset:mocp"
+   }
+  },
+  {
+   "id": "pw_disconnect_ok",
+   "label": "Disconnect, fuses and lugs: no heat damage, tight",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_ground_ok",
+   "label": "Equipment ground conductor landed and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No universal ohm limit was found. Under load, neutral-to-ground of about 2 V or less is typical (not pass/fail); 0 V N-G under load suggests an improper downstream bond.",
+    "status": "secondary",
+    "refs": [
+     "A12"
+    ]
+   }
+  },
+  {
+   "id": "ctl_xfmr_va",
+   "label": "Control transformer VA",
+   "type": "number",
+   "unit": "VA",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "transformer_va",
+   "target": {
+    "kind": "info",
+    "text": "A single NEC/UL Class 2 source at 24 V is limited to 100 VA.",
+    "status": "secondary",
+    "refs": [
+     "A5-NEC"
+    ]
+   }
+  },
+  {
+   "id": "ctl_v_primary",
+   "label": "Transformer primary voltage",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Confirm the primary tap matches the measured supply voltage.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "ctl_v_rc",
+   "label": "Control voltage R-C (secondary)",
+   "type": "number",
+   "unit": "VAC",
+   "short_label": "24 V R-C",
+   "decimals": 1,
+   "target": {
+    "kind": "manufacturer",
+    "text": "Device-specific. Example: Resideo FocusPRO N100 thermostat 20-30 VAC. The app uses 20-30 VAC as a soft (watch) flag until the tech enters the control's own range.",
+    "status": "verified",
+    "refs": [
+     "A5"
+    ],
+    "min": 20,
+    "max": 30,
+    "severity_when_out": "watch",
+    "examples": [
+     {
+      "text": "Resideo/Honeywell FocusPRO N100: 24 VAC nominal, 20-30 VAC",
+      "min": 20,
+      "max": 30,
+      "ref": "A5"
+     }
+    ]
+   },
+   "help": "At the unit control board / terminal strip with the system calling."
+  },
+  {
+   "id": "ctl_v_coil",
+   "label": "Voltage at contactor coil during a call",
+   "type": "number",
+   "unit": "VAC",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Should be within the coil's rated range (contactor data sheet); no general value verified.",
+    "status": "unverified",
+    "refs": [
+     "A9"
+    ]
+   }
+  },
+  {
+   "id": "ctl_amps",
+   "label": "Transformer secondary current",
+   "type": "number",
+   "unit": "A",
+   "decimals": 2,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ctl_load_pct",
+   "label": "Transformer load",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "transformer_load_pct",
+    "args": [
+     "ctl_amps",
+     "ctl_v_rc",
+     "ctl_xfmr_va"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below the transformer's VA rating.",
+    "status": "practice",
+    "max": 100
+   }
+  },
+  {
+   "id": "ctl_fuse_ok",
+   "label": "Control fuse / breaker intact",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ctl_calls",
+   "label": "Calls confirmed at unit terminals",
+   "type": "multichoice",
+   "choices": [
+    {
+     "value": "g",
+     "label": "G"
+    },
+    {
+     "value": "y1",
+     "label": "Y1"
+    },
+    {
+     "value": "y2",
+     "label": "Y2"
+    },
+    {
+     "value": "w1",
+     "label": "W1"
+    },
+    {
+     "value": "w2",
+     "label": "W2"
+    },
+    {
+     "value": "ob",
+     "label": "O/B"
+    },
+    {
+     "value": "bas",
+     "label": "BAS enable"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ctl_safety_open",
+   "label": "Safety or limit found open (which)",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "gh_fuel",
+   "label": "Fuel",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "ng",
+     "label": "Natural gas"
+    },
+    {
+     "value": "lp",
+     "label": "LP / propane"
+    }
+   ],
+   "asset_link": "fuel"
+  },
+  {
+   "id": "gh_inlet_static",
+   "label": "Gas inlet pressure, static (no burners)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the rating-plate minimum/maximum inlet pressure.",
+     "status": "practice",
+     "min_from": "asset:gas_inlet_min_inwc",
+     "max_from": "asset:gas_inlet_max_inwc",
+     "when": {
+      "all": [
+       {
+        "field": "asset:gas_inlet_min_inwc",
+        "op": "not_empty"
+       },
+       {
+        "field": "asset:gas_inlet_max_inwc",
+        "op": "not_empty"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Natural gas: rating plate governs. Examples below.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C13"
+     ],
+     "when": {
+      "field": "asset:fuel",
+      "op": "eq",
+      "value": "ng"
+     },
+     "examples": [
+      {
+       "text": "Goodman 80% furnaces (*M(H,S)8 etc.): NG 5.0-10.0 in. w.c.",
+       "min": 5.0,
+       "max": 10.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Lennox EL180UHE: NG 4.5 minimum, 13.0 maximum",
+       "min": 4.5,
+       "max": 13.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged-gas RTU: NG 4.5-14.0",
+       "min": 4.5,
+       "max": 14.0,
+       "ref": "C13"
+      },
+      {
+       "text": "Modine PDP/BDP unit heaters: NG 6-7, 14 max",
+       "min": 6,
+       "max": 14,
+       "ref": "C13"
+      }
+     ]
+    },
+    {
+     "kind": "manufacturer",
+     "text": "LP: rating plate governs. Examples below.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C13"
+     ],
+     "examples": [
+      {
+       "text": "Goodman 80% furnaces: LP 11.0-13.0",
+       "min": 11.0,
+       "max": 13.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged-gas RTU: LP 11.0-14.0 (running min 10)",
+       "min": 11.0,
+       "max": 14.0,
+       "ref": "C13"
+      }
+     ]
+    }
+   ],
+   "safety": "Isolate the gas valve from test pressures at or above 1/2 psig (Lennox); above 13 in. w.c. can damage the valve (Goodman)."
+  },
+  {
+   "id": "gh_inlet_run",
+   "label": "Gas inlet pressure, firing (all appliances on the line running)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "short_label": "Inlet",
+   "decimals": 1,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the rating-plate minimum/maximum inlet pressure.",
+     "status": "practice",
+     "min_from": "asset:gas_inlet_min_inwc",
+     "max_from": "asset:gas_inlet_max_inwc",
+     "when": {
+      "all": [
+       {
+        "field": "asset:gas_inlet_min_inwc",
+        "op": "not_empty"
+       },
+       {
+        "field": "asset:gas_inlet_max_inwc",
+        "op": "not_empty"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Natural gas: rating plate governs. Examples below.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C13"
+     ],
+     "when": {
+      "field": "asset:fuel",
+      "op": "eq",
+      "value": "ng"
+     },
+     "examples": [
+      {
+       "text": "Goodman 80% furnaces (*M(H,S)8 etc.): NG 5.0-10.0 in. w.c.",
+       "min": 5.0,
+       "max": 10.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Lennox EL180UHE: NG 4.5 minimum, 13.0 maximum",
+       "min": 4.5,
+       "max": 13.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged-gas RTU: NG 4.5-14.0",
+       "min": 4.5,
+       "max": 14.0,
+       "ref": "C13"
+      },
+      {
+       "text": "Modine PDP/BDP unit heaters: NG 6-7, 14 max",
+       "min": 6,
+       "max": 14,
+       "ref": "C13"
+      }
+     ]
+    },
+    {
+     "kind": "manufacturer",
+     "text": "LP: rating plate governs. Examples below.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C13"
+     ],
+     "examples": [
+      {
+       "text": "Goodman 80% furnaces: LP 11.0-13.0",
+       "min": 11.0,
+       "max": 13.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged-gas RTU: LP 11.0-14.0 (running min 10)",
+       "min": 11.0,
+       "max": 14.0,
+       "ref": "C13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gh_manifold_high",
+   "label": "Manifold pressure, high fire / single stage",
+   "type": "number",
+   "unit": "in. w.c.",
+   "short_label": "Manifold",
+   "decimals": 1,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within 0.3 in. w.c. of the specified manifold pressure for this altitude (Goodman tolerance; other makers may differ).",
+     "status": "verified",
+     "refs": [
+      "C1"
+     ],
+     "relative_to": "asset:manifold_high_inwc",
+     "min_offset": -0.3,
+     "max_offset": 0.3,
+     "when": {
+      "field": "asset:manifold_high_inwc",
+      "op": "not_empty"
+     }
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Set to the rating plate / altitude table. Examples at 0-2,000 ft: NG 3.5, LP 10.0 (Goodman, Lennox). Lennox EL180UHE NG 2.7-3.0 at 4,501-7,500 ft with pressure switch kit. Goodman warns against raising manifold pressure.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C2"
+     ],
+     "examples": [
+      {
+       "text": "Goodman / Lennox NG single-stage at 0-2,000 ft: 3.5",
+       "ref": "C1"
+      },
+      {
+       "text": "Goodman / Lennox LP: 10.0",
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged RTU NG: single 3.3; two-stage high 3.5 / low 1.8 (not field adjustable)",
+       "ref": "C13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gh_manifold_low",
+   "label": "Manifold pressure, low fire",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within 0.3 in. w.c. of the specified low-fire pressure (Goodman tolerance).",
+     "status": "verified",
+     "refs": [
+      "C1"
+     ],
+     "relative_to": "asset:manifold_low_inwc",
+     "min_offset": -0.3,
+     "max_offset": 0.3,
+     "when": {
+      "field": "asset:manifold_low_inwc",
+      "op": "not_empty"
+     }
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Rating plate / altitude table. Example: Goodman two-stage NG low 1.9, LP low 6.0.",
+     "status": "verified",
+     "refs": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gh_altitude_ok",
+   "label": "Altitude conversion / derate per manufacturer (orifices, pressure switch kit)",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Practice varies: Goodman 80% furnaces naturally derate (no kit for NG to 7,000 ft); Lennox EL180UHE lowers manifold pressure and needs a pressure switch kit above 4,500 ft; Rheem R97V/R98V 2% per 1,000 ft above 2,000 ft.",
+    "status": "secondary",
+    "refs": [
+     "C2"
+    ]
+   },
+   "help": "Code rule as quoted by manufacturers: above 2,000 ft reduce input 4% per 1,000 ft above sea level (about 20% at 5,000 ft) unless the manufacturer says otherwise."
+  },
+  {
+   "id": "gh_flame_control",
+   "label": "Ignition / flame control",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "wr_50e47",
+     "label": "White-Rodgers 50E47 universal HSI"
+    },
+    {
+     "value": "hon_s8610u",
+     "label": "Honeywell/Resideo S8610U (intermittent pilot)"
+    },
+    {
+     "value": "lennox_surelight",
+     "label": "Lennox SureLight"
+    },
+    {
+     "value": "other",
+     "label": "Other (enter spec)"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "asset_link": "flame_control"
+  },
+  {
+   "id": "gh_flame_ua",
+   "label": "Flame signal",
+   "type": "number",
+   "unit": "uA DC",
+   "short_label": "Flame uA",
+   "decimals": 1,
+   "target": [
+    {
+     "kind": "min",
+     "text": "White-Rodgers 50E47: 2 uA DC minimum to ensure detection.",
+     "status": "verified",
+     "refs": [
+      "C4"
+     ],
+     "min": 2.0,
+     "when": {
+      "field": "asset:flame_control",
+      "op": "eq",
+      "value": "wr_50e47"
+     }
+    },
+    {
+     "kind": "min",
+     "text": "Resideo S8610U: 1 uA DC steady minimum; 2 uA or more for reliable operation.",
+     "status": "verified",
+     "refs": [
+      "C4"
+     ],
+     "min": 1.0,
+     "when": {
+      "field": "asset:flame_control",
+      "op": "eq",
+      "value": "hon_s8610u"
+     },
+     "bands": [
+      {
+       "severity": "critical",
+       "text": "Below 1 uA minimum",
+       "max": 1.0
+      },
+      {
+       "severity": "watch",
+       "text": "1-2 uA: below reliable level",
+       "min": 1.0,
+       "max": 2.0
+      },
+      {
+       "severity": "ok",
+       "text": "2 uA or more",
+       "min": 2.0
+      }
+     ]
+    },
+    {
+     "kind": "min",
+     "text": "Lennox SureLight: normal 1.5 uA; low 0.5-1.4; drop-out 0.4.",
+     "status": "verified",
+     "refs": [
+      "C4"
+     ],
+     "min": 1.5,
+     "when": {
+      "field": "asset:flame_control",
+      "op": "eq",
+      "value": "lennox_surelight"
+     },
+     "bands": [
+      {
+       "severity": "critical",
+       "text": "At or below 0.4 uA: drop-out",
+       "max": 0.4
+      },
+      {
+       "severity": "watch",
+       "text": "Low (0.5-1.4 uA)",
+       "min": 0.4,
+       "max": 1.5
+      },
+      {
+       "severity": "ok",
+       "text": "Normal (1.5 uA)",
+       "min": 1.5
+      }
+     ]
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Control-specific; thresholds differ about 5x between controls. Use the board's spec.",
+     "status": "verified",
+     "refs": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gh_igniter_type",
+   "label": "Igniter type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "sic",
+     "label": "Hot surface, silicon carbide"
+    },
+    {
+     "value": "sin",
+     "label": "Hot surface, silicon nitride"
+    },
+    {
+     "value": "spark",
+     "label": "Spark / DSI"
+    },
+    {
+     "value": "pilot",
+     "label": "Intermittent pilot"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "gh_igniter_ohms",
+   "label": "Igniter cold resistance",
+   "type": "number",
+   "unit": "ohm",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "manufacturer",
+    "text": "Part-number specific; the common 'nitride = 11-17 ohm' rule contradicts Lennox's 39-70 ohm spec for its nitride igniter and 45-90 ohm Glowfly/Kyocera parts. Use the OEM or igniter maker's value.",
+    "status": "conflicting",
+    "refs": [
+     "C5"
+    ],
+    "examples": [
+     {
+      "text": "Lennox EL180UHE nitride igniter: 39-70 ohm",
+      "min": 39,
+      "max": 70,
+      "ref": "C5"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gh_ps_close_s",
+   "label": "Pressure switch closes after inducer start",
+   "type": "number",
+   "unit": "s",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Board-specific. Ecoer FG7SA: within 10 s; Lennox EL180UHE: within 2.5 min or 5-min Watchguard. A manometer procedure against the switch rating was not found.",
+    "status": "unverified",
+    "refs": [
+     "C7b"
+    ]
+   }
+  },
+  {
+   "id": "gh_sequence_ok",
+   "label": "Sequence of operation correct",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Sequence verified in Ecoer and Lennox IOMs; timings are board-specific.",
+    "status": "verified",
+    "refs": [
+     "C11"
+    ]
+   },
+   "help": "Call > inducer > pressure switch proves > prepurge > igniter warm-up > gas valve trial > flame proven > blower on delay; end of call > post-purge and blower off delay. Timings vary by board."
+  },
+  {
+   "id": "gh_sequence_fail_step",
+   "label": "Sequence stops at",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "inducer",
+     "label": "Inducer"
+    },
+    {
+     "value": "ps",
+     "label": "Pressure switch"
+    },
+    {
+     "value": "igniter",
+     "label": "Igniter"
+    },
+    {
+     "value": "valve",
+     "label": "Gas valve"
+    },
+    {
+     "value": "flame",
+     "label": "Flame proving"
+    },
+    {
+     "value": "blower",
+     "label": "Blower"
+    },
+    {
+     "value": "limit",
+     "label": "Limit / rollout trip"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "gh_flash_code",
+   "label": "Control board flash / fault code",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "gh_limits_ok",
+   "label": "High limit and rollout switches closed / tested",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cb_type",
+   "label": "Burner / venting type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "atmospheric",
+     "label": "Atmospheric (natural draft)"
+    },
+    {
+     "value": "induced",
+     "label": "Induced draft, non-condensing (80%)"
+    },
+    {
+     "value": "condensing",
+     "label": "Condensing / sealed combustion (90%+)"
+    },
+    {
+     "value": "power",
+     "label": "Power burner"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "heat_type"
+  },
+  {
+   "id": "cb_o2",
+   "label": "O2",
+   "type": "number",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": [
+    {
+     "kind": "range",
+     "text": "Testo typical, atmospheric: 7-9% (manufacturer specs take precedence).",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 7,
+     "max": 9,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, induced draft 80%: 7.0-9.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 7,
+     "max": 9,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "induced"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, sealed combustion 90+: 5.0-7.0%. Lochinvar Knight boiler (NG): 3.0-6.5%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 5,
+     "max": 7,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "condensing"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, gas power burner: 3.0-6.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 3,
+     "max": 6,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "power"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "info",
+     "text": "Set burner / venting type for a typical range.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cb_co2",
+   "label": "CO2",
+   "type": "number",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": [
+    {
+     "kind": "range",
+     "text": "Testo typical, atmospheric: 6.5-8.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 6.5,
+     "max": 8.0,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, induced draft 80%: 6.5-8.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 6.5,
+     "max": 8.0,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "induced"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, sealed combustion 90+: 7.0-8.5%. Lochinvar Knight boiler NG 8.0-10%, LP 9.0-11%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 7.0,
+     "max": 8.5,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "condensing"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, gas power burner: 8.5-11.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 8.5,
+     "max": 11.0,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "power"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "info",
+     "text": "Set burner / venting type for a typical range.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cb_co_asmeasured",
+   "label": "CO in flue, as measured (undiluted, steady state)",
+   "type": "number",
+   "unit": "ppm",
+   "short_label": "Flue CO",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "max",
+    "text": "Lennox EL180UHE: should not exceed 100 ppm; Testo typical under 100 ppm. BPI 2012 (as measured): 0-25 proceed; 26-100 recommend repair; above 100 requires clean and tune; 100-400 with draft failure = stop work; above 400 = stop work. ANSI Z21.47's 400 ppm air-free is a lab certification limit, not a field OK value.",
+    "status": "secondary",
+    "refs": [
+     "C6b",
+     "C6a",
+     "C8"
+    ],
+    "max": 100,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "0-25 ppm (BPI: proceed)",
+      "max": 25
+     },
+     {
+      "severity": "watch",
+      "text": "26-100 ppm (BPI: recommend fixing)",
+      "min": 25,
+      "max": 100
+     },
+     {
+      "severity": "alert",
+      "text": "Above 100 ppm: clean and tune required (BPI); Lennox maximum exceeded",
+      "min": 100,
+      "max": 400
+     },
+     {
+      "severity": "critical",
+      "text": "Above 400 ppm: BPI stop work",
+      "min": 400
+     }
+    ]
+   }
+  },
+  {
+   "id": "cb_co_airfree",
+   "label": "CO in flue, air-free",
+   "type": "number",
+   "unit": "ppm",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "manufacturer",
+    "text": "Use the appliance maker's air-free limit. Example: Lochinvar Knight boiler under 150 ppm at full fire.",
+    "status": "verified",
+    "refs": [
+     "C8",
+     "C6a"
+    ],
+    "examples": [
+     {
+      "text": "Lochinvar Knight 81-286: under 150 ppm",
+      "max": 150,
+      "ref": "C8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cb_stack",
+   "label": "Stack / flue gas temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": [
+    {
+     "kind": "range",
+     "text": "Testo typical, atmospheric: 325-500 F.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 325,
+     "max": 500,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, induced draft 80%: 325-400 F.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 325,
+     "max": 400,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "induced"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "max",
+     "text": "Testo typical, sealed combustion 90+: below 125 F.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "max": 125,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "condensing"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, gas power burner: 320-570 F.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 320,
+     "max": 570,
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "power"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "info",
+     "text": "Set burner / venting type.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cb_draft_min",
+   "label": "Minimum draft for outdoor temp (BPI)",
+   "type": "computed",
+   "unit": "Pa",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "show_if": {
+    "field": "asset:heat_type",
+    "op": "eq",
+    "value": "atmospheric"
+   },
+   "compute": {
+    "fn": "bpi_min_draft_pa",
+    "args": [
+     "outdoor_db"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "BPI 2012: below 10 F: -2.5 Pa; 10-90 F: (T/40) - 2.75 Pa; above 90 F: -0.5 Pa.",
+    "status": "verified",
+    "refs": [
+     "C7a"
+    ]
+   }
+  },
+  {
+   "id": "cb_draft_pa",
+   "label": "Draft (Category I natural draft), steady state",
+   "type": "number",
+   "unit": "Pa",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "show_if": {
+    "field": "asset:heat_type",
+    "op": "eq",
+    "value": "atmospheric"
+   },
+   "target": {
+    "kind": "relative",
+    "text": "At least as negative as the BPI minimum for the outdoor temperature.",
+    "status": "verified",
+    "refs": [
+     "C7a"
+    ],
+    "max_from": "cb_draft_min"
+   },
+   "help": "1-2 ft downstream of the draft diverter."
+  },
+  {
+   "id": "cb_draft_inwc",
+   "label": "Draft",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 3,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "induced"
+     }
+    ]
+   },
+   "target": {
+    "kind": "range",
+    "text": "Testo typical for atmospheric and induced-draft furnaces: -0.02 to -0.04 in. w.c.",
+    "status": "verified",
+    "refs": [
+     "C7a"
+    ],
+    "min": -0.04,
+    "max": -0.02,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "cb_spillage_ok",
+   "label": "Spillage test passed",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "show_if": {
+    "field": "asset:heat_type",
+    "op": "eq",
+    "value": "atmospheric"
+   },
+   "target": {
+    "kind": "info",
+    "text": "BPI 2016 (ANSI/BPI-1200): assess at 5 min of main burner operation for cold vents, 2 min for warm vents, after setting worst-case CAZ depressurization. BPI 2012 used 60 s.",
+    "status": "verified",
+    "refs": [
+     "C7a"
+    ]
+   }
+  },
+  {
+   "id": "cb_ambient_co",
+   "label": "Ambient CO (living space / mechanical room)",
+   "type": "number",
+   "unit": "ppm",
+   "short_label": "Ambient CO",
+   "decimals": 0,
+   "target": {
+    "kind": "max",
+    "text": "BPI (ANSI/BPI-1200): 9-35 ppm advise occupant, check sources, ventilate; 36-69 ppm elevated, ventilate; 70+ terminate, evacuate, call emergency services from outside. OSHA PEL 50 ppm 8-h; NIOSH REL 35 ppm.",
+    "status": "verified",
+    "refs": [
+     "C6c"
+    ],
+    "max": 9,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "Below 9 ppm",
+      "max": 9
+     },
+     {
+      "severity": "watch",
+      "text": "9-35 ppm: advise occupant, check sources, open windows/doors",
+      "min": 9,
+      "max": 36
+     },
+     {
+      "severity": "alert",
+      "text": "36-69 ppm: elevated CO, ventilate",
+      "min": 36,
+      "max": 70
+     },
+     {
+      "severity": "critical",
+      "text": "70 ppm or more: terminate, evacuate, call emergency services from outside",
+      "min": 70
+     }
+    ]
+   }
+  },
+  {
+   "id": "cb_hx_ok",
+   "label": "Heat exchanger inspection (flame observation, visual, O2 with blower start)",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Testo three-part method; no method is foolproof. Lennox requires the AHRI heat exchanger inspection procedure.",
+    "status": "secondary",
+    "refs": [
+     "C12a"
+    ]
+   }
+  },
+  {
+   "id": "cb_o2_shift_on_blower",
+   "label": "O2 changed when the blower started",
+   "type": "boolean",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cb_vent_ok",
+   "label": "Vent, combustion air and flue connections sound",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "gh_leak_ok",
+   "label": "Gas leak check on the appliance piping",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Leak-test method and NFPA 54 test pressures were not verified in this pass.",
+    "status": "unverified",
+    "refs": [
+     "C12b"
+    ]
+   }
+  },
+  {
+   "id": "st_operating_psig",
+   "label": "Operating steam pressure (gauge)",
+   "type": "number",
+   "unit": "psig",
+   "short_label": "Steam psig",
+   "decimals": 1,
+   "target": {
+    "kind": "max",
+    "text": "ASME Section IV low-pressure steam heating boilers: not above 15 psig. Residential steam generally runs 2 psi or less (practitioner consensus, not a manufacturer spec).",
+    "status": "secondary",
+    "refs": [
+     "C9c",
+     "C10a"
+    ],
+    "max": 15,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "2 psi or less (common residential practice)",
+      "max": 2
+     },
+     {
+      "severity": "watch",
+      "text": "Above 2 psi: check the pressuretrol setting",
+      "min": 2,
+      "max": 15
+     },
+     {
+      "severity": "critical",
+      "text": "Above 15 psig: outside ASME Section IV low-pressure steam",
+      "min": 15
+     }
+    ]
+   }
+  },
+  {
+   "id": "st_ptrol_main",
+   "label": "Pressuretrol main scale setting",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Practitioner suggestion: about 2 psi cut-out with 1-1.5 psi differential (subtractive), or 0.5 psi cut-in with 1 psi differential (additive). Forum consensus, not a manufacturer spec.",
+    "status": "secondary",
+    "refs": [
+     "C10a"
+    ]
+   },
+   "help": "Check whether this control's main scale is cut-in or cut-out (additive vs subtractive differential) on its label."
+  },
+  {
+   "id": "st_ptrol_diff",
+   "label": "Pressuretrol differential",
+   "type": "number",
+   "unit": "psi",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "st_ptrol_pigtail_ok",
+   "label": "Pressuretrol pigtail / siphon clear",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "st_limit_ok",
+   "label": "Manual-reset high limit present and tested",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "st_glass_level",
+   "label": "Water level in gauge glass",
+   "type": "choice",
+   "short_label": "Glass",
+   "choices": [
+    {
+     "value": "normal",
+     "label": "Normal"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    },
+    {
+     "value": "high",
+     "label": "High / flooded"
+    },
+    {
+     "value": "surging",
+     "label": "Surging / bouncing"
+    },
+    {
+     "value": "not_visible",
+     "label": "Not visible / dirty glass"
+    }
+   ]
+  },
+  {
+   "id": "st_lwco_type",
+   "label": "Primary LWCO type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "float",
+     "label": "Float (e.g. McDonnell & Miller 67)"
+    },
+    {
+     "value": "probe",
+     "label": "Probe"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "st_lwco_blowdown_ok",
+   "label": "LWCO blown down with burner firing: burner stopped",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "McDonnell & Miller Series 67 float LWCO: blow down at least weekly while firing, at normal water level, fully opening the valve and watching the glass; disassemble and inspect annually; replace every 10 years. Probe LWCOs: follow that model's IOM.",
+    "status": "verified",
+    "refs": [
+     "C10b"
+    ]
+   }
+  },
+  {
+   "id": "st_lwco_last_service",
+   "label": "LWCO last disassembled / inspected",
+   "type": "date",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "st_lwco2_ok",
+   "label": "Secondary (redundant) LWCO present and tested",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "McDonnell & Miller recommend a secondary LWCO on all steam boilers (threshold cited: over 400,000 Btu/h input or over 15 psi). ASME CSD-1 requires at least one LWCO on steam boilers.",
+    "status": "verified",
+    "refs": [
+     "C10b",
+     "C9f"
+    ]
+   }
+  },
+  {
+   "id": "st_blowdown_line_ok",
+   "label": "LWCO blowdown line open, not plugged or valved, piped near the floor drain",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Weil-McLain: do not plug, valve or obstruct the LWCO blowdown line.",
+    "status": "verified",
+    "refs": [
+     "C10b"
+    ]
+   }
+  },
+  {
+   "id": "st_feeder_ok",
+   "label": "Automatic water feeder operates (if fitted)",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Weil-McLain: water feeders are not recommended as the primary low-water control.",
+    "status": "verified",
+    "refs": [
+     "C10b"
+    ]
+   }
+  },
+  {
+   "id": "st_makeup",
+   "label": "How often water is added (feeder counter / owner report)",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "st_header_in",
+   "label": "Header height above boiler water line",
+   "type": "number",
+   "unit": "in",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "manufacturer",
+    "text": "Weil-McLain EG Series 7: at least 24 in. above the boiler water line, steam supply on the control end. Other boilers: see their manual.",
+    "status": "verified",
+    "refs": [
+     "C10c"
+    ],
+    "min": 24,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "st_hartford_ok",
+   "label": "Hartford loop / equalizer piping present",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Hartford loop purpose and dimensions were not verified in this pass.",
+    "status": "unverified",
+    "refs": [
+     "C10c"
+    ]
+   }
+  },
+  {
+   "id": "st_vents_ok",
+   "label": "Main and radiator air vents working",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Main vent / trap check method not verified.",
+    "status": "unverified",
+    "refs": [
+     "C10c"
+    ]
+   }
+  },
+  {
+   "id": "st_traps_ok",
+   "label": "Steam traps (two-pipe) working",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Trap test method not verified.",
+    "status": "unverified",
+    "refs": [
+     "C10c"
+    ]
+   }
+  },
+  {
+   "id": "st_water_condition",
+   "label": "Boiler water condition",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "clean",
+     "label": "Clean"
+    },
+    {
+     "value": "oily",
+     "label": "Oily film / surging"
+    },
+    {
+     "value": "rusty",
+     "label": "Rusty / dirty"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "st_skim_needed",
+   "label": "Skimming needed",
+   "type": "boolean",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Skimming procedure for new boilers was not verified; use the boiler manual.",
+    "status": "unverified",
+    "refs": [
+     "C10c"
+    ]
+   }
+  },
+  {
+   "id": "st_action",
+   "label": "Step / test performed",
+   "type": "text"
+  },
+  {
+   "id": "st_result",
+   "label": "Result",
+   "type": "text"
+  },
+  {
+   "id": "fd_most_likely",
+   "label": "Most likely fault",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ],
+   "help": "Your call. The app shows ranked possible causes from the hints next to this field; pick or type."
+  },
+  {
+   "id": "fd_repairs",
+   "label": "Repairs made",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_parts",
+   "label": "Parts used / needed",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_recommend",
+   "label": "Recommendations",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_mfr_notes",
+   "label": "Manufacturer-specific notes",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_photos",
+   "label": "Photos",
+   "type": "photo",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_left_status",
+   "label": "Unit left",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running, normal"
+    },
+    {
+     "value": "running_issue",
+     "label": "Running, issue noted"
+    },
+    {
+     "value": "off",
+     "label": "Off"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out / tagged"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_followup",
+   "label": "Follow-up needed",
+   "type": "boolean",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "pw_r_volt_range",
+   "title": "Supply voltage outside the nameplate range",
+   "when": {
+    "any": [
+     {
+      "field": "pw_v_l1_l2",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l2_l3",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l1_l3",
+      "op": "out_of_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Measure at the service / panel to see whether the drop is in the building or the utility supply",
+    "Check for loose or heat-damaged lugs and undersized or long feeders",
+    "Confirm the transformer tap / utility voltage before condemning components"
+   ],
+   "possible_causes": [
+    "Utility supply voltage",
+    "Voltage drop in feeders or connections",
+    "Wrong transformer tap"
+   ],
+   "refs": [
+    "A1",
+    "A2"
+   ],
+   "notes": "Running outside the nameplate range voids the motor tolerance assumption (NEMA MG 1 +/-10%)."
+  },
+  {
+   "id": "pw_r_v_imb",
+   "title": "Voltage imbalance above 2%",
+   "when": {
+    "field": "pw_v_imbalance",
+    "op": "gt",
+    "value": 2
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Re-measure all three legs at the panel and at the unit",
+    "Check each phase connection and fuse for heat or high resistance",
+    "If the imbalance is at the service, it is a utility issue: document readings"
+   ],
+   "possible_causes": [
+    "Loose / corroded connection on one leg",
+    "Uneven single-phase loads on the building service",
+    "Utility supply"
+   ],
+   "refs": [
+    "A3",
+    "A4"
+   ],
+   "notes": "Current imbalance on motors typically runs several times the voltage imbalance (Trane: 2% voltage can mean up to 20% current)."
+  },
+  {
+   "id": "ctl_r_low",
+   "title": "Control voltage low",
+   "when": {
+    "field": "ctl_v_rc",
+    "op": "below_target"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check transformer primary voltage and tap",
+    "Measure transformer load; disconnect loads one at a time to find a shorted coil or valve",
+    "Check for voltage drop across safeties and long thermostat wire runs"
+   ],
+   "possible_causes": [
+    "Overloaded or failing transformer",
+    "Wrong primary tap / low supply voltage",
+    "Partial short in a control load"
+   ]
+  },
+  {
+   "id": "gh_r_inlet_low",
+   "title": "Gas inlet pressure low",
+   "when": {
+    "field": "gh_inlet_run",
+    "op": "below_target"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Compare static vs firing inlet pressure (a big drop points to undersized piping or a restriction)",
+    "Check other appliances on the line running",
+    "Check the meter / service regulator with the gas supplier"
+   ],
+   "possible_causes": [
+    "Undersized or restricted gas piping",
+    "Service regulator",
+    "Supply pressure"
+   ]
+  },
+  {
+   "id": "gh_r_flame_low",
+   "title": "Flame signal below the control's minimum",
+   "when": {
+    "field": "gh_flame_ua",
+    "op": "below_target"
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Clean the flame rod / sensor",
+    "Check burner ground and wiring",
+    "Check flame quality and that the flame envelops the sensor"
+   ],
+   "possible_causes": [
+    "Dirty / oxidized flame sensor",
+    "Poor ground",
+    "Weak or lifting flame"
+   ],
+   "refs": [
+    "C4"
+   ]
+  },
+  {
+   "id": "cb_r_ambient_co",
+   "title": "Ambient CO detected",
+   "when": {
+    "field": "cb_ambient_co",
+    "op": "gte",
+    "value": 9
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Follow the BPI action level shown",
+    "Find the source before continuing work"
+   ],
+   "refs": [
+    "C6c"
+   ]
+  },
+  {
+   "id": "cb_r_flue_co",
+   "title": "Flue CO above 100 ppm as measured",
+   "when": {
+    "field": "cb_co_asmeasured",
+    "op": "gt",
+    "value": 100
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Clean and tune per BPI; check manifold pressure, orifices, burner condition, combustion air and venting"
+   ],
+   "possible_causes": [
+    "Overfiring",
+    "Dirty / misaligned burners",
+    "Insufficient combustion air",
+    "Flue blockage"
+   ],
+   "refs": [
+    "C6b",
+    "C8"
+   ]
+  },
+  {
+   "id": "cb_r_hx",
+   "title": "O2 changed when the blower started",
+   "when": {
+    "field": "cb_o2_shift_on_blower",
+    "op": "eq",
+    "value": true
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Inspect the heat exchanger per the manufacturer / AHRI procedure",
+    "Repeat the test to rule out draft changes"
+   ],
+   "possible_causes": [
+    "Heat exchanger breach"
+   ],
+   "refs": [
+    "C12a"
+   ]
+  },
+  {
+   "id": "st_r_surging",
+   "title": "Surging water line or oily water",
+   "when": {
+    "any": [
+     {
+      "field": "st_glass_level",
+      "op": "eq",
+      "value": "surging"
+     },
+     {
+      "field": "st_water_condition",
+      "op": "eq",
+      "value": "oily"
+     }
+    ]
+   },
+   "status": "unverified",
+   "suggest_checks": [
+    "Check for oil on the water surface (needs skimming per the boiler manual)",
+    "Check near-boiler piping against the manual (header height, risers)"
+   ],
+   "possible_causes": [
+    "Oil / contaminants in boiler water",
+    "Near-boiler piping not per manual"
+   ],
+   "refs": [
+    "C10c"
+   ]
+  },
+  {
+   "id": "st_r_pressure",
+   "title": "Steam pressure above 2 psi",
+   "when": {
+    "field": "st_operating_psig",
+    "op": "gt",
+    "value": 2
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Check the pressuretrol scale convention and setting",
+    "Check the pigtail for blockage"
+   ],
+   "possible_causes": [
+    "Pressuretrol set high",
+    "Plugged pigtail"
+   ],
+   "refs": [
+    "C10a"
+   ]
+  }
+ ],
+ "pattern_tables": [],
+ "known_issues": [
+  {
+   "id": "ki_steam_lwco_life",
+   "title": "McDonnell & Miller Series 67 service life",
+   "text": "Disassemble and inspect annually; replace the control every 10 years (M&M IOM).",
+   "status": "verified",
+   "applies_to": {
+    "make": "McDonnell & Miller"
+   },
+   "refs": [
+    "C10b"
+   ]
+  }
+ ],
+ "manufacturer_notes": [],
+ "references": [
+  "A1",
+  "A1-compressor",
+  "A12",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A5-NEC",
+  "A9",
+  "C1",
+  "C10a",
+  "C10b",
+  "C10c",
+  "C11",
+  "C12a",
+  "C12b",
+  "C13",
+  "C2",
+  "C4",
+  "C5",
+  "C6a",
+  "C6b",
+  "C6c",
+  "C7a",
+  "C7b",
+  "C8",
+  "C9c",
+  "C9f"
+ ],
+ "status_note": "Normal values by status: verified 44, secondary 7, practice 8, unverified 8, conflicting 1. Hints by status: verified 4, secondary 3, practice 2, unverified 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+}

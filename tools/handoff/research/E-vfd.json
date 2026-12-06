@@ -1,0 +1,346 @@
+[
+  {
+    "id": "E1a",
+    "topic": "ABB ACH580/ACS580 input voltage range",
+    "value": "208-240 V and 380-480 V, 3-phase, +10%/-15%",
+    "unit": "V AC (phase-to-phase)",
+    "conditions": "ACH580 family (flyer, Rev D 2023). ACS580 flyer gives 380-480 V +10%/-15% only. 525-600 V not in the sources read.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "ABB drives for HVACR ACH580, 0.75 to 500 kW (flyer), 3AUA0000212776 Rev D, 12.9.2023",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/f18fea9b972b462dbf6bc8ec0894829f/ACH580_flyer_3AUA0000212776_RevD_EN_lowres.pdf",
+        "quote": "3-phase, U N 380 to 480 V, +10/-15%; 3-phase, U N 208 to 240 V, +10/-15%"
+      },
+      {
+        "title": "ABB general purpose drives ACS580, 0.75 to 500 kW (flyer), 3AUA0000089905 Rev J",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/cfe7712c40c1466fa9d15b96aa469e18/ACS580_flyer_3AUA0000089905_RevJ_EN.pdf",
+        "quote": "3-phase, 380 to 480 V, +10%/-15%"
+      }
+    ],
+    "notes": "This is a flyer, not the hardware manual's 'Electrical power network specification' table, which I couldn't reach (manualslib blocked the session; ABB library PDFs were cut off at about page 60). Arithmetic, not quoted: 208 V -15% = 176.8 V, 240 V +10% = 264 V, 380 V -15% = 323 V, 480 V +10% = 528 V."
+  },
+  {
+    "id": "E1b",
+    "topic": "ABB ACH580/ACS580 allowed input frequency",
+    "value": "ACH580 flyer: 48-63 Hz. ACS580 flyer: 50/60 Hz +/-5%. ABB product page ACH580-01-02A7-4: 47.5-63 Hz",
+    "unit": "Hz",
+    "conditions": "Brochure/product-page level; the hardware manual's table was not read",
+    "status": "conflicting",
+    "sources": [
+      {
+        "title": "ACH580 flyer 3AUA0000212776 Rev D",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/f18fea9b972b462dbf6bc8ec0894829f/ACH580_flyer_3AUA0000212776_RevD_EN_lowres.pdf",
+        "quote": "Frequency 48 Hz to 63 Hz"
+      },
+      {
+        "title": "ACS580 flyer 3AUA0000089905 Rev J",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/cfe7712c40c1466fa9d15b96aa469e18/ACS580_flyer_3AUA0000089905_RevJ_EN.pdf",
+        "quote": "Frequency 50/60 Hz +/-5%"
+      },
+      {
+        "title": "ABB product data page ACH580-01-02A7-4 (3AXD50000038981), via RS Components",
+        "publisher": "ABB / RS Components",
+        "url": "https://docs.rs-online.com/5c24/A700000015071037.pdf",
+        "quote": "Frequency (f) 47.5 ... 63 Hz"
+      }
+    ],
+    "notes": "The three ABB documents give slightly different lower limits (47.5 or 48 Hz). All cover a 60 Hz US supply with margin. The hardware manual figure, possibly 47-63 Hz from memory, is NOT verified."
+  },
+  {
+    "id": "E1c",
+    "topic": "ABB ACH580/ACS580 allowed input voltage imbalance",
+    "value": "not verified (+/-3% of nominal phase-to-phase voltage is the expected figure but was NOT confirmed)",
+    "unit": "% of nominal phase-to-phase input voltage",
+    "conditions": "",
+    "status": "unverified",
+    "sources": [],
+    "notes": "The figure is in the hardware manual's Technical data > Electrical power network specification, which I couldn't reach: manualslib blocked the session, manualshive returned a bot-check page, and ABB-hosted PDFs were cut off at about page 56-60. Neither flyer nor the QISGs give it. Check the manual (ACH580-01 HW manual 3AXD50000044839, ACS580-01 HW manual 3AXD50000044794) before using it."
+  },
+  {
+    "id": "E2",
+    "topic": "DC bus voltage vs AC line voltage; ABB DC trip levels",
+    "value": "About 1.414 x V(line-line) (sqrt 2). 230 VAC gives about 325 VDC and 460 VAC about 650 VDC, slightly higher in practice. The 1.35 x under-load factor was not found in a manufacturer source. ABB DC overvoltage/undervoltage trip levels were not verified.",
+    "unit": "V DC",
+    "conditions": "6-pulse diode front end with DC-link capacitors",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "What's really causing your VFD's DC Bus Overvoltage Fault? (white paper), (c) 2024",
+        "publisher": "AutomationDirect.com (Kevin Kakascik)",
+        "url": "https://library.automationdirect.com/wp-content/uploads/2024/12/DCBusOvervoltage-white-paper.pdf",
+        "quote": "The DC bus voltage can be estimated by multiplying the average AC line voltage by 1.414 or sqrt2. For a 230 VAC drive, the DC bus is estimated to be 325 VDC, and for a 460 VAC drive, the estimate is 650 VDC."
+      },
+      {
+        "title": "Converter modules with electrolytic DC capacitors in the DC link: Capacitor reforming instructions, 3BFE64059629 Rev H, 2021-12-21",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/9ecf79a5a8df41189708d58761f33565/EN_Capacitor_reforming_instructions_INSTR_A4_H.pdf",
+        "quote": "(Method 2, p.10, paraphrase) suggested DC reforming voltage 1.35-1.45 x Ux, where Ux is the nominal AC voltage"
+      }
+    ],
+    "notes": "AutomationDirect is a drive maker (DURApulse), but this is a white paper, not one of the named makers' manuals. Its example overvoltage trip for DURApulse GS30 (410 VDC on 230 V models, 820 VDC on 460 V models) does NOT apply to ABB. The ABB 1.35-1.45 x Ux band is a reforming-supply setting, not a statement of normal bus voltage, but it brackets the expected range. Theory (not sourced): 1.35 = 3 x sqrt2 / pi, the average of a 6-pulse rectifier under load, and 1.414 is the peak, which the bus approaches at light load. ABB trip levels are in the firmware manual's fault tracing chapter, which I couldn't reach."
+  },
+  {
+    "id": "E3a",
+    "topic": "ABB capacitor reforming after storage (ACH580/ACS580)",
+    "value": "Reform if not powered for 1 year or more; no reforming if less than 1 year. ACH580-01/ACS580-01 with 1 < t < 3 years: Method 1, power on with no load for 30 minutes. t > 3 years: Method 4 for frames R1-R3; Method 2, 3 or 4 (external circuit) for frames R4-R9.",
+    "unit": "years of non-operation",
+    "conditions": "Applies to ACH580, ACS580, ACQ580 (also ACS880, ACS380, etc.). Method 2: external DC supply, current limited to 500 mA max, 1.35-1.45 x Ux.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Capacitor reforming instructions, 3BFE64059629 Rev H (EN), 2021-12-21, pp. 5-10",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/9ecf79a5a8df41189708d58761f33565/EN_Capacitor_reforming_instructions_INSTR_A4_H.pdf",
+        "quote": "Capacitors need to be reformed (re-aged) if the module has been non-operational for a year or more (p.7). Table p.6: ACH580-01/ACQ580-01/ACS580-01 R1-R3: Method 1 for 1<t<3, Method 4 for 3<t; R4-R9: Method 1 for 1<t<3, Methods 2/3/4 for 3<t. Method 1: switch the power on for 30 minutes with no load (p.9)."
+      }
+    ],
+    "notes": "Reforming time vs storage time is a graph on p.8 and was not read numerically. Time counts from the manufacturing date or the last time it was powered."
+  },
+  {
+    "id": "E3b",
+    "topic": "ABB ACS580/ACH580/ACQ580 yearly maintenance items",
+    "value": "Every year: heat sink cleaning (inspect, clean as needed), tightness of terminals, dustiness/corrosion/temperature check, quality of supply voltage, reforming of spare modules and spare capacitors. ABB also recommends an annual drive inspection.",
+    "unit": "interval",
+    "conditions": "Intervals assume specified operating and environmental conditions. Long-term operation near or over maximum ratings or environmental limits may need shorter intervals.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Maintenance schedule for ACS580, ACH580 and ACQ580 drives, 4FPS10000309652 Rev N, 16.08.2023 (ABB document hosted on a third-party site)",
+        "publisher": "ABB Motion Services",
+        "url": "https://siurbliai.lt/wp-content/uploads/2023/10/Maintenance-schedule-ACS580-ACH580-ACQ580-drives_rev-N.pdf",
+        "quote": "ABB recommends annual drive inspections to ensure the highest reliability and optimum performance. Table (2017+ drives) rows 'Heat sink cleaning', 'Tightness of terminals', 'Quality of supply voltage', 'DC circuit capacitors reforming, spare modules and spare capacitors' carry a marker in each of 21 year columns."
+      }
+    ],
+    "notes": "'Yearly' comes from counting markers: 21 markers across the 21 year columns. The text extraction lost the column alignment. The hardware manual's own interval table was not reached."
+  },
+  {
+    "id": "E3c",
+    "topic": "ABB ACH580/ACS580 cooling fan and DC capacitor replacement intervals",
+    "value": "not verified. Marker counts over 21 years suggest: main fans R0-R5 replaced 3 times (about every 6 yr); R6-R9 LONGLIFE main fans 2 times (about every 9 yr); R0-R2 auxiliary board fan (main fan on bottom) 7 times (about every 3 yr); R6-R9 DC capacitors and discharge resistors 2 times; control panel battery 2 times. These are inferences only.",
+    "unit": "years",
+    "conditions": "Drives made or maintained 2017 onward, IP21/IP55",
+    "status": "unverified",
+    "sources": [
+      {
+        "title": "Maintenance schedule for ACS580, ACH580 and ACQ580 drives, 4FPS10000309652 Rev N",
+        "publisher": "ABB Motion Services",
+        "url": "https://siurbliai.lt/wp-content/uploads/2023/10/Maintenance-schedule-ACS580-ACH580-ACQ580-drives_rev-N.pdf",
+        "quote": "Main cooling fans R0-R5 R R R; Main cooling fans R6-R9 LONGLIFE R R; Auxiliary cooling fan for circuit boards R0-R2 (Main fan on Bottom) R R R R R R R; DC circuit electrolytic capacitors and discharging resistors R R"
+      }
+    ],
+    "notes": "The year a marker falls in was lost in text extraction, so exact intervals cannot be stated. Read the PDF table visually or the hardware manual before putting years in the app. ABB library also lists an older Rev C: https://cdn.shopify.com/s/files/1/0288/8554/files/Maintenance_schedule_ACS580_and_ACH580_drives_rev_C.pdf (not read)."
+  },
+  {
+    "id": "E4",
+    "topic": "ABB safety: wait time after disconnecting power; verify zero voltage",
+    "value": "Wait 5 minutes after disconnecting input power so the intermediate-circuit (DC) capacitors discharge. Then measure with a multimeter of at least 1 Mohm impedance that L1, L2, L3 to PE and UDC+, UDC- to PE are close to 0 V.",
+    "unit": "minutes",
+    "conditions": "ACH580-01 / ACS580-01. Wind turbine converters (not relevant here) use 10 min.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "ACH580-01 drives (0.75 to 250 kW) Hardware manual, 3AUA0000076331 Rev A, 2015-10-05, p.14",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/b039a4daed764f3782cfb7012dac708d/ACH580-01%20HW_revA_screen_A5.pdf",
+        "quote": "After you disconnect the drive, always wait for 5 minutes to let the intermediate circuit capacitors discharge before you continue. (p.14, then: measure with multimeter impedance at least 1 Mohm; input terminals L1, L2, L3 to PE and DC terminals UDC+, UDC- to PE close to 0 V)"
+      },
+      {
+        "title": "ACS580-01 drives Quick installation and start-up guide, 3AXD50000527052 Rev A, 2021-04-30",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/b91f151b4d2c4f57a8c467bf68e3f568/EN_ACS580-01_QISG_A_B5.pdf",
+        "quote": "Always wait for 5 minutes after disconnecting the input power to let the intermediate circuit capacitors discharge."
+      },
+      {
+        "title": "ACH580-01 drives, frames R6 to R9 Quick installation and start-up guide, 3AXD50000036602 Rev B, 2019-06-29",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/2b817911c9b440909c1dbb458dfa467f/MUL_EN_ACH580-01_QISG_R6toR9_B_A5toA3_screen.pdf",
+        "quote": "wait for 5 minutes after disconnecting the input power"
+      }
+    ],
+    "notes": "In the excerpt read, the zero-voltage check named input and DC terminals only. Output terminals (T1/U, T2/V, T3/W) were not in that text, so the output check isn't confirmed from ABB here. Logging it is still prudent. The rev A manual is old (2015). Note the separate ABB warning to treat externally supplied control circuits (relay outputs) as live."
+  },
+  {
+    "id": "E5",
+    "topic": "Insulation (megger) testing with an ABB drive",
+    "value": "Do not do insulation or voltage withstand tests on the drive. Disconnect the motor cable from the drive, then test motor and motor cable at 1000 V DC, each phase to each other phase and each phase to PE. A typical / ABB motor must exceed 100 Mohm (reference value at 25 C / 77 F). For other motors, follow the motor maker. If moisture is suspected, dry the motor and repeat.",
+    "unit": "V DC test; Mohm",
+    "conditions": "Reference temperature 25 C (77 F). Check input cable insulation per local regulations before connecting it to the drive.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "ACH580-01 drives, frames R6 to R9 Quick installation and start-up guide, 3AXD50000036602 Rev B",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/2b817911c9b440909c1dbb458dfa467f/MUL_EN_ACH580-01_QISG_R6toR9_B_A5toA3_screen.pdf",
+        "quote": "Check the insulation of the motor cable and motor when the cable is disconnected from the drive... using a measuring voltage of 1000 V DC... The insulation resistance of a typical motor must exceed 100 Mohm (reference value at 25 C or 77 F)."
+      },
+      {
+        "title": "ACS580-01 drives Quick installation and start-up guide, 3AXD50000527052 Rev A",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/b91f151b4d2c4f57a8c467bf68e3f568/EN_ACS580-01_QISG_A_B5.pdf",
+        "quote": "Use a measuring voltage of 1000 V DC. The insulation resistance of an ABB motor must be more than 100 Mohm (reference value at 25 C [77 F])."
+      },
+      {
+        "title": "ACH580-01 Hardware manual 3AUA0000076331 Rev A, p.15",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/b039a4daed764f3782cfb7012dac708d/ACH580-01%20HW_revA_screen_A5.pdf",
+        "quote": "Do not do insulation or voltage withstand tests on the drive or drive modules."
+      }
+    ],
+    "notes": "100 Mohm is ABB's reference for a typical/ABB motor, not a universal pass/fail. Use the motor maker's figure for other motors."
+  },
+  {
+    "id": "E6",
+    "topic": "Common ABB ACH580/ACS580 fault and warning codes",
+    "value": "none verified",
+    "unit": "",
+    "conditions": "",
+    "status": "unverified",
+    "sources": [],
+    "notes": "Every code requested (2310, 2330, 3130, 3181, 3210, 3220, 4210, 4310, 5090, 7122, 7310, 80A0, 9081, AFF6, A2A1, and the STO / run enable / start interlock messages) is DROPPED until checked against the firmware manual. The fault tracing chapter (ACH580 HVAC control program firmware manual 3AXD50000027537, about p.195 in Rev E; ACS580 firmware manual 3AXD50000016097) was out of reach: ABB library PDFs cut off at about 90k characters, manualslib blocked the session, manualshive gave a bot-check page, and manualzz links were truncated. Trade sites (click2electro, industrial-fixes) list these codes but weren't used, per the rules."
+  },
+  {
+    "id": "E7a",
+    "topic": "ABB altitude derating",
+    "value": "Derate 1% for each 100 m (328 ft) above 1000 m (3281 ft). Install from 0 to 4000 m (13123 ft). Above 2000 m (6562 ft), only TN-S (center-grounded wye), TT and IT grounding systems are permitted.",
+    "unit": "% of rated output current per 100 m",
+    "conditions": "ACS580-01 (QISG). The ACH580-01 manual wasn't read; it's the same hardware platform but treat it as unconfirmed for ACH580. Calculated, not quoted: at 1500 m (about 4920 ft) that is 5%, so about 95% of rated output current.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "ACS580-01 drives Quick installation and start-up guide, 3AXD50000527052 Rev A, 2021-04-30 (Ambient conditions)",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/b91f151b4d2c4f57a8c467bf68e3f568/EN_ACS580-01_QISG_A_B5.pdf",
+        "quote": "Installation altitude 0 ... 4000 m (0 ... 13123 ft) above sea level. The derating is 1% for each 100 m (328 ft) above 1000 m (3281 ft). Above 2000 m (6562 ft), these grounding systems are permitted: TN-S (centergrounded wye), TT, and IT"
+      }
+    ],
+    "notes": "Corner-grounded delta services are common in older US buildings. The 'above 2000 m' grounding limit doesn't apply at about 1500 m. How altitude and temperature derating combine wasn't confirmed; see the hardware manual."
+  },
+  {
+    "id": "E7b",
+    "topic": "ABB ambient temperature limits and derating",
+    "value": "Operating -15 to +50 C (5 to 122 F) for ACS580-01/ACH580-01. Derate rated output current 1% per 1 C (1.8 F) above 40 C (104 F), up to 50 C. ACH580-04: -15 to +55 C. ACH580-07: 0 to +50 C.",
+    "unit": "% per C",
+    "conditions": "ACS580-01 QISG and ACS580 flyer give the 1%/C rule. The ACH580 flyer gives ranges but no derating rate. No condensation or frost allowed.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "ACS580-01 drives Quick installation and start-up guide, 3AXD50000527052 Rev A",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/b91f151b4d2c4f57a8c467bf68e3f568/EN_ACS580-01_QISG_A_B5.pdf",
+        "quote": "Surrounding air temperature -15 ... +50 C (5 ... 122 F). The rated output current must be derated by 1% for each 1 C (1.8 F) above 40 C (104 F)."
+      },
+      {
+        "title": "ACS580 flyer 3AUA0000089905 Rev J",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/cfe7712c40c1466fa9d15b96aa469e18/ACS580_flyer_3AUA0000089905_RevJ_EN.pdf",
+        "quote": "From +40 to +50 C with derating 1% per 1 C"
+      },
+      {
+        "title": "ACH580 flyer 3AUA0000212776 Rev D",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/f18fea9b972b462dbf6bc8ec0894829f/ACH580_flyer_3AUA0000212776_RevD_EN_lowres.pdf",
+        "quote": "ACH580-01, ACH580-31 and ACH580-34: -15 to +50 C; ACH580-04: -15 to +55 C; ACH580-07: 0 to +50 C"
+      }
+    ],
+    "notes": "The hardware manual may give frame- or IP-class-specific derating curves (for example IP55 vs IP21). Those weren't read."
+  },
+  {
+    "id": "E7c",
+    "topic": "Bearing currents on VFD-driven motors (ABB guidance)",
+    "value": "Use symmetrical multicore shielded motor cable with 360-degree termination at both ends. Add high-frequency bonding (wide braided copper straps) between the motor, driven machine and earth reference. Insulate the bearing construction to break bearing-current loops. Dedicated filters can damp high-frequency common-mode current.",
+    "unit": "",
+    "conditions": "General ABB guidance",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Technical guide No. 5: Bearing currents in modern AC drive systems, 3AFE64230247 Rev C, 27.4.2011 (ABB document hosted by Logic Control)",
+        "publisher": "ABB",
+        "url": "https://cdn.logic-control.com/media/ABB_Technical_guide_to%20Bearing%20Currents.pdf",
+        "quote": "Use only symmetrical multicore motor cables... The best and easiest way to do this is to use shielded motor cables... Breaking the bearing current loops is achieved by insulating the bearing construction."
+      }
+    ],
+    "notes": "This guide gives no motor-size thresholds for insulated NDE bearings and doesn't mention shaft grounding rings/brushes or NEMA MG-1. ABB's current guide edition is in the Technical Guide Book 3AFE64514482 Rev I (https://library.e.abb.com/public/df559f6df460420c8a0b14d07d109263/TechnicalGuideBook_EN_3AFE64514482_RevI.pdf), not read."
+  },
+  {
+    "id": "E7d",
+    "topic": "NEMA MG-1 Part 31 inverter-duty motor peak voltage / rise time",
+    "value": "not verified",
+    "unit": "",
+    "conditions": "",
+    "status": "unverified",
+    "sources": [],
+    "notes": "Ran out of budget. Figures like 1600 V peak / 0.1 us rise time for motors of 600 V and below are recalled from memory and NOT verified. Check NEMA MG 1 Part 31 (31.4.4.2) directly."
+  },
+  {
+    "id": "E7e",
+    "topic": "Motor cable length limits, dv/dt or sine filters, carrier (switching) frequency, output voltage balance, output current vs FLA, bypass check",
+    "value": "not verified",
+    "unit": "",
+    "conditions": "",
+    "status": "unverified",
+    "sources": [],
+    "notes": "The ABB documents I could read don't give motor cable length limits. The ACH580-01 R6-R9 QISG refers to hardware manual 3AXD50000044839 for 'EMC compatibility and motor cable length'. No manufacturer source was read for default carrier frequency, output phase balance tolerance or bypass test procedure. Leave these as generic log fields with no numeric pass/fail until sourced."
+  },
+  {
+    "id": "E8",
+    "topic": "Motor nameplate data at ABB ACH580 start-up (primary settings / first start assistant)",
+    "value": "Enter motor data exactly as shown on the motor nameplate, starting with motor type. Nominal cos phi and nominal torque are optional. Values are pre-filled from the drive size; verify they match the motor. A Normal ID run is required when load torque is above 20%, or when the machinery can't withstand the nominal torque transient of the ID run.",
+    "unit": "",
+    "conditions": "ACH580 HVAC control program",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "ACH580 HVAC control program Quick start-up guide, 3AXD50000047658 Rev B, 2019-09-19",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/ddd0d4b51f6d43ec938b90665ddfce57/MUL_ACH580_QSG_B.pdf",
+        "quote": "Enter the values exactly as shown on the motor nameplate. Start with the motor type. Motor nominal cos phi and nominal torque are optional. Values are predefined on the basis of the drive size but you should verify that they correspond to the motor."
+      }
+    ],
+    "notes": "The individual field list (nominal current, voltage, frequency, speed, power) is on a nameplate image, not in the extracted text, so it isn't verified from this source. Why a mismatch matters (motor overload protection and motor model accuracy) is not quoted from ABB. Treat it as general knowledge and source it before the app states it. The ID-run wording was summarized by the fetch tool, so check the exact phrasing in the PDF."
+  },
+  {
+    "id": "E9",
+    "topic": "Troubleshooting DC overvoltage on decel and undervoltage",
+    "value": "Overvoltage on decel: regeneration from decelerating too fast. Lengthen decel time. If that isn't acceptable, add a brake chopper/resistor. If the supply runs high, consider a buck-boost transformer set to step down. Undervoltage causes: not verified.",
+    "unit": "",
+    "conditions": "General, from a drive maker's white paper (AutomationDirect), not ABB",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "What's really causing your VFD's DC Bus Overvoltage Fault? (white paper)",
+        "publisher": "AutomationDirect.com (Kevin Kakascik), (c) 2024",
+        "url": "https://library.automationdirect.com/wp-content/uploads/2024/12/DCBusOvervoltage-white-paper.pdf",
+        "quote": "If a high-speed conveyor belt decelerates too quickly, the bus voltage will spike due to regeneration... increasing the deceleration time may solve the issue... a brake resistor and/or brake chopper/resistor combination."
+      }
+    ],
+    "notes": "ABB's overvoltage controller and undervoltage controller (firmware) and the causes listed for 3210/3220 in the firmware manual were not verified (see E6). Undervoltage causes (supply sags, loose connections, phase loss) are unsourced here."
+  },
+  {
+    "id": "E10",
+    "topic": "IEEE 519 voltage distortion limits at the PCC",
+    "value": "Bus voltage at PCC 1.0 kV or less: individual harmonic 5.0%, THD 8.0%. (1-69 kV: 3.0/5.0; 69-161 kV: 1.5/2.5; above 161 kV: 1.0/1.5)",
+    "unit": "% of fundamental voltage",
+    "conditions": "IEEE 519-2022, Table 1, applied at the point of common coupling (PCC), not inside the facility at the drive terminals",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "Power quality - IEEE 519-2022 (blog post, 2023-06-01)",
+        "publisher": "Comsys AB (powerquality.blog)",
+        "url": "https://powerquality.blog/2023/06/01/power-quality-ieee-519-2022/",
+        "quote": "Table 1 (IEEE 519-2022, p.17): V <= 1.0 kV | 5.0 | 8.0 ... All limits are applied to the Point of Common Coupling (PCC)."
+      },
+      {
+        "title": "IEEE 519-2022 Standard for Harmonic Control in Electric Power Systems (listing only; paywalled)",
+        "publisher": "IEEE",
+        "url": "https://standards.ieee.org/ieee/519/10677/",
+        "quote": "(not read; confirms 519-2022 is the active edition per search listing)"
+      }
+    ],
+    "notes": "The standard itself is paywalled, so the table comes from a secondary source that quotes it. The statistical basis (percentile, 3 s / 10 min windows) wasn't captured."
+  }
+]

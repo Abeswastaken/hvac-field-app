@@ -1,0 +1,4396 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.0.0",
+ "id": "refrigeration-walkin-reachin",
+ "version": "1.0.0",
+ "title": "Commercial refrigeration: walk-in / reach-in",
+ "equipment_types": [
+  "walk_in",
+  "reach_in"
+ ],
+ "description": "Cooler or freezer with a condensing unit (hermetic, scroll or semi-hermetic). Refrigerant readings follow the Emerson 2018ECT-3 layout including box temperature, TD and sump temperature.",
+ "units_system": "IP",
+ "asset_fields": [
+  {
+   "key": "nameplate_volts_min",
+   "label": "Minimum operating voltage (from tag; else rated -10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MIN VOLTS",
+    "VOLTAGE RANGE MIN"
+   ]
+  },
+  {
+   "key": "nameplate_volts_max",
+   "label": "Maximum operating voltage (from tag; else upper rating +10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MAX VOLTS",
+    "VOLTAGE RANGE MAX"
+   ]
+  },
+  {
+   "key": "phase",
+   "label": "Phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "ocr_keys": [
+    "PH",
+    "PHASE"
+   ]
+  },
+  {
+   "key": "mocp",
+   "label": "Max overcurrent protection (MOCP / max fuse)",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "MOCP",
+    "MOP",
+    "MAX FUSE",
+    "MAX OCPD",
+    "MAX BREAKER"
+   ]
+  },
+  {
+   "key": "transformer_va",
+   "label": "Control transformer rating",
+   "type": "number",
+   "unit": "VA",
+   "ocr_keys": [
+    "VA"
+   ]
+  },
+  {
+   "key": "box_setpoint_f",
+   "label": "Box design temperature",
+   "type": "number",
+   "unit": "F"
+  },
+  {
+   "key": "metering_device",
+   "label": "Metering device",
+   "type": "choice",
+   "per_instance_of": "circuit",
+   "choices": [
+    {
+     "value": "txv",
+     "label": "TXV"
+    },
+    {
+     "value": "eev",
+     "label": "EEV"
+    },
+    {
+     "value": "fixed",
+     "label": "Fixed orifice / piston"
+    },
+    {
+     "value": "captube",
+     "label": "Capillary tube"
+    },
+    {
+     "value": "axv",
+     "label": "Automatic expansion valve"
+    }
+   ]
+  },
+  {
+   "key": "defrost_type",
+   "label": "Defrost type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "off_cycle",
+     "label": "Off-cycle / air"
+    },
+    {
+     "value": "electric",
+     "label": "Electric"
+    },
+    {
+     "value": "hot_gas",
+     "label": "Hot gas"
+    },
+    {
+     "value": "none",
+     "label": "None"
+    }
+   ]
+  },
+  {
+   "key": "refrigerant",
+   "label": "Refrigerant",
+   "type": "refrigerant",
+   "ocr_keys": [
+    "REFRIGERANT",
+    "REFRIG",
+    "REFRIG."
+   ]
+  },
+  {
+   "key": "application",
+   "label": "Refrigeration application",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "ac",
+     "label": "Air conditioning / heat pump"
+    },
+    {
+     "value": "medium_temp",
+     "label": "Medium temp (cooler, about 40 to 0 F evaporator)"
+    },
+    {
+     "value": "low_temp",
+     "label": "Low temp (freezer, about 0 to -40 F evaporator)"
+    }
+   ]
+  },
+  {
+   "key": "compressor_model",
+   "label": "Compressor model",
+   "type": "text",
+   "per_instance_of": "compressor"
+  },
+  {
+   "key": "compressor_rla",
+   "label": "Compressor RLA",
+   "type": "number",
+   "unit": "A",
+   "per_instance_of": "compressor",
+   "ocr_keys": [
+    "RLA",
+    "R.L.A.",
+    "COMP RLA"
+   ]
+  },
+  {
+   "key": "crankcase_heater_w",
+   "label": "Crankcase heater rating",
+   "type": "number",
+   "unit": "W",
+   "per_instance_of": "compressor"
+  },
+  {
+   "key": "cfm_fla",
+   "label": "Condenser fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ]
+  },
+  {
+   "key": "efm_fla",
+   "label": "Evaporator fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ]
+  },
+  {
+   "key": "circuit_count",
+   "label": "Number of refrigerant circuits",
+   "type": "integer"
+  },
+  {
+   "key": "compressor_count",
+   "label": "Number of compressors",
+   "type": "integer"
+  }
+ ],
+ "modes": [
+  {
+   "id": "troubleshooting",
+   "title": "Troubleshooting",
+   "description": "Complaint-driven. Power, controls and the readings that narrow the fault, plus steps taken and most likely fault."
+  },
+  {
+   "id": "comprehensive",
+   "title": "Comprehensive",
+   "description": "Full inspection / PM / startup. Every section."
+  },
+  {
+   "id": "operational",
+   "title": "Operational",
+   "description": "Quick running check: key electrical, airflow and refrigerant or combustion readings."
+  }
+ ],
+ "sections": [
+  {
+   "id": "job",
+   "title": "Job and conditions",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "visit_type",
+    "complaint",
+    "status_on_arrival",
+    "alarms_on_arrival",
+    "outdoor_db",
+    "space_temp",
+    "space_setpoint"
+   ]
+  },
+  {
+   "id": "pw_power",
+   "title": "Incoming power (at unit disconnect)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "pw_v_l1_l2",
+    "pw_v_l2_l3",
+    "pw_v_l1_l3",
+    "pw_v_imbalance",
+    "pw_v_l1_g",
+    "pw_v_l2_g",
+    "pw_v_l3_g",
+    "pw_v_drop_start",
+    "pw_ocpd_a",
+    "pw_disconnect_ok",
+    "pw_ground_ok"
+   ]
+  },
+  {
+   "id": "ctl_power",
+   "title": "Low voltage / control power",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "ctl_xfmr_va",
+    "ctl_v_primary",
+    "ctl_v_rc",
+    "ctl_v_coil",
+    "ctl_amps",
+    "ctl_load_pct",
+    "ctl_fuse_ok",
+    "ctl_calls",
+    "ctl_safety_open"
+   ]
+  },
+  {
+   "id": "box",
+   "title": "Box / case",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "bx_type",
+    "bx_setpoint",
+    "bx_product_temp",
+    "bx_thermo_ok",
+    "bx_evap_coil",
+    "bx_airflow_ok",
+    "bx_gaskets_ok",
+    "bx_heaters_ok",
+    "bx_ice",
+    "bx_drain_ok",
+    "bx_drain_heater_ok"
+   ]
+  },
+  {
+   "id": "circ_design",
+   "title": "Design point summary",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "cd_metering",
+    "cd_refrigerant_confirm",
+    "cd_evap_setpoint",
+    "cd_defrost_type",
+    "cd_pumpdown",
+    "cd_oil_type"
+   ],
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "circ_discharge",
+   "title": "Readings at compressor discharge",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "cx_disch_psig",
+    "cx_sat_disch",
+    "cx_dlt",
+    "cx_disch_sh"
+   ],
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "circ_suction",
+   "title": "Readings at compressor suction",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "cs_psig",
+    "cs_sat",
+    "cs_temp",
+    "cs_sh",
+    "cs_target_sh",
+    "cs_sump_temp",
+    "cs_lpco"
+   ],
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "circ_condenser",
+   "title": "Readings at condenser (air-cooled)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "cc_air_in",
+    "cc_air_out",
+    "cc_liq_or_disch"
+   ],
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "circ_liquid",
+   "title": "Readings at liquid line / expansion valve inlet",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "cl_drier_in",
+    "cl_drier_out",
+    "cl_drier_drop",
+    "cl_psig",
+    "cl_sat",
+    "cl_temp",
+    "cl_sc",
+    "cl_target_sc",
+    "cc_split",
+    "cl_sight_glass"
+   ],
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "circ_evap",
+   "title": "Readings at evaporator outlet",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "ce_psig",
+    "ce_sat",
+    "ce_temp",
+    "ce_sh",
+    "ce_box_temp",
+    "ce_td"
+   ],
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "circ_pattern",
+   "title": "Pattern check (Emerson table)",
+   "modes": [
+    "troubleshooting"
+   ],
+   "fields": [
+    "pt_disch",
+    "pt_suct",
+    "pt_sh",
+    "pt_sc",
+    "pt_amps"
+   ],
+   "description": "Set each to high / normal / low; the app scores the Emerson 2018ECT-3 rows and shows the best matches with their source notes.",
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "circ_refrig_log",
+   "title": "Refrigerant added / recovered",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "cr_added_lb",
+    "cr_recovered_lb",
+    "cr_leak_found",
+    "cr_leak_repaired"
+   ],
+   "description": "EPA: Section 608 leak repair applies to 50 lb+ ODS appliances; AIM Act 40 CFR 84.106 applies from Jan 1, 2026 to 15 lb+ HFC (or GWP > 53 substitute) appliances. Thresholds 20% commercial refrigeration / 30% industrial process / 10% comfort cooling; repair within 30 days. The app records adds so a leak rate can be calculated.",
+   "group": "Refrigerant circuit",
+   "repeat": {
+    "label": "Circuit",
+    "group": "circuit",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "circuit_count"
+   }
+  },
+  {
+   "id": "compressor",
+   "title": "Compressor electrical",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "cp_model",
+    "cp_rla",
+    "cp_a_l1",
+    "cp_a_l2",
+    "cp_a_l3",
+    "cp_a_pct_rla",
+    "cp_a_imbalance",
+    "cp_v_term",
+    "cp_r_cr",
+    "cp_r_cs",
+    "cp_r_sr",
+    "cp_r_check",
+    "cp_r_t1t2",
+    "cp_r_t2t3",
+    "cp_r_t1t3",
+    "cp_r_imbalance",
+    "cp_megger",
+    "cp_oil_level",
+    "cp_oil_psig",
+    "cp_crank_psig",
+    "cp_net_oil",
+    "cp_ccheater_ok",
+    "cp_cc_amps",
+    "cp_cc_expected",
+    "cp_contactor_ok",
+    "cp_contactor_drop",
+    "cp_cap_rated",
+    "cp_cap_tol",
+    "cp_cap_meas",
+    "cp_cap_dev",
+    "cp_start_assist",
+    "cp_protection"
+   ],
+   "group": "Compressors",
+   "repeat": {
+    "label": "Compressor",
+    "group": "compressor",
+    "min": 1,
+    "max": 4,
+    "count_from_asset": "compressor_count"
+   }
+  },
+  {
+   "id": "cfm_motor",
+   "title": "Condenser fan",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "cfm_phase",
+    "cfm_type",
+    "cfm_fla",
+    "cfm_a_l1",
+    "cfm_a_l2",
+    "cfm_a_l3",
+    "cfm_a_pct",
+    "cfm_cap_rated",
+    "cfm_cap_tol",
+    "cfm_cap_meas",
+    "cfm_cap_dev",
+    "cfm_setting",
+    "cfm_bearings_ok",
+    "cfm_wheel_ok"
+   ],
+   "group": "Condenser",
+   "repeat": {
+    "label": "Condenser fan",
+    "group": "cond_fan",
+    "min": 1,
+    "max": 4
+   }
+  },
+  {
+   "id": "efm_motor",
+   "title": "Evaporator fan",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "efm_phase",
+    "efm_type",
+    "efm_fla",
+    "efm_a_l1",
+    "efm_a_l2",
+    "efm_a_l3",
+    "efm_a_pct",
+    "efm_cap_rated",
+    "efm_cap_tol",
+    "efm_cap_meas",
+    "efm_cap_dev",
+    "efm_setting",
+    "efm_bearings_ok",
+    "efm_wheel_ok"
+   ],
+   "group": "Evaporator",
+   "repeat": {
+    "label": "Evaporator fan",
+    "group": "evap_fan",
+    "min": 1,
+    "max": 6
+   }
+  },
+  {
+   "id": "defrost",
+   "title": "Defrost",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "df_per_day",
+    "df_length",
+    "df_failsafe_target",
+    "df_failsafe",
+    "df_term_setting",
+    "df_term_observed",
+    "df_coil_clear_ok",
+    "df_fan_delay_ok",
+    "df_heater_a",
+    "df_heater_ok"
+   ],
+   "show_if": {
+    "field": "asset:defrost_type",
+    "op": "ne",
+    "value": "none"
+   }
+  },
+  {
+   "id": "head_pressure",
+   "title": "Head pressure control (air-cooled condensing unit)",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "hpc_type",
+    "hpc_setting",
+    "hpc_receiver",
+    "hpc_flood_charge_ok"
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Troubleshooting steps",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "st_action",
+    "st_result"
+   ],
+   "description": "One row per test or action, in order. Feeds the report's 'steps' block.",
+   "repeat": {
+    "label": "Step",
+    "group": "step",
+    "min": 1,
+    "max": 40
+   }
+  },
+  {
+   "id": "findings",
+   "title": "Findings and close-out",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "fd_most_likely",
+    "fd_repairs",
+    "fd_parts",
+    "fd_recommend",
+    "fd_mfr_notes",
+    "fd_photos",
+    "fd_left_status",
+    "fd_followup"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "visit_type",
+   "label": "Visit type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "service",
+     "label": "Service call"
+    },
+    {
+     "value": "pm",
+     "label": "Preventive maintenance"
+    },
+    {
+     "value": "startup",
+     "label": "Startup / commissioning"
+    },
+    {
+     "value": "followup",
+     "label": "Follow-up"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "complaint",
+   "label": "Complaint / reason for call",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "status_on_arrival",
+   "label": "Unit status on arrival",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running"
+    },
+    {
+     "value": "off",
+     "label": "Off, no call"
+    },
+    {
+     "value": "off_call",
+     "label": "Off with a call present"
+    },
+    {
+     "value": "tripped",
+     "label": "Tripped on a safety"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out by control"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "id": "alarms_on_arrival",
+   "label": "Alarm / fault codes on arrival",
+   "type": "text",
+   "short_label": "Codes on arrival"
+  },
+  {
+   "id": "outdoor_db",
+   "label": "Outdoor air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "OAT",
+   "decimals": 1,
+   "help": "Shaded dry bulb near the unit's air inlet. Used for condenser split, charging limits and draft."
+  },
+  {
+   "id": "space_temp",
+   "label": "Space temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "space_setpoint",
+   "label": "Thermostat / BAS setpoint",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_v_l1_l2",
+   "label": "Voltage L1-L2 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L2",
+   "decimals": 0,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ],
+   "help": "Measure at the load side of the disconnect with the unit running at full load (all stages called).",
+   "safety": "Verify absence of voltage with a rated tester checked on a known live source before and after (live-dead-live) before touching terminals."
+  },
+  {
+   "id": "pw_v_l2_l3",
+   "label": "Voltage L2-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L2-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw_v_l1_l3",
+   "label": "Voltage L1-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw_v_imbalance",
+   "label": "Voltage imbalance",
+   "type": "computed",
+   "unit": "%",
+   "short_label": "V imbalance",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "pw_v_l1_l2",
+     "pw_v_l2_l3",
+     "pw_v_l1_l3"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "NEMA: % unbalance = max deviation from average / average x 100; above 1% motors need derating; do not operate above 5%. Trane Foundation RTU limit 2%. Use the equipment IOM limit where given.",
+    "status": "verified",
+    "refs": [
+     "A3"
+    ],
+    "max": 2,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "1% or less",
+      "max": 1
+     },
+     {
+      "severity": "watch",
+      "text": "Above 1%: NEMA motor derating applies",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "severity": "alert",
+      "text": "Above 2% (Trane RTU limit); check supply and connections",
+      "min": 2,
+      "max": 5
+     },
+     {
+      "severity": "critical",
+      "text": "Above 5%: NEMA does not recommend operating",
+      "min": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "pw_v_l1_g",
+   "label": "Voltage L1-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   },
+   "help": "Leg-to-ground readings show a corner-grounded or high-leg delta service; matters for VFDs and single-phase loads."
+  },
+  {
+   "id": "pw_v_l2_g",
+   "label": "Voltage L2-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_l3_g",
+   "label": "Voltage L3-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_drop_start",
+   "label": "Lowest voltage during compressor/motor start",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No numeric limit verified in this pass; compare with the running reading and the nameplate minimum.",
+    "status": "unverified"
+   },
+   "help": "Min/max capture on the meter while the largest motor starts."
+  },
+  {
+   "id": "pw_ocpd_a",
+   "label": "Breaker / fuse size feeding the unit",
+   "type": "number",
+   "unit": "A",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Not larger than the nameplate MOCP / max fuse.",
+    "status": "practice",
+    "max_from": "asset:mocp"
+   }
+  },
+  {
+   "id": "pw_disconnect_ok",
+   "label": "Disconnect, fuses and lugs: no heat damage, tight",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_ground_ok",
+   "label": "Equipment ground conductor landed and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No universal ohm limit was found. Under load, neutral-to-ground of about 2 V or less is typical (not pass/fail); 0 V N-G under load suggests an improper downstream bond.",
+    "status": "secondary",
+    "refs": [
+     "A12"
+    ]
+   }
+  },
+  {
+   "id": "ctl_xfmr_va",
+   "label": "Control transformer VA",
+   "type": "number",
+   "unit": "VA",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "transformer_va",
+   "target": {
+    "kind": "info",
+    "text": "A single NEC/UL Class 2 source at 24 V is limited to 100 VA.",
+    "status": "secondary",
+    "refs": [
+     "A5-NEC"
+    ]
+   }
+  },
+  {
+   "id": "ctl_v_primary",
+   "label": "Transformer primary voltage",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Confirm the primary tap matches the measured supply voltage.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "ctl_v_rc",
+   "label": "Control voltage R-C (secondary)",
+   "type": "number",
+   "unit": "VAC",
+   "short_label": "24 V R-C",
+   "decimals": 1,
+   "target": {
+    "kind": "manufacturer",
+    "text": "Device-specific. Example: Resideo FocusPRO N100 thermostat 20-30 VAC. The app uses 20-30 VAC as a soft (watch) flag until the tech enters the control's own range.",
+    "status": "verified",
+    "refs": [
+     "A5"
+    ],
+    "min": 20,
+    "max": 30,
+    "severity_when_out": "watch",
+    "examples": [
+     {
+      "text": "Resideo/Honeywell FocusPRO N100: 24 VAC nominal, 20-30 VAC",
+      "min": 20,
+      "max": 30,
+      "ref": "A5"
+     }
+    ]
+   },
+   "help": "At the unit control board / terminal strip with the system calling."
+  },
+  {
+   "id": "ctl_v_coil",
+   "label": "Voltage at contactor coil during a call",
+   "type": "number",
+   "unit": "VAC",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Should be within the coil's rated range (contactor data sheet); no general value verified.",
+    "status": "unverified",
+    "refs": [
+     "A9"
+    ]
+   }
+  },
+  {
+   "id": "ctl_amps",
+   "label": "Transformer secondary current",
+   "type": "number",
+   "unit": "A",
+   "decimals": 2,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ctl_load_pct",
+   "label": "Transformer load",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "transformer_load_pct",
+    "args": [
+     "ctl_amps",
+     "ctl_v_rc",
+     "ctl_xfmr_va"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below the transformer's VA rating.",
+    "status": "practice",
+    "max": 100
+   }
+  },
+  {
+   "id": "ctl_fuse_ok",
+   "label": "Control fuse / breaker intact",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ctl_calls",
+   "label": "Calls confirmed at unit terminals",
+   "type": "multichoice",
+   "choices": [
+    {
+     "value": "g",
+     "label": "G"
+    },
+    {
+     "value": "y1",
+     "label": "Y1"
+    },
+    {
+     "value": "y2",
+     "label": "Y2"
+    },
+    {
+     "value": "w1",
+     "label": "W1"
+    },
+    {
+     "value": "w2",
+     "label": "W2"
+    },
+    {
+     "value": "ob",
+     "label": "O/B"
+    },
+    {
+     "value": "bas",
+     "label": "BAS enable"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ctl_safety_open",
+   "label": "Safety or limit found open (which)",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "bx_type",
+   "label": "Box type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "wi_cooler",
+     "label": "Walk-in cooler"
+    },
+    {
+     "value": "wi_freezer",
+     "label": "Walk-in freezer"
+    },
+    {
+     "value": "ri_cooler",
+     "label": "Reach-in cooler"
+    },
+    {
+     "value": "ri_freezer",
+     "label": "Reach-in freezer"
+    }
+   ]
+  },
+  {
+   "id": "bx_setpoint",
+   "label": "Box design temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "asset_link": "box_setpoint_f",
+   "target": {
+    "kind": "info",
+    "text": "Heatcraft examples: 35 F cooler, -10 F beef freezer, -20 F ice cream hardening.",
+    "status": "secondary",
+    "refs": [
+     "D7"
+    ]
+   }
+  },
+  {
+   "id": "bx_product_temp",
+   "label": "Product temperature (probe)",
+   "type": "number",
+   "unit": "F",
+   "short_label": "Product",
+   "decimals": 1,
+   "target": [
+    {
+     "kind": "max",
+     "text": "FDA Food Code 3-501.16(A)(2): TCS food cold-held at 41 F (5 C) or less. Number not read on an FDA page; Colorado's adopted edition not checked.",
+     "status": "secondary",
+     "refs": [
+      "D7"
+     ],
+     "max": 41,
+     "when": {
+      "field": "bx_type",
+      "op": "in",
+      "value": [
+       "wi_cooler",
+       "ri_cooler"
+      ]
+     }
+    },
+    {
+     "kind": "info",
+     "text": "Food Code 3-501.11: stored frozen foods shall be maintained frozen. The common 0 F figure was not found in the Food Code text checked.",
+     "status": "secondary",
+     "refs": [
+      "D7"
+     ],
+     "when": {
+      "field": "bx_type",
+      "op": "in",
+      "value": [
+       "wi_freezer",
+       "ri_freezer"
+      ]
+     }
+    },
+    {
+     "kind": "info",
+     "text": "Set box type.",
+     "status": "practice"
+    }
+   ]
+  },
+  {
+   "id": "bx_thermo_ok",
+   "label": "Box thermometer agrees with probe",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "bx_evap_coil",
+   "label": "Evaporator coil condition",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "clean",
+     "label": "Clean"
+    },
+    {
+     "value": "light_frost",
+     "label": "Light frost"
+    },
+    {
+     "value": "iced",
+     "label": "Heavy frost / iced"
+    },
+    {
+     "value": "dirty",
+     "label": "Dirty"
+    }
+   ]
+  },
+  {
+   "id": "bx_airflow_ok",
+   "label": "Product not blocking evaporator airflow",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "bx_gaskets_ok",
+   "label": "Door gaskets, hinges and closers seal",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "bx_heaters_ok",
+   "label": "Door frame / anti-sweat heaters work",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "bx_type",
+    "op": "in",
+    "value": [
+     "wi_freezer",
+     "ri_freezer"
+    ]
+   }
+  },
+  {
+   "id": "bx_ice",
+   "label": "Ice on ceiling, door or floor",
+   "type": "boolean",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "bx_drain_ok",
+   "label": "Evaporator drain clear",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "bx_drain_heater_ok",
+   "label": "Drain line heater works",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "bx_type",
+    "op": "in",
+    "value": [
+     "wi_freezer",
+     "ri_freezer"
+    ]
+   }
+  },
+  {
+   "id": "cd_metering",
+   "label": "Metering device",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "txv",
+     "label": "TXV"
+    },
+    {
+     "value": "eev",
+     "label": "EEV"
+    },
+    {
+     "value": "fixed",
+     "label": "Fixed orifice / piston"
+    },
+    {
+     "value": "captube",
+     "label": "Capillary tube"
+    },
+    {
+     "value": "axv",
+     "label": "Automatic expansion valve"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "asset_link": "metering_device"
+  },
+  {
+   "id": "cd_refrigerant_confirm",
+   "label": "Refrigerant confirmed on tag / label",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cd_evap_setpoint",
+   "label": "Evaporator / box set point",
+   "type": "number",
+   "unit": "F",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cd_defrost_type",
+   "label": "Type of defrost",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "off_cycle",
+     "label": "Off-cycle / air"
+    },
+    {
+     "value": "electric",
+     "label": "Electric"
+    },
+    {
+     "value": "hot_gas",
+     "label": "Hot gas"
+    },
+    {
+     "value": "none",
+     "label": "None"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "asset_link": "defrost_type"
+  },
+  {
+   "id": "cd_pumpdown",
+   "label": "Pump down / control set points",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cd_oil_type",
+   "label": "Oil type",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cx_disch_psig",
+   "label": "Discharge pressure",
+   "type": "number",
+   "unit": "psig",
+   "short_label": "Disch",
+   "decimals": 0,
+   "help": "At the compressor discharge service port. On systems without one, the liquid line pressure is a close stand-in for head pressure (leave this empty)."
+  },
+  {
+   "id": "cx_sat_disch",
+   "label": "Saturated discharge temp (dew)",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "SDT",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "cx_disch_psig",
+     "dew",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   }
+  },
+  {
+   "id": "cx_dlt",
+   "label": "Discharge line temperature (6 in. from compressor)",
+   "type": "number",
+   "unit": "F",
+   "short_label": "DLT",
+   "decimals": 0,
+   "target": {
+    "kind": "max",
+    "text": "Copeland AE17-1260: keep at or below 225 F measured six inches from the compressor; 250 F is a danger level; 275 F means certain failure.",
+    "status": "verified",
+    "refs": [
+     "B8"
+    ],
+    "max": 225,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "225 F or less",
+      "max": 225
+     },
+     {
+      "severity": "alert",
+      "text": "Above 225 F (Copeland limit)",
+      "min": 225,
+      "max": 250
+     },
+     {
+      "severity": "critical",
+      "text": "Above 250 F: danger level",
+      "min": 250,
+      "max": 275
+     },
+     {
+      "severity": "critical",
+      "text": "Above 275 F: certain-failure condition",
+      "min": 275
+     }
+    ]
+   }
+  },
+  {
+   "id": "cx_disch_sh",
+   "label": "Discharge superheat",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "superheat",
+    "args": [
+     "cx_disch_psig",
+     "cx_dlt",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Calculated (Emerson sheet). No general range verified; trend it.",
+    "status": "training_sheet",
+    "refs": [
+     "TS-EMERSON-CHECKLIST"
+    ]
+   }
+  },
+  {
+   "id": "cs_psig",
+   "label": "Suction pressure (at compressor / service valve)",
+   "type": "number",
+   "unit": "psig",
+   "short_label": "Suct",
+   "decimals": 1
+  },
+  {
+   "id": "cs_sat",
+   "label": "Saturated suction temp (dew)",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "SST",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "cs_psig",
+     "dew",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   }
+  },
+  {
+   "id": "cs_temp",
+   "label": "Suction line temperature (at the same point)",
+   "type": "number",
+   "unit": "F",
+   "short_label": "Suct line",
+   "decimals": 1
+  },
+  {
+   "id": "cs_sh",
+   "label": "Superheat at compressor / service valve",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "SH",
+   "decimals": 1,
+   "compute": {
+    "fn": "superheat",
+    "args": [
+     "cs_psig",
+     "cs_temp",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Fixed orifice / piston: charge to the manufacturer's target superheat for the measured indoor wet bulb and outdoor dry bulb (enter it below). Flag: more than 5 F from that target (California Title 24 RA3.2 installer tolerance; the IOM's tolerance governs).",
+     "status": "verified",
+     "refs": [
+      "B1",
+      "B1b"
+     ],
+     "when": {
+      "field": "asset:metering_device",
+      "op": "in",
+      "value": [
+       "fixed",
+       "captube"
+      ]
+     },
+     "relative_to": "cs_target_sh",
+     "min_offset": -5,
+     "max_offset": 5,
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "info",
+     "text": "Some systems require at least 20 F suction superheat at the compressor (Heatcraft note); compressor maker's minimum governs.",
+     "status": "secondary",
+     "refs": [
+      "D9",
+      "D10"
+     ]
+    }
+   ],
+   "help": "Superheat = suction line temperature - saturated (dew) temperature. (The training sheet's footnote has this reversed.)"
+  },
+  {
+   "id": "cs_target_sh",
+   "label": "Target superheat from manufacturer chart (fixed orifice)",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:metering_device",
+    "op": "in",
+    "value": [
+     "fixed",
+     "captube"
+    ]
+   }
+  },
+  {
+   "id": "cs_sump_temp",
+   "label": "Compressor sump temperature",
+   "type": "number",
+   "unit": "F",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cs_lpco",
+   "label": "Low pressure cut-out set point",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cc_air_in",
+   "label": "Condenser entering air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "Cond in",
+   "decimals": 1,
+   "help": "At the coil face; may be warmer than ambient if air recirculates."
+  },
+  {
+   "id": "cc_air_out",
+   "label": "Condenser leaving air temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cc_liq_or_disch",
+   "label": "Pressure used for condensing temp",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "liquid",
+     "label": "Liquid line (default)"
+    },
+    {
+     "value": "discharge",
+     "label": "Discharge"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ],
+   "help": "The app uses the liquid line pressure unless only discharge was taken."
+  },
+  {
+   "id": "cl_drier_in",
+   "label": "Temperature at drier inlet",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cl_drier_out",
+   "label": "Temperature at drier outlet",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cl_drier_drop",
+   "label": "Temperature drop across drier",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cl_drier_in",
+     "cl_drier_out"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "A temperature drop across the drier points to a restriction; no numeric limit was verified in this pass.",
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "cl_psig",
+   "label": "Liquid line pressure",
+   "type": "number",
+   "unit": "psig",
+   "short_label": "Liq",
+   "decimals": 0
+  },
+  {
+   "id": "cl_sat",
+   "label": "Saturated condensing temp (bubble)",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "SCT",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "cl_psig",
+     "bubble",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   }
+  },
+  {
+   "id": "cl_temp",
+   "label": "Liquid line temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "Liq line",
+   "decimals": 1
+  },
+  {
+   "id": "cl_sc",
+   "label": "Subcooling",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "SC",
+   "decimals": 1,
+   "compute": {
+    "fn": "subcooling",
+    "args": [
+     "cl_psig",
+     "cl_temp",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "TXV/EEV: nameplate or IOM design subcooling (Trane adds a line-length/lift correction); enter it below. Flag: more than 3 F from that target (California Title 24 RA3.2 installer tolerance; the IOM's tolerance governs). Goodman IO-258R example: 7-9 F. A universal 8-12 F range was not verified.",
+     "status": "verified",
+     "refs": [
+      "B1",
+      "B1b"
+     ],
+     "when": {
+      "field": "asset:metering_device",
+      "op": "in",
+      "value": [
+       "txv",
+       "eev"
+      ]
+     },
+     "relative_to": "cl_target_sc",
+     "min_offset": -3,
+     "max_offset": 3,
+     "severity_when_out": "watch",
+     "examples": [
+      {
+       "text": "Goodman IO-258R (2013) TXV systems: 7-9 F",
+       "min": 7,
+       "max": 9,
+       "ref": "B1"
+      }
+     ]
+    },
+    {
+     "kind": "info",
+     "text": "Fixed orifice: charge by superheat; subcooling is for diagnosis.",
+     "status": "verified",
+     "refs": [
+      "B1"
+     ]
+    }
+   ],
+   "help": "Subcooling = saturated (bubble) temperature - liquid line temperature."
+  },
+  {
+   "id": "cl_target_sc",
+   "label": "Design subcooling (nameplate / IOM)",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:metering_device",
+    "op": "in",
+    "value": [
+     "txv",
+     "eev"
+    ]
+   }
+  },
+  {
+   "id": "cc_split",
+   "label": "Condenser split (SCT - entering air)",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "Cond split",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cl_sat",
+     "cc_air_in"
+    ]
+   },
+   "target": {
+    "kind": "manufacturer",
+    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F.",
+    "status": "secondary",
+    "refs": [
+     "B7"
+    ],
+    "min": 10,
+    "max": 30,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "cl_sight_glass",
+   "label": "Sight glass",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "none",
+     "label": "No sight glass"
+    },
+    {
+     "value": "clear",
+     "label": "Clear"
+    },
+    {
+     "value": "bubbles",
+     "label": "Bubbles"
+    },
+    {
+     "value": "flashing",
+     "label": "Flashing / milky"
+    },
+    {
+     "value": "moist",
+     "label": "Moisture indicator: wet / caution"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ce_psig",
+   "label": "Suction pressure at evaporator outlet",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "help": "Leave empty to use the compressor suction pressure (short line sets, packaged units)."
+  },
+  {
+   "id": "ce_sat",
+   "label": "Saturated suction temp at evaporator (dew)",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "ce_psig",
+     "dew",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   }
+  },
+  {
+   "id": "ce_temp",
+   "label": "Suction line temperature at evaporator outlet (TXV bulb)",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ce_sh",
+   "label": "Superheat at evaporator outlet",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "Evap SH",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "superheat",
+    "args": [
+     "ce_psig|cs_psig",
+     "ce_temp",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   },
+   "target": [
+    {
+     "kind": "range",
+     "text": "Sporlan suggested superheat, commercial refrigeration (evaporator 40 to 0 F): 6-8 F, when the system manufacturer gives no value.",
+     "status": "verified",
+     "refs": [
+      "D9"
+     ],
+     "min": 6,
+     "max": 8,
+     "when": {
+      "field": "asset:application",
+      "op": "eq",
+      "value": "medium_temp"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Sporlan suggested superheat, low temperature (evaporator 0 to -40 F): 4-6 F, when the system manufacturer gives no value.",
+     "status": "verified",
+     "refs": [
+      "D9"
+     ],
+     "min": 4,
+     "max": 6,
+     "when": {
+      "field": "asset:application",
+      "op": "eq",
+      "value": "low_temp"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Sporlan suggested superheat, air conditioning / heat pump (evaporator 50 to 40 F): 8-12 F, when the system manufacturer gives no value.",
+     "status": "verified",
+     "refs": [
+      "D9"
+     ],
+     "min": 8,
+     "max": 12,
+     "severity_when_out": "watch"
+    }
+   ],
+   "help": "'ce_psig|cs_psig' means: use evaporator outlet pressure if entered, else compressor suction pressure."
+  },
+  {
+   "id": "ce_box_temp",
+   "label": "Current box temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "Box",
+   "decimals": 1
+  },
+  {
+   "id": "ce_td",
+   "label": "Evaporator TD (box - saturated suction)",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "ce_box_temp",
+     "ce_sat|cs_sat"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Design TD sets box humidity (Heatcraft); the TD-vs-RH table was not retrieved. Heatcraft refers to systems with a 10 F design TD giving 6-10 F superheat.",
+    "status": "unverified",
+    "refs": [
+     "D8",
+     "D9"
+    ]
+   }
+  },
+  {
+   "id": "pt_disch",
+   "label": "Discharge (head) pressure is",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "high",
+     "label": "High"
+    },
+    {
+     "value": "normal",
+     "label": "Normal"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ],
+   "auto_from": "cc_split",
+   "help": "Auto-set from condenser split vs its range when available; confirm against the manufacturer's expected pressure for the conditions."
+  },
+  {
+   "id": "pt_suct",
+   "label": "Suction pressure is",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "high",
+     "label": "High"
+    },
+    {
+     "value": "normal",
+     "label": "Normal"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ],
+   "help": "Compare with the manufacturer charging chart / expected pressure for the conditions."
+  },
+  {
+   "id": "pt_sh",
+   "label": "Superheat is",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "high",
+     "label": "High"
+    },
+    {
+     "value": "normal",
+     "label": "Normal"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ],
+   "auto_from": "ce_sh"
+  },
+  {
+   "id": "pt_sc",
+   "label": "Subcooling is",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "high",
+     "label": "High"
+    },
+    {
+     "value": "normal",
+     "label": "Normal"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ],
+   "auto_from": "cl_sc"
+  },
+  {
+   "id": "pt_amps",
+   "label": "Compressor amps are",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "high",
+     "label": "High"
+    },
+    {
+     "value": "normal",
+     "label": "Normal"
+    },
+    {
+     "value": "low",
+     "label": "Low"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ],
+   "help": "Against the manufacturer's expected amps at the conditions (RLA is a maximum rating, not an expected value)."
+  },
+  {
+   "id": "cr_added_lb",
+   "label": "Refrigerant added this visit",
+   "type": "number",
+   "unit": "lb",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cr_recovered_lb",
+   "label": "Refrigerant recovered this visit",
+   "type": "number",
+   "unit": "lb",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cr_leak_found",
+   "label": "Leak found (location)",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cr_leak_repaired",
+   "label": "Leak repaired",
+   "type": "boolean",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cp_model",
+   "label": "Compressor model",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "compressor_model"
+  },
+  {
+   "id": "cp_rla",
+   "label": "Compressor RLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "asset_link": "compressor_rla",
+   "target": {
+    "kind": "info",
+    "text": "Rated load amps: a rating, not the expected running current.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "cp_a_l1",
+   "label": "Compressor amps L1 (common on single phase)",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Comp A",
+   "decimals": 1
+  },
+  {
+   "id": "cp_a_l2",
+   "label": "Compressor amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "cp_a_l3",
+   "label": "Compressor amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "cp_a_pct_rla",
+   "label": "Compressor amps, % of RLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "cp_a_l1",
+     "cp_rla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate RLA. Running current varies with load; compare with the manufacturer's expected amps at the conditions.",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "cp_a_imbalance",
+   "label": "Compressor current imbalance",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "cp_a_l1",
+     "cp_a_l2",
+     "cp_a_l3"
+    ]
+   },
+   "target": {
+    "kind": "manufacturer",
+    "text": "Manufacturer-specific. Copeland 7-15 ton ZR/ZP: investigate above 15%; 1.5-5 ton ZP: above 20%. The common '10%' figure was not found in any standard or manufacturer document. Soft flag 15%.",
+    "status": "verified",
+    "refs": [
+     "A4"
+    ],
+    "max": 15,
+    "severity_when_out": "watch",
+    "examples": [
+     {
+      "text": "Copeland 7-15 ton ZR/ZP KC: investigate above 15%",
+      "max": 15,
+      "ref": "A4"
+     },
+     {
+      "text": "Copeland 1.5-5 ton ZP: investigate above 20%",
+      "max": 20,
+      "ref": "A4"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cp_v_term",
+   "label": "Voltage at compressor terminals (running)",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cp_r_cr",
+   "label": "Winding resistance C-R",
+   "type": "number",
+   "unit": "ohm",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "1"
+   },
+   "safety": "Power off, locked out, verified zero voltage. Discharge capacitors."
+  },
+  {
+   "id": "cp_r_cs",
+   "label": "Winding resistance C-S",
+   "type": "number",
+   "unit": "ohm",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "1"
+   }
+  },
+  {
+   "id": "cp_r_sr",
+   "label": "Winding resistance S-R",
+   "type": "number",
+   "unit": "ohm",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "1"
+   }
+  },
+  {
+   "id": "cp_r_check",
+   "label": "S-R minus (C-S + C-R)",
+   "type": "computed",
+   "unit": "ohm",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "1"
+   },
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cp_r_sr",
+     "cp_r_cs+cp_r_cr"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Single phase: S-R = S-C + R-C; R-C lowest, S-R highest. Internal overload open: S-C and R-C read OL while S-R reads. Compare with the manufacturer's published values.",
+    "status": "verified",
+    "refs": [
+     "A8"
+    ]
+   }
+  },
+  {
+   "id": "cp_r_t1t2",
+   "label": "Winding resistance T1-T2",
+   "type": "number",
+   "unit": "ohm",
+   "decimals": 3,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "safety": "Power off, locked out, verified zero voltage."
+  },
+  {
+   "id": "cp_r_t2t3",
+   "label": "Winding resistance T2-T3",
+   "type": "number",
+   "unit": "ohm",
+   "decimals": 3,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "cp_r_t1t3",
+   "label": "Winding resistance T1-T3",
+   "type": "number",
+   "unit": "ohm",
+   "decimals": 3,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "cp_r_imbalance",
+   "label": "Winding resistance imbalance",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "cp_r_t1t2",
+     "cp_r_t2t3",
+     "cp_r_t1t3"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Conventional three-phase motors read equal; Copeland ZP20K5-ZP31K5 three-phase motors can differ up to 30% leg to leg by design. Compare with published values.",
+    "status": "verified",
+    "refs": [
+     "A8"
+    ]
+   }
+  },
+  {
+   "id": "cp_megger",
+   "label": "Insulation resistance, windings to ground",
+   "type": "number",
+   "unit": "Mohm",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "min",
+    "text": "Copeland (AE4-1294, as quoted): readings as low as 0.5 Mohm to ground are acceptable on hermetic compressors. Generic motor rules (IEEE 43: 5 Mohm, random-wound < 1 kV) do not fit refrigerant-cooled motors.",
+    "status": "secondary",
+    "refs": [
+     "A7-compressor",
+     "A7-IEEE43"
+    ],
+    "min": 0.5
+   },
+   "help": "Fluke tests compressors at 500 VDC.",
+   "safety": "Never megger (or start) a compressor while the system is under vacuum (Copeland)."
+  },
+  {
+   "id": "cp_oil_level",
+   "label": "Oil level in sight glass",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "none",
+     "label": "No sight glass"
+    },
+    {
+     "value": "low",
+     "label": "Below 1/4"
+    },
+    {
+     "value": "q",
+     "label": "1/4"
+    },
+    {
+     "value": "half",
+     "label": "1/2"
+    },
+    {
+     "value": "tq",
+     "label": "3/4"
+    },
+    {
+     "value": "full",
+     "label": "Full"
+    },
+    {
+     "value": "foam",
+     "label": "Foaming"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Copeland general guidance: at or slightly above the center of the sight glass.",
+    "status": "secondary",
+    "refs": [
+     "D10"
+    ]
+   }
+  },
+  {
+   "id": "cp_oil_psig",
+   "label": "Oil pump outlet pressure",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cp_crank_psig",
+   "label": "Crankcase pressure",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cp_net_oil",
+   "label": "Net oil pressure",
+   "type": "computed",
+   "unit": "psi",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cp_oil_psig",
+     "cp_crank_psig"
+    ]
+   },
+   "target": {
+    "kind": "min",
+    "text": "Copeland (older service manual): 30-40 psi normal; adequate lubrication down to about 10 psi.",
+    "status": "secondary",
+    "refs": [
+     "D10"
+    ],
+    "min": 10,
+    "bands": [
+     {
+      "severity": "critical",
+      "text": "Below about 10 psi (Copeland minimum)",
+      "max": 10
+     },
+     {
+      "severity": "watch",
+      "text": "Below Copeland's quoted normal of 30-40 psi",
+      "min": 10,
+      "max": 30
+     },
+     {
+      "severity": "ok",
+      "text": "Copeland quoted normal 30-40 psi",
+      "min": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "cp_ccheater_ok",
+   "label": "Crankcase heater working",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Energize before start: Copeland 7-15 ton ZR/ZP at least 12 h; Trane Foundation RTU at least 8 h. How to verify was not found in a manufacturer document (check amps near watts/volts or resistance; shell warm).",
+    "status": "verified",
+    "refs": [
+     "A10"
+    ]
+   }
+  },
+  {
+   "id": "cp_cc_amps",
+   "label": "Crankcase heater amps",
+   "type": "number",
+   "unit": "A",
+   "decimals": 2,
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cp_cc_expected",
+   "label": "Expected heater amps (watts / volts)",
+   "type": "computed",
+   "unit": "A",
+   "decimals": 2,
+   "modes": [
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "expected_amps_resistive",
+    "args": [
+     "asset:crankcase_heater_w",
+     "pw_v_l1_l2",
+     1,
+     "W"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Ohm's law estimate using the unit supply voltage (enter the heater's own voltage if it differs). Example (unverified arithmetic): 90 W at 240 V is about 0.38 A. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
+    "status": "unverified",
+    "refs": [
+     "A10"
+    ]
+   }
+  },
+  {
+   "id": "cp_contactor_ok",
+   "label": "Contactor contacts and coil condition",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No published contact-drop limit found; any measurable drop across closed contacts that rises with load means contact resistance.",
+    "status": "unverified",
+    "refs": [
+     "A9"
+    ]
+   }
+  },
+  {
+   "id": "cp_contactor_drop",
+   "label": "Voltage drop across closed contacts (each pole)",
+   "type": "number",
+   "unit": "V",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cp_cap_rated",
+   "label": "Run capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "1"
+   }
+  },
+  {
+   "id": "cp_cap_tol",
+   "label": "Run capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "1"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the capacitor label. Supco CR/CD +/-5%; Genteq GEM III +/-6%; +/-10% exists on some products (not confirmed).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "cp_cap_meas",
+   "label": "Run capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "1"
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
+  },
+  {
+   "id": "cp_cap_dev",
+   "label": "Capacitor deviation from rating",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "1"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "cp_cap_meas",
+     "cp_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "cp_cap_tol"
+   }
+  },
+  {
+   "id": "cp_start_assist",
+   "label": "Start components (start cap / relay / kit)",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cp_protection",
+   "label": "Protection module / controller status and alarms",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "help": "e.g. Copeland TW/TE electronic module trips and stays off at least 30 minutes; internal (TF) overload needs cool-down time.",
+   "source_refs": [
+    "A8"
+   ]
+  },
+  {
+   "id": "cfm_phase",
+   "label": "Condenser fan: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cfm_type",
+   "label": "Condenser fan: motor type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "psc",
+     "label": "PSC"
+    },
+    {
+     "value": "ecm",
+     "label": "ECM / EC"
+    },
+    {
+     "value": "3ph",
+     "label": "Three-phase induction"
+    },
+    {
+     "value": "vfd",
+     "label": "On a VFD"
+    },
+    {
+     "value": "sp",
+     "label": "Shaded pole"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cfm_fla",
+   "label": "Condenser fan FLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "cfm_fla"
+  },
+  {
+   "id": "cfm_a_l1",
+   "label": "Condenser fan amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Condenser fan A",
+   "decimals": 1
+  },
+  {
+   "id": "cfm_a_l2",
+   "label": "Condenser fan amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cfm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "cfm_a_l3",
+   "label": "Condenser fan amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cfm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "cfm_a_pct",
+   "label": "Condenser fan amps, % of FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "cfm_a_l1",
+     "cfm_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate FLA (service factor amps, if marked, are the absolute limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "cfm_cap_rated",
+   "label": "Condenser fan capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cfm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "cfm_cap_tol",
+   "label": "Condenser fan capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cfm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the label (Supco +/-5%, Genteq +/-6% examples).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "cfm_cap_meas",
+   "label": "Condenser fan capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cfm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "cfm_cap_dev",
+   "label": "Condenser fan capacitor deviation",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "cfm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "cfm_cap_meas",
+     "cfm_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "cfm_cap_tol"
+   }
+  },
+  {
+   "id": "cfm_setting",
+   "label": "Condenser fan: speed tap / ECM program / VFD Hz",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "cfm_bearings_ok",
+   "label": "Condenser fan: bearings quiet, no play; rotation correct",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cfm_wheel_ok",
+   "label": "Condenser fan: wheel / blade clean and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "efm_phase",
+   "label": "Evaporator fan: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "efm_type",
+   "label": "Evaporator fan: motor type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "psc",
+     "label": "PSC"
+    },
+    {
+     "value": "ecm",
+     "label": "ECM / EC"
+    },
+    {
+     "value": "3ph",
+     "label": "Three-phase induction"
+    },
+    {
+     "value": "vfd",
+     "label": "On a VFD"
+    },
+    {
+     "value": "sp",
+     "label": "Shaded pole"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "efm_fla",
+   "label": "Evaporator fan FLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "efm_fla"
+  },
+  {
+   "id": "efm_a_l1",
+   "label": "Evaporator fan amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Evaporator fan A",
+   "decimals": 1
+  },
+  {
+   "id": "efm_a_l2",
+   "label": "Evaporator fan amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "efm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "efm_a_l3",
+   "label": "Evaporator fan amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "efm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "efm_a_pct",
+   "label": "Evaporator fan amps, % of FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "efm_a_l1",
+     "efm_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate FLA (service factor amps, if marked, are the absolute limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "efm_cap_rated",
+   "label": "Evaporator fan capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "efm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "efm_cap_tol",
+   "label": "Evaporator fan capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "efm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the label (Supco +/-5%, Genteq +/-6% examples).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "efm_cap_meas",
+   "label": "Evaporator fan capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "efm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "efm_cap_dev",
+   "label": "Evaporator fan capacitor deviation",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "efm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "efm_cap_meas",
+     "efm_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "efm_cap_tol"
+   }
+  },
+  {
+   "id": "efm_setting",
+   "label": "Evaporator fan: speed tap / ECM program / VFD Hz",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "efm_bearings_ok",
+   "label": "Evaporator fan: bearings quiet, no play; rotation correct",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "efm_wheel_ok",
+   "label": "Evaporator fan: wheel / blade clean and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "df_per_day",
+   "label": "Defrosts per day / schedule",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Defrosts per day for coolers vs freezers were not verified.",
+    "status": "unverified",
+    "refs": [
+     "D11"
+    ]
+   }
+  },
+  {
+   "id": "df_length",
+   "label": "Programmed defrost length",
+   "type": "number",
+   "unit": "min",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "df_failsafe_target",
+   "label": "Expected failsafe (length + 25%)",
+   "type": "computed",
+   "unit": "min",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "scale",
+    "args": [
+     "df_length",
+     1.25
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Heatcraft: failsafe = defrost length + 25% (20-minute defrost, 25-minute failsafe).",
+    "status": "secondary",
+    "refs": [
+     "D11"
+    ]
+   }
+  },
+  {
+   "id": "df_failsafe",
+   "label": "Failsafe setting",
+   "type": "number",
+   "unit": "min",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "df_term_setting",
+   "label": "Defrost termination setting",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "manufacturer",
+    "text": "Heatcraft DOE AWEF factory settings by model: LOP 55 F, CM 85 F, LVCM 80 F (a second table in the same manual says 50 F), MP 55 F, LUC 55 F. Use the unit's nameplate / controller setting.",
+    "status": "secondary",
+    "refs": [
+     "D11"
+    ]
+   }
+  },
+  {
+   "id": "df_term_observed",
+   "label": "Observed termination (coil temp or time)",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "df_coil_clear_ok",
+   "label": "Coil fully clear after defrost",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "df_fan_delay_ok",
+   "label": "Fan delay works",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Heatcraft fan delay: fans stay off after defrost until the coil drops to about 35 F; switch 55 F rising / 35 F falling, not adjustable.",
+    "status": "secondary",
+    "refs": [
+     "D11"
+    ]
+   }
+  },
+  {
+   "id": "df_heater_a",
+   "label": "Defrost heater amps",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:defrost_type",
+    "op": "eq",
+    "value": "electric"
+   }
+  },
+  {
+   "id": "df_heater_ok",
+   "label": "All defrost heaters draw current",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:defrost_type",
+    "op": "eq",
+    "value": "electric"
+   }
+  },
+  {
+   "id": "hpc_type",
+   "label": "Head pressure control",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "none",
+     "label": "None"
+    },
+    {
+     "value": "flood",
+     "label": "Flooding valve (ORI/ORD/OROA/LAC)"
+    },
+    {
+     "value": "fan_cycle",
+     "label": "Fan cycling"
+    },
+    {
+     "value": "fan_speed",
+     "label": "Fan speed / EC / VFD"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "hpc_setting",
+   "label": "Control setting(s)",
+   "type": "text",
+   "target": {
+    "kind": "info",
+    "text": "Valve and fan-cycling set points were not verified.",
+    "status": "unverified",
+    "refs": [
+     "D12"
+    ]
+   }
+  },
+  {
+   "id": "hpc_receiver",
+   "label": "Receiver level / liquid seal",
+   "type": "text",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "hpc_flood_charge_ok",
+   "label": "Winter flooding charge adequate",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "hpc_type",
+    "op": "eq",
+    "value": "flood"
+   },
+   "target": {
+    "kind": "info",
+    "text": "Sporlan: extra refrigerant for flooding must be calculated, and a liquid seal established in the receiver; targets about 90 F condensing temperature.",
+    "status": "verified",
+    "refs": [
+     "D12"
+    ]
+   }
+  },
+  {
+   "id": "st_action",
+   "label": "Step / test performed",
+   "type": "text"
+  },
+  {
+   "id": "st_result",
+   "label": "Result",
+   "type": "text"
+  },
+  {
+   "id": "fd_most_likely",
+   "label": "Most likely fault",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ],
+   "help": "Your call. The app shows ranked possible causes from the hints next to this field; pick or type."
+  },
+  {
+   "id": "fd_repairs",
+   "label": "Repairs made",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_parts",
+   "label": "Parts used / needed",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_recommend",
+   "label": "Recommendations",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_mfr_notes",
+   "label": "Manufacturer-specific notes",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_photos",
+   "label": "Photos",
+   "type": "photo",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_left_status",
+   "label": "Unit left",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running, normal"
+    },
+    {
+     "value": "running_issue",
+     "label": "Running, issue noted"
+    },
+    {
+     "value": "off",
+     "label": "Off"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out / tagged"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_followup",
+   "label": "Follow-up needed",
+   "type": "boolean",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "pw_r_volt_range",
+   "title": "Supply voltage outside the nameplate range",
+   "when": {
+    "any": [
+     {
+      "field": "pw_v_l1_l2",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l2_l3",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l1_l3",
+      "op": "out_of_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Measure at the service / panel to see whether the drop is in the building or the utility supply",
+    "Check for loose or heat-damaged lugs and undersized or long feeders",
+    "Confirm the transformer tap / utility voltage before condemning components"
+   ],
+   "possible_causes": [
+    "Utility supply voltage",
+    "Voltage drop in feeders or connections",
+    "Wrong transformer tap"
+   ],
+   "refs": [
+    "A1",
+    "A2"
+   ],
+   "notes": "Running outside the nameplate range voids the motor tolerance assumption (NEMA MG 1 +/-10%)."
+  },
+  {
+   "id": "pw_r_v_imb",
+   "title": "Voltage imbalance above 2%",
+   "when": {
+    "field": "pw_v_imbalance",
+    "op": "gt",
+    "value": 2
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Re-measure all three legs at the panel and at the unit",
+    "Check each phase connection and fuse for heat or high resistance",
+    "If the imbalance is at the service, it is a utility issue: document readings"
+   ],
+   "possible_causes": [
+    "Loose / corroded connection on one leg",
+    "Uneven single-phase loads on the building service",
+    "Utility supply"
+   ],
+   "refs": [
+    "A3",
+    "A4"
+   ],
+   "notes": "Current imbalance on motors typically runs several times the voltage imbalance (Trane: 2% voltage can mean up to 20% current)."
+  },
+  {
+   "id": "ctl_r_low",
+   "title": "Control voltage low",
+   "when": {
+    "field": "ctl_v_rc",
+    "op": "below_target"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check transformer primary voltage and tap",
+    "Measure transformer load; disconnect loads one at a time to find a shorted coil or valve",
+    "Check for voltage drop across safeties and long thermostat wire runs"
+   ],
+   "possible_causes": [
+    "Overloaded or failing transformer",
+    "Wrong primary tap / low supply voltage",
+    "Partial short in a control load"
+   ]
+  },
+  {
+   "id": "bx_r_product_warm",
+   "title": "Product above 41 F in a cooler",
+   "when": {
+    "all": [
+     {
+      "field": "bx_type",
+      "op": "in",
+      "value": [
+       "wi_cooler",
+       "ri_cooler"
+      ]
+     },
+     {
+      "field": "bx_product_temp",
+      "op": "gt",
+      "value": 41
+     }
+    ]
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Check box temperature, evaporator coil (iced?) and fans",
+    "Check door gaskets and door usage",
+    "Then check refrigerant circuit readings"
+   ],
+   "possible_causes": [
+    "Iced evaporator / defrost problem",
+    "Door leakage / infiltration",
+    "Low capacity (charge, compressor)",
+    "Overloaded box"
+   ],
+   "refs": [
+    "D7"
+   ]
+  },
+  {
+   "id": "bx_r_iced",
+   "title": "Evaporator coil iced",
+   "when": {
+    "field": "bx_evap_coil",
+    "op": "eq",
+    "value": "iced"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check defrost: clock / control, heaters or hot-gas valve, termination setting",
+    "Check drain heater and drain",
+    "Check evaporator fans and fan delay"
+   ],
+   "possible_causes": [
+    "Defrost not initiating or terminating early",
+    "Failed defrost heater",
+    "Fan delay / fan motor fault",
+    "Door infiltration (high humidity)"
+   ]
+  },
+  {
+   "id": "dx_r_dlt",
+   "title": "Discharge line temperature above 225 F",
+   "when": {
+    "field": "cx_dlt",
+    "op": "gt",
+    "value": 225
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check superheat at the compressor (high return gas temperature)",
+    "Check head pressure / condenser airflow and suction pressure (compression ratio)",
+    "Check charge and for a restriction",
+    "Check compressor valves / internal bypass"
+   ],
+   "possible_causes": [
+    "High suction superheat (undercharge, restriction, starved evaporator)",
+    "High head pressure",
+    "Low suction pressure"
+   ],
+   "refs": [
+    "B8"
+   ],
+   "notes": "Limit verified (Copeland AE17-1260); the checks are general practice."
+  },
+  {
+   "id": "dx_r_sh_hi_sc_lo",
+   "title": "Superheat high and subcooling low",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "field": "cs_sh",
+        "op": "above_target"
+       },
+       {
+        "field": "ce_sh",
+        "op": "above_target"
+       },
+       {
+        "field": "pt_sh",
+        "op": "eq",
+        "value": "high"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "field": "cl_sc",
+        "op": "below_target"
+       },
+       {
+        "field": "pt_sc",
+        "op": "eq",
+        "value": "low"
+       }
+      ]
+     }
+    ]
+   },
+   "status": "conflicting",
+   "suggest_checks": [
+    "Leak search before adding refrigerant",
+    "Check for a liquid line restriction: temperature drop across the drier, flashing sight glass",
+    "Confirm charging conditions (ambient above the manufacturer minimum)"
+   ],
+   "possible_causes": [
+    "Undercharge / leak",
+    "Liquid line restriction (drier)"
+   ],
+   "refs": [
+    "TS-EMERSON-TABLE",
+    "B2"
+   ],
+   "notes": "Emerson table: both rows show superheat up, subcooling down. TruTech shows subcooling UP for a liquid restriction."
+  },
+  {
+   "id": "dx_r_sh_lo_sc_hi",
+   "title": "Superheat low and subcooling high",
+   "when": {
+    "all": [
+     {
+      "any": [
+       {
+        "field": "cs_sh",
+        "op": "below_target"
+       },
+       {
+        "field": "ce_sh",
+        "op": "below_target"
+       },
+       {
+        "field": "pt_sh",
+        "op": "eq",
+        "value": "low"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "field": "cl_sc",
+        "op": "above_target"
+       },
+       {
+        "field": "pt_sc",
+        "op": "eq",
+        "value": "high"
+       }
+      ]
+     }
+    ]
+   },
+   "status": "conflicting",
+   "suggest_checks": [
+    "Check indoor airflow first (filter, static, blower, coil)",
+    "Then check charge against the nameplate method"
+   ],
+   "possible_causes": [
+    "Low evaporator airflow",
+    "Overcharge",
+    "Low outdoor ambient (head pressure)"
+   ],
+   "refs": [
+    "TS-EMERSON-TABLE",
+    "B2"
+   ],
+   "notes": "Emerson table: overcharged and low evaporator airflow both show superheat down, subcooling up; TruTech shows subcooling DOWN for low airflow on fixed orifice."
+  },
+  {
+   "id": "dx_r_cond_split_hi",
+   "title": "Condenser split above 30 F",
+   "when": {
+    "field": "cc_split",
+    "op": "gt",
+    "value": 30
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Inspect and clean the condenser coil",
+    "Check condenser fan(s), rotation and blade pitch; check for recirculation",
+    "Check for overcharge or non-condensables"
+   ],
+   "possible_causes": [
+    "Dirty condenser coil",
+    "Condenser fan / airflow problem",
+    "Overcharge",
+    "Non-condensables"
+   ],
+   "refs": [
+    "B7"
+   ]
+  },
+  {
+   "id": "dx_r_head_low",
+   "title": "Condensing temperature below 90 F on a TXV system",
+   "when": {
+    "all": [
+     {
+      "field": "cl_sat",
+      "op": "lt",
+      "value": 90
+     },
+     {
+      "field": "asset:metering_device",
+      "op": "in",
+      "value": [
+       "txv",
+       "eev"
+      ]
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Check head pressure control (flooding valve / fan cycling) and its setting",
+    "Check receiver liquid seal and flooding charge"
+   ],
+   "possible_causes": [
+    "Head pressure control not holding",
+    "Low charge for winter flooding"
+   ],
+   "refs": [
+    "D12"
+   ],
+   "notes": "Sporlan targets about 90 F condensing temperature for TXV feed; not a universal minimum."
+  },
+  {
+   "id": "cp_r_megger",
+   "title": "Compressor insulation resistance below 0.5 Mohm",
+   "when": {
+    "field": "cp_megger",
+    "op": "lt",
+    "value": 0.5
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Confirm the system was not under vacuum and the test leads/meter are good",
+    "Check terminal block and leads separately from the windings",
+    "Compare with the compressor maker's guidance before condemning (liquid refrigerant in the shell lowers readings)"
+   ],
+   "possible_causes": [
+    "Winding insulation breakdown",
+    "Contaminated / wet terminal block",
+    "Refrigerant/oil in shell lowering the reading"
+   ],
+   "refs": [
+    "A7-compressor"
+   ]
+  },
+  {
+   "id": "cp_r_amps_high",
+   "title": "Compressor amps above RLA",
+   "when": {
+    "field": "cp_a_pct_rla",
+    "op": "gt",
+    "value": 100
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check supply voltage at the compressor",
+    "Check head pressure and condenser airflow",
+    "Check for a mechanical problem (locked or dragging)"
+   ],
+   "possible_causes": [
+    "High head pressure",
+    "Low voltage",
+    "Mechanical wear"
+   ]
+  }
+ ],
+ "pattern_tables": [
+  {
+   "id": "emerson_2018ect3",
+   "title": "Emerson 2018ECT-3 system diagnostic table",
+   "columns": [
+    {
+     "field": "pt_disch",
+     "label": "Discharge"
+    },
+    {
+     "field": "pt_suct",
+     "label": "Suction"
+    },
+    {
+     "field": "pt_sh",
+     "label": "Superheat"
+    },
+    {
+     "field": "pt_sc",
+     "label": "Subcooling"
+    },
+    {
+     "field": "pt_amps",
+     "label": "Amps"
+    }
+   ],
+   "rows": [
+    {
+     "label": "Overcharged",
+     "cells": {
+      "pt_disch": "high",
+      "pt_suct": "high",
+      "pt_sh": "low",
+      "pt_sc": "high",
+      "pt_amps": "high"
+     },
+     "status": "training_sheet",
+     "notes": "Agrees with TruTech (fixed orifice); TruTech TXV: suction and superheat normal."
+    },
+    {
+     "label": "Undercharged",
+     "cells": {
+      "pt_disch": "low",
+      "pt_suct": "low",
+      "pt_sh": "high",
+      "pt_sc": "low",
+      "pt_amps": "low"
+     },
+     "status": "training_sheet",
+     "notes": "Agrees with TruTech (fixed orifice); TruTech TXV: suction normal/low, superheat normal/high."
+    },
+    {
+     "label": "Liquid restriction (drier)",
+     "cells": {
+      "pt_disch": "low",
+      "pt_suct": "low",
+      "pt_sh": "high",
+      "pt_sc": "low",
+      "pt_amps": "low"
+     },
+     "status": "conflicting",
+     "notes": "TruTech shows subcooling HIGH (both FO and TXV); other columns agree."
+    },
+    {
+     "label": "Low evaporator airflow",
+     "cells": {
+      "pt_disch": "low",
+      "pt_suct": "low",
+      "pt_sh": "low",
+      "pt_sc": "high",
+      "pt_amps": "low"
+     },
+     "status": "conflicting",
+     "notes": "TruTech FO shows subcooling LOW; TruTech TXV: superheat and subcooling normal."
+    },
+    {
+     "label": "Dirty condenser",
+     "cells": {
+      "pt_disch": "high",
+      "pt_suct": "high",
+      "pt_sh": "high",
+      "pt_sc": "high",
+      "pt_amps": "high"
+     },
+     "status": "conflicting",
+     "notes": "TruTech FO: superheat LOW and subcooling LOW; TXV: superheat, subcooling and suction normal. Tomczyk (TXV): superheat normal, subcooling normal to moderately high. Discharge and amps up agree everywhere."
+    },
+    {
+     "label": "Low outside ambient",
+     "cells": {
+      "pt_disch": "low",
+      "pt_suct": "low",
+      "pt_sh": "low",
+      "pt_sc": "high",
+      "pt_amps": "low"
+     },
+     "status": "conflicting",
+     "notes": "TruTech FO: superheat HIGH (TXV normal). Tomczyk: superheat high if the TXV is not built for low head pressure."
+    },
+    {
+     "label": "Inefficient compressor",
+     "cells": {
+      "pt_disch": "low",
+      "pt_suct": "high",
+      "pt_sh": "high",
+      "pt_sc": "high",
+      "pt_amps": "low"
+     },
+     "status": "training_sheet",
+     "notes": "TruTech identical; Tomczyk agrees except subcooling 'a bit low'."
+    },
+    {
+     "label": "TXV bulb loose",
+     "cells": {
+      "pt_disch": "high",
+      "pt_suct": "high",
+      "pt_sh": "low",
+      "pt_sc": "low",
+      "pt_amps": "high"
+     },
+     "status": "training_sheet",
+     "notes": "TruTech TXV table identical."
+    },
+    {
+     "label": "TXV bulb lost charge",
+     "cells": {
+      "pt_disch": "low",
+      "pt_suct": "low",
+      "pt_sh": "high",
+      "pt_sc": "high",
+      "pt_amps": "low"
+     },
+     "status": "training_sheet",
+     "notes": "TruTech TXV table identical."
+    },
+    {
+     "label": "Poorly insulated TXV bulb",
+     "cells": {
+      "pt_disch": "high",
+      "pt_suct": "high",
+      "pt_sh": "low",
+      "pt_sc": "low",
+      "pt_amps": "high"
+     },
+     "status": "training_sheet",
+     "notes": "TruTech TXV table identical."
+    }
+   ],
+   "refs": [
+    "TS-EMERSON-TABLE",
+    "B2"
+   ],
+   "status": "training_sheet",
+   "notes": "Transcribed from the training copy; the original Emerson form was not retrieved. Four rows disagree with TruTech/Tomczyk; the app shows each matched row's note so the tech sees the disagreement."
+  }
+ ],
+ "known_issues": [
+  {
+   "id": "ki_lvcm_term",
+   "title": "Heatcraft LVCM defrost termination conflict",
+   "text": "Heatcraft H-IM-UC-0626 lists LVCM factory termination as 80 F in one table and 50 F in another. Use the nameplate or the controller setting.",
+   "status": "conflicting",
+   "applies_to": {
+    "make": "Heatcraft",
+    "models": [
+     "LVCM*"
+    ]
+   },
+   "refs": [
+    "D11"
+   ]
+  },
+  {
+   "id": "ki_min_suction_sh",
+   "title": "Compressor minimum suction superheat",
+   "text": "Some systems need at least 20 F suction superheat at the compressor (Heatcraft note); the compressor maker's minimum overrides evaporator superheat targets.",
+   "status": "secondary",
+   "refs": [
+    "D9",
+    "D10"
+   ]
+  },
+  {
+   "id": "ki_epa_refrig",
+   "title": "Leak-rate rules for commercial refrigeration",
+   "text": "AIM Act 40 CFR 84.106 (15 lb+ HFC, from Jan 1, 2026) and Section 608 (50 lb+ ODS): commercial refrigeration threshold 20% annual leak rate; repair within 30 days.",
+   "status": "verified",
+   "refs": [
+    "D13"
+   ]
+  },
+  {
+   "id": "ki_vacuum",
+   "title": "Never megger or start a compressor under vacuum",
+   "text": "Copeland: never hipot / megger or start a compressor while the system is under vacuum.",
+   "status": "secondary",
+   "refs": [
+    "A7-compressor"
+   ]
+  },
+  {
+   "id": "ki_crankcase",
+   "title": "Crankcase heater time before start",
+   "text": "Copeland 7-15 ton ZR/ZP KC: heater energized at least 12 h before starting and during off cycles. Trane Foundation RTU: at least 8 h. Other makers: see the IOM.",
+   "status": "verified",
+   "refs": [
+    "A10"
+   ]
+  },
+  {
+   "id": "ki_zp_windings",
+   "title": "Copeland ZP20K5-ZP31K5 three-phase windings differ by design",
+   "text": "These three-phase motors can read up to 30% different leg to leg, so a resistance or some current imbalance is not by itself a fault.",
+   "status": "verified",
+   "applies_to": {
+    "make": "Copeland",
+    "models": [
+     "ZP20K5*",
+     "ZP21K5*",
+     "ZP24K5*",
+     "ZP25K5*",
+     "ZP26K5*",
+     "ZP29K5*",
+     "ZP31K5*"
+    ]
+   },
+   "refs": [
+    "A8",
+    "A4"
+   ]
+  }
+ ],
+ "manufacturer_notes": [],
+ "references": [
+  "A1",
+  "A1-compressor",
+  "A10",
+  "A12",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A5-NEC",
+  "A6-run",
+  "A7-IEEE43",
+  "A7-compressor",
+  "A8",
+  "A9",
+  "B1",
+  "B1b",
+  "B2",
+  "B7",
+  "B8",
+  "D10",
+  "D11",
+  "D12",
+  "D13",
+  "D7",
+  "D8",
+  "D9",
+  "TS-EMERSON-CHECKLIST",
+  "TS-EMERSON-TABLE"
+ ],
+ "status_note": "Normal values by status: verified 23, secondary 13, training_sheet 1, practice 11, unverified 8. Hints by status: verified 3, secondary 2, practice 5, conflicting 2. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+}

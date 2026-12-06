@@ -1,0 +1,252 @@
+{
+ "format": "fieldapp.golden-cases",
+ "generated_by": "tools/reference_impl.py",
+ "psychrometric_crosscheck": "CoolProp HAPropsSI",
+ "unit_cases": [
+  {
+   "name": "p_atm at 5,000 ft (psia)",
+   "expect": 12.228,
+   "tolerance": 0.002,
+   "note": "ASHRAE standard atmosphere",
+   "got_reference_impl": 12.228
+  },
+  {
+   "name": "p_atm at sea level (psia)",
+   "expect": 14.696,
+   "tolerance": 0.001,
+   "note": "",
+   "got_reference_impl": 14.696
+  },
+  {
+   "name": "R-410A bubble sat temp, 118.8 psig, sea level (F)",
+   "expect": 40.0,
+   "tolerance": 0.1,
+   "note": "Daikin chart point used in validation",
+   "got_reference_impl": 40.0
+  },
+  {
+   "name": "R-410A bubble sat temp, same absolute pressure read at 5,000 ft (F)",
+   "expect": 40.0,
+   "tolerance": 0.1,
+   "note": "same psia, gauge reads 2.47 psi higher at 5,000 ft",
+   "got_reference_impl": 40.0
+  },
+  {
+   "name": "R-410A gauge at 40 F sat, 5,000 ft (psig)",
+   "expect": 121.27,
+   "tolerance": 0.15,
+   "note": "Arkema 5,000 ft chart method: sea-level psig + 2.47",
+   "got_reference_impl": 121.26
+  },
+  {
+   "name": "R-454B has glide: dew T > bubble T at 120 psig, 5,000 ft",
+   "expect": 1.6,
+   "tolerance": 1.2,
+   "note": "small-glide blend; expect roughly 1-2 F",
+   "got_reference_impl": 2.68
+  },
+  {
+   "name": "superheat R-410A 110 psig suction, 50 F line, 5,000 ft (F)",
+   "expect": 14.9,
+   "tolerance": 0.01,
+   "note": "definition check",
+   "got_reference_impl": 14.9
+  },
+  {
+   "name": "voltage imbalance 460/467/450 (%)",
+   "expect": 1.961,
+   "tolerance": 0.001,
+   "note": "avg 459, max dev 9 -> 1.96% (NEMA method, ref A3)",
+   "got_reference_impl": 1.961
+  },
+  {
+   "name": "TESP training diagram +.48 / -.46",
+   "expect": 0.94,
+   "tolerance": 1e-09,
+   "note": "TS-SP-DIAGRAM",
+   "got_reference_impl": 0.94
+  },
+  {
+   "name": "hydronic fill, 24 ft static (psig)",
+   "expect": 14.39,
+   "tolerance": 0.01,
+   "note": "B&G example in C9a prints 14.4",
+   "got_reference_impl": 14.39
+  },
+  {
+   "name": "max operating for 30 psi relief (psig)",
+   "expect": 25.0,
+   "tolerance": 1e-09,
+   "note": "C9b example",
+   "got_reference_impl": 25.0
+  },
+  {
+   "name": "DC bus for 460 VAC (VDC)",
+   "expect": 650.4,
+   "tolerance": 0.1,
+   "note": "E2: 460 VAC about 650 VDC",
+   "got_reference_impl": 650.4
+  },
+  {
+   "name": "BPI min draft at 50 F (Pa)",
+   "expect": -1.5,
+   "tolerance": 1e-09,
+   "note": "C7a",
+   "got_reference_impl": -1.5
+  },
+  {
+   "name": "BPI min draft at 0 F (Pa)",
+   "expect": -2.5,
+   "tolerance": 1e-09,
+   "note": "C7a",
+   "got_reference_impl": -2.5
+  },
+  {
+   "name": "crankcase heater 90 W at 240 V (A)",
+   "expect": 0.375,
+   "tolerance": 0.001,
+   "note": "A10 example",
+   "got_reference_impl": 0.375
+  },
+  {
+   "name": "10 kW heat strip at 240 V 1-ph (A)",
+   "expect": 41.67,
+   "tolerance": 0.01,
+   "note": "",
+   "got_reference_impl": 41.67
+  },
+  {
+   "name": "15 kW heater at 480 V 3-ph (A)",
+   "expect": 18.04,
+   "tolerance": 0.01,
+   "note": "",
+   "got_reference_impl": 18.04
+  },
+  {
+   "name": "transformer 1.5 A at 26 V on 40 VA (%)",
+   "expect": 97.5,
+   "tolerance": 0.05,
+   "note": "",
+   "got_reference_impl": 97.5
+  },
+  {
+   "name": "dew point 75 F / 50% RH (F)",
+   "expect": 55.12,
+   "tolerance": 0.3,
+   "note": "expect from CoolProp HAPropsSI",
+   "got_reference_impl": 55.18
+  },
+  {
+   "name": "RH from 75 F DB / 62 F WB at 5,000 ft (%)",
+   "expect": 50.8,
+   "tolerance": 0.5,
+   "note": "expect from CoolProp HAPropsSI at 84.31 kPa",
+   "got_reference_impl": 50.8
+  },
+  {
+   "name": "RH from 75 F DB / 62 F WB at sea level (%)",
+   "expect": 48.1,
+   "tolerance": 0.5,
+   "note": "expect from CoolProp HAPropsSI at 101.33 kPa",
+   "got_reference_impl": 48.0
+  }
+ ],
+ "template_cases": [
+  {
+   "name": "split-ac-hp static pressure from the UA training diagram (rated 0.5 in.)",
+   "template": "split-ac-hp",
+   "inputs": {
+    "values": {
+     "sp_rated": 0.5,
+     "sp_return_duct": -0.07,
+     "sp_after_filter": -0.33,
+     "sp_unit_in": -0.46,
+     "sp_unit_out": 0.48,
+     "sp_after_coil": 0.37,
+     "air_cfm": 1050,
+     "pw_v_l1_l2": 231,
+     "air_cfm_ton": 350.0
+    }
+   },
+   "expect_values": {
+    "sp_tesp": 0.94,
+    "sp_filter_drop": 0.26,
+    "sp_coil_drop": 0.11,
+    "sp_tesp_pct": 188.0,
+    "sp_filter_pct": 52.0,
+    "sp_coil_pct": 22.0,
+    "sp_supply_pct": 74.0,
+    "sp_return_pct": 14.0,
+    "air_cfm_ton": 350.0
+   },
+   "got_values": {
+    "sp_tesp": 0.94,
+    "sp_filter_drop": 0.26,
+    "sp_coil_drop": 0.11,
+    "sp_tesp_pct": 188.0,
+    "sp_filter_pct": 52.0,
+    "sp_coil_pct": 22.0,
+    "sp_supply_pct": 74.0,
+    "sp_return_pct": 14.0,
+    "air_cfm_ton": 350.0
+   },
+   "got_severity": {
+    "sp_tesp": "watch",
+    "sp_tesp_pct": "alert",
+    "sp_filter_pct": "alert",
+    "pw_v_l1_l2": "ok"
+   },
+   "matched_rules": [
+    "sp_r_high",
+    "sp_r_supply",
+    "sp_r_filter"
+   ]
+  },
+  {
+   "name": "rtu-gas-electric two circuits, R-410A, 5,000 ft (repeat-group computes)",
+   "template": "rtu-gas-electric",
+   "got_values": {
+    "ce_sh[1]": 25.28,
+    "ce_sh[2]": 10.25,
+    "cl_sat[1]": 101.96,
+    "cl_sat[2]": 108.22,
+    "cl_sc[1]": -2.04,
+    "cl_sc[2]": 10.22,
+    "cs_sat[1]": 32.72,
+    "cs_sat[2]": 38.75,
+    "cs_sh[1]": 29.28,
+    "cs_sh[2]": 13.25,
+    "pt_sc[1]": "low",
+    "pt_sc[2]": "normal",
+    "pt_sh[1]": "high",
+    "pt_sh[2]": "normal",
+    "pw_v_imbalance": 1.66
+   },
+   "top_pattern_rows_circuit_1": [
+    [
+     "Undercharged",
+     2,
+     2
+    ],
+    [
+     "Liquid restriction (drier)",
+     2,
+     2
+    ],
+    [
+     "Dirty condenser",
+     1,
+     2
+    ]
+   ],
+   "ranked_causes": [
+    "Undercharge / leak",
+    "Liquid line restriction (drier)"
+   ],
+   "matched_rules": [
+    "dx_r_sh_hi_sc_lo[1]"
+   ],
+   "note": "Check that circuit 1 and circuit 2 compute independently and that pw_v_imbalance (non-repeat) is single."
+  }
+ ]
+}

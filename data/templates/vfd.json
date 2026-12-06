@@ -1,0 +1,1681 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.0.0",
+ "id": "vfd",
+ "version": "1.0.0",
+ "title": "Variable frequency drive",
+ "equipment_types": [
+  "vfd"
+ ],
+ "description": "HVAC fan / pump drive and its motor. Values verified against ABB ACH580 / ACS580 documents; other drives: use their manuals.",
+ "units_system": "IP",
+ "asset_fields": [
+  {
+   "key": "nameplate_volts",
+   "label": "Rated voltage (lower rating if dual, e.g. 208 of 208/230)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "VOLTS",
+    "V",
+    "VOLTAGE"
+   ]
+  },
+  {
+   "key": "phase",
+   "label": "Phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "ocr_keys": [
+    "PH",
+    "PHASE"
+   ]
+  },
+  {
+   "key": "mocp",
+   "label": "Max overcurrent protection (MOCP / max fuse)",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "MOCP",
+    "MOP",
+    "MAX FUSE",
+    "MAX OCPD",
+    "MAX BREAKER"
+   ]
+  },
+  {
+   "key": "drive_model",
+   "label": "Drive model",
+   "type": "text"
+  },
+  {
+   "key": "drive_rated_amps",
+   "label": "Drive rated output current",
+   "type": "number",
+   "unit": "A"
+  },
+  {
+   "key": "motor_fla",
+   "label": "Motor FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ]
+  },
+  {
+   "key": "motor_hp",
+   "label": "Motor horsepower",
+   "type": "number",
+   "unit": "hp",
+   "ocr_keys": [
+    "HP"
+   ]
+  },
+  {
+   "key": "motor_volts",
+   "label": "Motor rated voltage",
+   "type": "number",
+   "unit": "V"
+  },
+  {
+   "key": "motor_rpm",
+   "label": "Motor rated speed",
+   "type": "number",
+   "unit": "rpm",
+   "ocr_keys": [
+    "RPM"
+   ]
+  }
+ ],
+ "modes": [
+  {
+   "id": "troubleshooting",
+   "title": "Troubleshooting",
+   "description": "Complaint-driven. Power, controls and the readings that narrow the fault, plus steps taken and most likely fault."
+  },
+  {
+   "id": "comprehensive",
+   "title": "Comprehensive",
+   "description": "Full inspection / PM / startup. Every section."
+  },
+  {
+   "id": "operational",
+   "title": "Operational",
+   "description": "Quick running check: key electrical, airflow and refrigerant or combustion readings."
+  }
+ ],
+ "sections": [
+  {
+   "id": "job",
+   "title": "Job and conditions",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "visit_type",
+    "complaint",
+    "status_on_arrival",
+    "alarms_on_arrival",
+    "outdoor_db",
+    "space_temp",
+    "space_setpoint"
+   ]
+  },
+  {
+   "id": "pw_power",
+   "title": "Drive input power",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "pw_v_l1_l2",
+    "pw_v_l2_l3",
+    "pw_v_l1_l3",
+    "pw_v_imbalance",
+    "pw_v_l1_g",
+    "pw_v_l2_g",
+    "pw_v_l3_g",
+    "pw_v_drop_start",
+    "pw_ocpd_a",
+    "pw_disconnect_ok",
+    "pw_ground_ok"
+   ]
+  },
+  {
+   "id": "ctl_power",
+   "title": "Low voltage / control power",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "ctl_aux_24vdc",
+    "ctl_run_enable",
+    "ctl_sto",
+    "ctl_ref_signal",
+    "ctl_ext_24v_supply"
+   ]
+  },
+  {
+   "id": "drive",
+   "title": "Drive operation",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "drv_model",
+    "drv_rated_a",
+    "drv_motor_data_ok",
+    "drv_id_run",
+    "drv_dc_bus",
+    "drv_dc_expected",
+    "drv_dc_dev",
+    "drv_cmd_hz",
+    "drv_out_hz",
+    "drv_out_v",
+    "drv_out_a_l1",
+    "drv_out_a_l2",
+    "drv_out_a_l3",
+    "drv_out_imb",
+    "drv_out_pct_motor",
+    "drv_out_pct_drive",
+    "drv_ambient",
+    "drv_heatsink",
+    "drv_accel",
+    "drv_decel",
+    "drv_carrier",
+    "drv_fault_type",
+    "drv_faults",
+    "drv_bypass",
+    "drv_bypass_ok"
+   ]
+  },
+  {
+   "id": "vfd_motor",
+   "title": "Motor",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "mt_hp",
+    "mt_fla",
+    "mt_volts",
+    "mt_rpm",
+    "mt_megger",
+    "mt_bearings_ok",
+    "mt_load"
+   ]
+  },
+  {
+   "id": "drive_maint",
+   "title": "Drive maintenance and installation",
+   "modes": [
+    "comprehensive"
+   ],
+   "fields": [
+    "dm_heatsink_ok",
+    "dm_fans_ok",
+    "dm_terminals_ok",
+    "dm_environment_ok",
+    "dm_stored_1yr",
+    "dm_reformed",
+    "dm_ground",
+    "dm_cable_ok",
+    "dm_bearing_protect",
+    "dm_thd"
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Troubleshooting steps",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "st_action",
+    "st_result"
+   ],
+   "description": "One row per test or action, in order. Feeds the report's 'steps' block.",
+   "repeat": {
+    "label": "Step",
+    "group": "step",
+    "min": 1,
+    "max": 40
+   }
+  },
+  {
+   "id": "findings",
+   "title": "Findings and close-out",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "fd_most_likely",
+    "fd_repairs",
+    "fd_parts",
+    "fd_recommend",
+    "fd_mfr_notes",
+    "fd_photos",
+    "fd_left_status",
+    "fd_followup"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "visit_type",
+   "label": "Visit type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "service",
+     "label": "Service call"
+    },
+    {
+     "value": "pm",
+     "label": "Preventive maintenance"
+    },
+    {
+     "value": "startup",
+     "label": "Startup / commissioning"
+    },
+    {
+     "value": "followup",
+     "label": "Follow-up"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "complaint",
+   "label": "Complaint / reason for call",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "status_on_arrival",
+   "label": "Unit status on arrival",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running"
+    },
+    {
+     "value": "off",
+     "label": "Off, no call"
+    },
+    {
+     "value": "off_call",
+     "label": "Off with a call present"
+    },
+    {
+     "value": "tripped",
+     "label": "Tripped on a safety"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out by control"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "id": "alarms_on_arrival",
+   "label": "Alarm / fault codes on arrival",
+   "type": "text",
+   "short_label": "Codes on arrival"
+  },
+  {
+   "id": "outdoor_db",
+   "label": "Outdoor air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "OAT",
+   "decimals": 1,
+   "help": "Shaded dry bulb near the unit's air inlet. Used for condenser split, charging limits and draft."
+  },
+  {
+   "id": "space_temp",
+   "label": "Space temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "space_setpoint",
+   "label": "Thermostat / BAS setpoint",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_v_l1_l2",
+   "label": "Voltage L1-L2 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L2",
+   "decimals": 0,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "ABB ACH580/ACS580: 208-240 V or 380-480 V supply, +10% / -15% of nominal. Enter the drive's nominal supply voltage as rated voltage.",
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "relative_to": "asset:nameplate_volts",
+     "min_pct": -15,
+     "max_pct": 10
+    }
+   ],
+   "help": "Measure at the load side of the disconnect with the unit running at full load (all stages called).",
+   "safety": "Verify absence of voltage with a rated tester checked on a known live source before and after (live-dead-live) before touching terminals."
+  },
+  {
+   "id": "pw_v_l2_l3",
+   "label": "Voltage L2-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L2-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "ABB ACH580/ACS580: 208-240 V or 380-480 V supply, +10% / -15% of nominal. Enter the drive's nominal supply voltage as rated voltage.",
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "relative_to": "asset:nameplate_volts",
+     "min_pct": -15,
+     "max_pct": 10
+    }
+   ]
+  },
+  {
+   "id": "pw_v_l1_l3",
+   "label": "Voltage L1-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "ABB ACH580/ACS580: 208-240 V or 380-480 V supply, +10% / -15% of nominal. Enter the drive's nominal supply voltage as rated voltage.",
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "relative_to": "asset:nameplate_volts",
+     "min_pct": -15,
+     "max_pct": 10
+    }
+   ]
+  },
+  {
+   "id": "pw_v_imbalance",
+   "label": "Voltage imbalance",
+   "type": "computed",
+   "unit": "%",
+   "short_label": "V imbalance",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "pw_v_l1_l2",
+     "pw_v_l2_l3",
+     "pw_v_l1_l3"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "NEMA: % unbalance = max deviation from average / average x 100; above 1% motors need derating; do not operate above 5%. Trane Foundation RTU limit 2%. Use the equipment IOM limit where given.",
+    "status": "verified",
+    "refs": [
+     "A3"
+    ],
+    "max": 2,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "1% or less",
+      "max": 1
+     },
+     {
+      "severity": "watch",
+      "text": "Above 1%: NEMA motor derating applies",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "severity": "alert",
+      "text": "Above 2% (Trane RTU limit); check supply and connections",
+      "min": 2,
+      "max": 5
+     },
+     {
+      "severity": "critical",
+      "text": "Above 5%: NEMA does not recommend operating",
+      "min": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "pw_v_l1_g",
+   "label": "Voltage L1-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   },
+   "help": "Leg-to-ground readings show a corner-grounded or high-leg delta service; matters for VFDs and single-phase loads."
+  },
+  {
+   "id": "pw_v_l2_g",
+   "label": "Voltage L2-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_l3_g",
+   "label": "Voltage L3-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_drop_start",
+   "label": "Lowest voltage during compressor/motor start",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No numeric limit verified in this pass; compare with the running reading and the nameplate minimum.",
+    "status": "unverified"
+   },
+   "help": "Min/max capture on the meter while the largest motor starts."
+  },
+  {
+   "id": "pw_ocpd_a",
+   "label": "Breaker / fuse size feeding the unit",
+   "type": "number",
+   "unit": "A",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Not larger than the nameplate MOCP / max fuse.",
+    "status": "practice",
+    "max_from": "asset:mocp"
+   }
+  },
+  {
+   "id": "pw_disconnect_ok",
+   "label": "Disconnect, fuses and lugs: no heat damage, tight",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_ground_ok",
+   "label": "Equipment ground conductor landed and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No universal ohm limit was found. Under load, neutral-to-ground of about 2 V or less is typical (not pass/fail); 0 V N-G under load suggests an improper downstream bond.",
+    "status": "secondary",
+    "refs": [
+     "A12"
+    ]
+   }
+  },
+  {
+   "id": "ctl_aux_24vdc",
+   "label": "Drive auxiliary 24 VDC output",
+   "type": "number",
+   "unit": "VDC",
+   "decimals": 1,
+   "target": {
+    "kind": "info",
+    "text": "Nominal 24 VDC; the drive's own tolerance was not verified in this pass.",
+    "status": "unverified"
+   }
+  },
+  {
+   "id": "ctl_run_enable",
+   "label": "Run enable / interlock input present",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ctl_sto",
+   "label": "Safe torque off (STO) inputs closed / healthy",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ctl_ref_signal",
+   "label": "Speed reference signal at drive",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "help": "e.g. 0-10 V, 4-20 mA or BACnet value, and what the drive displays for it."
+  },
+  {
+   "id": "ctl_ext_24v_supply",
+   "label": "External 120/24 VAC interlock circuit voltage (if used)",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "drv_model",
+   "label": "Drive model",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "drive_model"
+  },
+  {
+   "id": "drv_rated_a",
+   "label": "Drive rated output current",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "drive_rated_amps"
+  },
+  {
+   "id": "drv_motor_data_ok",
+   "label": "Motor nameplate data entered in the drive matches the motor",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ABB ACH580: enter motor data exactly as on the motor nameplate, starting with motor type; pre-filled values come from the drive size.",
+    "status": "verified",
+    "refs": [
+     "E8"
+    ]
+   }
+  },
+  {
+   "id": "drv_id_run",
+   "label": "Motor ID run",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "none",
+     "label": "Not done"
+    },
+    {
+     "value": "standstill",
+     "label": "Standstill"
+    },
+    {
+     "value": "normal",
+     "label": "Normal"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ABB ACH580: a Normal ID run is required when load torque is above 20%, or when the machinery cannot withstand the nominal torque transient of the ID run (wording summarized; check the PDF).",
+    "status": "verified",
+    "refs": [
+     "E8"
+    ]
+   }
+  },
+  {
+   "id": "drv_dc_bus",
+   "label": "DC bus voltage (drive display or meter)",
+   "type": "number",
+   "unit": "VDC",
+   "short_label": "DC bus",
+   "decimals": 0
+  },
+  {
+   "id": "drv_dc_expected",
+   "label": "Expected DC bus (1.414 x line voltage)",
+   "type": "computed",
+   "unit": "VDC",
+   "decimals": 0,
+   "compute": {
+    "fn": "dc_bus_expected",
+    "args": [
+     "pw_v_l1_l2"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "About 1.414 x V line-line (230 VAC -> about 325 VDC; 460 VAC -> about 650 VDC), slightly higher in practice (drive-maker white paper). Lower under load. ABB trip levels not verified.",
+    "status": "secondary",
+    "refs": [
+     "E2"
+    ]
+   }
+  },
+  {
+   "id": "drv_dc_dev",
+   "label": "DC bus vs expected",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "drv_dc_bus",
+     "drv_dc_expected"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "No tolerance verified; use the trend and the drive's own warnings.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "drv_cmd_hz",
+   "label": "Commanded speed / reference",
+   "type": "number",
+   "unit": "Hz",
+   "decimals": 1
+  },
+  {
+   "id": "drv_out_hz",
+   "label": "Output frequency",
+   "type": "number",
+   "unit": "Hz",
+   "short_label": "Hz",
+   "decimals": 1
+  },
+  {
+   "id": "drv_out_v",
+   "label": "Output voltage",
+   "type": "number",
+   "unit": "V",
+   "decimals": 0
+  },
+  {
+   "id": "drv_out_a_l1",
+   "label": "Output current U/T1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Out A",
+   "decimals": 1
+  },
+  {
+   "id": "drv_out_a_l2",
+   "label": "Output current V/T2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "drv_out_a_l3",
+   "label": "Output current W/T3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "drv_out_imb",
+   "label": "Output current imbalance",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "drv_out_a_l1",
+     "drv_out_a_l2",
+     "drv_out_a_l3"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "No output phase-balance tolerance verified.",
+    "status": "unverified",
+    "refs": [
+     "E7e"
+    ]
+   }
+  },
+  {
+   "id": "drv_out_pct_motor",
+   "label": "Output current, % of motor FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "drv_out_a_l1",
+     "asset:motor_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below motor FLA (service factor amps, if marked, are the limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "drv_out_pct_drive",
+   "label": "Output current, % of drive rating",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "drv_out_a_l1",
+     "drv_rated_a"
+    ]
+   },
+   "target": {
+    "kind": "manufacturer",
+    "text": "ABB ACS580: derate 1% per 100 m above 1000 m (about 95% at 5,000 ft) and 1% per C (1.8 F) above 104 F ambient. Soft flag above 95% assumes about 5,000 ft and 104 F or less; recompute for other sites. How the two deratings combine was not confirmed.",
+    "status": "verified",
+    "refs": [
+     "E7a",
+     "E7b"
+    ],
+    "max": 95,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "drv_ambient",
+   "label": "Drive ambient temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "target": {
+    "kind": "max",
+    "text": "ABB ACS580-01/ACH580-01: -15 to +50 C (5-122 F); derate output current 1% per C (1.8 F) above 40 C (104 F). No condensation or frost.",
+    "status": "verified",
+    "refs": [
+     "E7b"
+    ],
+    "max": 104,
+    "bands": [
+     {
+      "severity": "critical",
+      "text": "Below 5 F (minimum)",
+      "max": 5
+     },
+     {
+      "severity": "ok",
+      "text": "5-104 F",
+      "min": 5,
+      "max": 104
+     },
+     {
+      "severity": "watch",
+      "text": "104-122 F: derate 1% per 1.8 F",
+      "min": 104,
+      "max": 122
+     },
+     {
+      "severity": "critical",
+      "text": "Above 122 F: outside rating",
+      "min": 122
+     }
+    ]
+   }
+  },
+  {
+   "id": "drv_heatsink",
+   "label": "Heatsink / module temperature (drive display)",
+   "type": "text",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "drv_accel",
+   "label": "Acceleration time",
+   "type": "number",
+   "unit": "s",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "drv_decel",
+   "label": "Deceleration time",
+   "type": "number",
+   "unit": "s",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "drv_carrier",
+   "label": "Switching (carrier) frequency",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Default and limits not verified.",
+    "status": "unverified",
+    "refs": [
+     "E7e"
+    ]
+   }
+  },
+  {
+   "id": "drv_fault_type",
+   "label": "Fault / warning type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "none",
+     "label": "None"
+    },
+    {
+     "value": "dc_ov",
+     "label": "DC overvoltage"
+    },
+    {
+     "value": "dc_uv",
+     "label": "DC undervoltage"
+    },
+    {
+     "value": "overcurrent",
+     "label": "Overcurrent"
+    },
+    {
+     "value": "overtemp",
+     "label": "Overtemperature"
+    },
+    {
+     "value": "earth",
+     "label": "Earth / ground fault"
+    },
+    {
+     "value": "sto",
+     "label": "STO / run enable"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "drv_faults",
+   "label": "Fault / warning log (codes and times)",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No ABB fault-code meanings were verified; read them from the firmware manual's fault tracing chapter.",
+    "status": "unverified",
+    "refs": [
+     "E6"
+    ]
+   }
+  },
+  {
+   "id": "drv_bypass",
+   "label": "Bypass",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "none",
+     "label": "No bypass"
+    },
+    {
+     "value": "present",
+     "label": "Bypass fitted"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "drv_bypass_ok",
+   "label": "Bypass transfer tested",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "drv_bypass",
+    "op": "eq",
+    "value": "present"
+   },
+   "target": {
+    "kind": "info",
+    "text": "Bypass test procedure not verified.",
+    "status": "unverified",
+    "refs": [
+     "E7e"
+    ]
+   }
+  },
+  {
+   "id": "mt_hp",
+   "label": "Motor horsepower",
+   "type": "number",
+   "unit": "hp",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "motor_hp"
+  },
+  {
+   "id": "mt_fla",
+   "label": "Motor FLA",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "motor_fla"
+  },
+  {
+   "id": "mt_volts",
+   "label": "Motor rated voltage",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "motor_volts"
+  },
+  {
+   "id": "mt_rpm",
+   "label": "Motor rated speed",
+   "type": "number",
+   "unit": "rpm",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "motor_rpm"
+  },
+  {
+   "id": "mt_megger",
+   "label": "Motor + cable insulation resistance at 1000 VDC",
+   "type": "number",
+   "unit": "Mohm",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "manufacturer",
+    "text": "ABB: test motor and motor cable at 1000 VDC, phase to phase and phase to PE; a typical / ABB motor must exceed 100 Mohm (reference at 77 F). Other motors: motor maker's value. If moisture is suspected, dry and repeat.",
+    "status": "verified",
+    "refs": [
+     "E5"
+    ],
+    "min": 100,
+    "severity_when_out": "watch"
+   },
+   "safety": "Never insulation-test the drive. Disconnect power, wait 5 minutes, verify L1-L3 and UDC+/UDC- to PE are near 0 V (ABB), then disconnect the motor cable from the drive before testing.",
+   "source_refs": [
+    "E4",
+    "E5"
+   ]
+  },
+  {
+   "id": "mt_bearings_ok",
+   "label": "Motor bearings quiet; no excess vibration",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "mt_load",
+   "label": "Driven load (fan / pump / compressor) and coupling or belt",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "dm_heatsink_ok",
+   "label": "Heatsink inspected / cleaned",
+   "type": "passfail",
+   "target": {
+    "kind": "info",
+    "text": "ABB ACS580/ACH580/ACQ580 schedule: heatsink cleaning yearly.",
+    "status": "verified",
+    "refs": [
+     "E3b"
+    ]
+   }
+  },
+  {
+   "id": "dm_fans_ok",
+   "label": "Cooling fans run freely",
+   "type": "passfail",
+   "target": {
+    "kind": "info",
+    "text": "Fan replacement intervals were not verified.",
+    "status": "unverified",
+    "refs": [
+     "E3c"
+    ]
+   }
+  },
+  {
+   "id": "dm_terminals_ok",
+   "label": "Power terminal tightness checked",
+   "type": "passfail",
+   "target": {
+    "kind": "info",
+    "text": "ABB schedule: tightness of terminals yearly.",
+    "status": "verified",
+    "refs": [
+     "E3b"
+    ]
+   }
+  },
+  {
+   "id": "dm_environment_ok",
+   "label": "No dust, corrosion or moisture in enclosure",
+   "type": "passfail",
+   "target": {
+    "kind": "info",
+    "text": "ABB schedule: dustiness, corrosion and temperature yearly.",
+    "status": "verified",
+    "refs": [
+     "E3b"
+    ]
+   }
+  },
+  {
+   "id": "dm_stored_1yr",
+   "label": "Drive or spare not powered for 1 year or more",
+   "type": "boolean",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "dm_reformed",
+   "label": "DC capacitors reformed before use",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "dm_stored_1yr",
+    "op": "eq",
+    "value": true
+   },
+   "target": {
+    "kind": "info",
+    "text": "ABB: reform if not powered for 1 year or more. ACH580-01/ACS580-01, 1-3 years: power on with no load for 30 min (Method 1); over 3 years: external-circuit methods by frame.",
+    "status": "verified",
+    "refs": [
+     "E3a"
+    ]
+   }
+  },
+  {
+   "id": "dm_ground",
+   "label": "Supply grounding system",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "wye",
+     "label": "Grounded wye (TN-S)"
+    },
+    {
+     "value": "corner",
+     "label": "Corner-grounded delta"
+    },
+    {
+     "value": "highleg",
+     "label": "High-leg delta"
+    },
+    {
+     "value": "ungrounded",
+     "label": "Ungrounded (IT)"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ABB ACS580-01: above 2000 m (6,562 ft) only TN-S, TT and IT grounding are permitted, so the limit does not apply at about 5,000 ft. Corner-grounded delta, common in older US buildings, has its own hardware-manual requirements (not verified here).",
+    "status": "verified",
+    "refs": [
+     "E7a"
+    ]
+   }
+  },
+  {
+   "id": "dm_cable_ok",
+   "label": "Motor cable symmetrical shielded, 360-degree shield termination both ends, HF bonding",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ABB bearing-current guidance: symmetrical multicore shielded cable, 360-degree termination at both ends, wide braided HF bonding straps.",
+    "status": "verified",
+    "refs": [
+     "E7c"
+    ]
+   }
+  },
+  {
+   "id": "dm_bearing_protect",
+   "label": "Motor bearing-current protection",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "none",
+     "label": "None"
+    },
+    {
+     "value": "ring",
+     "label": "Shaft grounding ring / brush"
+    },
+    {
+     "value": "insulated",
+     "label": "Insulated bearing"
+    },
+    {
+     "value": "both",
+     "label": "Both"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "ABB: insulate the bearing construction to break bearing-current loops; size thresholds and shaft grounding rings not covered in the guide read.",
+    "status": "verified",
+    "refs": [
+     "E7c"
+    ]
+   }
+  },
+  {
+   "id": "dm_thd",
+   "label": "Voltage THD at the point of common coupling",
+   "type": "number",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "max",
+    "text": "IEEE 519-2022 Table 1 (as quoted), bus 1.0 kV or less at the PCC: THD 8.0%, individual harmonic 5.0%.",
+    "status": "secondary",
+    "refs": [
+     "E10"
+    ],
+    "max": 8,
+    "severity_when_out": "watch"
+   },
+   "help": "Measured at the service / PCC, not at the drive terminals."
+  },
+  {
+   "id": "st_action",
+   "label": "Step / test performed",
+   "type": "text"
+  },
+  {
+   "id": "st_result",
+   "label": "Result",
+   "type": "text"
+  },
+  {
+   "id": "fd_most_likely",
+   "label": "Most likely fault",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ],
+   "help": "Your call. The app shows ranked possible causes from the hints next to this field; pick or type."
+  },
+  {
+   "id": "fd_repairs",
+   "label": "Repairs made",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_parts",
+   "label": "Parts used / needed",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_recommend",
+   "label": "Recommendations",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_mfr_notes",
+   "label": "Manufacturer-specific notes",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_photos",
+   "label": "Photos",
+   "type": "photo",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_left_status",
+   "label": "Unit left",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running, normal"
+    },
+    {
+     "value": "running_issue",
+     "label": "Running, issue noted"
+    },
+    {
+     "value": "off",
+     "label": "Off"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out / tagged"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_followup",
+   "label": "Follow-up needed",
+   "type": "boolean",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "pw_r_volt_range",
+   "title": "Supply voltage outside the nameplate range",
+   "when": {
+    "any": [
+     {
+      "field": "pw_v_l1_l2",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l2_l3",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l1_l3",
+      "op": "out_of_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Measure at the service / panel to see whether the drop is in the building or the utility supply",
+    "Check for loose or heat-damaged lugs and undersized or long feeders",
+    "Confirm the transformer tap / utility voltage before condemning components"
+   ],
+   "possible_causes": [
+    "Utility supply voltage",
+    "Voltage drop in feeders or connections",
+    "Wrong transformer tap"
+   ],
+   "refs": [
+    "A1",
+    "A2"
+   ],
+   "notes": "Running outside the nameplate range voids the motor tolerance assumption (NEMA MG 1 +/-10%)."
+  },
+  {
+   "id": "pw_r_v_imb",
+   "title": "Voltage imbalance above 2%",
+   "when": {
+    "field": "pw_v_imbalance",
+    "op": "gt",
+    "value": 2
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Re-measure all three legs at the panel and at the unit",
+    "Check each phase connection and fuse for heat or high resistance",
+    "If the imbalance is at the service, it is a utility issue: document readings"
+   ],
+   "possible_causes": [
+    "Loose / corroded connection on one leg",
+    "Uneven single-phase loads on the building service",
+    "Utility supply"
+   ],
+   "refs": [
+    "A3",
+    "A4"
+   ],
+   "notes": "Current imbalance on motors typically runs several times the voltage imbalance (Trane: 2% voltage can mean up to 20% current)."
+  },
+  {
+   "id": "vfd_r_ambient",
+   "title": "Drive ambient above 104 F",
+   "when": {
+    "field": "drv_ambient",
+    "op": "gt",
+    "value": 104
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Apply the 1% per C derating against the load",
+    "Check enclosure ventilation, fans and filters",
+    "Check heatsink cleanliness"
+   ],
+   "possible_causes": [
+    "Poor enclosure ventilation",
+    "Failed cooling fan",
+    "Dirty heatsink"
+   ],
+   "refs": [
+    "E7b"
+   ]
+  },
+  {
+   "id": "vfd_r_ov",
+   "title": "DC overvoltage fault",
+   "when": {
+    "field": "drv_fault_type",
+    "op": "eq",
+    "value": "dc_ov"
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Check whether it trips on deceleration (regeneration): lengthen decel time",
+    "If longer decel is not acceptable, a brake chopper / resistor is the fix",
+    "If supply voltage runs high, consider a buck-boost transformer set to step down"
+   ],
+   "possible_causes": [
+    "Decel too fast (regeneration)",
+    "High supply voltage"
+   ],
+   "refs": [
+    "E9"
+   ],
+   "notes": "Drive-maker white paper (AutomationDirect), not ABB; ABB's overvoltage controller was not checked."
+  },
+  {
+   "id": "vfd_r_megger",
+   "title": "Motor insulation below 100 Mohm at 1000 VDC",
+   "when": {
+    "field": "mt_megger",
+    "op": "lt",
+    "value": 100
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Confirm the motor cable was disconnected from the drive",
+    "If moisture is suspected, dry the motor and repeat",
+    "Use the motor maker's minimum for non-ABB motors before condemning"
+   ],
+   "possible_causes": [
+    "Moisture in windings",
+    "Insulation breakdown",
+    "Cable insulation damage"
+   ],
+   "refs": [
+    "E5"
+   ]
+  }
+ ],
+ "pattern_tables": [],
+ "known_issues": [
+  {
+   "id": "ki_abb_wait",
+   "title": "ABB: 5-minute discharge wait",
+   "text": "After disconnecting input power wait 5 minutes, then verify with a meter of at least 1 Mohm impedance that L1, L2, L3 and UDC+, UDC- to PE are near 0 V. Treat externally supplied relay-output circuits as live.",
+   "status": "verified",
+   "applies_to": {
+    "make": "ABB"
+   },
+   "refs": [
+    "E4"
+   ]
+  },
+  {
+   "id": "ki_abb_no_megger",
+   "title": "ABB: never insulation-test the drive",
+   "text": "Do not do insulation or voltage withstand tests on the drive; disconnect the motor cable first.",
+   "status": "verified",
+   "applies_to": {
+    "make": "ABB"
+   },
+   "refs": [
+    "E5"
+   ]
+  },
+  {
+   "id": "ki_abb_imbalance",
+   "title": "ABB input voltage imbalance limit not verified",
+   "text": "The expected +/-3% figure was not confirmed; it is in the hardware manual's power network specification.",
+   "status": "unverified",
+   "applies_to": {
+    "make": "ABB"
+   },
+   "refs": [
+    "E1c"
+   ]
+  }
+ ],
+ "manufacturer_notes": [],
+ "references": [
+  "A1",
+  "A12",
+  "A2",
+  "A3",
+  "A4",
+  "E10",
+  "E1a",
+  "E1c",
+  "E2",
+  "E3a",
+  "E3b",
+  "E3c",
+  "E4",
+  "E5",
+  "E6",
+  "E7a",
+  "E7b",
+  "E7c",
+  "E7e",
+  "E8",
+  "E9"
+ ],
+ "status_note": "Normal values by status: verified 16, secondary 3, practice 6, unverified 7. Hints by status: verified 4, secondary 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+}

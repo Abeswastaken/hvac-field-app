@@ -1,0 +1,336 @@
+[
+  {
+    "id": "D1",
+    "topic": "AHRI 550/590 (I-P) standard rating conditions, water-cooled and air-cooled chillers",
+    "value": "Evaporator: 54.00 F entering / 44.00 F leaving; fouling 0.000100 h-ft2-F/Btu. Water-cooled condenser: 85.00 F entering / 94.30 F leaving; fouling 0.000250 h-ft2-F/Btu. Air-cooled condenser: 95.00 F entering dry bulb (air-side fouling 0). IPLV.IP part-load condenser EWT: 85/75/65/65 F at 100/75/50/25% load; air-cooled EDB: 95/80/65/55 F; evaporator LWT stays 44.00 F at part load with full-load flow. Rated water flow is set by those temperatures at rated capacity (the 10 F evaporator rise works out to about 2.4 gpm/ton; about 3.0 gpm/ton on the condenser is approximate and depends on the chiller's efficiency).",
+    "unit": "F; h-ft2-F/Btu; gpm/ton (derived)",
+    "conditions": "ANSI/AHRI Standard 550/590 (I-P)-2023, editorial update posted Sept 2024. Standard rating conditions, cooling (Table 4) and IPLV.IP part-load conditions (Table 6). Ratings are at standard conditions, not site conditions.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "ANSI/AHRI Standard 550/590 (I-P)-2023, editorial update",
+        "publisher": "AHRI",
+        "url": "https://www.ahrinet.org/system/files/2024-09/ANSI%20AHRI%20Standard%20550%20590-2023%20%28I-P%29%20editorial%20update.pdf",
+        "quote": "Table 4 Standard Rating Conditions: evaporator entering 54.00 F, leaving 44.00 F, Rfoul 0.000100; condenser (tower water) entering 85.00 F, leaving 94.30 F, Rfoul 0.000250; air-cooled entering dry bulb 95.00 F. Note 8: 'Rated water flow is determined by the water temperatures at the rated Cooling Capacity.' Table 6: condenser EWT 85.00/75.00/65.00/65.00 F; air-cooled EDB 95.0/80.0/65.0/55.0 F."
+      }
+    ],
+    "notes": "Edition: the 2023 edition 'supersedes AHRI Standard 550/590-2020 (I-P) (Addendum 1)'. Its summary of changes says it incorporates Addendum 1 of the 2020 edition and revises references. Section 5.4.3.2.1 says part-load condenser temperatures 'have been fixed at the 100%, 75%, 50% and 25% load values shown in Table 6'. Per the extraction tool, the earlier 2018 method tied condenser temperature to actual load. Not checked: whether AHRI has published an edition newer than 2023 as of Dec 2026. The 2.4 gpm/ton figure is calculated here, not quoted. The text came out of the PDF with garbled table alignment, so confirm against the PDF before putting the numbers in the app."
+  },
+  {
+    "id": "D2",
+    "topic": "Chiller evaporator and condenser approach: definitions, typical values, what rising approach means",
+    "value": "Approach = temperature difference between the leaving water and the saturated refrigerant temperature of that heat exchanger. Evaporator: leaving chilled water minus saturated evaporator temperature. Condenser: saturated condensing temperature minus leaving condenser water. Trane (RTHA/RTHB/RTHD/RTWA/RTWD water-cooled screw chillers, no glycol): expect 1-2 F on both evaporator and condenser; above 5 F warrants precautionary tube cleaning. Rising approach means heat transfer is getting worse (fouling); check that water flow is at design first.",
+    "unit": "F",
+    "conditions": "Approach values depend on manufacturer and model. The Trane 1-2 F figure is for the screw models listed, without glycol. No York YK published approach value was found.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Expected Approach Temperatures (DOC-84842)",
+        "publisher": "Trane Support",
+        "url": "https://support.trane.com/hc/en-us/articles/25980848706061-Expected-Approach-Temperatures",
+        "quote": "For a loop without glycol 'it is expected to observe an approach temperature of 1-2 degrees Fahrenheit for both the evaporator and the condenser.' Approaches above 5 F warrant precautionary tube cleaning; water flow affects approach, so verify flow is at design."
+      },
+      {
+        "title": "Keep Chillers Operating at Peak Efficiency (Grenz, McQuay Service)",
+        "publisher": "ACHR News, July 2002",
+        "url": "https://www.achrnews.com/articles/88756-keep-chillers-operating-at-peak-efficiency",
+        "quote": "'Approach temperatures (the difference between a heat exchanger's leaving fluid temperature' and 'the saturated temperature of the refrigerant being cooled or heated) are a good indicator of heat transfer efficiency.' 'Higher approach temperatures are prime indicators that heat transfer efficiency is decreasing.'"
+      }
+    ],
+    "notes": "Both sources define approach generically (leaving fluid vs saturated refrigerant temperature). Writing the condenser approach as SCT minus LCWT is the conventional sign so the number comes out positive. NOT verified: any manufacturer statement linking high evaporator approach to low refrigerant charge, or high condenser approach to non-condensables. The ACHR article mentions low charge and non-condensables but does not tie them to approach. The York YK log sheet records 'small temperature difference' for both evaporator and condenser (see D4), which is York's term for this reading, but it states no normal range."
+  },
+  {
+    "id": "D3",
+    "topic": "Cooling tower range, approach, nominal ton, water treatment basics",
+    "value": "Range = entering (hot) water temperature minus leaving (cold) water temperature. Approach = leaving water temperature minus ambient wet bulb. Nominal tower ton = 3 gpm cooled from 95 F to 85 F at 78 F entering wet bulb (BAC). Evaporation is about flow x range x 0.001, or about 3 gpm per 100 tons. Bleed (blowdown) = evaporation / (cycles of concentration - 1). Cycles of concentration = concentration of a dissolved solid in the recirculating water divided by its concentration in the makeup (equivalently makeup / blowdown). Conductivity-controlled blowdown holds closer to setpoint than manual or timed blowdown.",
+    "unit": "F; gpm; dimensionless (cycles)",
+    "conditions": "Nominal-ton rating at 95/85/78 F wet bulb. Real design conditions are site-specific (Front Range design wet bulbs are lower than 78 F; not researched here).",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Notes for Products (footnotes)",
+        "publisher": "Baltimore Aircoil Company",
+        "url": "https://baltimoreaircoil.com:443/footnotes",
+        "quote": "'Nominal tons of cooling represents the capability to cool 3 USGPM of water from a 95°F entering water temperature to an 85°F leaving water temperature at a 78°F entering wet-bulb temperature.'"
+      },
+      {
+        "title": "Product & Application Handbook, Formulas & Tables (J23-J24), 2012",
+        "publisher": "Baltimore Aircoil Company",
+        "url": "https://baltimoreaircoil.com/es/download_api_endpoint/1190/j23_tr_formulas_tables_20120127.pdf",
+        "quote": "'Range = Entering Water Temperature - Leaving Water Temperature'; 'Approach = Leaving Water Temperature - Ambient Wet-Bulb Temperature'; 'Evaporation Rate = (Flow) x (Range) x 0.001' ... '3 GPM per 100 tons of refrigeration'; Bleed Rate = Evaporation Rate / (Number of Cycles of Concentration - 1)."
+      },
+      {
+        "title": "Cooling Towers: Understanding Key Components... (DOE/PNNL-SA-75820), Feb 2011",
+        "publisher": "U.S. DOE Federal Energy Management Program",
+        "url": "https://www1.eere.energy.gov/femp/pdfs/waterfs_coolingtowers.pdf",
+        "quote": "'Cycles of Concentration = Make-up ÷ Blowdown'; Make-up = Blowdown + Evaporation; Blowdown = Evaporation ÷ (Cycles of Concentration − 1); conductivity-controlled blowdown keeps readings much closer to set point than manual or timed control."
+      }
+    ],
+    "notes": "NOT verified: specific water-quality limits (pH, conductivity, alkalinity, typical cycles). BAC says these are in each product's O&M manual, which was not read. Cooling Technology Institute (CTI) documents were not read. Marley's 1986 'Cooling Tower Performance: Basic Theory and Practice' says 'it is not customary in the cooling tower industry to guarantee any approach of less than 5°F.'"
+  },
+  {
+    "id": "D4",
+    "topic": "Chiller operating log parameters (York YK log sheet)",
+    "value": "York YK log sheet fields. Header: date, time, hour meter, outdoor air dry bulb/wet bulb. Compressor: oil level, oil pressure, oil temperature, oil pump motor speed (if applicable), discharge temperature, PRV % open. Motor: volts, amps. Evaporator refrigerant: suction pressure, corresponding (saturated) temperature, small temperature difference. Evaporator liquid: supply temperature and pressure, return temperature and pressure, flow (gpm, if equipped). Condenser refrigerant: discharge pressure, corresponding temperature, subcooler liquid temperature, small temperature difference, refrigerant level. Condenser liquid: supply/return temperature and pressure, flow (gpm, if equipped). Remarks. The sheet gives NO normal ranges.",
+    "unit": "n/a (list)",
+    "conditions": "YORK YK centrifugal chillers. Johnson Controls Form 160.54-MR1 (125), issued Jan 29, 2025 (supersedes 160.54-MR1 (424)).",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "YORK YK Centrifugal Liquid Chiller Log Sheet / Maintenance Requirements, Form 160.54-MR1 (125)",
+        "publisher": "Johnson Controls (YORK)",
+        "url": "https://docs.johnsoncontrols.com/chillers/api/khub/documents/jqsRWrrtl9pg~CppmigsrA/content",
+        "quote": "Log fields as listed (Compressor: Oil level; Oil pressure; Oil temperature; Oil pump motor speed; Discharge temperature; PRV % open ... Condenser refrigerant: Discharge pressure; Corresponding temperature; Subcooler liquid temperature; Small temperature difference; Refrigerant level). 'Record the operating conditions on the applicable Log Form.'"
+      }
+    ],
+    "notes": "The YK log sheet has no purge field (the YK runs positive-pressure refrigerants). No normal operating ranges (oil differential, oil temperature, discharge temperature, small temperature difference) are on this form; York points to the compressor/unit service manuals, which were not found publicly. The same form's maintenance page lists 'Eddy current testing and tube inspection' at '2 to 5 years' (see D6). Trane CenTraVac and Carrier 19XR log sheets were not read (budget)."
+  },
+  {
+    "id": "D5",
+    "topic": "Low-pressure chiller purge operation; what excessive pump-out means",
+    "value": "Trane EarthWise purge (R-123 CenTraVac): the purge tracks Daily Pumpout (24-hour moving window), 7-day Average Daily Pumpout, and lifetime pump-out. Baseline is 'approximately 7 minutes per day' over a one-week period, but it varies with chiller size and operation, so set a site-specific baseline over one week or more. The Daily Pumpout Limit is adjustable from 1 to 50 minutes, factory default 10 minutes. When exceeded, the purge stops and a diagnostic is generated. Cause listed: air infiltration into the chiller too high, so leak check and repair. Persistent 'wet' moisture indicator or frequent filter-drier changes point to air or water (tube) leaks. The R-123 carbon tank counts as saturated after 500 minutes of pump-out.",
+    "unit": "minutes of pump-out per 24 h",
+    "conditions": "Trane PRGF EarthWise purge with R-123 CenTraVac (purge itself uses R-513A). The source does not cover R-1233zd(E) or R-514A machines.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "EarthWise Purge IOM, PRGF-SVX001C-EN (Apr 11, 2026)",
+        "publisher": "Trane Technologies",
+        "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Installation%20Operation%20and%20Maintenance/PRGF-SVX001C-EN_04112026.pdf",
+        "quote": "Daily Pumpout—24 Hours 'indicates how the hermetic integrity of the chiller compares to historic pump-out times for the same chiller.' Daily Pumpout Limit range 'from 1 to 50 minutes; the factory default is 10 minutes.' 'When the daily pumpout rate exceeds this value, purge operation stops and a diagnostic is generated.' Troubleshooting: 'Air infiltration rate into chiller may be too high' (leak check, repair). Carbon tank saturated after '500 minutes of pump-out time.'"
+      },
+      {
+        "title": "AHRI Standard 580-2014 (R2022), Non-Condensable Gas Purge Equipment for Low Pressure Centrifugal Liquid Chillers",
+        "publisher": "AHRI",
+        "url": "https://www.ahrinet.org/system/files/2023-06/AHRI%20Standard%20580-2014%20R2022%20SI.pdf",
+        "quote": "'Purge Equipment exhaust gas concentration shall be expressed in g refrigerant / g air.' Rating: condenser at nominal 29 C dew point, ambient 25 C."
+      }
+    ],
+    "notes": "NOT verified: any EPA (40 CFR 82 Subpart F) or ASHRAE 15/147 numeric purge-efficiency limit. AHRI 580 only defines how purge efficiency is rated. The 7 min/day and 10 min default are Trane-specific, not universal. Carrier 19-series and York low-pressure (e.g., YZ) purge literature was not read. York YK is positive-pressure and normally has no purge."
+  },
+  {
+    "id": "D6",
+    "topic": "ASHRAE 180 chiller and cooling tower maintenance task frequencies",
+    "value": "ASHRAE 180-2008 Addendum a, water-cooled chiller table. Monthly (open systems) / quarterly (closed): chemical testing of system water. Quarterly: inspect gearbox. Semiannually: check controls. Annually: control box and terminations, motor contactor, refrigerant pressures/temperatures (find cause if out of range), fouling of heat-exchange surfaces, fluid flow and leaks, compressor oil level and/or pressure, VFD, open-drive alignment, bearings. Cooling towers: water treatment testing monthly (open); quarterly: blowdown valve, chemical injector, drive couplings/bearings/seals, belts, sump and strainer; annually: fill/wet decks/louvers fouling, nozzles, dampers, fan blades, motors. The 180 tables read here have NO oil analysis, eddy current, or vibration analysis task. York YK (manufacturer): eddy current testing and tube inspection every 2 to 5 years; oil analysis, refrigerant analysis, and vibration analysis are on York's list, but their frequency column could not be read.",
+    "unit": "frequency",
+    "conditions": "ASHRAE text is from the 2008 Addendum a (public). The current edition of Standard 180 was not publicly readable, so current-edition tasks are unconfirmed.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "ANSI/ASHRAE/ACCA Standard 180-2008, Addendum a (published)",
+        "publisher": "ASHRAE",
+        "url": "https://www.ashrae.org/File Library/Technical Resources/Standards and Guidelines/Standards Addenda/180_2008_a_Published.pdf",
+        "quote": "Table 5-5 Chillers: Water Cooled: 'Perform chemical testing of system water...' monthly (open)/quarterly (closed); 'Check refrigerant system pressures and / or temperatures. If outside of recommended levels, find cause' annually; 'Check compressor oil level and or pressure...' annually; 'Check for evidence of build-up or fouling on heat exchange surfaces' annually."
+      },
+      {
+        "title": "YORK YK Log Sheet / Maintenance Requirements, Form 160.54-MR1 (125)",
+        "publisher": "Johnson Controls (YORK)",
+        "url": "https://docs.johnsoncontrols.com/chillers/api/khub/documents/jqsRWrrtl9pg~CppmigsrA/content",
+        "quote": "'Eddy current testing and tube inspection' — '2 to 5 years'. Oil analysis, refrigeration analysis and vibration analysis are listed, with the footnote that they must be done 'by an Industry Certified Technician trained on this YORK equipment.'"
+      }
+    ],
+    "notes": "Marked secondary because the ASHRAE text is an old addendum, not the current edition, and York's oil/vibration-analysis frequencies were not readable from the extracted table (they may be annual; unverified). Task-to-frequency pairings in the 180 addendum were partly inferred from line order by the extraction tool. Do not put 'oil analysis annually per ASHRAE 180' in the app."
+  },
+  {
+    "id": "D7",
+    "topic": "Food Code cold holding / frozen storage; typical walk-in box temperatures",
+    "value": "FDA Food Code: TCS food cold-held at 5 C (41 F) or less [3-501.16(A)(2)]. Frozen food: 'Stored frozen foods shall be maintained frozen' [3-501.11]. No 0 F figure was found in the Food Code text checked. Heatcraft example box temperatures: 35 F cooler (convenience store, beef), -10 F beef freezer, -20 F ice cream hardening; product storage table, e.g., fresh beef 32-34 F.",
+    "unit": "F",
+    "conditions": "Food Code 2022 (FDA). Local health departments adopt their own editions; Colorado's adopted rules were not checked.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "WAC 246-215-03500 Temperature and time control: Frozen food (cites FDA Food Code 3-501.11)",
+        "publisher": "Washington State Legislature",
+        "url": "https://lawfilesext.leg.wa.gov/Law/WACArchive/2024/pdf/WAC%20246%20-215%20%20CHAPTER/WAC%20246%20-215%20-03500.pdf",
+        "quote": "'Stored frozen FOODS must be maintained frozen.'"
+      },
+      {
+        "title": "FDA Food Code 2022 Annex 7 (Model Forms, Guides) — inspection guide",
+        "publisher": "U.S. FDA (hosted by CT DPH)",
+        "url": "https://portal.ct.gov/-/media/departments-and-agencies/dph/dph/foodprotection/2022-fda-food-code/guide-3b-2022-fda-food-code.pdf",
+        "quote": "Item 22 cites '3-501.16(A)(2) and (B) Time/Temperature Control for Safety Food, Hot and Cold Holding (P)'; Item 33 '3-501.11 Frozen Food' — 'Frozen food is solid to the touch.'"
+      },
+      {
+        "title": "Engineering Manual: Commercial Refrigeration Cooling and Freezing Load Calculations, H-ENGM0408 (Apr 2008)",
+        "publisher": "Heatcraft Refrigeration Products",
+        "url": "https://dn760005.eu.archive.org/0/items/manualsonline-id-7716b0a8-f94b-403c-b113-ebbd72203962/7716b0a8-f94b-403c-b113-ebbd72203962.pdf",
+        "quote": "Worked examples use a 35°F cooler, a -20°F ice cream hardening freezer and a -10°F beef freezer; storage table lists fresh beef 32–34°F, ice cream -20°F to -15°F."
+      }
+    ],
+    "notes": "The 41 F number was NOT read directly on an FDA page. The FDA PDF would not fully load, and the Annex 7 guide cites the section without the number. It is standard Food Code text but should be confirmed against the Food Code itself. The 0 F frozen-storage figure is not in the Food Code text checked; it is commonly quoted from FDA/USDA consumer guidance, which was not read. The 35-38 F cooler and -10 to 0 F freezer ranges were not found stated as ranges in a manufacturer manual; only the Heatcraft examples above."
+  },
+  {
+    "id": "D8",
+    "topic": "Evaporator design TD by application/humidity (Heatcraft/Bohn/Russell)",
+    "value": "UNVERIFIED. Heatcraft states that the design TD selected approximates the desired room relative humidity, but the TD-vs-RH table (engineering manual p. 21) could not be retrieved. Related verified points: banana ripening rooms use evaporators selected at a TD of 15 F or less, and the Heatcraft unit cooler IOM refers to systems 'with a design TD of 10 F' when setting superheat.",
+    "unit": "F",
+    "conditions": "Manufacturer-specific selection guidance.",
+    "status": "unverified",
+    "sources": [
+      {
+        "title": "Engineering Manual H-ENGM0408 (Apr 2008)",
+        "publisher": "Heatcraft Refrigeration Products",
+        "url": "https://manualmachine.com/heatcraftrefrigerationproducts/hengm0408/896120-user-manual",
+        "quote": "'The T.D. selected approximates the desired relative humidity (see page 21).' Banana ripening: 'a T.D. of 15ºF., or less.'"
+      },
+      {
+        "title": "Unit Coolers Installation and Operations Manual, H-IM-UC-0626 (June 2026)",
+        "publisher": "Heatcraft Refrigeration Products",
+        "url": "https://Heatcraftrpd.com/dA/372b2b9e1e/H-IM-UC.pdf",
+        "quote": "'systems with a design TD of 10˚F should have a superheat value of 6˚ to 10˚F for maximum efficiency.'"
+      }
+    ],
+    "notes": "Do not put the 8-10 F high-humidity cooler or 10-12 F freezer figures in the app as verified until the Heatcraft/Bohn TD-RH table is read directly. Two retrieval attempts did not reach p. 21."
+  },
+  {
+    "id": "D9",
+    "topic": "TXV superheat settings by temperature range (Sporlan)",
+    "value": "Sporlan suggested evaporator superheat: air conditioning and heat pump (evaporator 50 to 40 F): 8-12 F. Commercial refrigeration (40 to 0 F): 6-8 F. Low-temperature refrigeration (0 to -40 F): 4-6 F. Factory setting usually gives 8-12 F operating superheat. Use these only when the system manufacturer gives no guideline. Heatcraft unit coolers: about 10 F design TD gives 6-10 F superheat; higher TD allows 12-15 F. Some systems need at least 20 F suction superheat at the compressor, which can override these.",
+    "unit": "F superheat",
+    "conditions": "Superheat measured at the bulb location (horizontal suction line at the evaporator outlet) using pressure at the bulb (external equalizer gauge) and dew point for blends.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Bulletin 10-9, Thermostatic Expansion Valves: Theory of Operation, Application, and Selection (March 2011)",
+        "publisher": "Parker Sporlan",
+        "url": "https://www.parker.com/content/dam/Parker-com/Literature/Sporlan/Sporlan-pdf-files/Sporlan-pdf-010/10-9.pdf",
+        "quote": "'General Guidelines for Superheat Settings' table: Air Conditioning & Heat Pump 50°F to 40°F, 8°F to 12°F; Commercial Refrigeration 40°F to 0°F, 6°F to 8°F; Low Temperature Refrigeration 0°F to –40°F, 4°F to 6°F. 'These settings are only estimates for typical system designs and should only be used if setting guidelines are unavailable from the system manufacturer.'"
+      },
+      {
+        "title": "Unit Coolers IOM, H-IM-UC-0626 (June 2026)",
+        "publisher": "Heatcraft Refrigeration Products",
+        "url": "https://Heatcraftrpd.com/dA/372b2b9e1e/H-IM-UC.pdf",
+        "quote": "'systems with a design TD of 10˚F should have a superheat value of 6˚ to 10˚F'; 'For systems operating at higher TD's, the superheat can be adjusted to 12˚ to 15˚F as required.' A minimum compressor suction superheat of 20°F may override these on some systems with short line runs."
+      }
+    ],
+    "notes": "The Sporlan table came out of the PDF with garbled layout. The values were read by the extraction tool and match the row labels, but check them visually against page text before release. Sporlan also says air-conditioning compressors are generally rated for 65 F return gas, and that some refrigeration compressors need lower suction gas temperature to limit discharge temperature (consult the compressor manufacturer)."
+  },
+  {
+    "id": "D10",
+    "topic": "Compressor protection: discharge temperature, return gas superheat, oil level, net oil pressure, crankcase heater",
+    "value": "Net oil pressure = oil pump outlet pressure minus crankcase pressure. Copeland: 30-40 psi normal; adequate lubrication maintained down to about 10 psi (text also says 'above 9 psi'). Oil level: 'at or slightly above the center of the sight glass' (Copeland general guidance). Discharge line temperature limit: 225 F, measured on the discharge line 3-4 in from the compressor (ACHR News/Tomczyk; not attributed to a manufacturer). Minimum compressor suction superheat of 20 F on some systems (Heatcraft note). UNVERIFIED: the 'six inches from the discharge port' wording, oil failure switch timing, the 1/4-1/2 or 1/4-3/4 sight-glass bands, and crankcase heater requirements.",
+    "unit": "psi; F",
+    "conditions": "Copeland figures are from an old general Refrigeration Manual (copyright 1970) covering reciprocating compressors with oil pumps. Current model-specific Copeland/Bitzer bulletins were not read and may differ.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "Refrigeration Manual Part 5: Installation and Service",
+        "publisher": "Emerson Climate Technologies (Copeland)",
+        "url": "https://climate.emerson.com/documents/installation-service-en-ca-6653624.pdf",
+        "quote": "'the net oil pump pressure is always the pump outlet pressure minus the crankcase pressure.' 'Net oil pressures of 30 to 40 psi are normal, but adequate lubrication will be maintained at pressures down to 10 psi.' 'The oil level should be at or slightly above the center of the sight glass.' 'Check crankcase heaters if used.'"
+      },
+      {
+        "title": "Prevent Premature Compressor Wear Due to Internal Overheating (John Tomczyk, Sept 6, 2021)",
+        "publisher": "ACHR News",
+        "url": "https://www.achrnews.com/articles/145461-prevent-premature-compressor-wear-due-to-internal-overheating",
+        "quote": "'The limit to any compressor discharge line temperature is 225°F.' Measure with a thermistor/thermocouple 'on the discharge line about 3 to 4 inches from the compressor'; discharge valve area runs ~75°F hotter; mineral oil 'will start decomposition at 350°F'."
+      },
+      {
+        "title": "Unit Coolers IOM, H-IM-UC-0626 (June 2026)",
+        "publisher": "Heatcraft Refrigeration Products",
+        "url": "https://Heatcraftrpd.com/dA/372b2b9e1e/H-IM-UC.pdf",
+        "quote": "A minimum compressor suction superheat of 20°F may override evaporator superheat recommendations on some systems with short line runs."
+      }
+    ],
+    "notes": "Mixed confidence. Net oil pressure definition: verified (manufacturer, old). 225 F: secondary (trade article), and it says 3-4 in from the compressor, NOT 6 in. Oil-switch differential and time delay (e.g., 120 s) not found. Copeland's oil pressure safety technical note (media.copeland.com EN_TI_D070801_OilPressureSafety.pdf) was found but not read. Bitzer not read."
+  },
+  {
+    "id": "D11",
+    "topic": "Defrost basics: termination, fan delay, failsafe, defrosts per day (Heatcraft)",
+    "value": "Heatcraft unit coolers. Fan delay control: on pull-down of a warm box the fan won't start until the coil reaches about 35 F; switches at 55 F (rising) / 35 F (falling); not adjustable. Defrost failsafe: set at defrost length + 25% (example: 20-minute defrost, 25-minute failsafe). DOE AWEF factory set points for defrost termination by model: LOP 55 F, CM 85 F, LVCM 80 F (a second table in the same manual says 50 F), MP 55 F, LUC 55 F. UNVERIFIED: drip time, number of defrosts per day for coolers vs freezers, separate electric vs hot-gas termination values.",
+    "unit": "F; minutes",
+    "conditions": "Heatcraft product-specific (H-IM-UC-0626, June 2026). Other makers (Hussmann, Kysor/Warren, Russell, Bohn) not checked.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "Unit Coolers Installation and Operations Manual, H-IM-UC-0626, Version 04 (June 2026)",
+        "publisher": "Heatcraft Refrigeration Products",
+        "url": "https://Heatcraftrpd.com/dA/372b2b9e1e/H-IM-UC.pdf",
+        "quote": "'On initial \"pull down\" of a warm box the fan will not start until the coil temperature reaches approximately 35˚F.' 'This control cannot be adjusted.' 'Set fail safe at length of defrost + 25%.' 'Defrost Termination LOP - 55°F CM - 85°F LVCM - 80°F MP - 55°F LUC - 55°F.'"
+      }
+    ],
+    "notes": "The LVCM termination value conflicts inside the manual (80 F vs 50 F). Use the nameplate or the unit's controller setting. Heatcraft's engineering manual gives run-time assumptions for load sizing (e.g., storage freezers 18-20 h, 25-34 F coolers with hot-gas or electric defrost 20-22 h). Those are sizing assumptions, NOT defrost settings."
+  },
+  {
+    "id": "D12",
+    "topic": "Head pressure control minimum condensing temperature for TXV feed",
+    "value": "Sporlan: flood the condenser to keep 'sufficient operating head pressure (equivalent to approximately 90°F condensing temperature)'. The worked example uses a minimum condensing temperature of 90 F. Extra refrigerant for flooding must be calculated, and a liquid seal must be established in the receiver.",
+    "unit": "F saturated condensing temperature",
+    "conditions": "Air-cooled systems with flooded-condenser head pressure control (Sporlan ORI/ORD/OROA/LAC valves). The example is an R-22 rooftop at -20 F design minimum ambient. Fan-cycling setpoints not researched.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Bulletin 90-30-1, Head Pressure Control Charging Recommendations: ORI, ORD, OROA and LAC (April 2024)",
+        "publisher": "Parker Sporlan",
+        "url": "https://www.parker.com/content/dam/Parker-com/Literature/Sporlan/Sporlan-pdf-files/Sporlan-pdf-090/90-30-1-Head-Pressure-Control-Charging_ORI_ORD_OROA_LAC.pdf",
+        "quote": "Flood the condenser to maintain 'sufficient operating head pressure (equivalent to approximately 90°F condensing temperature).' Example uses 'a minimum condensing temperature of 90°F'. 'a liquid seal must be established in the receiver before the system can start to function correctly.'"
+      }
+    ],
+    "notes": "About 90 F is Sporlan's stated target, not a universal minimum. Valve setpoints (e.g., OROA psig by refrigerant) were not in this bulletin and remain unverified. Heatcraft condenser/condensing-unit fan-cycling settings were not read."
+  },
+  {
+    "id": "D13",
+    "topic": "EPA refrigerant leak repair: Section 608 (ODS) and AIM Act ER&R (HFC) as of late 2026",
+    "value": "(a) Section 608, 40 CFR 82.157: applies to appliances with a full charge of 50 lb or more of ODS (Class I/II) refrigerant (50-lb applicability as of April 10, 2020). Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling and other appliances 10%. Repair within 30 days of adding refrigerant (120 days if an industrial process shutdown is required). (b) AIM Act ER&R, 40 CFR 84.106: applies as of January 1, 2026, to appliances with a full charge of 15 lb or more of an HFC, or of a substitute with GWP greater than 53. Excludes the residential and light commercial AC/heat pump subsector and appliances containing only ODS. Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling, refrigerated transport and other appliances 10%. Repair within 30 days (120 days with an industrial process shutdown). Leak inspections: commercial and IPR 500 lb or more quarterly; commercial and IPR 15 to under 500 lb annually; comfort cooling and other annually. Full-charge determination and recordkeeping by January 1, 2026 (or at installation). Chronically leaking appliance reports due March 1 of the following year. Automatic leak detection: commercial refrigeration and IPR with 1,500 lb or more. Installed on or after Jan 1, 2026: ALD at installation or within 30 days. Installed Jan 1, 2017 through Dec 31, 2025: ALD by January 1, 2027. Annual audit/calibration. Direct systems detect 10 ppm and alert at 100 ppm. Indirect systems alert at a loss of 50 lb or 10% of full charge, whichever is less.",
+    "unit": "% annual leak rate; lb; dates",
+    "conditions": "Federal rules only; state rules (e.g., Colorado Regulation 22 or similar) not researched. ER&R final rule published Oct 11, 2024 (89 FR 82682).",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "eCFR 40 CFR 82.157 Appliance maintenance and leak repair",
+        "publisher": "eCFR / National Archives",
+        "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-82/subpart-F/section-82.157",
+        "quote": "'As of April 10, 2020, this section applies only to appliances with a full charge of 50 or more pounds'; '20 percent leak rate for commercial refrigeration equipment'; '30 percent leak rate for industrial process refrigeration equipment'; '10 percent leak rate for comfort cooling appliances or other appliances with a full charge of 50 or more pounds'; repair 'within 30 days (or 120 days if an industrial process shutdown is required)'."
+      },
+      {
+        "title": "eCFR 40 CFR 84.106 Leak repair (up to date as of 8/13/2026)",
+        "publisher": "eCFR / National Archives",
+        "url": "https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-84/subpart-C/section-84.106",
+        "quote": "'The requirements of this section apply as of January 1, 2026.' Applies to appliances 'with a full charge of 15 or more pounds of refrigerant' (regulated substance or substitute with GWP above 53); '20 percent leak rate for commercial refrigeration appliances'; '30 percent leak rate for industrial process refrigeration appliances'; '10 percent leak rate for comfort cooling appliances, refrigerated transport appliances' and others; inspections 'once every three months' (commercial/IPR ≥500 lb) and 'once per year' (others)."
+      },
+      {
+        "title": "ER&R Fact Sheet: Leak Repair (Jan 2026)",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/system/files/documents/2026-01/er-r-fact-sheet-leak-repair-2026-01-13_1.pdf",
+        "quote": "'Beginning January 1, 2026, owners or operators and certified technicians must comply with leak repair' requirements for appliances 'with a charge size of 15 pounds or more of refrigerant that contains an HFC or certain HFC substitutes.'"
+      },
+      {
+        "title": "ER&R Fact Sheet: Automatic Leak Detection Requirements (Jan 2026)",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/system/files/documents/2026-01/er-r-fact-sheet-ald-2026-01-13.pdf",
+        "quote": "'Have a full charge size of 1,500 pounds or more'; 'installed on or after January 1, 2026, or is legacy equipment installed on or after January 1, 2017'; appliances installed 2017–2025 'must install and use an ALD system by January 1, 2027'; direct systems 'Detect a concentration level of 10 ppm' and alert at '100 ppm'; indirect: loss of '50 pounds of refrigerant or 10 percent of the full charge, whichever is less.'"
+      },
+      {
+        "title": "Proposed rule: Excluding Road and Intermodal Container Transport Refrigeration Units From the HFC Leak Repair Requirements (91 FR 30532, May 26, 2026)",
+        "publisher": "Federal Register / U.S. EPA",
+        "url": "https://www.federalregister.gov/documents/2026/05/26/2026-10388/phasedown-of-hydrofluorocarbons-excluding-road-and-intermodal-container-transport-refrigeration",
+        "quote": "Proposed rule; comments due 'on or before July 10, 2026'; EPA 'received a petition for reconsideration from Carrier dated April 21, 2026, which the EPA is reviewing'; EPA 'is not proposing other amendments or seeking comment on any other aspects of the 2024 ER&R rule.'"
+      },
+      {
+        "title": "Regulatory Actions for Managing HFC Use and Reuse",
+        "publisher": "U.S. EPA",
+        "url": "https://www.epa.gov/hfcs/regulatory-actions-managing-hfc-use-and-reuse",
+        "quote": "Page 'Last updated on May 26, 2026'; lists the TRU exemption as a proposal ('The notice of proposed rulemaking was published in the Federal Register (FR) on May 26, 2026') and the Oct 11, 2024 ER&R final rule; no final ER&R amendment listed."
+      }
+    ],
+    "notes": "2025-2026 changes found: (1) May 26, 2026 PROPOSED exemption of road and intermodal container TRUs from 84.106 leak repair, no final rule seen as of EPA's page (retrieved early Dec 2026). (2) Carrier petition for reconsideration dated Apr 21, 2026, under EPA review. No change to stationary chiller or commercial refrigeration thresholds or dates was found. eCFR shows Part 84 'last amended 8/13/2026'; the cause was not identified (possibly the separate Technology Transitions subpart, finalized May 2026 per an HK Law headline, not verified). The 84.106 text read still shows the Jan 1, 2026 date and 20/30/10% thresholds. Petitions for review filed Aug 2026 (NRDC, Alliance/AHRI, ALTA/CUSER) appear on epa.gov as file names only; not read and not tied to ER&R here. Not confirmed: whether 84.106(g) inspections apply to all covered appliances or only after a threshold exceedance; read 84.106(g) before coding inspection logic. Practical note: an R-134a or R-513A York YK of 15 lb or more is comfort cooling, so the 10% threshold applies under 84.106. An R-123 machine (ODS) stays under 82.157 at 50 lb or more. Check each refrigerant's GWP against the 53 cutoff; GWP values were not verified here."
+  },
+  {
+    "id": "D14",
+    "topic": "A2L refrigerants (R-454B, R-32): technician service precautions",
+    "value": "Use A2L-compatible tools (recovery machine, vacuum pump, leak detector). A2L equipment has red-marked service ports and piping. Don't mix refrigerants; check labels. R-454B ignites only from competent ignition sources (heat sources above 1290 F, open flames); equipment uses protected electrical circuits. Units with onboard refrigerant detection mitigate by locking out some parts of the unit. Per UL 60335-2-40 (as summarized by Trane), ducted systems with more than 3.91 lb of A2L charge must have one or more refrigerant detection sensors. Machinery rooms follow ASHRAE 15 (detectors, automatic shutdown, ventilation). Get A2L handling training.",
+    "unit": "n/a; lb (sensor threshold); F",
+    "conditions": "Trane sales/education literature summarizing UL 60335-2-40 and ASHRAE 15. Not the standards themselves.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "Getting Ready for A2L Refrigerants, REFR-SLB007-EN (04/11/2025)",
+        "publisher": "Trane",
+        "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Sales/REFR-SLB007-EN_04112025.pdf",
+        "quote": "'A2L refrigerants require A2L compatible tools.' 'A2L equipment will have red marked service ports and pipes.' 'R-454B can only be ignited by competent ignition sources (e.g. heat sources greater than 1290° F and open flames)'. Ducted systems 'that have more than 3.91 lbs. of A2L refrigerant charge' 'will be required to include one or more refrigerant detection sensors.' 'Applied systems in machinery rooms will adhere to ASHRAE® 15 safety standards.'"
+      }
+    ],
+    "notes": "NOT verified: a field procedure for testing a mitigation board or refrigerant detection system (the Trane document gives none; use the unit IOM), and brazing/nitrogen-purge steps specific to A2L. The 3.91 lb figure is Trane's summary of UL 60335-2-40, not read from the standard."
+  }
+]

@@ -1,0 +1,261 @@
+{
+ "format": "fieldapp.template_index",
+ "schema_version": "1.0.0",
+ "templates": [
+  {
+   "id": "rtu-gas-electric",
+   "version": "1.0.0",
+   "title": "Packaged rooftop unit, gas heat / electric cooling",
+   "equipment_types": [
+    "rtu"
+   ],
+   "file": "rtu-gas-electric.json",
+   "readable": "rtu-gas-electric.md",
+   "fields": 208,
+   "sections": 22,
+   "rules": 22,
+   "target_status_counts": {
+    "verified": 69,
+    "secondary": 15,
+    "training_sheet": 1,
+    "practice": 14,
+    "unverified": 7,
+    "conflicting": 1
+   }
+  },
+  {
+   "id": "rtu-heat-pump",
+   "version": "1.0.0",
+   "title": "Packaged rooftop heat pump",
+   "equipment_types": [
+    "rtu_heat_pump"
+   ],
+   "file": "rtu-heat-pump.json",
+   "readable": "rtu-heat-pump.md",
+   "fields": 189,
+   "sections": 23,
+   "rules": 15,
+   "target_status_counts": {
+    "verified": 35,
+    "secondary": 12,
+    "training_sheet": 1,
+    "practice": 13,
+    "unverified": 6,
+    "conflicting": 0
+   }
+  },
+  {
+   "id": "split-ac-hp",
+   "version": "1.0.0",
+   "title": "Split system air conditioner / heat pump",
+   "equipment_types": [
+    "split_ac",
+    "split_heat_pump"
+   ],
+   "file": "split-ac-hp.json",
+   "readable": "split-ac-hp.md",
+   "fields": 185,
+   "sections": 23,
+   "rules": 20,
+   "target_status_counts": {
+    "verified": 31,
+    "secondary": 16,
+    "training_sheet": 1,
+    "practice": 16,
+    "unverified": 8,
+    "conflicting": 0
+   }
+  },
+  {
+   "id": "furnace-gas",
+   "version": "1.0.0",
+   "title": "Gas furnace",
+   "equipment_types": [
+    "furnace"
+   ],
+   "file": "furnace-gas.json",
+   "readable": "furnace-gas.md",
+   "fields": 104,
+   "sections": 9,
+   "rules": 16,
+   "target_status_counts": {
+    "verified": 43,
+    "secondary": 13,
+    "training_sheet": 0,
+    "practice": 10,
+    "unverified": 5,
+    "conflicting": 1
+   }
+  },
+  {
+   "id": "boiler-hot-water",
+   "version": "1.0.0",
+   "title": "Hot water boiler (closed loop)",
+   "equipment_types": [
+    "boiler_hot_water"
+   ],
+   "file": "boiler-hot-water.json",
+   "readable": "boiler-hot-water.md",
+   "fields": 99,
+   "sections": 8,
+   "rules": 10,
+   "target_status_counts": {
+    "verified": 46,
+    "secondary": 7,
+    "training_sheet": 0,
+    "practice": 11,
+    "unverified": 7,
+    "conflicting": 1
+   }
+  },
+  {
+   "id": "boiler-steam-low-pressure",
+   "version": "1.0.0",
+   "title": "Low-pressure steam boiler",
+   "equipment_types": [
+    "boiler_steam"
+   ],
+   "file": "boiler-steam-low-pressure.json",
+   "readable": "boiler-steam-low-pressure.md",
+   "fields": 86,
+   "sections": 7,
+   "rules": 10,
+   "target_status_counts": {
+    "verified": 44,
+    "secondary": 7,
+    "training_sheet": 0,
+    "practice": 8,
+    "unverified": 8,
+    "conflicting": 1
+   }
+  },
+  {
+   "id": "chiller-water-cooled",
+   "version": "1.0.0",
+   "title": "Water-cooled chiller",
+   "equipment_types": [
+    "chiller_water_cooled"
+   ],
+   "file": "chiller-water-cooled.json",
+   "readable": "chiller-water-cooled.md",
+   "fields": 151,
+   "sections": 15,
+   "rules": 6,
+   "target_status_counts": {
+    "verified": 29,
+    "secondary": 8,
+    "training_sheet": 0,
+    "practice": 14,
+    "unverified": 4,
+    "conflicting": 0
+   }
+  },
+  {
+   "id": "chiller-air-cooled",
+   "version": "1.0.0",
+   "title": "Air-cooled chiller",
+   "equipment_types": [
+    "chiller_air_cooled"
+   ],
+   "file": "chiller-air-cooled.json",
+   "readable": "chiller-air-cooled.md",
+   "fields": 111,
+   "sections": 12,
+   "rules": 5,
+   "target_status_counts": {
+    "verified": 18,
+    "secondary": 7,
+    "training_sheet": 0,
+    "practice": 12,
+    "unverified": 3,
+    "conflicting": 0
+   }
+  },
+  {
+   "id": "crac-crah",
+   "version": "1.0.0",
+   "title": "Computer room air conditioner / air handler (CRAC / CRAH)",
+   "equipment_types": [
+    "crac",
+    "crah"
+   ],
+   "file": "crac-crah.json",
+   "readable": "crac-crah.md",
+   "fields": 165,
+   "sections": 22,
+   "rules": 14,
+   "target_status_counts": {
+    "verified": 26,
+    "secondary": 12,
+    "training_sheet": 1,
+    "practice": 13,
+    "unverified": 9,
+    "conflicting": 0
+   }
+  },
+  {
+   "id": "ahu",
+   "version": "1.0.0",
+   "title": "Air handling unit (chilled / hot water)",
+   "equipment_types": [
+    "ahu"
+   ],
+   "file": "ahu.json",
+   "readable": "ahu.md",
+   "fields": 135,
+   "sections": 14,
+   "rules": 6,
+   "target_status_counts": {
+    "verified": 22,
+    "secondary": 7,
+    "training_sheet": 0,
+    "practice": 13,
+    "unverified": 3,
+    "conflicting": 0
+   }
+  },
+  {
+   "id": "refrigeration-walkin-reachin",
+   "version": "1.0.0",
+   "title": "Commercial refrigeration: walk-in / reach-in",
+   "equipment_types": [
+    "walk_in",
+    "reach_in"
+   ],
+   "file": "refrigeration-walkin-reachin.json",
+   "readable": "refrigeration-walkin-reachin.md",
+   "fields": 167,
+   "sections": 19,
+   "rules": 12,
+   "target_status_counts": {
+    "verified": 23,
+    "secondary": 13,
+    "training_sheet": 1,
+    "practice": 11,
+    "unverified": 8,
+    "conflicting": 0
+   }
+  },
+  {
+   "id": "vfd",
+   "version": "1.0.0",
+   "title": "Variable frequency drive",
+   "equipment_types": [
+    "vfd"
+   ],
+   "file": "vfd.json",
+   "readable": "vfd.md",
+   "fields": 75,
+   "sections": 8,
+   "rules": 5,
+   "target_status_counts": {
+    "verified": 16,
+    "secondary": 3,
+    "training_sheet": 0,
+    "practice": 6,
+    "unverified": 7,
+    "conflicting": 0
+   }
+  }
+ ]
+}

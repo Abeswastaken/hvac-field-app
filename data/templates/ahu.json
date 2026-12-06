@@ -1,0 +1,2840 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.0.0",
+ "id": "ahu",
+ "version": "1.0.0",
+ "title": "Air handling unit (chilled / hot water)",
+ "equipment_types": [
+  "ahu"
+ ],
+ "description": "Central air handler with chilled water and hot water (or preheat) coils, supply and optional return / exhaust fans, economizer dampers. DX air handlers use the split template.",
+ "units_system": "IP",
+ "asset_fields": [
+  {
+   "key": "nameplate_volts_min",
+   "label": "Minimum operating voltage (from tag; else rated -10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MIN VOLTS",
+    "VOLTAGE RANGE MIN"
+   ]
+  },
+  {
+   "key": "nameplate_volts_max",
+   "label": "Maximum operating voltage (from tag; else upper rating +10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MAX VOLTS",
+    "VOLTAGE RANGE MAX"
+   ]
+  },
+  {
+   "key": "phase",
+   "label": "Phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "ocr_keys": [
+    "PH",
+    "PHASE"
+   ]
+  },
+  {
+   "key": "mocp",
+   "label": "Max overcurrent protection (MOCP / max fuse)",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "MOCP",
+    "MOP",
+    "MAX FUSE",
+    "MAX OCPD",
+    "MAX BREAKER"
+   ]
+  },
+  {
+   "key": "transformer_va",
+   "label": "Control transformer rating",
+   "type": "number",
+   "unit": "VA",
+   "ocr_keys": [
+    "VA"
+   ]
+  },
+  {
+   "key": "rated_tesp",
+   "label": "Rated / design external static pressure",
+   "type": "number",
+   "unit": "in. w.c.",
+   "ocr_keys": [
+    "ESP",
+    "EXT. STATIC",
+    "MAX EXT STATIC"
+   ]
+  },
+  {
+   "key": "nominal_tons",
+   "label": "Nominal cooling capacity",
+   "type": "number",
+   "unit": "tons"
+  },
+  {
+   "key": "sfm_fla",
+   "label": "Supply fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ]
+  },
+  {
+   "key": "rfm_fla",
+   "label": "Return / exhaust fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ]
+  },
+  {
+   "key": "climate_zone",
+   "label": "ASHRAE climate zone",
+   "type": "text"
+  }
+ ],
+ "modes": [
+  {
+   "id": "troubleshooting",
+   "title": "Troubleshooting",
+   "description": "Complaint-driven. Power, controls and the readings that narrow the fault, plus steps taken and most likely fault."
+  },
+  {
+   "id": "comprehensive",
+   "title": "Comprehensive",
+   "description": "Full inspection / PM / startup. Every section."
+  },
+  {
+   "id": "operational",
+   "title": "Operational",
+   "description": "Quick running check: key electrical, airflow and refrigerant or combustion readings."
+  }
+ ],
+ "sections": [
+  {
+   "id": "job",
+   "title": "Job and conditions",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "visit_type",
+    "complaint",
+    "status_on_arrival",
+    "alarms_on_arrival",
+    "outdoor_db",
+    "space_temp",
+    "space_setpoint"
+   ]
+  },
+  {
+   "id": "pw_power",
+   "title": "Incoming power (at unit disconnect)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "pw_v_l1_l2",
+    "pw_v_l2_l3",
+    "pw_v_l1_l3",
+    "pw_v_imbalance",
+    "pw_v_l1_g",
+    "pw_v_l2_g",
+    "pw_v_l3_g",
+    "pw_v_drop_start",
+    "pw_ocpd_a",
+    "pw_disconnect_ok",
+    "pw_ground_ok"
+   ]
+  },
+  {
+   "id": "ctl_power",
+   "title": "Low voltage / control power",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "ctl_xfmr_va",
+    "ctl_v_primary",
+    "ctl_v_rc",
+    "ctl_v_coil",
+    "ctl_amps",
+    "ctl_load_pct",
+    "ctl_fuse_ok",
+    "ctl_calls",
+    "ctl_safety_open"
+   ]
+  },
+  {
+   "id": "static",
+   "title": "Static pressure and airflow",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "sp_rated",
+    "sp_unit_in",
+    "sp_unit_out",
+    "sp_tesp",
+    "sp_filter_drop",
+    "sp_coil_drop",
+    "sp_supply_pct",
+    "sp_return_pct",
+    "sp_tesp_pct",
+    "air_cfm",
+    "air_cfm_method",
+    "air_cfm_ton",
+    "blower_setting"
+   ]
+  },
+  {
+   "id": "sfm_motor",
+   "title": "Supply fan",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "sfm_phase",
+    "sfm_type",
+    "sfm_fla",
+    "sfm_a_l1",
+    "sfm_a_l2",
+    "sfm_a_l3",
+    "sfm_a_pct",
+    "sfm_cap_rated",
+    "sfm_cap_tol",
+    "sfm_cap_meas",
+    "sfm_cap_dev",
+    "sfm_setting",
+    "sfm_drive",
+    "sfm_belt_span",
+    "sfm_belt_defl_target",
+    "sfm_belt_ok",
+    "sfm_belt_size",
+    "sfm_bearings_ok",
+    "sfm_wheel_ok"
+   ]
+  },
+  {
+   "id": "rfm_motor",
+   "title": "Return / exhaust fan",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "rfm_phase",
+    "rfm_type",
+    "rfm_fla",
+    "rfm_a_l1",
+    "rfm_a_l2",
+    "rfm_a_l3",
+    "rfm_a_pct",
+    "rfm_cap_rated",
+    "rfm_cap_tol",
+    "rfm_cap_meas",
+    "rfm_cap_dev",
+    "rfm_setting",
+    "rfm_drive",
+    "rfm_belt_span",
+    "rfm_belt_defl_target",
+    "rfm_belt_ok",
+    "rfm_belt_size",
+    "rfm_bearings_ok",
+    "rfm_wheel_ok"
+   ]
+  },
+  {
+   "id": "coils",
+   "title": "Coils and air temperatures",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "ahu_ma_db",
+    "ahu_lc_db",
+    "ahu_cc_dt",
+    "ahu_sa_db",
+    "ahu_sa_sp",
+    "ahu_ra_db",
+    "ahu_chw_ewt",
+    "ahu_chw_lwt",
+    "ahu_chw_dt",
+    "ahu_chw_valve",
+    "ahu_ht_lat",
+    "ahu_hw_ewt",
+    "ahu_hw_lwt",
+    "ahu_ht_valve",
+    "ahu_valves_ok",
+    "ahu_coils_clean"
+   ]
+  },
+  {
+   "id": "ahu_controls",
+   "title": "Controls, freeze protection and dampers",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "dsp_sp",
+    "dsp_actual",
+    "fz_setpoint",
+    "fz_reset",
+    "fz_test_ok",
+    "dmp_oa_ok",
+    "dmp_ra_ok",
+    "dmp_ea_ok",
+    "ahu_safeties_ok"
+   ]
+  },
+  {
+   "id": "sensors",
+   "title": "Sensor checks",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "sn_name",
+    "sn_bas",
+    "sn_ref",
+    "sn_dev"
+   ],
+   "repeat": {
+    "label": "Sensor",
+    "group": "sensor",
+    "min": 1,
+    "max": 20
+   }
+  },
+  {
+   "id": "economizer",
+   "title": "Economizer",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "ec_controller",
+    "ec_hl_type",
+    "ec_zone",
+    "ec_hl_setpoint",
+    "ec_min_pos",
+    "ec_damper_open_ok",
+    "ec_damper_close_ok",
+    "ec_free_cool_ok",
+    "ec_sensors",
+    "ec_linkage_ok"
+   ]
+  },
+  {
+   "id": "filters",
+   "title": "Filters",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "fl_size",
+    "fl_condition",
+    "fl_replaced"
+   ]
+  },
+  {
+   "id": "drain",
+   "title": "Condensate drain",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "dr_pan_ok",
+    "dr_trap_ok",
+    "dr_neg_static",
+    "dr_trap_h",
+    "dr_trap_j"
+   ]
+  },
+  {
+   "id": "steps",
+   "title": "Troubleshooting steps",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "st_action",
+    "st_result"
+   ],
+   "description": "One row per test or action, in order. Feeds the report's 'steps' block.",
+   "repeat": {
+    "label": "Step",
+    "group": "step",
+    "min": 1,
+    "max": 40
+   }
+  },
+  {
+   "id": "findings",
+   "title": "Findings and close-out",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "fd_most_likely",
+    "fd_repairs",
+    "fd_parts",
+    "fd_recommend",
+    "fd_mfr_notes",
+    "fd_photos",
+    "fd_left_status",
+    "fd_followup"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "visit_type",
+   "label": "Visit type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "service",
+     "label": "Service call"
+    },
+    {
+     "value": "pm",
+     "label": "Preventive maintenance"
+    },
+    {
+     "value": "startup",
+     "label": "Startup / commissioning"
+    },
+    {
+     "value": "followup",
+     "label": "Follow-up"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ]
+  },
+  {
+   "id": "complaint",
+   "label": "Complaint / reason for call",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "status_on_arrival",
+   "label": "Unit status on arrival",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running"
+    },
+    {
+     "value": "off",
+     "label": "Off, no call"
+    },
+    {
+     "value": "off_call",
+     "label": "Off with a call present"
+    },
+    {
+     "value": "tripped",
+     "label": "Tripped on a safety"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out by control"
+    },
+    {
+     "value": "unknown",
+     "label": "Unknown"
+    }
+   ]
+  },
+  {
+   "id": "alarms_on_arrival",
+   "label": "Alarm / fault codes on arrival",
+   "type": "text",
+   "short_label": "Codes on arrival"
+  },
+  {
+   "id": "outdoor_db",
+   "label": "Outdoor air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "OAT",
+   "decimals": 1,
+   "help": "Shaded dry bulb near the unit's air inlet. Used for condenser split, charging limits and draft."
+  },
+  {
+   "id": "space_temp",
+   "label": "Space temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "space_setpoint",
+   "label": "Thermostat / BAS setpoint",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_v_l1_l2",
+   "label": "Voltage L1-L2 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L2",
+   "decimals": 0,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ],
+   "help": "Measure at the load side of the disconnect with the unit running at full load (all stages called).",
+   "safety": "Verify absence of voltage with a rated tester checked on a known live source before and after (live-dead-live) before touching terminals."
+  },
+  {
+   "id": "pw_v_l2_l3",
+   "label": "Voltage L2-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L2-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw_v_l1_l3",
+   "label": "Voltage L1-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:nameplate_volts_min",
+     "max_from": "asset:nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pw_v_imbalance",
+   "label": "Voltage imbalance",
+   "type": "computed",
+   "unit": "%",
+   "short_label": "V imbalance",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "pw_v_l1_l2",
+     "pw_v_l2_l3",
+     "pw_v_l1_l3"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "NEMA: % unbalance = max deviation from average / average x 100; above 1% motors need derating; do not operate above 5%. Trane Foundation RTU limit 2%. Use the equipment IOM limit where given.",
+    "status": "verified",
+    "refs": [
+     "A3"
+    ],
+    "max": 2,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "1% or less",
+      "max": 1
+     },
+     {
+      "severity": "watch",
+      "text": "Above 1%: NEMA motor derating applies",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "severity": "alert",
+      "text": "Above 2% (Trane RTU limit); check supply and connections",
+      "min": 2,
+      "max": 5
+     },
+     {
+      "severity": "critical",
+      "text": "Above 5%: NEMA does not recommend operating",
+      "min": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "pw_v_l1_g",
+   "label": "Voltage L1-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   },
+   "help": "Leg-to-ground readings show a corner-grounded or high-leg delta service; matters for VFDs and single-phase loads."
+  },
+  {
+   "id": "pw_v_l2_g",
+   "label": "Voltage L2-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_l3_g",
+   "label": "Voltage L3-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pw_v_drop_start",
+   "label": "Lowest voltage during compressor/motor start",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No numeric limit verified in this pass; compare with the running reading and the nameplate minimum.",
+    "status": "unverified"
+   },
+   "help": "Min/max capture on the meter while the largest motor starts."
+  },
+  {
+   "id": "pw_ocpd_a",
+   "label": "Breaker / fuse size feeding the unit",
+   "type": "number",
+   "unit": "A",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Not larger than the nameplate MOCP / max fuse.",
+    "status": "practice",
+    "max_from": "asset:mocp"
+   }
+  },
+  {
+   "id": "pw_disconnect_ok",
+   "label": "Disconnect, fuses and lugs: no heat damage, tight",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pw_ground_ok",
+   "label": "Equipment ground conductor landed and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No universal ohm limit was found. Under load, neutral-to-ground of about 2 V or less is typical (not pass/fail); 0 V N-G under load suggests an improper downstream bond.",
+    "status": "secondary",
+    "refs": [
+     "A12"
+    ]
+   }
+  },
+  {
+   "id": "ctl_xfmr_va",
+   "label": "Control transformer VA",
+   "type": "number",
+   "unit": "VA",
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "transformer_va",
+   "target": {
+    "kind": "info",
+    "text": "A single NEC/UL Class 2 source at 24 V is limited to 100 VA.",
+    "status": "secondary",
+    "refs": [
+     "A5-NEC"
+    ]
+   }
+  },
+  {
+   "id": "ctl_v_primary",
+   "label": "Transformer primary voltage",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Confirm the primary tap matches the measured supply voltage.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "ctl_v_rc",
+   "label": "Control voltage R-C (secondary)",
+   "type": "number",
+   "unit": "VAC",
+   "short_label": "24 V R-C",
+   "decimals": 1,
+   "target": {
+    "kind": "manufacturer",
+    "text": "Device-specific. Example: Resideo FocusPRO N100 thermostat 20-30 VAC. The app uses 20-30 VAC as a soft (watch) flag until the tech enters the control's own range.",
+    "status": "verified",
+    "refs": [
+     "A5"
+    ],
+    "min": 20,
+    "max": 30,
+    "severity_when_out": "watch",
+    "examples": [
+     {
+      "text": "Resideo/Honeywell FocusPRO N100: 24 VAC nominal, 20-30 VAC",
+      "min": 20,
+      "max": 30,
+      "ref": "A5"
+     }
+    ]
+   },
+   "help": "At the unit control board / terminal strip with the system calling."
+  },
+  {
+   "id": "ctl_v_coil",
+   "label": "Voltage at contactor coil during a call",
+   "type": "number",
+   "unit": "VAC",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Should be within the coil's rated range (contactor data sheet); no general value verified.",
+    "status": "unverified",
+    "refs": [
+     "A9"
+    ]
+   }
+  },
+  {
+   "id": "ctl_amps",
+   "label": "Transformer secondary current",
+   "type": "number",
+   "unit": "A",
+   "decimals": 2,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ctl_load_pct",
+   "label": "Transformer load",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "compute": {
+    "fn": "transformer_load_pct",
+    "args": [
+     "ctl_amps",
+     "ctl_v_rc",
+     "ctl_xfmr_va"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below the transformer's VA rating.",
+    "status": "practice",
+    "max": 100
+   }
+  },
+  {
+   "id": "ctl_fuse_ok",
+   "label": "Control fuse / breaker intact",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ctl_calls",
+   "label": "Calls confirmed at unit terminals",
+   "type": "multichoice",
+   "choices": [
+    {
+     "value": "g",
+     "label": "G"
+    },
+    {
+     "value": "y1",
+     "label": "Y1"
+    },
+    {
+     "value": "y2",
+     "label": "Y2"
+    },
+    {
+     "value": "w1",
+     "label": "W1"
+    },
+    {
+     "value": "w2",
+     "label": "W2"
+    },
+    {
+     "value": "ob",
+     "label": "O/B"
+    },
+    {
+     "value": "bas",
+     "label": "BAS enable"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "ctl_safety_open",
+   "label": "Safety or limit found open (which)",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "sp_rated",
+   "label": "Rated / design external static",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2,
+   "asset_link": "rated_tesp",
+   "target": {
+    "kind": "info",
+    "text": "Typical residential rating 0.5 in. w.c.; RTUs/AHUs use the nameplate or fan-table external static.",
+    "status": "secondary",
+    "refs": [
+     "B5"
+    ]
+   },
+   "help": "From the nameplate, IOM or fan table at the airflow you expect. Typical residential fan rating 0.5 in. w.c.; commercial units use the fan table."
+  },
+  {
+   "id": "sp_unit_in",
+   "label": "Return static at unit inlet",
+   "type": "number",
+   "unit": "in. w.c.",
+   "short_label": "Return SP",
+   "decimals": 2,
+   "help": "In the return duct within a few feet of the unit (outside the cabinet). Enter the sign the manometer shows (supply side +, return side -)."
+  },
+  {
+   "id": "sp_unit_out",
+   "label": "Supply static at unit outlet",
+   "type": "number",
+   "unit": "in. w.c.",
+   "short_label": "Supply SP",
+   "decimals": 2,
+   "help": "In the supply duct within a few feet of the unit, before any branch."
+  },
+  {
+   "id": "sp_tesp",
+   "label": "External static (ESP)",
+   "type": "computed",
+   "unit": "in. w.c.",
+   "short_label": "ESP",
+   "decimals": 2,
+   "compute": {
+    "fn": "tesp",
+    "args": [
+     "sp_unit_out",
+     "sp_unit_in"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "At or below the design ESP from the fan schedule / nameplate. Check whether the fan table already includes filter and accessory (economizer, heat section) drops.",
+    "status": "practice",
+    "relative_to": "sp_rated",
+    "max_pct": 0
+   }
+  },
+  {
+   "id": "sp_filter_drop",
+   "label": "Filter bank pressure drop (across filters)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "max",
+    "text": "Filter makers' recommended final resistance 1.0 in. w.g. (AAF, Camfil); use the installed filter's own rating if different.",
+    "status": "verified",
+    "refs": [
+     "B6"
+    ],
+    "max": 1.0
+   }
+  },
+  {
+   "id": "sp_coil_drop",
+   "label": "Cooling coil pressure drop",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Compare with the coil selection data at the measured airflow.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "sp_supply_pct",
+   "label": "Supply duct static, % of design",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "sp_unit_out",
+     "sp_rated"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "NCI budget splits duct static 20% supply / 20% return of rated on residential systems; commercial duct design sets its own split.",
+    "status": "secondary",
+    "refs": [
+     "B5"
+    ]
+   }
+  },
+  {
+   "id": "sp_return_pct",
+   "label": "Return duct static, % of design",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "sp_unit_in",
+     "sp_rated"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "See supply.",
+    "status": "secondary",
+    "refs": [
+     "B5"
+    ]
+   }
+  },
+  {
+   "id": "sp_tesp_pct",
+   "label": "TESP, % of rated",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "sp_tesp",
+     "sp_rated"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "NCI: keep at or below 100% of rated. The training sheet's 'rated x 140% = max recommended' conflicts with NCI, so 100-140% is only a watch; above 140% is over both. measureQuick uses 140% as a sign the ducts are the main restriction.",
+    "status": "secondary",
+    "refs": [
+     "B5",
+     "TS-SP-BUDGET"
+    ],
+    "max": 100,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "At or below rated (NCI)",
+      "max": 100
+     },
+     {
+      "severity": "watch",
+      "text": "Above rated (NCI); the training sheet still calls up to 140% the maximum recommended. Sources conflict.",
+      "min": 100,
+      "max": 140
+     },
+     {
+      "severity": "alert",
+      "text": "Above 140%: over both NCI and the training sheet's maximum",
+      "min": 140
+     }
+    ]
+   }
+  },
+  {
+   "id": "air_cfm",
+   "label": "Measured / estimated airflow",
+   "type": "number",
+   "unit": "CFM",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "help": "From the fan table at measured TESP and speed, a flow hood/grid, or a duct traverse. Note the method in 'airflow method'."
+  },
+  {
+   "id": "air_cfm_method",
+   "label": "Airflow method",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "fan_table",
+     "label": "Fan table at measured TESP"
+    },
+    {
+     "value": "hood",
+     "label": "Flow hood / grid"
+    },
+    {
+     "value": "traverse",
+     "label": "Duct traverse"
+    },
+    {
+     "value": "temp_rise",
+     "label": "Temperature rise (heating)"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "air_cfm_ton",
+   "label": "Airflow per ton",
+   "type": "computed",
+   "unit": "CFM/ton",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "cfm_per_ton",
+    "args": [
+     "air_cfm",
+     "asset:nominal_tons"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "400 CFM/ton is a rule of thumb; ACCA staff: about 350 in hot-humid, about 450 in dry climates; follow OEM tables.",
+    "status": "secondary",
+    "refs": [
+     "B4"
+    ]
+   }
+  },
+  {
+   "id": "blower_setting",
+   "label": "Blower speed tap / ECM setting / sheave",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "sfm_phase",
+   "label": "Supply fan: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "sfm_type",
+   "label": "Supply fan: motor type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "psc",
+     "label": "PSC"
+    },
+    {
+     "value": "ecm",
+     "label": "ECM / EC"
+    },
+    {
+     "value": "3ph",
+     "label": "Three-phase induction"
+    },
+    {
+     "value": "vfd",
+     "label": "On a VFD"
+    },
+    {
+     "value": "sp",
+     "label": "Shaded pole"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "sfm_fla",
+   "label": "Supply fan FLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "sfm_fla"
+  },
+  {
+   "id": "sfm_a_l1",
+   "label": "Supply fan amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Supply fan A",
+   "decimals": 1
+  },
+  {
+   "id": "sfm_a_l2",
+   "label": "Supply fan amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "sfm_a_l3",
+   "label": "Supply fan amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "sfm_a_pct",
+   "label": "Supply fan amps, % of FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "sfm_a_l1",
+     "sfm_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate FLA (service factor amps, if marked, are the absolute limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "sfm_cap_rated",
+   "label": "Supply fan capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "sfm_cap_tol",
+   "label": "Supply fan capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the label (Supco +/-5%, Genteq +/-6% examples).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "sfm_cap_meas",
+   "label": "Supply fan capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "sfm_cap_dev",
+   "label": "Supply fan capacitor deviation",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "sfm_cap_meas",
+     "sfm_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "sfm_cap_tol"
+   }
+  },
+  {
+   "id": "sfm_setting",
+   "label": "Supply fan: speed tap / ECM program / VFD Hz",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "sfm_drive",
+   "label": "Supply fan: drive",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "direct",
+     "label": "Direct"
+    },
+    {
+     "value": "belt",
+     "label": "Belt"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "sfm_belt_span",
+   "label": "Supply fan: belt span length",
+   "type": "number",
+   "unit": "in",
+   "decimals": 1,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_drive",
+    "op": "eq",
+    "value": "belt"
+   }
+  },
+  {
+   "id": "sfm_belt_defl_target",
+   "label": "Supply fan: target deflection (span / 64)",
+   "type": "computed",
+   "unit": "in",
+   "decimals": 2,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_drive",
+    "op": "eq",
+    "value": "belt"
+   },
+   "compute": {
+    "fn": "scale",
+    "args": [
+     "sfm_belt_span",
+     0.015625
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Gates: 1/64 in. deflection per inch of span, at the belt maker's deflection force for that belt (new belts need more tension).",
+    "status": "verified",
+    "refs": [
+     "B12a"
+    ]
+   }
+  },
+  {
+   "id": "sfm_belt_ok",
+   "label": "Supply fan: belt condition, tension and sheave alignment",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_drive",
+    "op": "eq",
+    "value": "belt"
+   },
+   "target": {
+    "kind": "info",
+    "text": "Gates alignment limit 0.5 degree for V-belts (about 8.7 thousandths per inch), 0.25 degree for synchronous belts.",
+    "status": "verified",
+    "refs": [
+     "B12a"
+    ]
+   }
+  },
+  {
+   "id": "sfm_belt_size",
+   "label": "Supply fan: belt size / quantity",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "sfm_drive",
+    "op": "eq",
+    "value": "belt"
+   }
+  },
+  {
+   "id": "sfm_bearings_ok",
+   "label": "Supply fan: bearings quiet, no play; rotation correct",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "sfm_wheel_ok",
+   "label": "Supply fan: wheel / blade clean and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "rfm_phase",
+   "label": "Return / exhaust fan: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "rfm_type",
+   "label": "Return / exhaust fan: motor type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "psc",
+     "label": "PSC"
+    },
+    {
+     "value": "ecm",
+     "label": "ECM / EC"
+    },
+    {
+     "value": "3ph",
+     "label": "Three-phase induction"
+    },
+    {
+     "value": "vfd",
+     "label": "On a VFD"
+    },
+    {
+     "value": "sp",
+     "label": "Shaded pole"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "rfm_fla",
+   "label": "Return / exhaust fan FLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "rfm_fla"
+  },
+  {
+   "id": "rfm_a_l1",
+   "label": "Return / exhaust fan amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Return / exhaust fan A",
+   "decimals": 1
+  },
+  {
+   "id": "rfm_a_l2",
+   "label": "Return / exhaust fan amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "rfm_a_l3",
+   "label": "Return / exhaust fan amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "rfm_a_pct",
+   "label": "Return / exhaust fan amps, % of FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "rfm_a_l1",
+     "rfm_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate FLA (service factor amps, if marked, are the absolute limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "rfm_cap_rated",
+   "label": "Return / exhaust fan capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "rfm_cap_tol",
+   "label": "Return / exhaust fan capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the label (Supco +/-5%, Genteq +/-6% examples).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "rfm_cap_meas",
+   "label": "Return / exhaust fan capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "rfm_cap_dev",
+   "label": "Return / exhaust fan capacitor deviation",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "rfm_cap_meas",
+     "rfm_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "rfm_cap_tol"
+   }
+  },
+  {
+   "id": "rfm_setting",
+   "label": "Return / exhaust fan: speed tap / ECM program / VFD Hz",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "rfm_drive",
+   "label": "Return / exhaust fan: drive",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "direct",
+     "label": "Direct"
+    },
+    {
+     "value": "belt",
+     "label": "Belt"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "rfm_belt_span",
+   "label": "Return / exhaust fan: belt span length",
+   "type": "number",
+   "unit": "in",
+   "decimals": 1,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_drive",
+    "op": "eq",
+    "value": "belt"
+   }
+  },
+  {
+   "id": "rfm_belt_defl_target",
+   "label": "Return / exhaust fan: target deflection (span / 64)",
+   "type": "computed",
+   "unit": "in",
+   "decimals": 2,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_drive",
+    "op": "eq",
+    "value": "belt"
+   },
+   "compute": {
+    "fn": "scale",
+    "args": [
+     "rfm_belt_span",
+     0.015625
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Gates: 1/64 in. deflection per inch of span, at the belt maker's deflection force for that belt (new belts need more tension).",
+    "status": "verified",
+    "refs": [
+     "B12a"
+    ]
+   }
+  },
+  {
+   "id": "rfm_belt_ok",
+   "label": "Return / exhaust fan: belt condition, tension and sheave alignment",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_drive",
+    "op": "eq",
+    "value": "belt"
+   },
+   "target": {
+    "kind": "info",
+    "text": "Gates alignment limit 0.5 degree for V-belts (about 8.7 thousandths per inch), 0.25 degree for synchronous belts.",
+    "status": "verified",
+    "refs": [
+     "B12a"
+    ]
+   }
+  },
+  {
+   "id": "rfm_belt_size",
+   "label": "Return / exhaust fan: belt size / quantity",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rfm_drive",
+    "op": "eq",
+    "value": "belt"
+   }
+  },
+  {
+   "id": "rfm_bearings_ok",
+   "label": "Return / exhaust fan: bearings quiet, no play; rotation correct",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "rfm_wheel_ok",
+   "label": "Return / exhaust fan: wheel / blade clean and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ahu_ma_db",
+   "label": "Mixed air temperature (before coils)",
+   "type": "number",
+   "unit": "F",
+   "short_label": "MA",
+   "decimals": 1
+  },
+  {
+   "id": "ahu_lc_db",
+   "label": "Leaving cooling coil air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "LC",
+   "decimals": 1
+  },
+  {
+   "id": "ahu_cc_dt",
+   "label": "Cooling coil air delta T",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "ahu_ma_db",
+     "ahu_lc_db"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Compare with coil selection data.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "ahu_sa_db",
+   "label": "Supply air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "SA",
+   "decimals": 1
+  },
+  {
+   "id": "ahu_sa_sp",
+   "label": "Supply air temperature set point",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1
+  },
+  {
+   "id": "ahu_ra_db",
+   "label": "Return air temperature",
+   "type": "number",
+   "unit": "F",
+   "short_label": "RA",
+   "decimals": 1
+  },
+  {
+   "id": "ahu_chw_ewt",
+   "label": "Chilled water entering",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ahu_chw_lwt",
+   "label": "Chilled water leaving",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ahu_chw_dt",
+   "label": "Chilled water delta T",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "ahu_chw_lwt",
+     "ahu_chw_ewt"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Compare with design.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "ahu_chw_valve",
+   "label": "Cooling valve command",
+   "type": "number",
+   "unit": "%",
+   "decimals": 0
+  },
+  {
+   "id": "ahu_ht_lat",
+   "label": "Leaving heating / preheat coil air temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ahu_hw_ewt",
+   "label": "Heating water entering",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ahu_hw_lwt",
+   "label": "Heating water leaving",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ahu_ht_valve",
+   "label": "Heating valve command",
+   "type": "number",
+   "unit": "%",
+   "decimals": 0
+  },
+  {
+   "id": "ahu_valves_ok",
+   "label": "Valves stroke fully; no flow when commanded closed",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ahu_coils_clean",
+   "label": "Coil faces clean (both sides where accessible)",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "dsp_sp",
+   "label": "Duct static set point",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2
+  },
+  {
+   "id": "dsp_actual",
+   "label": "Duct static measured at sensor",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2
+  },
+  {
+   "id": "fz_setpoint",
+   "label": "Freeze stat (low limit) setting",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "The commonly quoted 35-38 F setting was not verified; use the controls submittal or the freezestat maker's instructions.",
+    "status": "unverified",
+    "refs": [
+     "B12b"
+    ]
+   }
+  },
+  {
+   "id": "fz_reset",
+   "label": "Freeze stat reset type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "manual",
+     "label": "Manual reset"
+    },
+    {
+     "value": "auto",
+     "label": "Automatic reset"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fz_test_ok",
+   "label": "Freeze stat tested: fan stops / valves and dampers go to safe position",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "dmp_oa_ok",
+   "label": "Outdoor air damper strokes",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "dmp_ra_ok",
+   "label": "Return air damper strokes",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "dmp_ea_ok",
+   "label": "Exhaust / relief damper strokes",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ahu_safeties_ok",
+   "label": "Safeties (high static, smoke detector shutdown, fan status) tested",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "sn_name",
+   "label": "Sensor",
+   "type": "text"
+  },
+  {
+   "id": "sn_bas",
+   "label": "BAS reading",
+   "type": "number",
+   "decimals": 1
+  },
+  {
+   "id": "sn_ref",
+   "label": "Reference instrument reading",
+   "type": "number",
+   "decimals": 1
+  },
+  {
+   "id": "sn_dev",
+   "label": "BAS - reference",
+   "type": "computed",
+   "decimals": 1,
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "sn_bas",
+     "sn_ref"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "No universal tolerance verified; use the sequence of operations / commissioning spec.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "ec_controller",
+   "label": "Economizer controller",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "jade",
+     "label": "Honeywell JADE W7220"
+    },
+    {
+     "value": "zip",
+     "label": "Belimo ZIP"
+    },
+    {
+     "value": "econx",
+     "label": "Carrier EconoMi$er X"
+    },
+    {
+     "value": "other",
+     "label": "Other / BAS"
+    }
+   ]
+  },
+  {
+   "id": "ec_hl_type",
+   "label": "High-limit control type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "fdb",
+     "label": "Fixed dry bulb"
+    },
+    {
+     "value": "ddb",
+     "label": "Differential dry bulb"
+    },
+    {
+     "value": "fe",
+     "label": "Fixed enthalpy + fixed dry bulb"
+    },
+    {
+     "value": "de",
+     "label": "Differential enthalpy"
+    }
+   ]
+  },
+  {
+   "id": "ec_zone",
+   "label": "ASHRAE climate zone of the site",
+   "type": "text",
+   "asset_link": "climate_zone",
+   "help": "Fort Collins / Front Range: 5B."
+  },
+  {
+   "id": "ec_hl_setpoint",
+   "label": "Fixed dry-bulb high-limit setting",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "show_if": {
+    "field": "ec_hl_type",
+    "op": "eq",
+    "value": "fdb"
+   },
+   "target": [
+    {
+     "kind": "range",
+     "text": "ASHRAE 90.1 fixed dry-bulb high limit for zones 1B, 2B, 3B, 3C, 4B, 4C, 5B, 5C, 6B, 7, 8: shut off above 75 F. Confirm the edition your jurisdiction adopted.",
+     "status": "verified",
+     "refs": [
+      "B10a"
+     ],
+     "min": 75,
+     "max": 75,
+     "when": {
+      "field": "ec_zone",
+      "op": "in",
+      "value": [
+       "1B",
+       "2B",
+       "3B",
+       "3C",
+       "4B",
+       "4C",
+       "5B",
+       "5C",
+       "6B",
+       "7",
+       "8"
+      ]
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "ASHRAE 90.1 zones 5A, 6A: 70 F.",
+     "status": "verified",
+     "refs": [
+      "B10a"
+     ],
+     "min": 70,
+     "max": 70,
+     "when": {
+      "field": "ec_zone",
+      "op": "in",
+      "value": [
+       "5A",
+       "6A"
+      ]
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "ASHRAE 90.1 zones 1A, 2A, 3A, 4A: 65 F.",
+     "status": "verified",
+     "refs": [
+      "B10a"
+     ],
+     "min": 65,
+     "max": 65,
+     "when": {
+      "field": "ec_zone",
+      "op": "in",
+      "value": [
+       "1A",
+       "2A",
+       "3A",
+       "4A"
+      ]
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "info",
+     "text": "Enter the climate zone.",
+     "status": "verified",
+     "refs": [
+      "B10a"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ec_min_pos",
+   "label": "Minimum position setting",
+   "type": "text",
+   "help": "JADE default MIN POS 2.8 V (2-10 Vdc)."
+  },
+  {
+   "id": "ec_damper_open_ok",
+   "label": "Damper drives fully open (controller checkout)",
+   "type": "passfail"
+  },
+  {
+   "id": "ec_damper_close_ok",
+   "label": "Damper drives fully closed (controller checkout)",
+   "type": "passfail"
+  },
+  {
+   "id": "ec_free_cool_ok",
+   "label": "Free-cooling simulation passes",
+   "type": "passfail",
+   "target": {
+    "kind": "info",
+    "text": "JADE: C7400S sensor DIP switches all ON then OFF makes it read 40 F / 40% RH for about 15 min; apply 24 Vac to Y1 In.",
+    "status": "verified",
+    "refs": [
+     "B10b"
+    ]
+   }
+  },
+  {
+   "id": "ec_sensors",
+   "label": "Sensor readings (OA, MA/DA, RA) and alarms",
+   "type": "text",
+   "target": {
+    "kind": "info",
+    "text": "JADE STATUS menu; '--' = disconnected, shorted or out of range.",
+    "status": "verified",
+    "refs": [
+     "B10b"
+    ]
+   }
+  },
+  {
+   "id": "ec_linkage_ok",
+   "label": "Linkage, blades and seals",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fl_size",
+   "label": "Filter size / type / MERV / quantity",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fl_condition",
+   "label": "Filter condition",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "clean",
+     "label": "Clean"
+    },
+    {
+     "value": "dirty",
+     "label": "Dirty"
+    },
+    {
+     "value": "plugged",
+     "label": "Plugged / collapsed"
+    },
+    {
+     "value": "missing",
+     "label": "Missing"
+    }
+   ]
+  },
+  {
+   "id": "fl_replaced",
+   "label": "Filters replaced",
+   "type": "boolean"
+  },
+  {
+   "id": "dr_pan_ok",
+   "label": "Drain pan clean, draining, no corrosion",
+   "type": "passfail"
+  },
+  {
+   "id": "dr_trap_ok",
+   "label": "Trap primed and clear; condensate switch / pump works",
+   "type": "passfail"
+  },
+  {
+   "id": "dr_neg_static",
+   "label": "Static at the drain pan (worst case, loaded filters)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2,
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "dr_trap_h",
+   "label": "Required trap H (Trane: 1 in. per in. of negative pressure + 1 in.)",
+   "type": "computed",
+   "unit": "in",
+   "decimals": 1,
+   "modes": [
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "abs_plus",
+    "args": [
+     "dr_neg_static",
+     1
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Trane draw-through trap: H = 1 in. per in. of negative pressure + 1 in.; J = H/2; L = H + J + pipe diameter. Other makers differ; follow the IOM.",
+    "status": "verified",
+    "refs": [
+     "B12c"
+    ]
+   }
+  },
+  {
+   "id": "dr_trap_j",
+   "label": "Required trap J (H / 2)",
+   "type": "computed",
+   "unit": "in",
+   "decimals": 1,
+   "modes": [
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "scale",
+    "args": [
+     "dr_trap_h",
+     0.5
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Trane formula.",
+    "status": "verified",
+    "refs": [
+     "B12c"
+    ]
+   }
+  },
+  {
+   "id": "st_action",
+   "label": "Step / test performed",
+   "type": "text"
+  },
+  {
+   "id": "st_result",
+   "label": "Result",
+   "type": "text"
+  },
+  {
+   "id": "fd_most_likely",
+   "label": "Most likely fault",
+   "type": "text",
+   "modes": [
+    "troubleshooting"
+   ],
+   "required_in": [
+    "troubleshooting"
+   ],
+   "help": "Your call. The app shows ranked possible causes from the hints next to this field; pick or type."
+  },
+  {
+   "id": "fd_repairs",
+   "label": "Repairs made",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_parts",
+   "label": "Parts used / needed",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_recommend",
+   "label": "Recommendations",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_mfr_notes",
+   "label": "Manufacturer-specific notes",
+   "type": "longtext",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "fd_photos",
+   "label": "Photos",
+   "type": "photo",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_left_status",
+   "label": "Unit left",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "running",
+     "label": "Running, normal"
+    },
+    {
+     "value": "running_issue",
+     "label": "Running, issue noted"
+    },
+    {
+     "value": "off",
+     "label": "Off"
+    },
+    {
+     "value": "locked_out",
+     "label": "Locked out / tagged"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "fd_followup",
+   "label": "Follow-up needed",
+   "type": "boolean",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  }
+ ],
+ "rules": [
+  {
+   "id": "pw_r_volt_range",
+   "title": "Supply voltage outside the nameplate range",
+   "when": {
+    "any": [
+     {
+      "field": "pw_v_l1_l2",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l2_l3",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pw_v_l1_l3",
+      "op": "out_of_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Measure at the service / panel to see whether the drop is in the building or the utility supply",
+    "Check for loose or heat-damaged lugs and undersized or long feeders",
+    "Confirm the transformer tap / utility voltage before condemning components"
+   ],
+   "possible_causes": [
+    "Utility supply voltage",
+    "Voltage drop in feeders or connections",
+    "Wrong transformer tap"
+   ],
+   "refs": [
+    "A1",
+    "A2"
+   ],
+   "notes": "Running outside the nameplate range voids the motor tolerance assumption (NEMA MG 1 +/-10%)."
+  },
+  {
+   "id": "pw_r_v_imb",
+   "title": "Voltage imbalance above 2%",
+   "when": {
+    "field": "pw_v_imbalance",
+    "op": "gt",
+    "value": 2
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Re-measure all three legs at the panel and at the unit",
+    "Check each phase connection and fuse for heat or high resistance",
+    "If the imbalance is at the service, it is a utility issue: document readings"
+   ],
+   "possible_causes": [
+    "Loose / corroded connection on one leg",
+    "Uneven single-phase loads on the building service",
+    "Utility supply"
+   ],
+   "refs": [
+    "A3",
+    "A4"
+   ],
+   "notes": "Current imbalance on motors typically runs several times the voltage imbalance (Trane: 2% voltage can mean up to 20% current)."
+  },
+  {
+   "id": "ctl_r_low",
+   "title": "Control voltage low",
+   "when": {
+    "field": "ctl_v_rc",
+    "op": "below_target"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check transformer primary voltage and tap",
+    "Measure transformer load; disconnect loads one at a time to find a shorted coil or valve",
+    "Check for voltage drop across safeties and long thermostat wire runs"
+   ],
+   "possible_causes": [
+    "Overloaded or failing transformer",
+    "Wrong primary tap / low supply voltage",
+    "Partial short in a control load"
+   ]
+  },
+  {
+   "id": "sp_r_high",
+   "title": "Static pressure above rated",
+   "when": {
+    "field": "sp_tesp_pct",
+    "op": "gt",
+    "value": 100
+   },
+   "status": "conflicting",
+   "suggest_checks": [
+    "Check filter condition and drop first (training flowchart: re-measure TESP with the filter out)",
+    "Compare return-side and supply-side duct static against their 20% budgets",
+    "If both duct sides are within budget, inspect the evaporator coil and blower wheel"
+   ],
+   "possible_causes": [
+    "Dirty or undersized filter / filter grille",
+    "Restricted or undersized return",
+    "Restricted or undersized supply",
+    "Plugged evaporator coil",
+    "Dirty blower wheel"
+   ],
+   "refs": [
+    "B5",
+    "TS-SP-BUDGET"
+   ],
+   "notes": "NCI limit is 100% of rated; the training sheet tolerates up to 140%."
+  },
+  {
+   "id": "sp_r_return",
+   "title": "Return duct over its budget",
+   "when": {
+    "field": "sp_return_pct",
+    "op": "gt",
+    "value": 20
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Inspect return grilles, filter grille free area and return duct sizing",
+    "Look for closed / blocked returns and crushed flex"
+   ],
+   "possible_causes": [
+    "Undersized or restricted return"
+   ],
+   "refs": [
+    "B5",
+    "TS-SP-BUDGET"
+   ],
+   "notes": "Training flowchart: return plenum vs ambient > .1 in. = undersized/restricted return (agrees with NCI 20% of 0.5)."
+  },
+  {
+   "id": "sp_r_supply",
+   "title": "Supply duct over its budget",
+   "when": {
+    "field": "sp_supply_pct",
+    "op": "gt",
+    "value": 20
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Inspect supply registers, dampers and trunk sizing",
+    "Look for closed dampers, crushed flex, undersized trunk"
+   ],
+   "possible_causes": [
+    "Undersized or restricted supply"
+   ],
+   "refs": [
+    "B5",
+    "TS-SP-BUDGET"
+   ],
+   "notes": "Training flowchart: supply plenum vs ambient > .1 in. = undersized/restricted supply."
+  }
+ ],
+ "pattern_tables": [],
+ "known_issues": [
+  {
+   "id": "ec_ki_jade_default",
+   "title": "JADE default dry-bulb setpoint below the zone 5B high limit",
+   "text": "Honeywell JADE default DRYBLB SET is 63 F, lower than the ASHRAE 90.1 fixed dry-bulb high limit of 75 F for zone 5B. Check that the configured high limit meets the adopted code.",
+   "status": "verified",
+   "applies_to": {
+    "make": "Honeywell"
+   },
+   "refs": [
+    "B10b",
+    "B10a"
+   ]
+  }
+ ],
+ "manufacturer_notes": [],
+ "references": [
+  "A1",
+  "A1-compressor",
+  "A12",
+  "A2",
+  "A3",
+  "A4",
+  "A5",
+  "A5-NEC",
+  "A6-run",
+  "A9",
+  "B10a",
+  "B10b",
+  "B12a",
+  "B12b",
+  "B12c",
+  "B4",
+  "B5",
+  "B6",
+  "TS-SP-BUDGET"
+ ],
+ "status_note": "Normal values by status: verified 22, secondary 7, practice 13, unverified 3. Hints by status: verified 2, secondary 2, practice 1, conflicting 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+}

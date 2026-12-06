@@ -1,0 +1,342 @@
+[
+  {
+    "id": "C1",
+    "topic": "Furnace gas inlet (supply) and manifold pressures, natural gas and LP",
+    "value": "Manufacturer-specific; always use the rating plate / spec sheet. Examples: Goodman *M(H,S)8/*D(H,S)8/GME8 (80%): NG inlet 5.0 min / 10.0 max; LP inlet 11.0 min / 13.0 max; manifold single-stage NG 3.5, LP 10.0; two-stage NG high 3.5 / low 1.9, LP high 10.0 / low 6.0; must be within 0.3 in. w.c. of spec sheet. Ecoer FG7SA: NG inlet 4.5 min / 10.0 max; LP 11.0 min / 13.0 max; manifold from altitude tables (LP example 10.0). Lennox EL180UHE: NG inlet 4.5 min, LP 11.0 min, 13.0 max both; manifold NG 3.5 / LP 10.0 at 0-2,000 ft (reduced at altitude, see C2).",
+    "unit": "in. w.c.",
+    "conditions": "Goodman: supply pressure must be constant and available with all other gas appliances operating. Goodman: pressures above 13 in. w.c. can permanently damage the gas valve. Lennox: isolate gas valve from test pressures at or above 1/2 psig (about 14 in. w.c.). Values are per rating plate and spec sheet; manifold values change with altitude on some models.",
+    "status": "verified",
+    "sources": [
+      {"title": "Installation Instructions IO-359J, *M(H,S)8 / *D(H,S)8 / *HS8 / GME8 Gas Furnace (Category I)", "publisher": "Goodman Manufacturing", "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-359J.pdf", "quote": "Inlet NG min 5.0 / max 10.0 in. w.c.; propane min 11.0 / max 13.0. Manifold (0-7000 ft table): single-stage NG 3.5 (#43 orifice), LP 10.0 (#55); two-stage NG high 3.5 / low 1.9, LP high 10.0 / low 6.0. Manifold pressure 'must be within 0.3 inches w.c. of that listed in the Specification Sheet applicable to your model.'"},
+      {"title": "Single Stage High Efficiency Gas Furnaces *SA Installation Manual (FG7SA)", "publisher": "Ecoer", "url": "https://www.ecoer.com/wp-content/uploads/2024/06/Furnace-FG7SA-IM_202405.pdf", "quote": "'...does not exceed 10.0 inches of W.C., and is not less than 4.5 inches W.C. for natural gas.' 'For LP gas the line service pressure must not exceed 13 in. W.C., and must not be less than 11.0 in. W.C.'"},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "Table 12: NG supply minimum 4.5 in. w.g.; LP minimum 11.0; maximum 13.0 for both. Manifold 0-2000 ft: 3.5 NG / 10 LP."}
+    ],
+    "notes": "Goodman two-stage values came from a partly garbled table extraction; spot-check against the PDF. Lennox table shows 10.5 LP for the 045 model at 0-2000 ft while its spec table shows 10.0 (unexplained in the source). Carrier IOM (59SC5B) was fetched but the start-up/gas pressure section could not be extracted; Carrier values unverified. For rooftop units see C13 (Trane max inlet is 14 in. w.c., higher than these furnaces)."
+  },
+  {
+    "id": "C2",
+    "topic": "High-altitude derate (NFPA 54 / ANSI Z223.1) and manufacturer handling",
+    "value": "Code rule as quoted by manufacturers: above 2,000 ft, reduce input 4% for each 1,000 ft of elevation ABOVE SEA LEVEL (so roughly 20% at 5,000 ft, not 12%), unless the manufacturer's instructions say otherwise. Manufacturer practice varies: Lennox EL180UHE lowers manifold pressure by altitude band and needs a pressure switch kit above 4,500 ft; Goodman 80% furnaces 'naturally derate' with no kit for NG up to 7,000 ft; Goodman GR9S96 needs an orifice + pressure switch kit above 7,000 ft and 3-inch vent at or above 5,000 ft; Rheem R97V/R98V use 2% per 1,000 ft above 2,000 ft; Canada (CSA) uses 10% above 2,000 ft (Modine).",
+    "unit": "% input reduction",
+    "conditions": "Front Range (~5,000 ft): falls in Lennox's 4,501-7,500 ft band (EL180UHE manifold NG 2.7-3.0 in. w.c. depending on model, pressure switch kit 80W52; 110 model uses 80W57). Ecoer FG7SA: pressure switch conversion may be needed 7,500-10,000 ft; orifices and manifold pressure by altitude in its tables. Modine unit heaters: only high-fire manifold pressure is adjusted for altitude; low fire unchanged.",
+    "status": "secondary",
+    "sources": [
+      {"title": "Installation and Service Manual, gas-fired unit heaters PDP/BDP (6-580.12)", "publisher": "Modine Manufacturing (retailer-hosted copy)", "url": "https://hvacdirect.com/media/hvac/pdf/pdp-unit-heaters-install-manual.pdf", "quote": "'For elevations above 2,000', ANSI Z223.1 requires ratings be reduced 4 percent for each 1000' above sea level.' 'For units in Canada, CSA requires that ratings be reduced 10 percent at elevations above 2,000'.'"},
+      {"title": "Single Stage High Efficiency Gas Furnaces *SA Installation Manual (FG7SA)", "publisher": "Ecoer", "url": "https://www.ecoer.com/wp-content/uploads/2024/06/Furnace-FG7SA-IM_202405.pdf", "quote": "'At 2,000 feet, the NFGC requires that this appliance be derated 4% for each 1,000 feet of altitude.' 'The reduction of input rating necessary for high altitude installation may only be accomplished with factory supplied orifices.' 'To avoid nuisance tripping at altitudes from 7500 to 10,000 feet, a pressure switch conversion may be required.'"},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "Manifold NG by altitude: 0-2000 ft 3.5; 2001-4500 ft 3.2 (110/135: 3.5); 4501-7500 ft 2.7-3.0; 7501-10,000 ft 3.5 (with high altitude orifice kit). Manifold derate above 2000 ft is 'the only permissible derate for these units.' Pressure switch kit 80W52 for 4501-7500 ft, 80W51 for 7501-10,000 ft."},
+      {"title": "Installation Instructions IO-359J (80% furnaces)", "publisher": "Goodman Manufacturing", "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-359J.pdf", "quote": "Furnace 'will naturally derate itself with altitude.' 'High altitude installations may require both a pressure switch and an orifice change.' Above 7000 ft 'refer to your distributor for required kit(s).' Do not increase firing rate by changing orifices or increasing manifold pressure."},
+      {"title": "GR9S96 / GD9S96 / GR9S92 Installation Manual", "publisher": "Goodman Manufacturing (retailer CDN copy)", "url": "https://cdn.shopify.com/s/files/1/0785/1494/6352/files/Goodman_GR9S96_GD9S96_GR9S92_Install-Manual.pdf", "quote": "Above 7000 ft 'the appropriate High Altitude Kit including orifices and a pressure switch(s) must be installed.' 'FOR INSTALLATIONS AT OR ABOVE 5,000 FEET ALTITUDE, USE 3” PIPE.'"},
+      {"title": "Furnaces Must Be Modified for High-Altitude Applications (J. Turpin, 2017-11-27)", "publisher": "The ACHR News", "url": "https://www.achrnews.com/articles/136057-furnaces-must-be-modified-for-high-altitude-applications", "quote": "Rheem: 'Most furnaces require a 4 percent derate per 1,000 feet of elevation when installed above 2,000 feet'; R97V/R98V use 2 percent per 1,000 ft starting at 2,000 ft. Goodman: derate values come from the local gas supplier, since some utilities derate gas at altitude."}
+    ],
+    "notes": "Status secondary because the NFPA 54 code text itself was not readable (paywalled; the public 2006 PDF copy was truncated before Chapter 11 'Adjusting the Burner Input'); the rule is consistently quoted by Modine (citing ANSI Z223.1), Ecoer (citing NFGC) and Rheem. Key nuance: sources word it as 4% per 1,000 ft above sea level, applied once above 2,000 ft. YES, manifold pressure changes at altitude for at least Lennox EL180UHE and Modine (high fire only); Goodman warns against raising manifold pressure. Colorado relevance: no Colorado-specific code citation found; ACHR notes some utilities supply lower heating-value gas at altitude, which is why Goodman defers to the local gas supplier. Carrier altitude tables not verified."
+  },
+  {
+    "id": "C3",
+    "topic": "Furnace temperature rise measurement",
+    "value": "Rise = supply air temp minus return air temp, blower running, after 10-15 min of operation; supply thermometer shielded from direct radiation from the heat exchanger; must fall inside rating-plate range. Example ranges (Lennox EL180UHE): 045 15-45 F; 070 40-70 F; 090 35-65 F or 30-60 F; 110 35-65 F; 135 30-60 F. Modine BDP unit heaters 40-70 F.",
+    "unit": "deg F",
+    "conditions": "Thermometers in return and supply air streams as close to furnace as possible (Ecoer). Return air temp limits also apply (Goodman 55-100 F; Carrier 59SC5B 60 F continuous / 55 F intermittent min, 80 F max; Lennox ML296DFV 60/55 F min, 85 F max).",
+    "status": "verified",
+    "sources": [
+      {"title": "Single Stage High Efficiency Gas Furnaces *SA Installation Manual (FG7SA)", "publisher": "Ecoer", "url": "https://www.ecoer.com/wp-content/uploads/2024/06/Furnace-FG7SA-IM_202405.pdf", "quote": "'Place thermometers in the return and supply air stream as close to the furnace as possible.' 'The thermometer on the supply air side must be shielded from direct radiation from the heat exchanger...' 'The temperature rise is the difference between the supply and return air temperatures.' Run 'for 10 to 15 minutes before taking any temperature readings.'"},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "Rise = supply duct minus return duct temperature with blower running; keep within 'TEMP. RISE °F' range on rating plate. Spec ranges: 045 15-45; 070 40-70; 090 35-65 / 30-60; 110 35-65; 135 30-60."},
+      {"title": "Installation and Service Manual, gas-fired unit heaters PDP/BDP", "publisher": "Modine Manufacturing", "url": "https://hvacdirect.com/media/hvac/pdf/pdp-unit-heaters-install-manual.pdf", "quote": "Blower (BDP) models temperature rise 40-70 F; check actual rise against performance tables and rating plate."}
+    ],
+    "notes": "'Out of line of sight' is phrased by Ecoer as shielded from direct heat-exchanger radiation. The Lennox 045 range (15-45 F) looked unusual in extraction; confirm on the rating plate before using as an example."
+  },
+  {
+    "id": "C4",
+    "topic": "Flame rectification (flame sense) current",
+    "value": "Manufacturer-specific. White-Rodgers 50E47 universal HSI control: 2 uA DC minimum to ensure detection; 0.2 uA max for non-detection. Resideo/Honeywell S8610U (intermittent pilot): 1 uA DC steady minimum; 2 uA or more for reliable operation. Lennox SureLight (EL180UHE): normal 1.5 uA; low 0.5-1.4 uA; drop-out 0.4 uA.",
+    "unit": "microamps DC",
+    "conditions": "50E47: measured with DC microammeter in series with flame probe lead. S8610U: measure at the FLAME CURRENT test holes with pilot lit and main valve (MV) lead disconnected; series measurement in the wiring 'will not be accurate'. Common causes of low signal (S8610U): dirty rod (emery cloth), loose connections, cracked insulator, poor ground, weak pilot.",
+    "status": "verified",
+    "sources": [
+      {"title": "50E47-843 Universal Hot Surface Ignition Control Installation Instructions", "publisher": "White-Rodgers (Emerson/Copeland), via SupplyHouse", "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/White%20Rodgers%20-%2050E47-843%20-%20Install%20Instructions.pdf", "quote": "'Minimum current to insure flame detection: 2 µA DC*' 'Maximum current for non-detection: 0.2 µA DC*' 'Measured with a DC microammeter in series with the flame probe lead'"},
+      {"title": "S8610U Universal Intermittent Pilot Gas Ignition Control, Installation Instructions 69-1955-07", "publisher": "Resideo (Honeywell)", "url": "https://www.meiersupply.com/customer/docs/skudocs/Document_Links/Vendors/105608%20-%20Honeywell/S8610U/S8610UINSTALL.pdf", "quote": "'Must read steady 1 μAmp DC minimum.' 'Flame current should be 2 μAmp or greater for reliable appliance operation.' 'Trying to measure the pilot flame current in series with the wiring will not be accurate.'"},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "Table 6 flame signal (microamps): Normal 1.5; Low 0.5 to 1.4; Drop Out 0.4."}
+    ],
+    "notes": "Thresholds differ about 5x between controls (Lennox drop-out 0.4 uA vs White-Rodgers 2 uA minimum), so the app should key the value to the control model. S8610U is an intermittent-pilot module, not an HSI furnace board. Honeywell S9200 and Carrier/ICP board values not found within budget (unverified)."
+  },
+  {
+    "id": "C5",
+    "topic": "Hot surface igniter cold resistance, silicon carbide vs silicon nitride",
+    "value": "No reliable universal range by material. OEM example: Lennox EL180UHE nitride igniter 39-70 ohms = good. Distributor/unattributed charts: silicon carbide roughly 40-90 ohms for common Norton types (Norton 271 40-75; Norton 201 Carrier 40-90; Bradford says 50-75); silicon nitride from 8-19 ohms (WR 768A Lennox SureLight 11-19, WR 21D64 8-15, Bradford 11-17) up to 45-90 ohms (Honeywell Q3200U Glowfly 45-90; Kyocera LH33ZG001 Carrier 45-70).",
+    "unit": "ohms (room temperature, unplugged)",
+    "conditions": "Unplug from control and measure across the two leads at room temperature. Lennox: 120 VAC should be present at the igniter during warm-up.",
+    "status": "conflicting",
+    "sources": [
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "Nitride ceramic ignitor: 'A value of 39 to 70 ohms indicates a good ignitor.'"},
+      {"title": "What are the different Hot Surface Igniters / Diagnosis", "publisher": "Bradford Industrial Supply Corporation (distributor)", "url": "https://cdn.websites.hibu.com/cc6a11e7f83a474a95451c6a7eec821f/files/uploaded/Bradford-Industrial-Supply-Corporation-Hot-surface-Igniters.pdf", "quote": "Silicon carbide: 'A good cold igniter should be between 50 to 75 ohms.' 'The resistance on the Silicon Nitride igniter should be 11 to 17 ohms and the Glowfly igniter should be 45 to 90 ohms.'"},
+      {"title": "Hot Surface Igniter Fact Sheet (by brand)", "publisher": "Unattributed (hosted on graycoolingman.com)", "url": "http://www.graycoolingman.com/uploads/1/0/6/6/10667336/hotsurfaceignitersheet.pdf", "quote": "Room temp resistance: Norton 271 40-75; Norton 201 Carrier 40-90; Norton 231T Trane rooftop 40-90; White Rodgers 768A Lennox Sure Light 11-19; White Rodgers 21D64 8-15; Honeywell Q3200U Glowfly 45-90; Kyocera LH33ZG001 Carrier 45-70."}
+    ],
+    "notes": "Conflict: the common rule 'nitride = 11-17 ohms' contradicts Lennox's own 39-70 ohm spec for its nitride igniter and the 45-90 ohm Glowfly/Kyocera nitride parts. Treat resistance as part-number-specific; use the OEM or igniter maker's spec for the exact part. Only the Lennox value is from an OEM; others are distributor/unattributed (secondary quality)."
+  },
+  {
+    "id": "C6a",
+    "topic": "ANSI Z21.47 furnace flue-gas CO certification limit",
+    "value": "0.04% (400 ppm) CO in an air-free flue gas sample",
+    "unit": "ppm air-free",
+    "conditions": "Certification (lab) limit under ANSI Z21.47 Section 2.8 Combustion, not a field service target. Field targets from manufacturers are lower: Lennox EL180UHE 'maximum carbon monoxide reading should not exceed 100 ppm'; Testo typical under 100 ppm undiluted; Lochinvar Knight boiler under 150 ppm (see C8).",
+    "status": "secondary",
+    "sources": [
+      {"title": "CPSC staff letter to CSA Group re: CO shutoff proposal for ANSI Z21.47 (R. Jordan, 2015-09-30)", "publisher": "U.S. Consumer Product Safety Commission", "url": "https://www.cpsc.gov/s3fs-public/pdfs/blk_pdf_UpdatedCOShutoffProposal2014ANSIZ2147coverletter6bcleared.pdf", "quote": "Cites Z21.47 Section 2.8 (Combustion): furnace CO shall not be 'in excess of 0.04 percent in an air-free sample of the flue gases.'"},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "'The maximum carbon monoxide reading should not exceed 100 ppm.'"}
+    ],
+    "notes": "Standard itself is paywalled; value confirmed via CPSC quoting the section text. Do not use 400 ppm air-free as an 'OK' field threshold."
+  },
+  {
+    "id": "C6b",
+    "topic": "BPI combustion appliance CO action levels",
+    "value": "BPI Building Analyst Technical Standards (2012), CO measured in undiluted flue gas at steady state (as measured, not air-free): 0-25 ppm and passes spillage/draft = proceed; 26-100 and passes = recommend CO problem be fixed; 26-100 and fails at worst case only = recommend service call/repairs; 100-400 OR fails under natural conditions = stop work until serviced; >400 and passes = stop work; >400 and fails under any condition = emergency, shut off fuel, call for service. Any appliance >100 ppm requires clean and tune. Ovens: 100-300 ppm Level I (install CO alarm, recommend service); >300 ppm must be serviced before work.",
+    "unit": "ppm (as measured, undiluted)",
+    "conditions": "Applies to all combustion appliances in the 2012 document (no separate furnace/boiler/water heater limits). Current ANSI/BPI-1200 (2015/2017) uses Table 1 thresholds and Table D.1.B actions; CO measured at 5 minutes of main burner operation; those table values could not be extracted.",
+    "status": "secondary",
+    "sources": [
+      {"title": "Technical Standards for the Building Analyst Professional (v1/4/12)", "publisher": "Building Performance Institute (BPI)", "url": "https://www.bpi.org/__cms/docs/Technical%20Standards%20for%20the%20Building%20Analyst%20Professional.pdf", "quote": "Combustion Safety Test Action Levels table (0-25 / 26-100 / 100-400 / >400 ppm with spillage-draft results). 'CO shall be measured of undiluted flue gases, in the throat or flue of the appliance...' 'If the CO in any appliance is measured greater than 100 ppm during diagnostic testing' a clean and tune must be completed."},
+      {"title": "Combustion Appliance Safety Inspection for Vented Appliances (2016-01-01)", "publisher": "Building Performance Institute (BPI), citing ANSI/BPI-1200", "url": "https://www.bpi.org/__cms/docs/COMBUSTION%20APPLIANCE%20SAFETY%20INSPECTION%20FOR%20VENTED%20APPLIANCES.pdf", "quote": "'Measure CO in undiluted flue gas at 5 minutes of main burner operation.' Thresholds referenced to Table 1 / Table D.1.B (values not extractable)."}
+    ],
+    "notes": "Text read directly from BPI, but the 2012 document is superseded by ANSI/BPI-1200, whose air-free appliance-specific thresholds remain UNVERIFIED. The requested 'air-free furnace/boiler/water heater' BPI levels were not confirmed."
+  },
+  {
+    "id": "C6c",
+    "topic": "Ambient CO action levels (occupant and worker)",
+    "value": "NIOSH REL 35 ppm 8-hr TWA, 200 ppm ceiling; OSHA PEL 50 ppm 8-hr TWA; NIOSH IDLH 1,200 ppm; EPA NAAQS 9 ppm 8-hr and 35 ppm 1-hr. BPI (2016 CST procedure, ANSI/BPI-1200): ambient 9-35 ppm advise occupant CO detected, check sources, open windows/doors; 36-69 ppm advise elevated CO, open windows/doors; 70 ppm or more terminate inspection, evacuate, call emergency services from outside. BPI 2012: abort diagnostics if ambient exceeds 35 ppm.",
+    "unit": "ppm",
+    "conditions": "Workplace limits (NIOSH/OSHA) are time-weighted averages; NAAQS are outdoor air standards; BPI bands are field action levels during inspections.",
+    "status": "verified",
+    "sources": [
+      {"title": "Carbon monoxide - IDLH", "publisher": "CDC / NIOSH", "url": "https://www.cdc.gov/niosh/idlh/630080.html", "quote": "Revised IDLH 1,200 ppm; NIOSH REL 35 ppm TWA, 200 ppm CEILING; Current OSHA PEL 50 ppm TWA."},
+      {"title": "NAAQS Table", "publisher": "U.S. EPA", "url": "https://www.epa.gov/criteria-air-pollutants/naaqs-table", "quote": "CO primary: 9 ppm, 8 hours, not to be exceeded more than once per year; 35 ppm, 1 hour."},
+      {"title": "Combustion Appliance Safety Inspection for Gas Ovens, Direct-Vented, Power-Vented and Vent-Free Appliances (2016-01-01)", "publisher": "Building Performance Institute (BPI)", "url": "https://www.bpi.org/__cms/docs/CST%20PROCEDURE%20FOR%20GAS%20OVENS%2C%20DIRECT%2C%20POWER-VENTED%20OR%20VENT-FREE%20APPLIANCES.pdf", "quote": "70 ppm or greater: 'Terminate the inspection'; 36-69 ppm: 'Advise the homeowner-occupant that elevated levels of ambient CO have been detected'; 9-35 ppm: 'Advise the homeowner-occupant that CO has been detected'."},
+      {"title": "Technical Standards for the Building Analyst Professional (v1/4/12)", "publisher": "Building Performance Institute (BPI)", "url": "https://www.bpi.org/__cms/docs/Technical%20Standards%20for%20the%20Building%20Analyst%20Professional.pdf", "quote": "'Diagnostic evaluations and inspections must be aborted if ambient CO concentrations greater than 35 ppm are recorded.' 'The recommended ASHRAE limit for 24-hour exposure of 9 ppm shall be applied to building occupants.'"}
+    ],
+    "notes": "Correction to the prompt: 35 ppm is the NIOSH REL (and EPA 1-hr NAAQS), NOT the OSHA limit; OSHA PEL is 50 ppm. ASHRAE 62.1 9 ppm only seen as BPI's citation (secondary)."
+  },
+  {
+    "id": "C7a",
+    "topic": "Category I natural draft: draft reading and spillage test",
+    "value": "BPI 2012: draft measured at steady state, about 1-2 ft downstream of the draft diverter; minimum draft: outdoor below 10 F = -2.5 Pa; 10-90 F = (T_out / 40) - 2.75 Pa; above 90 F = -0.5 Pa. Spillage: fails if spilling more than 60 s after startup (2012). BPI 2016 CST (ANSI/BPI-1200): assess spillage at 5 min of main burner operation for cold vents, 2 min for warm vents and domestic water heaters; set up worst-case CAZ depressurization first. Testo typical draft for atmospheric and induced-draft furnaces -0.02 to -0.04 in. w.c.",
+    "unit": "Pa (BPI); in. w.c. (Testo)",
+    "conditions": "Worst-case depressurization: appliances to standby, fireplaces closed, exterior openings and CAZ doors closed (combustion air openings left open), exhaust fans on high, test air handler and door configurations. Seal the test hole after testing.",
+    "status": "verified",
+    "sources": [
+      {"title": "Technical Standards for the Building Analyst Professional (v1/4/12)", "publisher": "Building Performance Institute (BPI)", "url": "https://www.bpi.org/__cms/docs/Technical%20Standards%20for%20the%20Building%20Analyst%20Professional.pdf", "quote": "'Draft test location should be approximately 1-2' downstream of the appliance draft diverter.' Minimum draft table <10 F -2.5 Pa; 10-90 F (T_out/40) - 2.75; >90 F -0.5 Pa. 'Vented appliances, regardless of type, that spill flue gases for more than 60 seconds after startup, fail the spillage test.'"},
+      {"title": "Combustion Appliance Safety Inspection for Vented Appliances (2016-01-01)", "publisher": "Building Performance Institute (BPI)", "url": "https://www.bpi.org/__cms/docs/COMBUSTION%20APPLIANCE%20SAFETY%20INSPECTION%20FOR%20VENTED%20APPLIANCES.pdf", "quote": "'Assess spillage at 5 minutes of main burner operation' (cold vents); warm vents and domestic water heaters at 2 minutes."},
+      {"title": "Testo Combustion Applications Guide, Rev. 1.0 (J. Bergmann)", "publisher": "Testo, Inc. (copy hosted by HVACR School)", "url": "https://hvacrschool.com/wp-content/uploads/2018/03/CombustionGuide.pdf", "quote": "Typical draft: atmospheric and induced draft -0.02 to -0.04 in. WC; sealed combustion 90+ +0.02 to +0.08 in. WC."}
+    ],
+    "notes": "The division sign in the BPI formula was garbled in extraction; (T/40) - 2.75 checks out at both ends (-2.5 Pa at 10 F, -0.5 Pa at 90 F). Spillage timing changed between BPI 2012 (60 s) and 2016 (2 or 5 min). No Colorado-specific draft rule found."
+  },
+  {
+    "id": "C7b",
+    "topic": "Induced-draft pressure switch checks",
+    "value": "Method for comparing switch setpoint to actual inducer pressure: not confirmed from a manufacturer. Related verified timings: Ecoer FG7SA pressure switch must close within 10 s of inducer start; Lennox EL180UHE switch must close within 2.5 min or control enters 5-min Watchguard. Modine venter pressure switch is auto-reset and opens on restricted venting (wrong vent diameter, long runs, unapproved terminals, high winds); replace with kit switch above 2,000 ft if kit includes one.",
+    "unit": "in. w.c. (setpoint printed on switch)",
+    "conditions": "High-altitude pressure switch kits change the setpoint (Lennox 80W52/80W51; Goodman/Ecoer kits).",
+    "status": "unverified",
+    "sources": [
+      {"title": "Single Stage High Efficiency Gas Furnaces *SA Installation Manual (FG7SA)", "publisher": "Ecoer", "url": "https://www.ecoer.com/wp-content/uploads/2024/06/Furnace-FG7SA-IM_202405.pdf", "quote": "'The pressure switch must close within 10 seconds.'"},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "Pressure switch must close within 2-1/2 minutes or control goes to 5-minute Watchguard reset."},
+      {"title": "Installation and Service Manual, gas-fired unit heaters PDP/BDP", "publisher": "Modine Manufacturing", "url": "https://hvacdirect.com/media/hvac/pdf/pdp-unit-heaters-install-manual.pdf", "quote": "Vent pressure switch is automatic reset and blocks main burner operation when venting is restricted; resets once restriction is corrected."}
+    ],
+    "notes": "Not found within budget: a manufacturer procedure for measuring inducer differential with a manometer against the switch's rated close/open points. Leave as unverified until sourced from a specific OEM service manual."
+  },
+  {
+    "id": "C8",
+    "topic": "Combustion analysis targets (natural gas)",
+    "value": "Testo typical (manufacturer specs take precedence): atmospheric O2 7-9%, CO2 6.5-8.0%, stack 325-500 F; induced draft (80%) O2 7.0-9.0%, CO2 6.5-8.0%, stack 325-400 F; sealed combustion 90+ O2 5.0-7.0%, CO2 7.0-8.5%, stack below 125 F; gas power burner O2 3.0-6.0%, CO2 8.5-11.0%, stack 320-570 F; CO under 100 ppm. Excess air: residential manufacturers generally require 20-40% (about 5-9% O2). Condensing boiler example, Lochinvar Knight 81-286: NG CO2 8.0-10%, O2 3.0-6.5%; LP CO2 9.0-11%, O2 4.1-6.9%; CO under 150 ppm, measured at full fire.",
+    "unit": "% O2, % CO2, deg F, ppm",
+    "conditions": "Testo sample points: atmospheric in each heat exchanger cell (5/16 in. hole in draft diverter front); induced draft in vent connector/stack; 90+ in PVC flue with combustion air temp at intake; power burner before barometric damper. Testo gives stack temp relative to supply air (as extracted): 270-370 F above for atmospheric, 170-270 F above for induced draft; condensing approaches return air temp.",
+    "status": "verified",
+    "sources": [
+      {"title": "Testo Combustion Applications Guide, Rev. 1.0 (J. Bergmann, 2005)", "publisher": "Testo, Inc. (copy hosted by HVACR School)", "url": "https://hvacrschool.com/wp-content/uploads/2018/03/CombustionGuide.pdf", "quote": "Section 17 typical natural gas values table (atmospheric / induced draft / sealed combustion / power burner); residential manufacturers generally require 20-40% excess air."},
+      {"title": "Knight Heating Boiler 81-286 Service Manual, Combustion analysis procedure, Table 3-5 Flue Products", "publisher": "Lochinvar (mirror on manualsdir.com)", "url": "https://www.manualsdir.com/manuals/163342/lochinvar-knight-heating-boiler-81-286.html?page=46", "quote": "'Once the boiler has modulated up to full fire, measure the combustion.' 'The CO levels should be less than 150 ppm for a properly installed unit.' NG CO2 8.0-10%, O2 3.0-6.5%; propane CO2 9.0-11%, O2 4.1-6.9%."}
+    ],
+    "notes": "Testo guide is a 2005 Rev 1.0 trade guide; values are typical, not limits. 'Net stack temperature' per se not given. Lochinvar table is not split into high and low fire; separate low-fire CO2 targets not found. Navien not checked. Altitude can shift readings; follow the specific boiler's setup table."
+  },
+  {
+    "id": "C9a",
+    "topic": "Hydronic expansion tank pre-charge and system fill pressure",
+    "value": "Factory pre-charge typically 12 psig; set pre-charge (tank isolated and empty of water) to the cold static fill pressure at the tank. Fill pressure = static height / 2.31 ft per psi (= 0.433 psi/ft) plus about 4 psi minimum at the top of the system. B&G example: 24 ft static head (about 10.4 psi) + 4 psi = 14.4 psi PRV setting.",
+    "unit": "psig",
+    "conditions": "B&G: tank connection is the point of no pressure change; if the tank is not at the top, its pre-charge equals static head above the tank plus 4 psi (mid-system example 10.5 psi), which can differ from the PRV/fill setting quoted at the boiler.",
+    "status": "verified",
+    "sources": [
+      {"title": "Radiant Extrol Installation and Operation Instructions (9015-367)", "publisher": "AMTROL", "url": "https://www.amtrol.com/wp-content/uploads/2019/03/9015-367-01_19-Radiant-Extrol-IO.pdf", "quote": "'Unit is shipped at 12 PSIG.' 'Adjust air precharge to desired system fill pressure.' 'Always check the precharge while the tank is isolated and empty of water.'"},
+      {"title": "Air Management for Closed Hydronic Heating/Cooling Systems (TEH-1196C)", "publisher": "Bell & Gossett (Xylem)", "url": "https://www.xylem.com/siteassets/brand/bell-amp-gossett/resources/manual/30547_xyl_reformat-teh-1196c-air-management_single_mmr6.pdf", "quote": "'Approximately 2.31 feet (0.7 m) of water height equals 1 psi.' 'Typically, 4 psi (28 kPa) minimum at the top is recommended to positively pressurize the system.' 'The tank must be charged in the field to the required system cold static fill pressure.' 'Factory pre-charge pressure is typically 12 PSI for HVAC applications.'"}
+    ],
+    "notes": "12 psi is a factory/typical value for a roughly 2-story residence, not a rule; calculate from static height."
+  },
+  {
+    "id": "C9b",
+    "topic": "Hot water boiler relief valve setting",
+    "value": "30 psi typical residential ASME relief valve; keep operating pressure about 10% (5 psi minimum) below the relief setting, e.g., 25 psi max operating with a 30 psi valve.",
+    "unit": "psi",
+    "conditions": "Relief valve must not exceed local code or the boiler's/tank's maximum working pressure, whichever is less (AMTROL). Lochinvar Knight ships a 30 psi relief valve; higher-rated valve allowed up to heat exchanger max.",
+    "status": "verified",
+    "sources": [
+      {"title": "Air Management for Closed Hydronic Heating/Cooling Systems (TEH-1196C)", "publisher": "Bell & Gossett (Xylem)", "url": "https://www.xylem.com/siteassets/brand/bell-amp-gossett/resources/manual/30547_xyl_reformat-teh-1196c-air-management_single_mmr6.pdf", "quote": "'the ASME Safety Relief Valve has a 30 psi (207 kPa) pressure rating.' 'discount the rated setting by 10%, 5 psi (34 kPa) minimum.'"},
+      {"title": "Knight Boiler 81-286 Service Manual (KBII-SER Rev K)", "publisher": "Lochinvar", "url": "https://assets.lochinvar.com/damroot/Original/10014/662034KBII-SER%20Rev%20K_100161472_2000013391%20(Water%20Chemistry).pdf", "quote": "'Lower the system pressure below the 30 psi rating of the supplied relief valve or replace the standard relief valve with a higher rated valve up to the maximum pressure of the heat exchanger.'"}
+    ],
+    "notes": ""
+  },
+  {
+    "id": "C9c",
+    "topic": "ASME Section IV heating boiler limits",
+    "value": "Steam heating boilers: not exceeding 15 psig. Hot water heating/supply boilers: not exceeding 160 psig and not exceeding 250 F at or near the boiler outlet.",
+    "unit": "psig / deg F",
+    "conditions": "Scope of low-pressure (Section IV) heating boilers as adopted in state regulation.",
+    "status": "secondary",
+    "sources": [
+      {"title": "522 CMR 4.00: Heating Boilers and Other Heat Storage Sources", "publisher": "Commonwealth of Massachusetts, Board of Boiler Rules", "url": "https://www.mass.gov/doc/522-cmr-4-heating-boilers-and-other-heat-storage-sources/download", "quote": "Steam low pressure/heating boilers at pressures not exceeding 15 PSIG; hot water boilers at pressures not exceeding 160 PSIG and temperatures 'not exceeding 250°F (120°C), at or near the Boiler outlet.' 'the Board adopts the 2021 ASME Boiler and Pressure Vessel Code Section IV, Rules for Construction of Heating Boilers.'"}
+    ],
+    "notes": "ASME Section IV text itself is paywalled; confirmed via a state regulation that adopts it. Colorado's boiler rules not checked."
+  },
+  {
+    "id": "C9d",
+    "topic": "Condensing return water temperature / natural gas flue gas dew point",
+    "value": "About 130 F (55 C) commonly cited; NOT verified in this pass.",
+    "unit": "deg F",
+    "conditions": "Dew point depends on excess air (O2) and fuel; lower at higher excess air.",
+    "status": "unverified",
+    "sources": [],
+    "notes": "Not researched within tool budget. Source from a boiler manufacturer or Caleffi idronics before using."
+  },
+  {
+    "id": "C9e",
+    "topic": "Hydronic design delta T and manufacturer max delta T",
+    "value": "20 F typical design delta T not verified. Lochinvar Knight service manual describes the control modulating down on high delta T (low-flow protection) with burner shutdown at a 60 F delta T (extraction partly garbled).",
+    "unit": "deg F",
+    "conditions": "Minimum flow per the boiler's I&O manual (Lochinvar: Section 6 Hydronic Piping).",
+    "status": "unverified",
+    "sources": [
+      {"title": "Knight Boiler 81-286 Service Manual (KBII-SER Rev K)", "publisher": "Lochinvar", "url": "https://assets.lochinvar.com/damroot/Original/10014/662034KBII-SER%20Rev%20K_100161472_2000013391%20(Water%20Chemistry).pdf", "quote": "Low-flow test: 'the control will attempt to modulate the firing rate down to protect it from low flow conditions'; burner shuts off at 60 F [delta T symbol missing in extraction]."}
+    ],
+    "notes": "Confirm the 60 F figure directly in the PDF before use; 20 F design delta T needs a source."
+  },
+  {
+    "id": "C9f",
+    "topic": "Low-water cutoff requirement, hot water and steam boilers",
+    "value": "IMC 1007.1: all steam and hot water boilers shall be protected by a low-water cutoff. ASME CSD-1-2018: at least one LWCO on all steam boilers; CW-130a has a residential exception for hot water boilers (wording not seen). Per B&G, ASME Section IV requires LWCO on hot water boilers over 400,000 Btu/h; coil-type boilers over 400,000 Btu/h needing flow may use a flow switch instead.",
+    "unit": "",
+    "conditions": "Local code adoption governs; NYC MC 1007.1 example exception for in-dwelling hot water boilers under 350,000 Btu/h.",
+    "status": "secondary",
+    "sources": [
+      {"title": "Why Residential Hot Water Boilers Need LWCOs", "publisher": "Bell & Gossett / McDonnell & Miller (Xylem)", "url": "https://www.xylem.com/en-tw/brands/bell-gossett/bg-steam-team-home/why-residential-hot-water-boilers-need-lwcos/", "quote": "IMC 1007.1: 'All steam and hot water boilers shall be protected by a low water cut-off control.' CSD-1-2018 'requires at least one LWCO on all steam boilers.' 'The same code only requires that hot water boilers with input greater than 400,000 btu must have a low water cut-off.'"}
+    ],
+    "notes": "Manufacturer article quoting codes (LWCO maker, so commercial interest). Whether Colorado's adopted IMC edition keeps 1007.1 unchanged was not checked."
+  },
+  {
+    "id": "C9g",
+    "topic": "Glycol concentration checks",
+    "value": "Refractometer method and concentration targets NOT verified. Lochinvar: use only inhibited propylene glycol formulated for hydronic systems; ethylene glycol is toxic and can attack gaskets and seals.",
+    "unit": "% by volume",
+    "conditions": "",
+    "status": "unverified",
+    "sources": [
+      {"title": "Knight Boiler 81-286 Service Manual (KBII-SER Rev K)", "publisher": "Lochinvar", "url": "https://assets.lochinvar.com/damroot/Original/10014/662034KBII-SER%20Rev%20K_100161472_2000013391%20(Water%20Chemistry).pdf", "quote": "'Use only inhibited propylene glycol solutions which are specifically formulated for hydronic systems.' 'Ethylene glycol is toxic and can attack gaskets and seals used in hydronic systems.'"}
+    ],
+    "notes": "Refractometer use and boiler max glycol % need a manufacturer source."
+  },
+  {
+    "id": "C10a",
+    "topic": "Low-pressure steam pressuretrol settings (residential/light commercial)",
+    "value": "Residential steam generally runs at 2 psi maximum or less; experienced practitioners suggest about 2 psi cut-out with 1-1.5 psi differential on a subtractive control, or 0.5 psi cut-in with 1 psi additive differential; use a Vaporstat to run in ounces.",
+    "unit": "psig",
+    "conditions": "Check whether the specific control's main scale is cut-in or cut-out (additive vs subtractive differential) on its label/instructions. McDonnell & Miller Series 67 LWCO rated 20 psi max steam.",
+    "status": "secondary",
+    "sources": [
+      {"title": "Pressuretrol setting (forum thread, Dec 2013 - Feb 2014)", "publisher": "HeatingHelp.com, The Wall (user posts)", "url": "https://forum.heatinghelp.com/discussion/148260/pressuretrol-setting", "quote": "User 'Rod': 'Residential steam systems run at a maiximum pressure of 2 PSI' ... if subtractive, 'set the Main to 2 PSI and the Differential to 1 or 1 1/2.' Pressuretrols 'get very unreliable at lower settings' (use Vaporstat)."}
+    ],
+    "notes": "Forum consensus only, not a manufacturer spec. Weil-McLain EG manual fetched but the pressure-limit setting section could not be extracted. Honeywell PA404A scale convention unverified."
+  },
+  {
+    "id": "C10b",
+    "topic": "Steam LWCO blowdown and gauge glass checks",
+    "value": "McDonnell & Miller float LWCO (Series 67): blow down at least weekly while boiler is in operation, at normal water level with burner on, fully opening the blowdown valve and watching the gauge glass; disassemble and inspect annually; replace control every 10 years; secondary (redundant) LWCO recommended on all steam boilers (threshold cited: heat input over 400,000 Btu/h or over 15 psi). Weil-McLain: do not plug, valve or obstruct the LWCO blowdown line; pipe it near the floor drain; water feeders not recommended as primary control.",
+    "unit": "",
+    "conditions": "",
+    "status": "verified",
+    "sources": [
+      {"title": "Series 67 Low Water Cut-Offs for Steam Boilers IOM (MM-246752 Rev 12)", "publisher": "McDonnell & Miller (Xylem)", "url": "https://amp.xylem.com/m/6b8b6f97befd44cc/original/Series-67-IOM-EN-FR-ES-MM-246752-Rev-12.pdf", "quote": "'Blow down weekly (at least once) when the boiler is in operation.' 'Blow down the low water cut-off when the water level is at its normal level and the burner is on.' 'Disassemble and inspect annually.' 'Replace the control every 10 years.' 'We recommend installing secondary (redundant) Low Water Cut-Off controls on all steam boilers.'"},
+      {"title": "EG Series 7 Boiler Manual", "publisher": "Weil-McLain", "url": "https://www.weil-mclain.com/wp-content/uploads/EG-Series-7-Boiler-Manual-0425.pdf", "quote": "'Do not plug, valve or place any obstruction in blowdown line.' 'Water feeders are not recommended for primary control.'"}
+    ],
+    "notes": "Probe-type LWCOs have different maintenance; follow that model's IOM."
+  },
+  {
+    "id": "C10c",
+    "topic": "Steam near-boiler piping, Hartford loop, skimming, main vents/traps",
+    "value": "Verified only: Weil-McLain EG Series 7 requires header at least 24 in. above the boiler water line, steam supply on same end as controls. Hartford loop purpose, skimming procedure for new boilers, and main vent / steam trap checks NOT verified.",
+    "unit": "in.",
+    "conditions": "",
+    "status": "unverified",
+    "sources": [
+      {"title": "EG Series 7 Boiler Manual", "publisher": "Weil-McLain", "url": "https://www.weil-mclain.com/wp-content/uploads/EG-Series-7-Boiler-Manual-0425.pdf", "quote": "Table 7: '24” minimum from waterline to bottom of header.' 'Steam supply must be on same end as controls. Return may be from either end.'"}
+    ],
+    "notes": "The manual's skimming/start-up section was not extractable through the fetch tool. Needs a second pass (Weil-McLain or Burnham steam boiler manual)."
+  },
+  {
+    "id": "C10d",
+    "topic": "ASME CSD-1 testing items for commercial boilers",
+    "value": "Not verified.",
+    "unit": "",
+    "conditions": "",
+    "status": "unverified",
+    "sources": [],
+    "notes": "CSD-1 is paywalled; no public test-frequency table found within budget."
+  },
+  {
+    "id": "C11",
+    "topic": "Modern furnace sequence of operation and flash codes",
+    "value": "Call for heat > inducer > pressure switch proves > prepurge > igniter warm-up > gas valve trial > flame proven > blower on delay > (end of call) post-purge and blower off delay. Example timings: Ecoer FG7SA (Emerson board): switch closes within 10 s, 30-45 s prepurge, 3 s trial for ignition, blower on 30 s after gas valve opens, 30-45 s post-purge. Lennox EL180UHE (SureLight): 15 s prepurge after switch closes, 20 s igniter warm-up, gas valve opens at 19 s for a 4 s trial, up to 5 trials with 35 s interpurge, blower on 30 s fixed, blower off 90 s default (60/90/120/180), 5 s post-purge. White-Rodgers 50E47 universal: prepurge 30 s or less, igniter warm-up 17 or 45 s, trial 4 or 7 s, 60 s interpurge, 0 or 2 retries; reset by removing power at least 3 s.",
+    "unit": "seconds",
+    "conditions": "Flash codes are board-specific: e.g., Ecoer/Emerson red LED 1 = system lockout (retries exceeded), 2 = pressure switch stuck closed, 3 = pressure switch stuck open, 4 = open high limit, 6 = open rollout, 7 = low flame sense; White-Rodgers 50E47 uses green/red/yellow LED patterns (red 1 flash = ignition retries exceeded, green rapid flash = weak flame signal, yellow rapid flash = improper polarity).",
+    "status": "verified",
+    "sources": [
+      {"title": "Single Stage High Efficiency Gas Furnaces *SA Installation Manual (FG7SA)", "publisher": "Ecoer", "url": "https://www.ecoer.com/wp-content/uploads/2024/06/Furnace-FG7SA-IM_202405.pdf", "quote": "'The control runs the inducer for a 30-45 second pre-purge.' 'The control energizes the main gas valve for 3 seconds.' 'The control energizes the blower on the selected HEAT speed 30 seconds after the gas valve opened.'"},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "15 s prepurge; 20 s ignitor warm-up; gas valve opens at 19 s for 4 s trial; 35 s inter-purge; 'The fan on time of 30 seconds is not adjustable.'; limit 'must reset within three minutes or SureLight control will go into Watchguard for one hour.'"},
+      {"title": "50E47-843 Universal Hot Surface Ignition Control Installation Instructions", "publisher": "White-Rodgers", "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/White%20Rodgers%20-%2050E47-843%20-%20Install%20Instructions.pdf", "quote": "Igniter warm-up 17 or 45 s and trial for ignition 4 or 7 s by program key; 'reset from lockout by cycling the thermostat to remove power for a minimum of 3 seconds'."}
+    ],
+    "notes": "Ecoer manual gives no igniter warm-up duration. Timings vary by board and DIP/program settings; key the app to the board."
+  },
+  {
+    "id": "C12a",
+    "topic": "Heat exchanger inspection methods",
+    "value": "Testo recommends a three-part method: flame observation, visual inspection, and O2/combustion testing; let O2 stabilize about 1-3 min, then watch O2 when the blower starts; a change suggests leakage into the heat exchanger. No method is foolproof. Lennox requires evaluating heat exchanger integrity per the AHRI heat exchanger inspection procedure. Modine unit heater: if bottoms of tubes glow red, check blower rpm.",
+    "unit": "",
+    "conditions": "Camera inspection and smoke/chemical tests not specifically confirmed in sources read.",
+    "status": "secondary",
+    "sources": [
+      {"title": "Testo Combustion Applications Guide, Rev. 1.0", "publisher": "Testo, Inc. (copy hosted by HVACR School)", "url": "https://hvacrschool.com/wp-content/uploads/2018/03/CombustionGuide.pdf", "quote": "Watch the O2 reading when the blower starts; if it changes, 'there is likely leakage into the heat exchanger.' Recommends flame observation, visual inspection and O2/combustion testing."},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "Maintenance requires evaluating heat exchanger integrity under the AHRI heat exchanger inspection procedure."}
+    ],
+    "notes": "AHRI procedure itself not read."
+  },
+  {
+    "id": "C12b",
+    "topic": "Gas leak test methods and pressure test after work",
+    "value": "Electronic detector / bubble solution methods NOT verified in this pass. Verified related limits: Lennox - isolate the gas valve from test pressures at or above 1/2 psig (3.48 kPa, about 14 in. w.c.); valves can be damaged above 1/2 psig. Goodman - pressures above 13 in. w.c. can permanently damage the gas valve.",
+    "unit": "psig / in. w.c.",
+    "conditions": "",
+    "status": "unverified",
+    "sources": [
+      {"title": "ML296DFV Installation Instructions (507871-04)", "publisher": "Lennox Industries", "url": "https://www.lennox.com/dA/d50c45d2ed/507871-04a.pdf", "quote": "'Gas valves can be damaged if subjected to pressures greater than 1/2 psig (3.48 kPa).' Leak-test isolation at 'pressures greater than or equal to ½ psig. (3.48 kPa, 14 inches w.c.)'"},
+      {"title": "Installation Instructions IO-359J", "publisher": "Goodman Manufacturing", "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/IO-359J.pdf", "quote": "'Gas pressures in excess of 13 inches water column can also cause permanent damage to the gas valve.'"}
+    ],
+    "notes": "Leak detection methods and NFPA 54 piping test pressures need a source."
+  },
+  {
+    "id": "C13",
+    "topic": "Gas-fired rooftop heat sections and unit heaters",
+    "value": "Trane staged-gas rooftop (support article): NG inlet min 4.5 / max 14.0 in. w.c.; LP 11.0 / 14.0 (not running), LP running min 10; manifold NG single-stage 3.3, two-stage high 3.5, low 1.8 (not field adjustable); LP single 10, two-stage high 10, low 4.6 (non-adjustable). Modine PDP/BDP unit heaters: NG manifold factory 3.5 in. w.c. at 7.0 inlet; inlet 6-7 in. w.c. NG, 11-14 LP, 14 max; high limit auto reset; vent (power venter) pressure switch auto reset, opens on restricted venting; replace pressure switch with altitude kit switch above 2,000 ft if supplied; check that tube bottoms do not glow red (check blower rpm); check burner ports aligned with heat exchanger tubes and orifices centered in inspirator tubes; air mover on 30-90 s after burner lights, off 30-90 s after call ends; intermittent pilot tries 70 s, waits about 6 min, some controls lock out about 1 hr after 3 cycles.",
+    "unit": "in. w.c., seconds",
+    "conditions": "Rooftop/unit heater inlet maximums (14 in. w.c.) are higher than residential furnaces (10-13). Flame rollout switch details not covered by the Modine manual; for comparison, Lennox EL180UHE furnace rollout switches are manual reset, 210 F fixed.",
+    "status": "verified",
+    "sources": [
+      {"title": "What is my gas pressure supposed to be on a Precedent staged gas unit?", "publisher": "Trane Support", "url": "https://support.trane.com/hc/en-us/articles/360037491312-What-is-my-gas-pressure-supposed-to-be-on-a-Precedent-staged-gas-unit", "quote": "'Natural Gas (NG) (min/max) is 4.5/14.0'; NG 2-stage 'should be set to 3.5 w.c. on high fire'; low fire 'is set to 1.8 w.c. It is not field adjustable.'; LP 'Low setting is 4.6 w.c. (non adjustable).'"},
+      {"title": "Installation and Service Manual, gas-fired unit heaters PDP/BDP (6-580.12)", "publisher": "Modine Manufacturing (retailer-hosted copy)", "url": "https://hvacdirect.com/media/hvac/pdf/pdp-unit-heaters-install-manual.pdf", "quote": "'The inlet pressure to the unit must be 6-7 W.C. for natural gas and 11-14 W.C. for propane gas.' Pilot: 'the system will attempt to light the pilot for 70 seconds.' 'After 3 cycles, some ignition controllers lockout for approximately 1 hour before the cycle begins again.'"},
+      {"title": "EL180UHE(X) Unit Information / Service Literature (1302)", "publisher": "Lennox Industries", "url": "https://tech.lennoxintl.com/C03e7o14l/VIu12Ch2uV/1302f.pdf", "quote": "Rollout switches are manual-reset, factory setpoint 210 F, not adjustable."}
+    ],
+    "notes": "The Trane page text does not itself name the product line (only its URL/title says Precedent). Rooftop rollout switch and venter motor maintenance from an RTU IOM not verified; venter motor/wheel cleaning not covered in Modine manual read."
+  }
+]

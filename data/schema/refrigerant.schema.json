@@ -1,0 +1,117 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://fieldapp.local/schema/refrigerant.schema.json",
+  "title": "Field app refrigerant data file",
+  "description": "One refrigerant's saturation (P-T) table and superheated-vapor grid for the P-T chart, P-H chart and superheat/subcooling computes. All pressures are ABSOLUTE (psia); the app converts gauge readings with the local atmospheric pressure from the site altitude (refrigerants/altitude.json). Importing a new file adds a refrigerant without an app rebuild. Complete example: refrigerants/r-410a.json.",
+  "type": "object",
+  "required": ["format", "schema_version", "id", "name", "type", "has_glide", "units", "reference_state", "saturation"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "fieldapp.refrigerant" },
+    "schema_version": { "type": "string", "pattern": "^1\\.[0-9]+\\.[0-9]+$" },
+    "id": { "type": "string", "description": "ASHRAE designation as shown to the user, e.g. 'R-410A', 'R-1234ze(E)'. Unique key; an import with an existing id replaces that refrigerant after the user confirms." },
+    "name": { "type": "string" },
+    "type": { "type": "string", "description": "e.g. 'pure', 'azeotropic blend', 'near-azeotropic blend', 'zeotropic blend'." },
+    "composition_mass_pct": {
+      "type": "array",
+      "items": { "type": "object", "required": ["component", "mass_pct"], "additionalProperties": false, "properties": { "component": { "type": "string" }, "mass_pct": { "type": "number" } } }
+    },
+    "has_glide": { "type": "boolean", "description": "True when bubble and dew differ enough to show two columns. Computes always use dew for superheat and bubble for subcooling (references.json R-DEWBUBBLE)." },
+    "notes": { "type": "string" },
+    "generated": {
+      "type": "object",
+      "description": "Provenance. Required for files the app ships; optional for user-made imports (the app then labels the file 'unverified source').",
+      "properties": {
+        "tool": { "type": "string" },
+        "coolprop_version": { "type": "string" },
+        "coolprop_fluid": { "type": "string" },
+        "model": { "type": "string" },
+        "date_utc": { "type": "string" },
+        "temperatures_failed": { "type": "array", "items": { "type": "number" } },
+        "superheat_points_failed": { "type": "integer" },
+        "interpolated_temps_F": { "type": "array", "items": { "type": "number" } },
+        "trimmed_temps_F": { "type": "array", "items": { "type": "number" } },
+        "gap_fill_method": { "type": "string" },
+        "gap_fill_check": { "type": "string" }
+      }
+    },
+    "units": {
+      "type": "object",
+      "required": ["temperature", "pressure"],
+      "properties": {
+        "temperature": { "const": "F" },
+        "pressure": { "const": "psia" },
+        "enthalpy": { "const": "Btu/lb" },
+        "entropy": { "const": "Btu/lb-R" }
+      }
+    },
+    "reference_state": { "type": "string", "description": "Enthalpy/entropy datum. Shipped files use ASHRAE: h = 0, s = 0 for saturated liquid at -40 F." },
+    "pressure_note": { "type": "string" },
+    "critical_point": {
+      "type": "object",
+      "properties": { "T_F": { "type": "number" }, "P_psia": { "type": "number" }, "note": { "type": "string" } }
+    },
+    "saturation": {
+      "type": "object",
+      "required": ["columns", "rows"],
+      "properties": {
+        "columns": {
+          "type": "array",
+          "description": "Column names in row order. Shipped files: T_F, P_bubble_psia, P_dew_psia, h_liquid_btu_lb, h_vapor_btu_lb, s_liquid_btu_lbR, s_vapor_btu_lbR. A minimal import may give only T_F, P_bubble_psia, P_dew_psia (the P-H chart is then unavailable for it).",
+          "items": { "type": "string" },
+          "minItems": 3,
+          "prefixItems": [ { "const": "T_F" }, { "const": "P_bubble_psia" }, { "const": "P_dew_psia" } ]
+        },
+        "note": { "type": "string" },
+        "rows": {
+          "type": "array",
+          "minItems": 10,
+          "description": "Ascending by temperature, 1 F steps in shipped files. Interpolate linearly in ln(P) vs T between rows; never extrapolate past the ends (show 'out of range').",
+          "items": { "type": "array", "minItems": 3, "items": { "type": ["number", "null"] } }
+        }
+      }
+    },
+    "superheated_vapor": {
+      "type": "object",
+      "description": "Grid for P-H chart isotherms/isentropes and cycle-point enthalpies. h_btu_lb[i][j] is enthalpy at pressures_psia[i] (dew pressure at tsat_F[i]) and temps_F[j]; null where the point is not superheated vapor.",
+      "required": ["tsat_F", "pressures_psia", "temps_F", "h_btu_lb"],
+      "properties": {
+        "note": { "type": "string" },
+        "tsat_F": { "type": "array", "items": { "type": "number" } },
+        "pressures_psia": { "type": "array", "items": { "type": "number" } },
+        "temps_F": { "type": "array", "items": { "type": "number" } },
+        "h_btu_lb": { "type": "array", "items": { "type": "array", "items": { "type": ["number", "null"] } } },
+        "s_btu_lbR": { "type": "array", "items": { "type": "array", "items": { "type": ["number", "null"] } } }
+      }
+    },
+    "safety_class": {
+      "type": "object",
+      "required": ["value", "status"],
+      "properties": {
+        "value": { "type": "string", "description": "ASHRAE 34 class, e.g. A1, A2L, B1, B2L." },
+        "source": { "type": "string" },
+        "status": { "enum": ["verified", "secondary", "unverified"] }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "description": "Spot-check of this file against published charts. The app shows accuracy_note on the P-T screen.",
+      "properties": {
+        "method": { "type": "string" },
+        "sources": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["title"],
+            "properties": { "title": { "type": "string" }, "publisher": { "type": "string" }, "url": { "type": ["string", "null"] }, "basis": { "type": "string" } }
+          }
+        },
+        "points": { "type": "array", "items": { "type": "object", "required": ["source"], "properties": { "source": { "type": "string" } } } },
+        "max_abs_deviation_psi": { "type": ["number", "null"] },
+        "max_abs_deviation_F": { "type": ["object", "null"], "properties": { "dew": { "type": "number" }, "bubble": { "type": "number" } } }
+      }
+    },
+    "accuracy_note": { "type": "string" }
+  },
+  "patternProperties": { "^x_": {} }
+}

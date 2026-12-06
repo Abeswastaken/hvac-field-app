@@ -1,0 +1,253 @@
+{
+ "format": "fieldapp.refrigerant-index",
+ "schema_version": "1.0.0",
+ "refrigerants": [
+  {
+   "id": "R-123",
+   "file": "r-123.json",
+   "type": "pure",
+   "safety_class": "B1",
+   "has_glide": false,
+   "T_range_F": [
+    -20,
+    150
+   ],
+   "validated_against": [
+    "arkema5000"
+   ],
+   "max_abs_deviation_psi": 0.07,
+   "accuracy_note": "All spot-check points agree within 0.07 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-1234yf",
+   "file": "r-1234yf.json",
+   "type": "pure",
+   "safety_class": "A2L",
+   "has_glide": false,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "hudsonyf"
+   ],
+   "max_abs_deviation_psi": 0.13,
+   "accuracy_note": "All spot-check points agree within 0.13 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-1234ze(E)",
+   "file": "r-1234zee.json",
+   "type": "pure",
+   "safety_class": "A2L",
+   "has_glide": false,
+   "T_range_F": [
+    -40,
+    150
+   ],
+   "validated_against": [
+    "hudsonze"
+   ],
+   "max_abs_deviation_psi": 0.02,
+   "accuracy_note": "All spot-check points agree within 0.02 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-134a",
+   "file": "r-134a.json",
+   "type": "pure",
+   "safety_class": "A1",
+   "has_glide": false,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "arkema5000"
+   ],
+   "max_abs_deviation_psi": 0.02,
+   "accuracy_note": "All spot-check points agree within 0.02 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-22",
+   "file": "r-22.json",
+   "type": "pure",
+   "safety_class": "A1",
+   "has_glide": false,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "arkema5000",
+    "daikin"
+   ],
+   "max_abs_deviation_psi": 0.04,
+   "accuracy_note": "All spot-check points agree within 0.04 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-32",
+   "file": "r-32.json",
+   "type": "pure",
+   "safety_class": "A2L",
+   "has_glide": false,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "arkema5000",
+    "daikin"
+   ],
+   "max_abs_deviation_psi": 0.05,
+   "accuracy_note": "All spot-check points agree within 0.05 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-404A",
+   "file": "r-404a.json",
+   "type": "near-azeotropic blend",
+   "safety_class": "A1",
+   "has_glide": true,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "arkema5000"
+   ],
+   "max_abs_deviation_psi": 0.07,
+   "accuracy_note": "All spot-check points agree within 0.07 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-407C",
+   "file": "r-407c.json",
+   "type": "zeotropic blend",
+   "safety_class": "A1",
+   "has_glide": true,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "arkema5000"
+   ],
+   "max_abs_deviation_psi": 0.06,
+   "accuracy_note": "All spot-check points agree within 0.06 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-410A",
+   "file": "r-410a.json",
+   "type": "near-azeotropic blend",
+   "safety_class": "A1",
+   "has_glide": true,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "arkema5000",
+    "daikin"
+   ],
+   "max_abs_deviation_psi": 0.06,
+   "accuracy_note": "All spot-check points agree within 0.06 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-448A",
+   "file": "r-448a.json",
+   "type": "zeotropic blend",
+   "safety_class": "A1",
+   "has_glide": true,
+   "T_range_F": [
+    -60,
+    148
+   ],
+   "validated_against": [
+    "hon448"
+   ],
+   "max_abs_deviation_psi": null,
+   "accuracy_note": "Bubble-point temperatures agree with Honeywell's chart within 0.2 F. Dew-point temperatures from this file run about 0.5 F WARMER than Honeywell's (dew pressures about 1-2 psi low), so superheat computed from this file reads about 0.5 F low. For close charging work use the manufacturer chart.",
+   "max_abs_deviation_F": {
+    "dew": 0.57,
+    "bubble": 0.17
+   }
+  },
+  {
+   "id": "R-449A",
+   "file": "r-449a.json",
+   "type": "zeotropic blend",
+   "safety_class": "A1",
+   "has_glide": true,
+   "T_range_F": [
+    -60,
+    148
+   ],
+   "validated_against": [
+    "chem449"
+   ],
+   "max_abs_deviation_psi": 1.93,
+   "accuracy_note": "Bubble pressures agree with Chemours within about 0.6 psi. Dew pressures run 0.2-1.9 psi LOW versus Chemours (about 0.4-0.5 F warmer dew temperature), so superheat computed from this file reads about 0.5 F low. For close charging work use the manufacturer chart."
+  },
+  {
+   "id": "R-454B",
+   "file": "r-454b.json",
+   "type": "zeotropic blend (small glide)",
+   "safety_class": "A2L",
+   "has_glide": true,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "daikin"
+   ],
+   "max_abs_deviation_psi": 0.33,
+   "accuracy_note": "All spot-check points agree within 0.33 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-507A",
+   "file": "r-507a.json",
+   "type": "azeotropic blend",
+   "safety_class": "A1",
+   "has_glide": true,
+   "T_range_F": [
+    -60,
+    148
+   ],
+   "validated_against": [
+    "arkema5000"
+   ],
+   "max_abs_deviation_psi": 0.06,
+   "accuracy_note": "All spot-check points agree within 0.06 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-513A",
+   "file": "r-513a.json",
+   "type": "azeotropic blend",
+   "safety_class": "A1",
+   "has_glide": true,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "chem513"
+   ],
+   "max_abs_deviation_psi": 0.62,
+   "accuracy_note": "All spot-check points agree within 0.62 psi of the published charts listed under validation."
+  },
+  {
+   "id": "R-717",
+   "file": "r-717.json",
+   "type": "pure",
+   "safety_class": "B2L",
+   "has_glide": false,
+   "T_range_F": [
+    -60,
+    150
+   ],
+   "validated_against": [
+    "irpc"
+   ],
+   "max_abs_deviation_psi": 0.02,
+   "accuracy_note": "All spot-check points agree within 0.02 psi of the published charts listed under validation."
+  }
+ ]
+}

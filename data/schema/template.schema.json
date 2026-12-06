@@ -1,0 +1,975 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://fieldapp.local/schema/template.schema.json",
+ "title": "Field app checklist / document template",
+ "description": "An importable equipment checklist. Fields are defined once per template and keyed by id; sections and modes only reference them. One check stores one value per field id (per repeat instance), so a reading entered in Troubleshooting appears in Comprehensive and Operational automatically. Templates are data: importing a new or updated file must not need an app rebuild.",
+ "type": "object",
+ "required": [
+  "format",
+  "schema_version",
+  "id",
+  "version",
+  "title",
+  "equipment_types",
+  "modes",
+  "sections",
+  "fields"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "format": {
+   "const": "fieldapp.template"
+  },
+  "schema_version": {
+   "type": "string",
+   "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+   "description": "Version of this schema the file conforms to. The app accepts any 1.x and ignores unknown x_ properties."
+  },
+  "id": {
+   "$ref": "#/$defs/id",
+   "description": "Stable template id, e.g. 'rtu-gas-electric'. Imports with the same id are upgrades."
+  },
+  "version": {
+   "type": "string",
+   "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+   "description": "Semver of this template's content. A saved check records the template id and version it was filled on and keeps rendering with that version."
+  },
+  "title": {
+   "type": "string"
+  },
+  "description": {
+   "type": "string"
+  },
+  "equipment_types": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/id"
+   },
+   "description": "Asset types this template is offered for (see APP-SPEC asset types)."
+  },
+  "extends": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "description": "Optional 'base-id@version' for a manufacturer-specific template that adds fields, sections, targets, rules or known issues on top of a base template. Child entries with the same id replace the base entry."
+  },
+  "manufacturer": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "make": {
+     "type": "string"
+    },
+    "models": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Model numbers or patterns (glob, e.g. 'ZP*K5')."
+    }
+   }
+  },
+  "units_system": {
+   "enum": [
+    "IP"
+   ],
+   "default": "IP",
+   "description": "Field units are I-P (F, psig, in. w.c., V, A). The app may display SI later by converting."
+  },
+  "asset_fields": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/asset_field"
+   },
+   "description": "Nameplate / asset attributes this template reads. Standard keys are listed in APP-SPEC; a template may add new ones so new equipment types need no rebuild."
+  },
+  "modes": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/mode"
+   }
+  },
+  "sections": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/section"
+   }
+  },
+  "fields": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/field"
+   }
+  },
+  "rules": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/rule"
+   },
+   "description": "Troubleshooting hints tied to readings. Output is 'what to check', ranked; never a diagnosis."
+  },
+  "pattern_tables": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/pattern_table"
+   }
+  },
+  "known_issues": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/known_issue"
+   }
+  },
+  "manufacturer_notes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/manufacturer_note"
+   },
+   "description": "Short manufacturer-specific notes that do not justify a separate template."
+  },
+  "references": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Reference ids (references.json) used anywhere in this template."
+  },
+  "status_note": {
+   "type": "string",
+   "description": "One-paragraph honesty statement: what is verified and what is not."
+  }
+ },
+ "patternProperties": {
+  "^x_": {}
+ },
+ "$defs": {
+  "id": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9_\\-]*$"
+  },
+  "status": {
+   "enum": [
+    "verified",
+    "secondary",
+    "training_sheet",
+    "practice",
+    "unverified",
+    "conflicting"
+   ],
+   "description": "See references.json status_legend."
+  },
+  "mode_id": {
+   "enum": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  "mode": {
+   "type": "object",
+   "required": [
+    "id",
+    "title"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/mode_id"
+    },
+    "title": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    }
+   }
+  },
+  "section": {
+   "type": "object",
+   "required": [
+    "id",
+    "title",
+    "modes",
+    "fields"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "title": {
+     "type": "string"
+    },
+    "description": {
+     "type": "string"
+    },
+    "group": {
+     "type": "string",
+     "description": "Optional heading to group sections in the UI (e.g. 'Circuit', 'Heating')."
+    },
+    "modes": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/mode_id"
+     },
+     "description": "Modes in which this section shows. Order of sections in the file is display order."
+    },
+    "fields": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/id"
+     },
+     "description": "Field ids, in display order. A field id appears in exactly one section."
+    },
+    "repeat": {
+     "type": [
+      "object",
+      "null"
+     ],
+     "additionalProperties": false,
+     "description": "Section repeats (compressors, circuits, pumps). Values are stored per instance as 'field_id[n]'. Computes and rules inside the section use the same instance.",
+     "properties": {
+      "label": {
+       "type": "string",
+       "description": "Instance label, e.g. 'Compressor' -> 'Compressor 1'."
+      },
+      "group": {
+       "$ref": "#/$defs/id",
+       "description": "Repeat group name; sections sharing a group share instance numbering (circuit 1 suction and circuit 1 liquid line)."
+      },
+      "min": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "max": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "count_from_asset": {
+       "type": "string",
+       "description": "Asset field key that sets the default count, e.g. 'compressor_count'."
+      }
+     }
+    },
+    "show_if": {
+     "$ref": "#/$defs/condition"
+    }
+   }
+  },
+  "field": {
+   "type": "object",
+   "required": [
+    "id",
+    "label",
+    "type"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "label": {
+     "type": "string"
+    },
+    "short_label": {
+     "type": "string",
+     "description": "Used in the concise report bullets."
+    },
+    "type": {
+     "enum": [
+      "number",
+      "integer",
+      "text",
+      "longtext",
+      "choice",
+      "multichoice",
+      "boolean",
+      "passfail",
+      "date",
+      "photo",
+      "computed"
+     ]
+    },
+    "unit": {
+     "type": "string",
+     "description": "Display unit, e.g. 'F', 'psig', 'in. w.c.', 'V', 'A', 'uF', 'Mohm', 'uA', 'ppm', '%', 'CFM'."
+    },
+    "decimals": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 4
+    },
+    "choices": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "value": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "modes": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/mode_id"
+     },
+     "description": "Narrows the section's modes for this field. Omit to show in every mode of the section."
+    },
+    "required_in": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/mode_id"
+     }
+    },
+    "show_if": {
+     "$ref": "#/$defs/condition"
+    },
+    "compute": {
+     "$ref": "#/$defs/compute"
+    },
+    "auto_from": {
+     "type": "string",
+     "pattern": "^[a-z0-9][a-z0-9_\\-]*(\\|[a-z0-9][a-z0-9_\\-]*)*$",
+     "description": "For trend fields (choice high/normal/low): the app pre-selects the value from where this field sits against its target (below -> low, in -> normal, above -> high). 'a|b' = use the first field that has a value AND a target that gives a position. The tech can override; an override is never replaced by a later auto value."
+    },
+    "asset_link": {
+     "type": "string",
+     "description": "Asset field key. Pre-fills from the asset; if the tech edits it and confirms, the asset gets a new revision."
+    },
+    "target": {
+     "$ref": "#/$defs/target_or_list"
+    },
+    "help": {
+     "type": "string",
+     "description": "Where and how to measure."
+    },
+    "safety": {
+     "type": "string",
+     "description": "Safety reminder shown before entry."
+    },
+    "source_refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "tags": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "report": {
+     "type": "boolean",
+     "default": true,
+     "description": "Include in the report 'readings' block when filled."
+    }
+   },
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "computed"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "compute"
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "enum": [
+         "choice",
+         "multichoice"
+        ]
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "choices"
+      ]
+     }
+    }
+   ]
+  },
+  "compute": {
+   "type": "object",
+   "required": [
+    "fn",
+    "args"
+   ],
+   "additionalProperties": false,
+   "description": "A call into the app's fixed function library (APP-SPEC 'Compute functions'). Each arg is one of: a field id; 'asset:<key>' (asset attribute); 'setting:<key>' (app or site setting, e.g. setting:site_elevation_ft); a literal number or string; 'a|b' = use field a if it is filled, else field b; 'a+b' = sum of fields a and b (empty if either is empty). Inside a repeat section a field id means the same instance. A compute with any required input empty stays empty. ratio_pct(a, b) = |a| / |b| x 100 (absolute values, so negative return-side statics give positive percentages). scale(a, k) = a x k. abs_plus(a, k) = |a| + k.",
+   "properties": {
+    "fn": {
+     "enum": [
+      "difference",
+      "abs_difference",
+      "sum",
+      "ratio_pct",
+      "deviation_pct",
+      "abs_deviation_pct",
+      "sat_temp",
+      "superheat",
+      "subcooling",
+      "imbalance_pct",
+      "tesp",
+      "cfm_per_ton",
+      "expected_amps_resistive",
+      "transformer_load_pct",
+      "hydronic_fill_psig",
+      "max_operating_psig_for_relief",
+      "dc_bus_expected",
+      "bpi_min_draft_pa",
+      "psy_dewpoint",
+      "psy_rh_from_wb",
+      "psy_enthalpy",
+      "scale",
+      "abs_plus"
+     ]
+    },
+    "args": {
+     "type": "array",
+     "items": {
+      "type": [
+       "string",
+       "number"
+      ]
+     }
+    }
+   }
+  },
+  "target_or_list": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/target"
+    },
+    {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/target"
+     },
+     "description": "Conditional targets: the first whose 'when' matches applies; one without 'when' is the fallback."
+    }
+   ]
+  },
+  "target": {
+   "type": "object",
+   "required": [
+    "kind",
+    "text",
+    "status"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "when": {
+     "$ref": "#/$defs/condition"
+    },
+    "kind": {
+     "enum": [
+      "range",
+      "max",
+      "min",
+      "relative",
+      "manufacturer",
+      "info"
+     ],
+     "description": "range/max/min: fixed numbers. relative: against an asset value or another field: relative_to with min_pct/max_pct or min_offset/max_offset, or limits read directly with min_from/max_from. manufacturer: the real limit is on the nameplate or in the IOM; 'examples' show sourced values. If a manufacturer target also carries min/max, those are a soft default the app flags at severity_when_out (normally 'watch') until the tech enters the equipment's own limit; without min/max it flags nothing. info: shown for context, never flagged."
+    },
+    "min": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    },
+    "relative_to": {
+     "type": "string",
+     "description": "'asset:<key>' or a field id."
+    },
+    "min_pct": {
+     "type": "number"
+    },
+    "max_pct": {
+     "type": "number"
+    },
+    "min_offset": {
+     "type": "number"
+    },
+    "max_offset": {
+     "type": "number"
+    },
+    "abs": {
+     "type": "boolean",
+     "description": "Compare the absolute value."
+    },
+    "unit": {
+     "type": "string"
+    },
+    "bands": {
+     "type": "array",
+     "description": "Optional graded levels, checked in order; first match wins.",
+     "items": {
+      "type": "object",
+      "required": [
+       "severity",
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "min": {
+        "type": "number"
+       },
+       "max": {
+        "type": "number"
+       },
+       "severity": {
+        "enum": [
+         "ok",
+         "watch",
+         "alert",
+         "critical"
+        ]
+       },
+       "text": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "severity_when_out": {
+     "enum": [
+      "watch",
+      "alert",
+      "critical"
+     ],
+     "default": "alert"
+    },
+    "text": {
+     "type": "string",
+     "description": "Plain statement of the normal value and its source, shown next to the field."
+    },
+    "examples": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "text"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "text": {
+        "type": "string"
+       },
+       "min": {
+        "type": "number"
+       },
+       "max": {
+        "type": "number"
+       },
+       "ref": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "$ref": "#/$defs/status"
+    },
+    "min_from": {
+     "type": "string",
+     "description": "Lower limit read from 'asset:<key>' or a field id at evaluation time (e.g. nameplate minimum volts). Empty source = no lower limit."
+    },
+    "max_from": {
+     "type": "string",
+     "description": "Upper limit read from 'asset:<key>' or a field id (e.g. asset:mocp, or a field holding a tolerance in % when abs is true and the value is a deviation in %)."
+    }
+   }
+  },
+  "condition": {
+   "description": "Boolean condition over field values. A leaf compares one field; groups combine with all/any/not.",
+   "oneOf": [
+    {
+     "type": "object",
+     "required": [
+      "field",
+      "op"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "field": {
+       "type": "string",
+       "description": "Field id, or 'asset:<key>'."
+      },
+      "op": {
+       "enum": [
+        "eq",
+        "ne",
+        "gt",
+        "gte",
+        "lt",
+        "lte",
+        "in",
+        "not_in",
+        "empty",
+        "not_empty",
+        "out_of_target",
+        "above_target",
+        "below_target",
+        "in_target"
+       ]
+      },
+      "value": {}
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "all"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "all": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/condition"
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "any"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "any": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/condition"
+       }
+      }
+     }
+    },
+    {
+     "type": "object",
+     "required": [
+      "not"
+     ],
+     "additionalProperties": false,
+     "properties": {
+      "not": {
+       "$ref": "#/$defs/condition"
+      }
+     }
+    }
+   ]
+  },
+  "rule": {
+   "type": "object",
+   "required": [
+    "id",
+    "title",
+    "when",
+    "status"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "title": {
+     "type": "string"
+    },
+    "when": {
+     "$ref": "#/$defs/condition"
+    },
+    "suggest_checks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Next things to check, in order."
+    },
+    "possible_causes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Most likely first. The app ranks causes across all matched rules by how many matched rules list them and their position; report labels this 'possible causes from readings', not a diagnosis."
+    },
+    "refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "$ref": "#/$defs/status"
+    },
+    "notes": {
+     "type": "string"
+    }
+   }
+  },
+  "pattern_table": {
+   "type": "object",
+   "required": [
+    "id",
+    "title",
+    "columns",
+    "rows",
+    "status"
+   ],
+   "additionalProperties": false,
+   "description": "A direction table such as Emerson 2018ECT-3. The app reads each column's trend field (high/normal/low), scores every row by matching cells, and shows the best matches with their notes.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "title": {
+     "type": "string"
+    },
+    "applies_when": {
+     "$ref": "#/$defs/condition"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "field",
+       "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "field": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "label",
+       "cells"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "label": {
+        "type": "string"
+       },
+       "cells": {
+        "type": "object",
+        "additionalProperties": {
+         "enum": [
+          "high",
+          "normal",
+          "low",
+          "any"
+         ]
+        }
+       },
+       "status": {
+        "$ref": "#/$defs/status"
+       },
+       "notes": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "$ref": "#/$defs/status"
+    },
+    "notes": {
+     "type": "string"
+    }
+   }
+  },
+  "known_issue": {
+   "type": "object",
+   "required": [
+    "id",
+    "title",
+    "text",
+    "status"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "title": {
+     "type": "string"
+    },
+    "applies_to": {
+     "type": "object",
+     "additionalProperties": false,
+     "properties": {
+      "make": {
+       "type": "string"
+      },
+      "models": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "condition": {
+       "$ref": "#/$defs/condition"
+      }
+     }
+    },
+    "text": {
+     "type": "string"
+    },
+    "refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "$ref": "#/$defs/status"
+    }
+   }
+  },
+  "manufacturer_note": {
+   "type": "object",
+   "required": [
+    "make",
+    "text"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "make": {
+     "type": "string"
+    },
+    "models": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "text": {
+     "type": "string"
+    },
+    "refs": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "$ref": "#/$defs/status"
+    }
+   }
+  },
+  "asset_field": {
+   "type": "object",
+   "required": [
+    "key",
+    "label",
+    "type"
+   ],
+   "additionalProperties": false,
+   "properties": {
+    "key": {
+     "$ref": "#/$defs/id"
+    },
+    "label": {
+     "type": "string"
+    },
+    "type": {
+     "enum": [
+      "number",
+      "integer",
+      "text",
+      "choice",
+      "boolean",
+      "date",
+      "refrigerant"
+     ]
+    },
+    "unit": {
+     "type": "string"
+    },
+    "choices": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "value",
+       "label"
+      ],
+      "properties": {
+       "value": {
+        "type": "string"
+       },
+       "label": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "per_instance_of": {
+     "$ref": "#/$defs/id",
+     "description": "Repeat group this attribute belongs to, e.g. 'compressor' for per-compressor RLA."
+    },
+    "ocr_keys": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Data-tag labels that map to this key for OCR, e.g. ['RLA', 'R.L.A.']."
+    }
+   }
+  }
+ }
+}

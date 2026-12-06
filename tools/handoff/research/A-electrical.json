@@ -1,0 +1,404 @@
+[
+  {
+    "id": "A1",
+    "topic": "Motor voltage/frequency tolerance per NEMA MG 1",
+    "value": "Voltage within +/-10% of rated voltage (at rated frequency); frequency within +/-5% of rated (at rated voltage); combined voltage + frequency variation up to 10% total (sum of absolute values), provided frequency variation does not exceed 5%",
+    "unit": "% of nameplate",
+    "conditions": "Induction motors, running (not necessarily at rated performance). NEMA MG 1 clause 12.44 (12.44.1 for voltage). Read in motor manufacturer literature quoting MG 1; MG 1 itself not read (paywalled).",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "ProFacts: VHS/VSS (vertical motors)",
+        "publisher": "Nidec Motor Corporation (U.S. MOTORS)",
+        "url": "https://acim.nidec.com/motors/usmotors/TechDocs/ProFacts/VHS-VSS",
+        "quote": "Cites NEMA MG 1, 12.44: 'Induction motors - plus or minus 10 percent (with rated frequency)'; 'with a variation in the frequency up to 5 percent above or below the rated frequency'; combined 'up to 10 percent above or below the rated voltage and the rated frequency' provided 'the frequency variation does not exceed 5 percent.'"
+      },
+      {
+        "title": "Rule change: Department of Energy (DOE) requirements (WP11 2.2023)",
+        "publisher": "ABB NEMA Motors (Baldor download center)",
+        "url": "https://www.baldor.com/mvc/DownloadCenter/Files/WP11",
+        "quote": "Cites MG 1 clause 12.44.1: motors run with 'a variation in the voltage up to +/-10 percent of rated voltage' 'with rated frequency for induction motors.'"
+      }
+    ],
+    "notes": "Operating at the +/-10% limits is allowed but performance (torque, current, temperature, efficiency) differs from nameplate. Elevation: MG 1 usual service conditions assume altitude up to 3,300 ft (1000 m); at ~5,000 ft some motors may need derating - this altitude point was NOT researched here and is unverified."
+  },
+  {
+    "id": "A1-compressor",
+    "topic": "Compressor allowable supply voltage range (manufacturer-specific)",
+    "value": "Copeland 1.5-5 ton ZP scrolls: +/-10% of nameplate; Copeland PFV (208-230/1/60) motors: 197-253 V under maximum load. Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (codes XD, XN). Trane Foundation RTU: supply within 10% of nameplate.",
+    "unit": "V",
+    "conditions": "Manufacturer-specific; check the specific compressor bulletin. Dual-rated 208/230 V range is not universal (187-253/254 V vs 197-253/254 V depending on motor code).",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "AE4-1331 R9: ZP16 to ZP44K3E and ZP14 to ZP61K5E R-410A 1.5 to 5 Ton Copeland Scroll Compressors (Sept 2024)",
+        "publisher": "Copeland",
+        "url": "https://apps.copeland.com/Publications/AEB/AE4_1331_R9.pdf",
+        "quote": "'designed to operate within a voltage range of +/-10% of the voltages shown on the nameplate.' The PFV 208-230 V 1-phase motor 'may only be operated in a range of 197-253 volts under maximum load conditions.'"
+      },
+      {
+        "title": "Policy Bulletin PB-113: Compressor Voltage Range (rev. 26 Aug 2019)",
+        "publisher": "Tecumseh Products Company LLC",
+        "url": "https://www.tecumseh.com/userfiles/documents/engineering-policies/compressor-voltage-range_na_en.pdf",
+        "quote": "208-230/60/1: codes XD and XN 197*-254 V; codes DA and NA 187-254 V. 'Exception - Dual voltage, 60 Hz., single phase commercial and refrigeration compressors have voltage range of 254 - 187.'"
+      },
+      {
+        "title": "RT-SVX094B-EN IOM, Foundation Packaged Rooftop Units 15-25 Tons (Feb 2025)",
+        "publisher": "Trane Technologies",
+        "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX094B-EN_02282025.pdf",
+        "quote": "p. 25: 'The available supply power must be within 10 percent of the rated voltage stamped on the nameplate.'"
+      }
+    ],
+    "notes": "Copeland AE4-1303 R14 (7-15 ton ZR/ZP KC) gives no numeric voltage range, only 'Proper voltage to the unit should be verified.'"
+  },
+  {
+    "id": "A2",
+    "topic": "ANSI C84.1 Range A / Range B voltage limits (120, 240, 208/230 dual, 480 V)",
+    "value": "120 V nominal (115 V nameplate): Range A max 126, min service 114, min utilization 110 (cord/plug) / 108 (all other); Range B max 127, min service 110, min utilization 106 / 104. 240 V nominal (230 V nameplate): A max 252, min service 228, min util 220 / 216; B max 254, min service 220, min util 212 / 208. 208-or-240 V nominal (208/230 dual nameplate): A max 252, min service 197, min util 187; B max 254, min service 191, min util 180. 480 V nominal (460 V nameplate): A max 504, min service 456, min util 440 / 432; B max 508, min service 440, min util 424 / 416.",
+    "unit": "V",
+    "conditions": "60 Hz low-voltage systems. Range A = normal; equipment 'shall be designed and rated to give acceptable performance throughout this range.' Range B = infrequent, limited duration; equipment should perform acceptably 'insofar as practical' but 'not necessarily equal performance as in Range A'; sustained voltage outside Range B may cause unsatisfactory operation.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "AHRI Standard 110-2016: Air-Conditioning, Heating and Refrigerating Equipment Nameplate Voltages (Table 1, reproducing C84.1 ranges)",
+        "publisher": "AHRI (public copy at law.resource.org)",
+        "url": "https://law.resource.org/pub/us/cfr/ibr/inc/ansi/ahri.0110.2016.pdf",
+        "quote": "Table 1 rows as extracted: '120 115 126 114 110 108 127 110 106 104'; 240/230: 252 228 220 216 254 220 212 208; 208 or 240 (208/230): 252 197 N/A 187 254 191 N/A 180; 480/460: 504 456 440 432 508 440 424 416."
+      },
+      {
+        "title": "Voltage Tolerance Boundary (July 2018)",
+        "publisher": "Pacific Gas and Electric Company",
+        "url": "https://PGE.com/assets/pge/docs/contact-us/report-an-issue/Voltage_Tolerance.pdf",
+        "quote": "Range A described as service voltage +/-5%; Range B as utilization voltage +6%/-13%. Rows: 120: 114-126 / 104.4-127.2; 240: 228-252 / 208.9-254.4; 480: 456-504 / 417.6-508.8."
+      }
+    ],
+    "notes": "ANSI C84.1 itself is paywalled; values read from AHRI 110-2016, which reproduces them. The fetch tool warned the PDF text was partly garbled, so column alignment should be confirmed against an official copy before printing. 120/240 single-phase and 208Y/120 systems use the same per-leg limits as their 120 V / 240 V / 208 V rows. Colorado Front Range utilities generally adopt C84.1 Range A for service voltage (not individually checked)."
+  },
+  {
+    "id": "A2-208",
+    "topic": "ANSI C84.1 limits for 208 V (208Y/120) systems, 208 V nameplate equipment",
+    "value": "Min service 197 (Range A) / 191 (Range B); min utilization 191 / 184 (cord/plug) and 187 / 180 (all other). MAXIMUM is disputed: AHRI 110-2016 row prints 228 V for both Range A and B; PG&E's C84.1 reproduction gives 218.4 V (Range A service max) and 220.5 V (Range B max).",
+    "unit": "V",
+    "conditions": "208 V nominal. AHRI 110/C84.1 4.2.3.1: on 208 V systems only, motor-driven equipment must start and operate under rated load at the extremes of Range B (not necessarily maximum load).",
+    "status": "conflicting",
+    "sources": [
+      {
+        "title": "AHRI Standard 110-2016, Table 1",
+        "publisher": "AHRI (law.resource.org copy)",
+        "url": "https://law.resource.org/pub/us/cfr/ibr/inc/ansi/ahri.0110.2016.pdf",
+        "quote": "208 V row as printed: '208 208 (200) 228 197 191 187 228 191 184 180'."
+      },
+      {
+        "title": "Voltage Tolerance Boundary (July 2018)",
+        "publisher": "Pacific Gas and Electric Company",
+        "url": "https://PGE.com/assets/pge/docs/contact-us/report-an-issue/Voltage_Tolerance.pdf",
+        "quote": "'208 197.6 - 218.4 181 - 220.5 200 180 - 220'"
+      }
+    ],
+    "notes": "Best understanding (unverified against C84.1 text): C84.1 Table 1 gives 208Y/120 Range A max 218 V and Range B max 220 V. The AHRI 228 V figure may be an AHRI equipment-side value or a text-extraction error. Use 218/220 V as the conservative maximum until confirmed."
+  },
+  {
+    "id": "A3",
+    "topic": "Voltage unbalance: NEMA definition, derating, maximum; equipment manufacturer limit",
+    "value": "% unbalance = 100 x (max deviation from average) / average. NEMA: unbalance over 1% requires motor derating; NEMA does not recommend operating above 5%. Trane Foundation RTU: maximum allowable voltage imbalance 2%.",
+    "unit": "%",
+    "conditions": "Three-phase line-to-line voltages measured at motor/unit terminals. NEMA MG 1 clause numbering differs by edition (14.35 in older editions, 14.36 in newer; DOE cites MG 1-2011 Figure 20-2 for the derating curve).",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Eliminate Voltage Unbalance, Motor Systems Tip Sheet #7 (DOE/GO-102012-3733, Nov 2012)",
+        "publisher": "U.S. Department of Energy, Advanced Manufacturing Office (NREL host)",
+        "url": "https://docs.nlr.gov/docs/fy13osti/56005.pdf",
+        "quote": "NEMA defines unbalance as '100 times the absolute value of the maximum deviation of the line voltage from the average voltage on a three-phase system, divided by the average voltage.' Example 462/463/455 V -> 1.1%. 'Unbalances that exceed 1% require derating of the motor, per Figure 20-2 of NEMA MG-1-2011.'"
+      },
+      {
+        "title": "Three-Phase Voltage Imbalances: How do I calculate them? (Technical Note LVD-EOTKN113U-EN Rev A, 2022)",
+        "publisher": "ABB",
+        "url": "https://library.e.abb.com/public/772bbffb5d6f41ffb88fc5d9da927dfd/LVD-EOTKN113U-EN_Three_Phase_Voltage_Imbalance_A.pdf",
+        "quote": "NEMA MG1 14.36: NEMA 'does not recommend operating a motor in the case that the voltage imbalance is above 5-percent'; formula 'Vunb (in percent) = 100 X (maximum voltage deviation from average voltage / average voltage)'."
+      },
+      {
+        "title": "Unbalanced Voltage On Polyphase Induction Motors (ProFacts)",
+        "publisher": "Nidec Motor Corporation (U.S. MOTORS)",
+        "url": "https://acim.nidec.com/motors/usmotors/TechDocs/ProFacts/Unbalanced-Voltage",
+        "quote": "'Percent Voltage Unbalance = 100 * Maximum Voltage Deviation From Average Voltage / Average Voltage'; 'based on NEMA standard MG1-14.35.'"
+      },
+      {
+        "title": "RT-SVX094B-EN IOM, Foundation Packaged Rooftop Units 15-25 Tons (Feb 2025)",
+        "publisher": "Trane Technologies",
+        "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX094B-EN_02282025.pdf",
+        "quote": "p. 29: 'The maximum allowable voltage imbalance is 2 percent.' Formula: '% Voltage Imbalance = (100 x (AV - VD)) / AV'."
+      }
+    ],
+    "notes": "DOE also recommends unbalance at motor terminals not exceed 1%, and gives temperature rise approx. balanced rise x (1 + 2 x (%unbalance)^2 / 100). The Copeland bulletins read (AE4-1303 R14, AE4-1331 R9) give NO voltage-imbalance limit. Carrier/Bryant 2% limit could not be read (manualslib blocked). Treat 2% as manufacturer-specific (Trane example)."
+  },
+  {
+    "id": "A4",
+    "topic": "Current unbalance limit, three-phase motors/compressors",
+    "value": "Manufacturer-specific: Copeland 7-15 ton ZR/ZP KC: over 15% of average should be investigated; Copeland 1.5-5 ton ZP: over 20% should be investigated. Rule of physics cited by NEMA-based sources: current unbalance is typically 6-10x the voltage unbalance. The commonly quoted '10%' limit was NOT found in any standard or manufacturer document read.",
+    "unit": "% of average current",
+    "conditions": "Running at load; calculate like voltage unbalance (max deviation from average / average x 100). Check whether unbalance follows the supply (rotate leads) or stays with the motor.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "AE4-1303 R14: 7 to 15 Ton ZR*KC and ZP*KC Copeland Scroll Compressors (Apr 2014)",
+        "publisher": "Copeland (Emerson)",
+        "url": "https://emerson.com/documents/commercial-residential/7-to-15-ton-zr-kc-zp-kc-copeland-scroll-compressors-en-us-160782.pdf",
+        "quote": "p. 16: 'A current imbalance exceeding 15% of the average on the three phases should be investigated further.'"
+      },
+      {
+        "title": "AE4-1331 R9: 1.5 to 5 Ton ZP Copeland Scroll Compressors (Sept 2024)",
+        "publisher": "Copeland",
+        "url": "https://apps.copeland.com/Publications/AEB/AE4_1331_R9.pdf",
+        "quote": "Current imbalance above 20% of the average 'should be investigated further.'"
+      },
+      {
+        "title": "Unbalanced Voltage On Polyphase Induction Motors (ProFacts)",
+        "publisher": "Nidec Motor Corporation (U.S. MOTORS)",
+        "url": "https://acim.nidec.com/motors/usmotors/TechDocs/ProFacts/Unbalanced-Voltage",
+        "quote": "'currents at normal operating speed with unbalanced voltages will be greatly unbalanced in the order of approximately 6 to 10 times the voltage unbalance.'"
+      }
+    ],
+    "notes": "Trane RT-SVX094B notes a 2% voltage imbalance 'can equal as much as a 20 percent current imbalance.' Copeland AE4-1331 also says ZP20K5-ZP31K5 three-phase motors can have winding resistance differing up to 30% leg to leg, so some current difference on those models is by design. A 10% figure may exist in other OEM literature; not confirmed here."
+  },
+  {
+    "id": "A5",
+    "topic": "24 VAC control circuit voltage range at thermostat/control",
+    "value": "Example: Resideo/Honeywell FocusPRO N100 thermostat: 24 VAC nominal, 20-30 VAC, 60 Hz. Range is manufacturer/device-specific.",
+    "unit": "VAC",
+    "conditions": "Measured R to C at the thermostat/control with the system operating (transformer loaded).",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "FocusPRO N100 Series Non-programmable Thermostat Installation Manual - Specifications",
+        "publisher": "Resideo (Honeywell Home)",
+        "url": "https://docs.honeywellhome.com/focuspro-n100-im/en-us/Content/Installation-Manual/Specifications.htm",
+        "quote": "'Device Input Power - AC 1.1 VA, 24 VAC nominal (20-30 VAC), 60 Hz'. Terminal ratings e.g. Y and W 0.02-1.0 A; G 0.02-0.5 A."
+      }
+    ],
+    "notes": "Only one manufacturer document read. Other thermostats/controls (e.g., furnace boards, RTU controllers) may specify different ranges such as 18-30 VAC; a search snippet suggested 18-30 VAC for other Resideo models but it was not read, so it is not recorded. Check the specific control's IOM."
+  },
+  {
+    "id": "A5-NEC",
+    "topic": "NEC/UL Class 2 transformer/power-source limits",
+    "value": "Class 2 power source output limited to 100 VA (even under fault). For sources at 0-20 V the limit is 5 A (or 5 x Vmax VA); above 20 V up to 30 V the limit is 100 VA (current about 100/Vmax).",
+    "unit": "VA / A",
+    "conditions": "NEC Chapter 9 Table 11(A) (AC) / 11(B) (DC); listed Class 2 transformers (UL 1585 cited). Table 11(A) itself was not read.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "Dimensioning and protection of control circuits according to UL (white paper, Jan 2018)",
+        "publisher": "Siemens",
+        "url": "https://assets.new.siemens.com/siemens/assets/api/uuid:73306dd4-9c66-4df8-92c0-ad73b6cd5a0a/necclass2-whitepaper-icp-us.pdf",
+        "quote": "Class 2 power supply output 'limited to 100VA even in the event of a fault'; LVLEC: 'With a voltage of 0...20 V, this is max. 5 A, for voltages above 20 V, this is max. 100 VA.'"
+      },
+      {
+        "title": "NEC Class 2 DC Power Supplies (Technical Note Rev 2, May 2002)",
+        "publisher": "Sola/Hevi-Duty",
+        "url": "https://hallaweb.jlab.org/tech/Detectors/public_html/hall_a/miscellaneous_info/sola_introNECclass2_rg.pdf",
+        "quote": "DC: max nameplate 100 W (or 5 x Vout for 0-20 Vdc); current 5 A up to 20 Vdc, '100 divided by Vout' above 20 Vdc. References UL 1585 for Class 2/3 transformers."
+      }
+    ],
+    "notes": "Practical meaning: a typical 40 VA or 75 VA HVAC control transformer is within Class 2; 100 VA is the ceiling for a single Class 2 source at 24 V. NEC 2023 reorganized Article 725 into Articles 722/724/725; Chapter 9 Table 11 still holds the limits (not verified by reading)."
+  },
+  {
+    "id": "A6-run",
+    "topic": "Run capacitor tolerance markings",
+    "value": "Manufacturer-specific: Supco CR/CD run capacitors +/-5%; Genteq GEM III 97F9000 +/-6%. +/-10% exists on some products but was not confirmed here.",
+    "unit": "% of rated uF",
+    "conditions": "Read tolerance from the capacitor label; compare measured uF to rated uF +/- marked tolerance.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "Supco Motor Run / Motor Start Capacitors product sheet (F503 03272013)",
+        "publisher": "Supco (Sealed Unit Parts Co.)",
+        "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Supco_CS270-324X220_Product_Overview_2013.pdf",
+        "quote": "Motor Run: 'Tolerance: +/- 5%'; 'Life tested to 120% of rated voltage at 85 C for 1,000 continuous hours.'"
+      },
+      {
+        "title": "Genteq GEM III 97F9000 Metallised Polypropylene Film Capacitor, 440V ac, +/-6%, 60uF (distributor listing)",
+        "publisher": "RS Components (manufacturer spec for Genteq)",
+        "url": "https://uk.rs-online.com/web/p/film-capacitors/9084470",
+        "quote": "Brand 'Genteq'; series 'GEM III 97F9000'; tolerance '6 %'; 'Rated AC Voltage 440V ac'."
+      }
+    ],
+    "notes": "Genteq value read from a distributor catalog, not a Genteq datasheet. Titan Pro/Packard, AmRad and Cornell Dubilier run-cap tolerance pages could not be read (datasheet mirrors returned no content)."
+  },
+  {
+    "id": "A6-start",
+    "topic": "Start capacitor tolerance and capacitor test method",
+    "value": "Start caps are usually rated as a uF range (e.g., Supco part 'CS145-175X330' = 145-175 uF, 330 VAC); a -0/+20% style tolerance is common in my understanding but was NOT confirmed. Test method (best understanding, unverified): power off and locked out, verify zero voltage, discharge through a resistor, remove at least one lead, measure uF with meter capacitance function, compare to label rating/tolerance; test each section of a dual cap (HERM-C, FAN-C) separately.",
+    "unit": "uF",
+    "conditions": "Intermittent-duty electrolytic start capacitors.",
+    "status": "unverified",
+    "sources": [
+      {
+        "title": "Supco Motor Run / Motor Start Capacitors product sheet (F503 03272013)",
+        "publisher": "Supco",
+        "url": "https://s3.amazonaws.com/s3.supplyhouse.com/product_files/Supco_CS270-324X220_Product_Overview_2013.pdf",
+        "quote": "Motor Start: 'Dry, electrolytic, non-polarized types for intermittent duty in AC motors & compressors.' Example part CS145-175X330. No start-cap tolerance or test procedure stated."
+      },
+      {
+        "title": "Type PSU AC Motor Start Capacitors datasheet",
+        "publisher": "Cornell Dubilier (dtsheet mirror)",
+        "url": "https://dtsheet.com/doc/1427893/type-psu-ac-motor-start-capacitors",
+        "quote": "'Capacitance Tolerance: See ratings table' - the mirrored ratings table did not show a capacitance tolerance."
+      }
+    ],
+    "notes": "No capacitor maker document read stated the test procedure. Treat the procedure as general good practice, not a cited spec."
+  },
+  {
+    "id": "A7-IEEE43",
+    "topic": "Motor insulation resistance minimums per IEEE 43",
+    "value": "IR1min corrected to 40 C: kV+1 megohms (windings before ~1970, field windings, others not listed below); 100 megohms (most form-wound AC stators built after ~1970); 5 megohms (random-wound stators and form-wound coils rated below 1 kV). Test voltage for windings rated below 1000 V: 500 VDC.",
+    "unit": "megohm / VDC",
+    "conditions": "1-minute reading, temperature-corrected to 40 C. Current edition: IEEE 43-2013, which IEEE lists as 'Inactive-Reserved' since 2024-03-21 with revision project P43 active; no newer edition published as of reading.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "IR Test Voltages and IEEE 43 Minimums (NETA ETT Level II study guide)",
+        "publisher": "Open Exam Prep",
+        "url": "https://open-exam-prep.com/study-guides/neta-ett-level-ii/insulation-resistance-testing/ir-test-voltages-ieee-43-minimums",
+        "quote": "Citing IEEE 43-2013 Table 4: 'kV + 1 M ohm' pre-1970/field windings; '100 M ohm' modern form-wound; '5 M ohm' random-wound stators, form-wound coils rated at or below 1 kV. Test voltages 'roughly 500 V DC for machines rated at or below 1 kV...'"
+      },
+      {
+        "title": "IEEE 43-2013 standard page",
+        "publisher": "IEEE Standards Association",
+        "url": "https://standards.ieee.org/ieee/43/4791",
+        "quote": "'Inactive-Reserved Standard'; 'Inactivated Date: 2024-03-21'; active project P43 'Standard for Testing Insulation Resistance of Electric Machinery.'"
+      }
+    ],
+    "notes": "Higher-voltage test-voltage rows: the secondary source paraphrase (1000 V for 1.1-2.4 kV, 2500 V for 2.5-5 kV, 2500-5000 V for 5.1-12 kV) differs from my memory of IEEE 43-2013 Table 1 (1000-2500 V rated: 500-1000 VDC; 2501-5000: 1000-2500; 5001-12000: 2500-5000; >12000: 5000-10000). Both unverified for medium-voltage rows; irrelevant for typical 208-600 V HVAC motors (500 VDC)."
+  },
+  {
+    "id": "A7-compressor",
+    "topic": "Hermetic compressor megohm guidance",
+    "value": "Copeland (AE4-1294, as quoted by HVAC School): readings as low as 0.5 megohm to ground are acceptable. Never hipot/megger or start a compressor under vacuum (Copeland). Fluke uses 500 VDC test voltage for compressor IR tests.",
+    "unit": "megohm",
+    "conditions": "Hermetic/semi-hermetic compressors, terminals clean and above dewpoint; refrigerant and oil in the shell lower readings versus dry motors. Trend readings over time rather than relying on one value.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "Scroll Compressor Pump Down, Megohm Test & Fusite Terminals (Oct 2, 2023)",
+        "publisher": "HVAC School (Bryan Orr)",
+        "url": "https://hvacrschool.com/scroll-compressor-pump-down-megohm-test-fusite-plugs/",
+        "quote": "'Copeland states in bulletin AE4-1294 that megohm readings as low as 0.5 megohms to ground are acceptable.' 'Don't do any megohmmeter test with a scroll under vacuum.'"
+      },
+      {
+        "title": "AE4-1303 R14: 7 to 15 Ton ZR*KC and ZP*KC Copeland Scroll Compressors (Apr 2014)",
+        "publisher": "Copeland (Emerson)",
+        "url": "https://emerson.com/documents/commercial-residential/7-to-15-ton-zr-kc-zp-kc-copeland-scroll-compressors-en-us-160782.pdf",
+        "quote": "p. 13: 'Under no circumstances should the hipot test be performed while the compressor is under a vacuum.' p. 15: 'Do not start the compressor while the system is in a deep vacuum.' 'See AE4-1294 for Megohm testing recommendations.'"
+      },
+      {
+        "title": "Insulation resistance and electrical testing for HVAC compressor motors",
+        "publisher": "Fluke Corporation",
+        "url": "https://fluke.com/en-in/learn/blog/hvac/insulation-resistance-and-electrical-testing-for-hvac-compressor-motors",
+        "quote": "'select 500 VDC test voltage'; 'Never perform insulation resistance testing or operate a compressor when the system is under a vacuum.'"
+      }
+    ],
+    "notes": "AE4-1294 itself could not be read (only on Scribd), so the 0.5 megohm figure is secondary. Fluke's article applies the generic IEEE '1 megohm + 1 megohm per kV' rule and notes submerged motors 'may need to use lower values as recommended by the manufacturer' - i.e., hermetic compressors can legitimately read below generic motor minimums. Danfoss/Bitzer guidance not checked."
+  },
+  {
+    "id": "A8",
+    "topic": "Compressor winding resistance checks",
+    "value": "Single-phase: S-R = S-C + R-C; R-C lowest; S-C typically 3-5x R-C; S-R highest. Internal overload open: S-C and R-C read OL while S-R still reads. Three-phase: conventional motors have equal resistance in each winding, BUT Copeland ZP20K5-ZP31K5 three-phase motors may differ up to 30% leg to leg. Copeland TW/TE electronic module trips and stays off at least 30 minutes; internal (TF) overload reset needs cool-down, no time given.",
+    "unit": "ohm",
+    "conditions": "Power off, locked out, leads removed from terminals. Good windings read open (OL) to ground.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "The Proper Way to Ohm a Single-phase Compressor (Nov 2019)",
+        "publisher": "Lennox (LennoxPros, Mark Parliament)",
+        "url": "https://m.lennoxpros.com/news/the-proper-way-to-ohm-a-single-phase-compressor",
+        "quote": "'the resistance between run and start should be the sum of S to C and R to C'; tripped internal overload: 'you will read infinity (OL) between S to C and R to C'; 'Allowing the compressor to cool down should reset the internal overload.'"
+      },
+      {
+        "title": "AE4-1331 R9: 1.5 to 5 Ton ZP Copeland Scroll Compressors (Sept 2024)",
+        "publisher": "Copeland",
+        "url": "https://apps.copeland.com/Publications/AEB/AE4_1331_R9.pdf",
+        "quote": "ZP20K5-ZP31K5 three-phase: 'Resistance may differ from leg-to-leg as much as 30%.' ZP34K5-ZP61K5 and ZP*K3 'have conventional three-phase motors with equal resistances in each winding.'"
+      },
+      {
+        "title": "AE4-1303 R14: 7 to 15 Ton ZR*KC and ZP*KC Copeland Scroll Compressors (Apr 2014)",
+        "publisher": "Copeland (Emerson)",
+        "url": "https://emerson.com/documents/commercial-residential/7-to-15-ton-zr-kc-zp-kc-copeland-scroll-compressors-en-us-160782.pdf",
+        "quote": "'The module will trip and remain off for a minimum of 30 minutes if the motor temperature exceeds a preset point.' TF: 'Time must be allowed for the motor to cool down before the overload will reset.'"
+      }
+    ],
+    "notes": "Specific wait time for an internal overload to reset is NOT published in the documents read; field lore of '1 hour or more' is unverified. Compare readings to the manufacturer's published winding resistance for the exact model."
+  },
+  {
+    "id": "A9",
+    "topic": "Contactor inspection: voltage drop across closed contacts, pitting criteria, coil voltage",
+    "value": "No published numeric limit found or read. Best understanding (unverified): closed contacts under load should show near-zero voltage drop; any measurable drop that rises with load indicates contact resistance and heating. Coil should receive control voltage within the control's rated range when called.",
+    "unit": "V",
+    "conditions": "Not researched within the tool budget; no source read.",
+    "status": "unverified",
+    "sources": [],
+    "notes": "Do not print a numeric contact-drop limit until a contactor maker (e.g., the contactor's own data sheet) is found. Coil voltage range for 24 V coils would come from the contactor's data sheet, not checked here."
+  },
+  {
+    "id": "A10",
+    "topic": "Crankcase heater: energize-before-start time and check",
+    "value": "Manufacturer-specific: Copeland 7-15 ton ZR/ZP KC: energize at least 12 hours before starting, and keep energized during off cycles (90 W heater when charge exceeds table limits). Trane Foundation RTU: unit powered and heaters energized at least 8 hours before compressors start.",
+    "unit": "hours",
+    "conditions": "After installation or after power has been off. Copeland: never apply power to a heater in free air or before it is installed on the compressor.",
+    "status": "verified",
+    "sources": [
+      {
+        "title": "AE4-1303 R14: 7 to 15 Ton ZR*KC and ZP*KC Copeland Scroll Compressors (Apr 2014)",
+        "publisher": "Copeland (Emerson)",
+        "url": "https://emerson.com/documents/commercial-residential/7-to-15-ton-zr-kc-zp-kc-copeland-scroll-compressors-en-us-160782.pdf",
+        "quote": "p. 7: 'The crankcase heater must be turned on a minimum of 12 hours prior to starting the compressor.' 'The crankcase heater must remain energized during compressor off cycles.' 'A 90 watt crankcase heater is required when the system charge exceeds the values listed in Table 5.'"
+      },
+      {
+        "title": "RT-SVX094B-EN IOM, Foundation Packaged Rooftop Units 15-25 Tons (Feb 2025)",
+        "publisher": "Trane Technologies",
+        "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX094B-EN_02282025.pdf",
+        "quote": "p. 29: 'Unit must be powered and crankcase heaters energized at least 8 hours BEFORE compressors are started.'"
+      },
+      {
+        "title": "AE4-1331 R9: 1.5 to 5 Ton ZP Copeland Scroll Compressors (Sept 2024)",
+        "publisher": "Copeland",
+        "url": "https://apps.copeland.com/Publications/AEB/AE4_1331_R9.pdf",
+        "quote": "'Never apply power to heater in free air or before heater is installed on compressor.'"
+      }
+    ],
+    "notes": "How to verify it works was not found in a manufacturer document. Best understanding (unverified): with heater circuit energized, clamp amps should be near watts / volts (e.g., 90 W at 240 V is about 0.38 A); or check heater resistance with power off; shell bottom should be warm. Some heaters are cycled by a thermostat or the control board, so 0 A is not always a failure."
+  },
+  {
+    "id": "A11",
+    "topic": "Safe-practice reminders: absence-of-voltage verification and meter ratings",
+    "value": "Verify absence of voltage with an adequately rated tester; check the tester on a known live source before and after the test (live-dead-live); test each phase conductor phase-to-phase and phase-to-ground; test instruments and leads must be rated for the circuit.",
+    "unit": "n/a",
+    "conditions": "NFPA 70E electrically safe work condition. Section numbers vary by edition (Fluke cites 110.4(A)(5) and 120.1(5)); confirm against the edition your employer uses.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "Part 1: Electrical testing safety - preparing for absence of voltage testing",
+        "publisher": "Fluke Corporation",
+        "url": "https://fluke.com/en-gb/learn/blog/electrical/part-1-electrical-testing-safety-preparing-for-absence-of-voltage-testing",
+        "quote": "'Before and after each test, determine that the test instrument is operating satisfactorily'; 'NFPA 70E requires that the conductors or circuit parts be tested phase-to-phase and phase-to-ground'; 'Test instruments, equipment, and their accessories shall be rated for circuits and equipment where they are utilized.'"
+      }
+    ],
+    "notes": "CAT rating guidance not confirmed from a source. Best understanding (unverified, IEC 61010 categories): CAT IV = service entrance/utility side/outdoor service; CAT III = building distribution, panels, feeders, hard-wired equipment such as RTU disconnects; CAT II = plug-in loads. Common advice: CAT III 600 V minimum for commercial HVAC, CAT IV for service-entrance work."
+  },
+  {
+    "id": "A12",
+    "topic": "Grounding checks at equipment",
+    "value": "Under load, neutral-to-ground voltage of about 2 V or a little less is typical (not a pass/fail limit). 0 V N-G under load suggests a neutral-ground bond at that point (improper downstream of the service). The equipment grounding conductor should carry no current under normal conditions.",
+    "unit": "V",
+    "conditions": "120 V branch circuits with load running. Many 3-phase HVAC units have no neutral, so the N-G check applies only where a neutral is run.",
+    "status": "secondary",
+    "sources": [
+      {
+        "title": "Diagnosing power problems at the receptacle",
+        "publisher": "Fluke Corporation",
+        "url": "https://fluke.com/en-us/learn/blog/electrical/diagnosing-power-problems-at-the-receptacle",
+        "quote": "'Under load conditions, there should be some neutral-ground voltage - 2 V or a little bit less is pretty typical.' 'If neutral-ground voltage is 0 V ... check for a neutral-ground connection in the receptacle.' 'The ground circuit, under normal, non-fault conditions, should have no current and therefore no IR drop on it.'"
+      }
+    ],
+    "notes": "No credible source with a numeric EGC continuity (ohms) limit was read. Best understanding (unverified): with power off and locked out, confirm low-resistance continuity from the equipment frame/ground lug to the supply EGC/panel ground bus, and that the EGC is landed and tight. No universal ohm limit is printed."
+  }
+]

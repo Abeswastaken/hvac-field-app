@@ -1,0 +1,367 @@
+[
+ {
+  "id": "B1",
+  "topic": "Charging/verification method by metering device; TXV target subcooling; minimum outdoor ambient for charging in cooling",
+  "value": "Piston/fixed orifice: charge to target superheat from manufacturer chart indexed by indoor wet bulb + outdoor dry bulb. TXV/EEV: charge to target subcooling from the unit nameplate/IOM (manufacturer-specific). Examples: Goodman IO-258R (2013) TXV systems 7-9 F subcooling; Trane/American Standard A4AC5 = 'Design Subcooling Value' from nameplate plus a line-length/lift correction. Minimum outdoor for charging: Trane A4AC5 >55 F (subcooling is the only recommended method above 55 F); Goodman IO-258R outdoor must be 60 F or higher for final charge adjustment.",
+  "unit": "deg F",
+  "conditions": "Cooling mode, system stabilized (Goodman: 10 min fixed orifice / 20 min TXV; Trane: at least 20 min). Values are model/document specific; always use the unit's own nameplate/IOM.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "Installation and Operation Manual, Condensing Models A4AC5018D-A4AC5060D (88-A4AC5001-1C-EN, Mar 2023)",
+    "publisher": "Trane Technologies (American Standard)",
+    "url": "https://elibrary.tranetechnologies.com/public/residential-hvac/Literature/Installation/88-A4AC5001-1C-EN_03272023.pdf",
+    "quote": "\"For systems using a TXV or EEV indoor metering device, refer to Subcool charging method and charts.\" / \"For systems using a indoor piston metering device, refer to the Superheat charging method and chart.\" / \"Subcooling (in cooling mode) is the only recommended method of charging above 55º F ambient outdoor temperature.\" Design Subcooling Value is taken 'from nameplate', then a Subcooling Correction for line length and lift is added. Superheat table: \"Do not attempt to charge the system if these conditions fall outside of this charging table.\""
+   },
+   {
+    "title": "Condensing Unit Air Conditioning Installation & Service Reference (IO-258R, Sept 2013), GSX14",
+    "publisher": "Goodman Manufacturing (Daikin)",
+    "url": "https://cdn.shopify.com/s/files/1/0253/0852/8730/files/Goodman_GSX14_Installation_Manual.pdf",
+    "quote": "Fixed orifice: use the superheat table indexed by outdoor dry bulb and indoor wet bulb; \"SUPERHEAT FORMULA = SUCT. LINE TEMP. - SAT. SUCT. TEMP.\" TXV: \"Systems with TXV application should have a subcooling of 7 to 9 ºF and superheat of 7 to 9 ºF.\" \"Units matched with indoor coils equipped with nonadjustable TXV should be charged by subcooling only.\" \"The outdoor temperature must be 60°F or higher.\" Stabilize \"10 minutes for fixed orifices and 20 minutes for expansion valves.\""
+   }
+  ],
+  "notes": "A universal 'typical 8-12 F' TXV subcooling range was NOT verified; Goodman's 2013 document says 7-9 F, Trane uses the per-model nameplate value plus correction (the Trane liquid-pressure table includes e.g. a 12 F column, but that is a table entry, not a universal target). Treat target subcooling as nameplate-only in the app. Below the minimum ambient, Trane gives no weigh-in procedure in this manual (it says return when ambient is above 55 F); Goodman notes operation below 55 F needs a low-ambient kit."
+ },
+ {
+  "id": "B1b",
+  "topic": "Refrigerant charge verification tolerances (California Title 24, Reference Appendix RA3.2)",
+  "value": "Installer test: fixed metering device, measured superheat within +/-5 F of the manufacturer/chart target; TXV/EXV, measured subcooling within +/-3 F of the manufacturer target, and superheat per manufacturer or 4-25 F. HERS rater verification is looser: superheat +/-8 F; subcooling +/-6 F and at least 2 F; superheat per manufacturer or 3-26 F. Test conditions: outdoor dry bulb at least 55 F; return air dry bulb at least 70 F, wet bulb at most 76 F.",
+  "unit": "deg F",
+  "conditions": "California code procedure (2013 Reference Appendices, Table RA3.2-1, RA3.2.2.6.1 and RA3.2.2.6.2). Not Colorado code; used here only as a published tolerance when the IOM gives none.",
+  "status": "verified",
+  "notes": "Read on Energy Code Ace (California Energy Commission-funded reference copy of the 2013 Reference Appendices). Later Title 24 editions were not compared.",
+  "sources": [
+   {
+    "title": "RA3.2 Field Verification and Diagnostic Testing of Refrigerant Charge for Air Conditioners and Heat Pumps (2013 Reference Appendices)",
+    "publisher": "California Energy Commission via Energy Code Ace",
+    "url": "https://energycodeace.com/site/custom/public/reference-ace-2013/Documents/ra32fieldverificationanddiagnostictestingofrefrigerantchargefora.htm",
+    "quote": "Superheat tolerance ±5°F (installer) / ±8°F (HERS rater); Subcooling tolerance ±3°F (installer) / ±6°F (HERS rater); outdoor air dry-bulb temperature at least 55°F (as extracted by fetch tool)"
+   }
+  ]
+ },
+ {
+  "id": "B2",
+  "topic": "Cross-check of Emerson diagnostic table (form 2018ECT-3) against other diagnostic charts",
+  "value": "Row-by-row (technician's table columns: Discharge/Suction/Superheat/Subcooling/Amps). AGREE: Overcharged (TruTech fixed-orifice identical; TruTech TXV: suction and superheat normal). Undercharged (TruTech FO identical; TXV suction normal/down, SH normal/up). TXV bulb loose, TXV bulb lost charge, poorly insulated TXV bulb (TruTech TXV table identical on all three). Inefficient compressor (TruTech identical incl. subcooling UP; Tomczyk/ACHR agrees on D down, S up, SH up, amps down but says subcooling 'a bit low'). DIFFER: Liquid restriction (drier) - table SC down; TruTech SC UP for both FO and TXV (other columns agree). Low evaporator airflow - table SC up; TruTech FO SC DOWN, TXV SH normal and SC normal. Dirty condenser - table SH up and SC up; TruTech FO SH DOWN and SC DOWN, TXV SH normal/SC normal/suction normal; Tomczyk (TXV system) SH normal, SC normal-to-moderately high, suction normal-to-high (D up, amps up agree everywhere). Low outside ambient - table SH down; TruTech FO SH UP (TXV normal); Tomczyk: SH high if the TXV is not designed for low head pressure; SC up agrees in both.",
+  "unit": "direction arrows",
+  "conditions": "TruTech chart gives separate fixed-orifice and TXV tables; results for TXV systems are mostly 'normal' superheat because the valve compensates. Fixed-orifice behaviour (Tomczyk 2008): higher head pushes more refrigerant through the orifice, lowering both superheat and subcooling.",
+  "status": "conflicting",
+  "sources": [
+   {
+    "title": "A/C-Heat Pump System Troubleshooting Guide for the Testo 550",
+    "publisher": "TruTech Tools",
+    "url": "https://trutechtools.com/content/assets/blog/images/ttt-testo-550-troubleshooting-guide1.pdf",
+    "quote": "Fixed-orifice table (Suction/Liquid/SH/SC/Amps): Overcharge up/up/down/up/up; Undercharge down/down/up/down/down; Liquid line restriction (dryer) down/down/up/UP/down; Low evaporator airflow down/down/down/DOWN/down; Dirty condenser up/up/DOWN/DOWN/up; Low outdoor ambient down/down/UP/up/down; Inefficient compressor up/down/up/up/down. TXV table: TXV bulb loose up/up/down/down/up; TXV bulb lost charge down/down/up/up/down; TXV bulb poorly insulated up/up/down/down/up; Dirty condenser normal/up/normal/normal/up; Low evaporator airflow down/down/normal/normal/down; Low outdoor ambient normal/down/normal/normal/down."
+   },
+   {
+    "title": "The Professor: Air Conditioning System Troubleshooting (Aug 4, 2008)",
+    "publisher": "ACHR News (John Tomczyk)",
+    "url": "https://www.achrnews.com/articles/107725-the-professor-air-conditioning-system-troubleshooting",
+    "quote": "Inefficient compressor: \"high suction pressures and low discharge (head) pressures\"; \"High superheat (capillary tube and orifice)\"; \"Subcooling in the condenser should be a bit low from the reduced heat load on the condenser.\" Low ambient: \"Low suction pressure if not designed for low-head pressure at the TXV;\" \"High superheat if not designed for low-head pressure at TXV;\" \"High subcooling.\" \"Low amp draw.\" Fixed orifice at higher head: \"condensing subcooling will decrease\" and \"Evaporator superheat will also decrease because of a flooded evaporator coil\"."
+   },
+   {
+    "title": "Restricted Condenser Airflow (Mar 2005)",
+    "publisher": "ACHR News (John Tomczyk)",
+    "url": "https://achrnews.com/articles/91887-restricted-condenser-airflow",
+    "quote": "TXV/receiver system: \"High condensing pressures\"; \"Normal-to-high evaporator pressure\"; \"The TXV will maintain the set evaporator superheat unless the condensing pressure exceeds the range of the valve.\"; subcooling \"Normal-to-moderately high\"; \"High amp draws\"."
+   }
+  ],
+  "notes": "The Emerson form 2018ECT-3 itself could not be retrieved (copy on manualslib was blocked), so the technician's table could not be checked against its own original; the disagreements could be genuine source differences or transcription errors in the training copy. Worth eyeballing the original form for the four rows that differ. The TruTech chart closely mirrors the technician's table (same row names, identical TXV-bulb and inefficient-compressor rows), which suggests a shared lineage; the TruTech values were read from a PDF by an extraction tool, so visually confirm before relying on them. Copeland, Sporlan and Carrier/Trane diagnostic matrices were searched for but not retrieved within budget. Table left unchanged as instructed."
+ },
+ {
+  "id": "B3",
+  "topic": "Evaporator air temperature split (return DB - supply DB) and dependence on return humidity",
+  "value": "No universal range. Target split is read from a table indexed by return-air dry bulb and wet bulb (California Title 24 / CheckMe! / Carrier-derived 'target temperature split'). Actual within +/-3 F of target = airflow probably OK; >3 F above target suggests low airflow; >3 F below suggests low capacity from another fault. Expected split can also be computed as sensible capacity / (1.08 x CFM) from manufacturer performance data.",
+  "unit": "deg F",
+  "conditions": "Run 15 min before measuring; measure return WB and DB and supply DB with calibrated sensors (+/-1 F ice-bath check). The 1.08 constant assumes sea-level standard air.",
+  "status": "secondary",
+  "sources": [
+   {
+    "title": "Temperature Split (procedure adapted from Carrier and CheckMe!, Title 24)",
+    "publisher": "Proctor Engineering Group",
+    "url": "https://www.proctoreng.com/dnld/Temp_airflow.pdf",
+    "quote": "\"the temperature split should not universally be between 18ºF and 20ºF\"; target looked up from return wet bulb and dry bulb (table spans WB 50-76 F, DB 70-84 F); actual more than 3 F above target indicates low airflow, more than 3 F below indicates low capacity; \"a useful screening tool, but not an adequate replacement for direct airflow measurement.\""
+   },
+   {
+    "title": "A Split in Diagnosis (June 10, 2020)",
+    "publisher": "ACCA HVAC Blog (Matt Akins, ACCA)",
+    "url": "https://hvac-blog.acca.org/a-split-in-diagnosis/",
+    "quote": "\"The 15-20° degree rule of thumb for temperature split is not a one size fits all.\" Gives ∆T = Sensible Capacity ÷ 1.08 ÷ CFM; worked example 16.5 F at 75 F DB / 67 F WB entering, 85 F outdoor, 1,000 CFM."
+   }
+  ],
+  "notes": "The '16-22 F' range was not found from an authoritative publisher; ACCA explicitly calls a 15-20 F rule of thumb not universal. Example table values (about 18.7 F at 70/58, 19.3 F at 75/62, 18.3 F at 80/67) came from a garbled PDF text extraction and are NOT confirmed. Altitude (derived from the verified B13 equation, not from a source): at 5,000 ft standard pressure is about 0.832 x sea level, so the 1.08 sensible-heat constant becomes roughly 0.90 at standard temperature; dry Front Range return air (low WB) generally pushes the target split higher. Do not hard-code a single target split."
+ },
+ {
+  "id": "B4",
+  "topic": "Cooling airflow per ton; heat pump heating airflow",
+  "value": "400 CFM/ton is a rule of thumb; ACCA: about 350 CFM/ton in hot humid climates, about 450 CFM/ton in drier climates; always follow OEM tables. Manufacturer example: Lennox ELXA air handlers list max CFM/ton not recommended to exceed in high-humidity applications: 450 (model 090), 400 (150), 400 (240). Heat pump heating airflow: not found.",
+  "unit": "CFM per nominal ton",
+  "conditions": "Nominal guidance; OEM blower/fan tables govern. CFM in fan tables is generally at standard air; altitude correction not verified here.",
+  "status": "secondary",
+  "sources": [
+   {
+    "title": "400 CFM Per Ton, Or Is It? (Feb 4, 2021)",
+    "publisher": "ACCA HVAC Blog (Matt Akins, ACCA)",
+    "url": "https://hvac-blog.acca.org/400-cfm-per-ton-or-is-it/",
+    "quote": "\"In hot, humid climates, lower airflow like 350 CFM per ton can ensure the customer is comfortable.\" \"In warmer climates, that have less humidity, 450 CFM per ton lets the same system deliver more sensible capacity.\" Systems must have proper airflow \"based on the OEM's tables.\""
+   },
+   {
+    "title": "ELXA Series Air Handlers 6-20 Tons Installation Instructions (508324-01, 11/2022)",
+    "publisher": "Lennox",
+    "url": "https://www.lennox.com/dA/173328bf97/508324-01.pdf",
+    "quote": "\"Air flow exceeding the CFM per ton listed below for each unit is NOT RECOMMENDED in high humidity applications.\" Table: 090 = 450 CFM per ton; 150 = 400; 240 = 400."
+   }
+  ],
+  "notes": "The ACCA statement is a blog by ACCA staff, not Manual S text; Manual S itself was not retrieved. No manufacturer heat-pump heating CFM/ton guidance was found within budget (unverified)."
+ },
+ {
+  "id": "B5",
+  "topic": "Total external static pressure (TESP), test ports, static budget 20/40/40, 140% rule, flowchart thresholds",
+  "value": "TESP = supply (discharge) static + return static, signs ignored, measured where air enters and leaves the air-moving equipment. Typical residential fan rating 0.5 in. w.c. NCI budget: filter <=20%, cooling coil <=40%, ducts 40% of rated TESP (for 0.5 in.: filter 0.1, coil 0.2, supply 0.1, return 0.1). NCI: keep system at or below 100% of rated TESP. '140% rule' appears in measureQuick knowledge base as a diagnostic threshold, not a maximum recommended value.",
+  "unit": "in. w.c.",
+  "conditions": "Ports: 3/8 in.; for upflow furnace with coil, readings before filter, after filter, before coil, after coil; check for circuit boards, drain pans and tubing before drilling. Locations vary with equipment type; follow manufacturer's literature.",
+  "status": "conflicting",
+  "sources": [
+   {
+    "title": "Don't Exceed Your Static Pressure Budgets Part 2 (Sept 1, 2007)",
+    "publisher": "Contracting Business (Rob 'Doc' Falke, National Comfort Institute)",
+    "url": "https://www.contractingbusiness.com/archive/article/20861954/dont-exceed-your-static-pressure-budgets-part-2",
+    "quote": "\"Ideally, cooling coils should not exceed 40% of furnace rated static pressure.\" \"Ideally air filter pressure drop should not exceed 20% of furnace rated static pressure.\" \"this leaves 40% of the available static pressure for the air distribution system.\" Heat pump air handlers \"can afford up to 50% of its static pressure rating to be spent on the filter.\" Keep \"the system's static pressure at or below 100% of the air handler's rated total external static pressure.\""
+   },
+   {
+    "title": "Duct Dynasty: Four Essential Static Pressure Readings for Diagnostics (Jan 25, 2016)",
+    "publisher": "ACHR News (David Richardson, National Comfort Institute)",
+    "url": "https://www.achrnews.com/articles/131530-duct-dynasty-four-essential-static-pressure-readings-for-diagnostics",
+    "quote": "\"Add these two readings together to find total external static pressure.\" Test \"where air enters and leaves the air moving equipment\"; \"before the filter, after the filter, before the coil, and after the coil.\" Fan \"rated for a maximum pressure of 0.5 inch of water column\". Filter >0.1, coil >0.2 (\"don't be too quick to condemn the coil as being dirty\"), \"When pressures exceed 0.1-inch wc in either the supply or return duct, it's a sign there is a restriction.\""
+   },
+   {
+    "title": "TESP Budget & 140% Rule",
+    "publisher": "measureQuick support knowledge base",
+    "url": "https://support.measurequick.com/portal/en/kb/articles/tesp-budget-and-140-percent-rule",
+    "quote": "\"Multiply by 1.40 (140%).\" \"If measured TESP exceeds 140% of the rated maximum, the ductwork is almost certainly the primary restriction.\" Reasoning: \"filters and coils, even when dirty, rarely account for more than about 40% of the rated TESP on their own.\" Typical clean drops: filter 0.05-0.25, coil 0.10-0.30, return duct 0.05-0.20, supply duct 0.05-0.20 (\"approximations, not hard limits\")."
+   }
+  ],
+  "notes": "20/40/40 budget: originated/published by National Comfort Institute (Falke 2007; Richardson 2016) - trade training source, not found in ACCA or manufacturer literature within budget. 140%: measureQuick describes it without attribution, as a sign that ductwork is the main restriction; the training sheet's wording 'rated TESP x 140% = max recommended' CONFLICTS with NCI's 'at or below 100% of rated TESP'. Flowchart: '>0.1 return or supply plenum vs ambient = restricted' agrees with Richardson's 0.1 in. per duct side (20% of 0.5). The 'TESP > 0.50 -> remove filter and remeasure' and '> 0.4 with filter out' steps were not found in any source (unverified). measureQuick does mention a filter-removal test as a shortcut. Commercial RTUs/AHUs: use nameplate/fan table external static, not 0.5."
+ },
+ {
+  "id": "B6",
+  "topic": "Filter pressure drop (clean) and change-out at final resistance",
+  "value": "AAF PerfectPleat HC M8 (MERV 8) initial resistance: at 300 fpm 1 in. 0.23, 2 in. 0.12, 4 in. 0.12; at 500 fpm 1 in. 0.42, 2 in. 0.23, 4 in. 0.25; at 625 fpm 2 in. 0.34, 4 in. 0.38. Recommended final resistance 1.0 in. w.g. Camfil AP-Thirteen (MERV 13): initial 2 in. 0.41, 4 in. 0.33 in. w.g. (at rated airflow); 1.0 in. w.g. recommended maximum final resistance.",
+  "unit": "in. w.g.",
+  "conditions": "Manufacturer catalog values at stated face velocity/rated airflow; 'final resistance' is the maximum, and both makers note a lower change-out point may be used.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "PerfectPleat HC M8 product sheet (AFP-1-210)",
+    "publisher": "AAF Flanders (American Air Filter)",
+    "url": "https://residential.aafintl.com/-/media/files/aaf/commercial-and-industrial/us-products/pleated-filters/perfectpleat-hc-m8/perfectpleat-hc-m8_prod_mark_sht_afp-1-210.pdf",
+    "quote": "Initial resistance table 1\"/2\"/4\": 300 FPM .23/.12/.12; 500 FPM .42/.23/.25; 625 FPM -/.34/.38. Recommended final resistance 1.0 in. w.g. \"Energy savings may be realized by operating the PerfectPleat HC M8 filters to a lower final resistance.\""
+   },
+   {
+    "title": "AP-Thirteen extended surface pleated filter",
+    "publisher": "Camfil",
+    "url": "https://cdn.shopify.com/s/files/1/0009/1311/3139/files/AP-Thirteen.pdf",
+    "quote": "\"The AP-Thirteen is a MERV 13 filter when evaluated per ASHRAE Standard 52.2\"; initial resistance 2-inch 0.41, 4-inch 0.33 in. w.g.; \"1.0” w.g. recommended maximum final resistance.\" \"System design may dictate a lower change-out point.\""
+   }
+  ],
+  "notes": "The '2x initial resistance' change-out rule was NOT found in a filter maker's literature within budget (unverified). Koch not checked. Camfil face velocity for its initial values was not shown in the extraction. Practical conflict (analysis, not sourced): on residential equipment rated 0.5 in. w.c., a 1.0 in. final resistance is far above NCI's 0.1 in. filter budget (B5), so residential change-out should be driven by the system static budget, not the filter's max final resistance."
+ },
+ {
+  "id": "B7",
+  "topic": "Condenser split (condensing temperature minus outdoor ambient) by efficiency",
+  "value": "Condenser splits range about 10-30 F; standard-efficiency air-cooled condensers normally run a 20-30 F split; higher efficiency (more coil surface) runs a lower split. No published per-SEER values found.",
+  "unit": "deg F",
+  "conditions": "Air-cooled condenser, cooling mode, split = saturated condensing temperature - entering outdoor air temperature (example: 110 F condensing at 80 F ambient = 30 F split).",
+  "status": "secondary",
+  "sources": [
+   {
+    "title": "The Professor: Condensing Temperatures and Condensing Splits (July 2, 2012)",
+    "publisher": "ACHR News (John Tomczyk)",
+    "url": "https://www.achrnews.com/articles/120345-the-professor--condensing-temperatures-and-condensing-splits",
+    "quote": "\"Condenser splits can range from 10˚ to 30˚.\" Works with \"a standard efficiency condenser that normally runs a 20-30˚ split.\" As efficiency rises the split falls because of more coil surface area."
+   }
+  ],
+  "notes": "The specific 'older ~25-30 F / high efficiency ~10-20 F' breakdown and any SEER-indexed values were not found from a manufacturer or standard (unverified). Manufacturer expanded performance data (condensing pressure at a given ambient) is the authoritative check for a specific unit."
+ },
+ {
+  "id": "B8",
+  "topic": "Compressor discharge line temperature limit",
+  "value": "Maintain discharge line temperature, measured six inches from the compressor, at 225 F or less; 250 F is usually a danger level; 275 F represents a certain-failure condition.",
+  "unit": "deg F",
+  "conditions": "Copeland bulletin AE17-1260 R2 (Aug 2024) 'Compressor Overheating'. Note wording is 'six inches from the compressor' (compressor outlet), not specifically 'from the discharge valve'.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "Compressor Overheating, Application Engineering Bulletin AE17-1260 R2 (August 2024)",
+    "publisher": "Copeland (formerly Emerson Climate Technologies)",
+    "url": "https://apps.copeland.com/Publications/AEB/ae17-1260_r2.pdf",
+    "quote": "\"the goal should be to maintain temperatures on the discharge line six inches from the compressor at 225°F or less.\" \"250°F is usually a danger level\"; \"275°F discharge line temperatures represent a certain failure temperature condition\"; \"225°F and below are desirable for reasonable life expectancy\". Reasoning: at high temperature the oil film breaks down; \"the lubricating film is literally evaporated off the cylinder walls\" at cylinder temperatures of 315-325°F."
+   },
+   {
+    "title": "AE4-1331 R7, ZP16-ZP61 R-410A 1.5-5 Ton Copeland Scroll Compressors (July 2015)",
+    "publisher": "Emerson Climate Technologies",
+    "url": "https://emerson.com/documents/commercial-residential/160822.pdf",
+    "quote": "Discharge line thermostat should shut the compressor off \"before the discharge temperature exceeds 260°F (125°C)\"; internal Therm-O-Disc opens when discharge gas \"exceeds 290°F (144°C)\"; mount the discharge thermostat \"as close as possible to the compressor discharge fitting\"."
+   }
+  ],
+  "notes": "AE17-1260 does not explicitly attribute the limit to carbon or acid formation; its reasoning is lubricant film breakdown and wear. Scroll-specific bulletins use other protection points (260 F discharge thermostat, 290 F internal disc) - these are protection trip points, not targets."
+ },
+ {
+  "id": "B9",
+  "topic": "Heat pump demand defrost: initiation, termination, forced test; heating temperature rise",
+  "value": "Trane/American Standard demand defrost (Pub 34-4101-07, 2002): defrost enabled when outdoor ambient <=52 F and outdoor coil <=36 F (33 F on CNT1695) with a heating call for at least 2 min; first defrost after power-up is timed at 30 min run; later defrosts initiate when current coil-to-ambient delta-T exceeds about 2.0x the clean-coil delta-T (1.5x on CNT1926) plus correction. Termination coil temperature: 47 F if outdoor >22 F; outdoor +25 F for 10-22 F; 35 F below 10 F; max defrost generally 10-15 min (3 min on some models below 6 F). Forced test: with Y call on, jumper FRC DFT pin to TEST_COMMON for 2 s or more, remove jumper once defrost starts. Heating temperature rise: not found.",
+  "unit": "deg F / minutes",
+  "conditions": "Specific to the listed Trane/American Standard defrost control part numbers in a 2002 instructional publication; current boards differ - use the unit's own service facts.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "Heat Pump Defrost Controls (Pub. No. 34-4101-07, 2002)",
+    "publisher": "American Standard Inc. (Trane)",
+    "url": "https://support.trane.com/hc/en-us/article_attachments/4423636411405",
+    "quote": "\"Demand Defrost Controls permit defrost cycles only when coil icing conditions begin\"; enable at outdoor 52°F or below and coil 36°F or below; \"a defrost cycle is initiated when the current ∆T exceeds\" the calculated initiate value; terminate 47°F (OD >22°F), OD+25°F (10-22°F), 35°F (<10°F); force: jumper FRC DFT to TEST_COMMON for two seconds or more with Y call on, remove jumper once defrost starts \"to avoid tripping the compressor overload\". Timer controls: DT closes at 40°F, terminates \"above 55°F or 70°F\", 10-minute override."
+   }
+  ],
+  "notes": "Older (2002) document labelled 'for instructional purposes only'; good for logic/test method, not as current setpoints. No manufacturer heat-pump heating temperature-rise value found (unverified). A Goodman/Carrier/Lennox current board manual was not retrieved within budget."
+ },
+ {
+  "id": "B10a",
+  "topic": "ASHRAE 90.1 economizer high-limit shutoff, fixed dry bulb, by climate zone",
+  "value": "Fixed dry bulb: zones 1B, 2B, 3B, 3C, 4B, 4C, 5B, 5C, 6B, 7, 8 = shut off when outdoor air >75 F (24 C); zones 5A, 6A = >70 F (21 C); other zones (1A, 2A, 3A, 4A) = >65 F (18 C). Colorado Front Range 5B = 75 F; neighbours 6B, 4B, 7 = 75 F; 5A/6A = 70 F. Other rows: differential dry bulb TOA > TRA; fixed enthalpy + fixed dry bulb hOA > 28 Btu/lb; differential enthalpy hOA > hRA.",
+  "unit": "deg F outdoor dry bulb",
+  "conditions": "ASHRAE 90.1-2007 Addendum cy, Table 6.5.1.1.3B (approved 2010, carried into later editions as Table 6.5.1.1.3). Confirm against the code edition adopted by the local jurisdiction.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "Addendum cy to ANSI/ASHRAE/IESNA Standard 90.1-2007 (Table 6.5.1.1.3B High-Limit Shutoff Control Settings for Air Economizers)",
+    "publisher": "ASHRAE",
+    "url": "https://www.ashrae.org/File Library/Technical Resources/Standards and Guidelines/Standards Addenda/90-1-2007/90_1_2007_cy_co_dd_de_df.pdf",
+    "quote": "Fixed dry bulb: 1b, 2b, 3b, 3c, 4b, 4c, 5b, 5c, 6b, 7, 8 - TOA > 75°F (24°C); 5a, 6a - TOA > 70°F (21°C); all other zones - TOA > 65°F (18°C)."
+   },
+   {
+    "title": "ANSI/ASHRAE/IES Standard 90.1-2016: HVAC (PNNL-SA-124554, Mar 2017)",
+    "publisher": "PNNL for U.S. DOE",
+    "url": "https://www.oregon.gov/bcd/codes-stand/Documents/ashrae90.1-2016-hvac-final.pdf",
+    "quote": "90.1-2016 allows fixed dry-bulb, differential dry-bulb, and fixed or differential enthalpy (with dry-bulb high limit); electronic hybrid enthalpy and dew point + dry-bulb are not allowed."
+   }
+  ],
+  "notes": "The extraction listed '7a' oddly in the 70 F group; zone 7 is in the 75 F group in the same table - confirm against the printed standard. Values for 90.1-2019/2022 were not directly read (budget); the PNNL 2016 deck confirms the control types but not the numbers."
+ },
+ {
+  "id": "B10b",
+  "topic": "Economizer controller functional test (Honeywell JADE W7220)",
+  "value": "JADE Checkout menu: DAMPER MINIMUM POSITION (per system table), DAMPER OPEN (full open; pause so exhaust contacts can energize), DAMPER CLOSE, CONNECT Y1-O / Y2-O (close cooling relays), CONNECT AUX1-O, CONNECT EXH1. Free-cooling simulation with C7400S sensor: toggle DIP switch all ON then all OFF so sensor outputs 40 F/40 %RH for about 15 min, apply 24 Vac to Y1 In. Sensor check: STATUS menu shows MA, OA, DA, RA temps and OA/RA humidity; '--' = disconnected/shorted/out of range; alarms MA T SENS ERR, OA SENS T ERR etc. MIN POS default 2.8 V (2-10 Vdc). Default DRYBLB SET 63 F.",
+  "unit": "n/a",
+  "conditions": "Honeywell JADE W7220 form 63-2700-11. Allow time for compressor start/stop between checkout tests.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "JADE Economizer Module (Model W7220) installation/operation, form 63-2700-11",
+    "publisher": "Honeywell",
+    "url": "https://www.cochranesupply.com/media/assets/product/documents/Honeywell/Jade Install Sheet.pdf",
+    "quote": "\"Positions damper to the full open position.\" \"Positions damper to the fully closed position.\" Sensor DIP switch trick outputs 40 ºF and 40 %RH \"which will allow the economizer to go into free cooling mode\"; \"Be sure to allow enough time for compressor startup and shutdown between checkout tests.\" MIN POS default 2.8 V; DRYBLB SET default 63 ºF."
+   }
+  ],
+  "notes": "The JADE default dry-bulb setpoint (63 F) is lower than the 90.1 fixed-dry-bulb high limit for zone 5B (75 F); check that the configured high limit meets the adopted code. Belimo ZIP and Carrier EconoMi$er X not checked (budget). Damper stroke is verified with DAMPER OPEN/CLOSE and ACT POS on STATUS; no separate stroke-timing procedure in this document."
+ },
+ {
+  "id": "B11a",
+  "topic": "ASHRAE TC 9.9 thermal guidelines - recommended and A1 allowable envelopes",
+  "value": "Recommended (classes A1-A4): 18-27 C dry bulb at IT inlet; low-end moisture -9 C dew point; high-end 15 C dew point and 70% RH (or 50% RH - 70% acceptable only if silver/copper coupon corrosion is below 200 and 300 Angstrom/month). High-density class H1 recommended 18-22 C. A1 allowable: 15-32 C, 8-80% RH, min -12 C dew point, max 17 C dew point; max rate of change 20 C/h (5 C/h tape) and no more than 5 C in any 15 min; max elevation 3050 m.",
+  "unit": "deg C / % RH",
+  "conditions": "ASHRAE Thermal Guidelines for Data Processing Environments, 5th edition (2021), reference card Table 2.1/2.2.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "2021 ASHRAE Thermal Guidelines for Data Processing Environments, 5th Ed. - Reference Card (Spanish translation)",
+    "publisher": "ASHRAE",
+    "url": "https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/00-reference-card---spanish-translation.pdf",
+    "quote": "Recommended: \"–9°C DP a 15°C DP y 70% hrn o 50% hrn\", 18 a 27 °C. A1: \"A1 15 a 32\", \"–12°C DP y 8% hr\", \"a 17°C DP y 80% hrk\"; \"20°C en una hora y no más de 5°C en cualquier período de tiempo de 15 minutos.\""
+   }
+  ],
+  "notes": "Read from ASHRAE's own Spanish-translation reference card (English card not retrieved). At ~1,524 m (5,000 ft) the guideline's altitude derating of the allowable upper dry-bulb limit may apply - the derating rule was not verified here; check the book."
+ },
+ {
+  "id": "B11b",
+  "topic": "CRAC/CRAH preventive maintenance checklist items (Vertiv/Liebert, Stulz)",
+  "value": "Vertiv thermal PM service scope (general, not unit-specific): filters (check/replace), humidifiers (inspect for mineral deposits or blockage), blowers (clean; belts replaced as needed), condensers (clean air-cooled coils; water/glycol condenser tubing), refrigerant lines (leaks/damage), pumps, electrical (fuses, connections, contactors); 4 or 6 PM visits per year offered. Unit-specific Liebert DS/PDX/DataMate checklist items (reheat, condensate pump, compressor pressures/superheat/amps, glycol) were not retrieved. Stulz not retrieved.",
+  "unit": "n/a",
+  "conditions": "Use the unit's own Liebert/Stulz user manual Preventive Maintenance Checklist (e.g., Liebert DataMate Installer/User Guide section 11, p. 97).",
+  "status": "secondary",
+  "sources": [
+   {
+    "title": "Thermal Preventive Maintenance (CS-00171 R2/17)",
+    "publisher": "Vertiv",
+    "url": "https://inte.vertiv.com/499667/globalassets/services/maintenance-services/preventive-maintenance/precision-cooling-preventive-maintenance-data-sheet.pdf",
+    "quote": "Operational checks of \"Filters\", humidifiers inspected for \"any type of mineral deposits or blockage\", blowers \"free of debris\", blower belts replaced as needed, condenser coil cleaning and \"copper tubing for water/glycol condensers\", \"Refrigerant lines\" for \"any leaks or thermal equipment damage\", \"Pumps\", \"fuses, electrical connections, and contactors\"; \"4 PMS PER YEAR\" / \"6 PMS PER YEAR\"."
+   },
+   {
+    "title": "Vertiv Liebert DataMate Installer/User Guide 1.5-3 ton (2024) - table of contents only",
+    "publisher": "Vertiv",
+    "url": "https://www.vertiv.com/globalassets/shared/liebert-datamate-1.5-3-tons-user-manual_00.pdf",
+    "quote": "TOC: \"11 Preventive Maintenance Checklist 97\"; 10.2 Filter Maintenance; 10.4 Direct Drive Blower Package Maintenance; 10.6 Refrigeration System Maintenance; 10.8 Steam Generating Humidifier Maintenance."
+   }
+  ],
+  "notes": "The checklist pages of the Liebert manuals were beyond what the fetch tool could read; items for reheat, condensate pump, infrared humidifier, compressor readings and glycol are UNVERIFIED. Stulz literature not checked (budget)."
+ },
+ {
+  "id": "B12a",
+  "topic": "V-belt tension and sheave alignment (Gates)",
+  "value": "Deflection = 1/64 in. per inch of span length; deflection force must be within the belt maker's recommended force values for the belt type (new belts need higher tension). Alignment limit: 0.5 degree for V-belt drives, 0.25 degree for synchronous drives (0.5 deg = about 8.7 mils per inch).",
+  "unit": "in. / degrees",
+  "conditions": "Force values come from the belt manufacturer's tables per belt section and sheave diameter.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "EZ Align Green Precision Laser Alignment Operating Instructions",
+    "publisher": "Gates Corporation",
+    "url": "https://www.gates.com/content/dam/documents-library/operating-manuals/ez-align-green-74203000-operating-instructions.pdf",
+    "quote": "\"Measure the belt span length and calculate the desired deflection distance (1/64\" per inch of span length).\" Force \"within the belt manufacturer's recommended force values for the type of belts being used.\" \"The standard limit for V-belt drive alignment is 0.5 degrees, and 0.25 degrees for synchronous drives.\""
+   }
+  ],
+  "notes": "Bearing lubrication caution (over-greasing, follow motor/bearing maker's interval and quantity) was not verified within budget."
+ },
+ {
+  "id": "B12b",
+  "topic": "Freeze-stat (low-limit) typical setting",
+  "value": "Not verified.",
+  "unit": "deg F",
+  "conditions": "",
+  "status": "unverified",
+  "sources": [],
+  "notes": "No manufacturer source retrieved within budget for the commonly quoted 35-38 F setting. Do not hard-code; use the AHU/controls submittal or freezestat manufacturer's instructions."
+ },
+ {
+  "id": "B12c",
+  "topic": "Draw-through (negative pressure) drain pan trap sizing",
+  "value": "Trane: L = H + J + pipe diameter; H = 1 in. for each inch of negative pressure plus 1 in.; J = 1/2 H; K = 1/2 in. minimum; negative pressure = total unit static pressure at worst case (loaded filters) minus external pressure. Example: 3 in. w.c. negative -> H = 4 in., J = 2 in., L = 6 in. + pipe diameter.",
+  "unit": "inches",
+  "conditions": "Trane CAH-SVX01A-EN (Climate Changer air handler) drain pan trapping, negative-pressure modules. Positive-pressure formula on the same page reads 'H = 1/2 inch plus the total unit static pressure at worst case (loaded filters)' but its label was unclear in the extraction.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "CAH-SVX01A-EN installation manual, Drain Pan Trapping (p. 29)",
+    "publisher": "Trane",
+    "url": "https://auto.manualsonline.com/manuals/mfg/trane/cahsvx01aen.html?p=29",
+    "quote": "\"L = H + J + pipe diameter\"; \"H = 1 inch for each inch of negative pressure* plus 1 inch\"; \"J = 1/2 H\"; \"*Negative pressure=total unit static pressure at worst case (loaded filters) minus external pressure\"; \"K = 1/2 inch (minimum)\"."
+   }
+  ],
+  "notes": "Worked example is arithmetic from the Trane formula, not quoted. Other manufacturers (Carrier 39-series etc.) use similar but not identical formulas; follow the unit's IOM."
+ },
+ {
+  "id": "B13",
+  "topic": "Psychrometric equations and standard atmosphere vs altitude (ASHRAE Fundamentals)",
+  "value": "p = 101.325 (1 - 2.25577e-5 Z)^5.2559 kPa, Z in m (valid -5000 to 11000 m); t = 15 - 0.0065 Z (C). Humidity ratio W = 0.62198 pw/(p - pw) [2001 ed.]. From wet bulb (t* >= 0 C): W = [(2501 - 2.381 t*) Ws* - 1.006 (t - t*)] / (2501 + 1.805 t - 4.186 t*). RH: phi = pw/pws at t, p. Enthalpy h = 1.006 t + W(2501 + 1.805 t) kJ/kg dry air [2001 ed.]. Dew point (0-93 C): td = C14 + C15 a + C16 a^2 + C17 a^3 + C18 pw^0.1984, a = ln pw (pw in kPa), C14 = 6.54, C15 = 14.526, C16 = 0.7389, C17 = 0.09486, C18 = 0.4569; below 0 C: td = 6.09 + 12.608 a + 0.4959 a^2. Saturation over water (0-200 C): ln pws = C8/T + C9 + C10 T + C11 T^2 + C12 T^3 + C13 ln T, T in K, pws in Pa; C8 = -5.8002206e3, C9 = 1.3914993, C10 = -4.8640239e-2, C11 = 4.1764768e-5, C12 = -1.4452093e-8, C13 = 6.5459673.",
+  "unit": "kPa, C, kg/kg, kJ/kg",
+  "conditions": "2001 ASHRAE Handbook Fundamentals (SI), Chapter 6 Psychrometrics, Eqs. 3, 4, 6, 22, 24, 32, 35, 37, 38.",
+  "status": "verified",
+  "sources": [
+   {
+    "title": "2001 ASHRAE Fundamentals Handbook (SI), Chapter 6 Psychrometrics (course handout copy)",
+    "publisher": "ASHRAE (hosted by Univ. of Texas, ARE 383 handouts)",
+    "url": "http://caee.webhost.utexas.edu/prof/Novoselac/classes/ARE383/Handouts/F01_06SI.pdf",
+    "quote": "Eq. (3) p = 101.325 (1 − 2.25577 × 10⁻⁵ Z)^5.2559; Eq. (4) t = 15 − 0.0065 Z; \"Equations (3) and (4) are accurate from −5000 m to 11 000 m.\" Eq. (22) W = 0.62198 pw/(p − pw); Eq. (32) h = 1.006 t + W(2501 + 1.805 t); dew point constants C14 = 6.54, C15 = 14.526, C16 = 0.7389, C17 = 0.09486, C18 = 0.4569."
+   }
+  ],
+  "notes": "Standard-atmosphere constants (101.325, 2.25577e-5, 5.2559) verified. The equation text in the PDF was garbled and reconstructed by the extraction tool - check against a clean copy before coding. Newer editions (2009 onward, used by PsychroLib) are understood to use 0.621945 and 1.86 and slightly different wet-bulb constants - NOT verified here; use one edition consistently. Derived from Eq. 3 (arithmetic, not quoted): at 1,524 m (5,000 ft) p = 84.31 kPa (12.23 psia), 0.832 x sea level. I-P form: Z in ft gives coefficient 2.25577e-5 x 0.3048 = 6.8756e-6 per ft (ASHRAE I-P edition prints 6.8754e-6 - not verified here)."
+ }
+]
