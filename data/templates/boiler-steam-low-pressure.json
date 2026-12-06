@@ -110,11 +110,7 @@
    "key": "manifold_high_inwc",
    "label": "Manifold pressure, high fire / single stage (spec at this altitude)",
    "type": "number",
-   "unit": "in. w.c.",
-   "ocr_keys": [
-    "MANIFOLD",
-    "MANIFOLD PRESS"
-   ]
+   "unit": "in. w.c."
   },
   {
    "key": "manifold_low_inwc",
@@ -196,6 +192,7 @@
     "operational"
    ],
    "fields": [
+    "cb_ambient_co",
     "visit_type",
     "complaint",
     "status_on_arrival",
@@ -281,7 +278,6 @@
     "cb_draft_pa",
     "cb_draft_inwc",
     "cb_spillage_ok",
-    "cb_ambient_co",
     "cb_hx_ok",
     "cb_o2_shift_on_blower",
     "cb_vent_ok",
@@ -303,6 +299,8 @@
     "st_ptrol_diff",
     "st_ptrol_pigtail_ok",
     "st_limit_ok",
+    "st_sv_psig",
+    "st_sv_ok",
     "st_glass_level",
     "st_lwco_type",
     "st_lwco_blowdown_ok",
@@ -1318,13 +1316,15 @@
       {
        "severity": "critical",
        "text": "Below 1 uA minimum",
-       "max": 1.0
+       "max": 1.0,
+       "max_exclusive": true
       },
       {
        "severity": "watch",
        "text": "1-2 uA: below reliable level",
        "min": 1.0,
-       "max": 2.0
+       "max": 2.0,
+       "max_exclusive": true
       },
       {
        "severity": "ok",
@@ -1350,13 +1350,15 @@
       {
        "severity": "critical",
        "text": "At or below 0.4 uA: drop-out",
-       "max": 0.4
+       "max": 0.4,
+       "max_exclusive": true
       },
       {
        "severity": "watch",
        "text": "Low (0.5-1.4 uA)",
        "min": 0.4,
-       "max": 1.5
+       "max": 1.5,
+       "max_exclusive": true
       },
       {
        "severity": "ok",
@@ -2024,19 +2026,22 @@
      {
       "severity": "ok",
       "text": "Below 9 ppm",
-      "max": 9
+      "max": 9,
+      "max_exclusive": true
      },
      {
       "severity": "watch",
       "text": "9-35 ppm: advise occupant, check sources, open windows/doors",
       "min": 9,
-      "max": 36
+      "max": 36,
+      "max_exclusive": true
      },
      {
       "severity": "alert",
       "text": "36-69 ppm: elevated CO, ventilate",
       "min": 36,
-      "max": 70
+      "max": 70,
+      "max_exclusive": true
      },
      {
       "severity": "critical",
@@ -2044,7 +2049,13 @@
       "min": 70
      }
     ]
-   }
+   },
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "help": "Meter on and zeroed outdoors, carried in on entry and kept running during the visit (review H12)."
   },
   {
    "id": "cb_hx_ok",
@@ -2541,6 +2552,55 @@
     "comprehensive",
     "operational"
    ]
+  },
+  {
+   "id": "st_sv_psig",
+   "label": "Safety valve set pressure (from the valve tag)",
+   "short_label": "Safety valve set",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "max",
+    "max": 15,
+    "status": "secondary",
+    "refs": [
+     "VA-16VAC25-50-370"
+    ],
+    "text": "Low-pressure steam boiler safety valve: spring pop type, set to discharge at not more than 15 psig (Virginia 16VAC25-50-370 E.1, a state adoption of the ASME rule; ASME Section IV itself not read).",
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "15 psig or less",
+      "max": 15
+     },
+     {
+      "severity": "critical",
+      "text": "Set above 15 psig: not a low-pressure steam safety valve",
+      "min": 15,
+      "min_exclusive": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "st_sv_ok",
+   "label": "Safety valve: ASME stamped spring pop type, seal intact, not weeping; no valve between it and the boiler or on its discharge; discharge full size with an open drain, piped to a safe point",
+   "short_label": "Safety valve",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "source_refs": [
+    "VA-16VAC25-50-370"
+   ],
+   "help": "16VAC25-50-370 E.1 and E.8. A try-lever test interval or minimum pressure is not given here: follow the valve maker's instructions (not read)."
   }
  ],
  "rules": [
@@ -2830,7 +2890,8 @@
   "P2-BOIL-GEN-010",
   "P2-DKGD-GDM-004",
   "P2-DKGD-GDM-009",
-  "P2-LENN-LNX-023"
+  "P2-LENN-LNX-023",
+  "VA-16VAC25-50-370"
  ],
  "status_note": "Normal values by status: verified 47, secondary 8, practice 8, unverified 5. Hints by status: verified 4, secondary 3, practice 2, unverified 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

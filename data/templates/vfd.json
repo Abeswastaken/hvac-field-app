@@ -932,7 +932,8 @@
      {
       "severity": "critical",
       "text": "Below 5 F (minimum)",
-      "max": 5
+      "max": 5,
+      "max_exclusive": true
      },
      {
       "severity": "ok",

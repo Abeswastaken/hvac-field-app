@@ -27194,6 +27194,23 @@
     }
    ],
    "origin": "phase2 research O2-open-items.json item O2-023 (Honeywell)"
+  },
+  {
+   "id": "VA-16VAC25-50-370",
+   "topic": "Low-pressure steam heating boiler safety valves",
+   "value": "One or more ASME stamped, National Board rated safety valves of the spring pop type, set to discharge at not more than 15 psig; sealed; no valve between safety valve and boiler or on the discharge; discharge full size with an open drain, piped so as not to endanger people.",
+   "unit": "psig",
+   "conditions": "Steam heating boilers (low pressure). State regulation adopting ASME Section IV requirements; ASME Section IV itself not read (paywalled).",
+   "status": "secondary",
+   "sources": [
+    {
+     "title": "16VAC25-50-370 Heating boilers (steel or cast iron), section E",
+     "publisher": "Virginia Administrative Code (Safety and Health Codes Board)",
+     "url": "https://law.lis.virginia.gov/admincode/title16/agency25/chapter50/section370/",
+     "quote": "E.1: 'of the spring pop type adjusted to discharge at a pressure not to exceed 15 psig.' E.8: 'No valve of any description shall be placed between the safety valve and the boiler, nor on the discharge pipe between the safety valve and the atmosphere.'"
+    }
+   ],
+   "origin": "app project review fix H11, fetched 2026-12-06"
   }
  ]
 }

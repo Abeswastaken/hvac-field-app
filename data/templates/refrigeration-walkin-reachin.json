@@ -3515,13 +3515,15 @@
      {
       "severity": "critical",
       "text": "Below about 10 psi (Copeland minimum)",
-      "max": 10
+      "max": 10,
+      "max_exclusive": true
      },
      {
       "severity": "watch",
       "text": "Below Copeland's quoted normal of 30-40 psi",
       "min": 10,
-      "max": 30
+      "max": 30,
+      "max_exclusive": true
      },
      {
       "severity": "ok",

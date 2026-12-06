@@ -1,0 +1,14 @@
+# Changes made in the app project to Duet's data
+
+Duet's files are kept as delivered in `docs/handoff*`. These are the changes the app project made on top, so a later Duet pass can carry them. Script: `tools/review-fixes/apply_review_fixes.py` (idempotent).
+
+## 2026-12-06, from the reviews in docs/review-2026-12-06
+
+| Finding | Change | Files |
+|---|---|---|
+| C3 band edges | New band keys `min_exclusive` / `max_exclusive` (engine `Band.contains`). Set `max_exclusive` so: ambient CO ok <9, watch 9-35, alert 36-69, critical >=70; flame current S8610U critical <1.0, watch 1.0-<2.0, ok >=2.0 (SureLight ok from 1.5); IT inlet DB/DP lower edges 59 / 64.4 / 10.4 / 15.8 belong to the next band up; net oil 10 watch, 30 ok; drive ambient 5 F ok. | furnace-gas, boiler-hot-water, boiler-steam-low-pressure, rtu-gas-electric, split-ac-hp, crac-crah, refrigeration-walkin-reachin, vfd |
+| H6 manifold OCR | Removed `ocr_keys` from `manifold_high_inwc` (`indoor.manifold_high_inwc` on the split): the plate value is the sea-level rating, not the spec at altitude. | same fuel-fired bases |
+| H11 steam safety valve | Added `st_sv_psig` (max 15, critical above, status secondary) and `st_sv_ok` to `steam`; reference `VA-16VAC25-50-370` (Virginia Administrative Code, fetched and quoted 2026-12-06; ASME IV not read). Try-lever test left out: no source read. | boiler-steam-low-pressure, references.json |
+| H12 ambient CO first | `cb_ambient_co` moved to the top of `job`, all three modes, keeping the gas section's show_if. | furnace-gas, boilers, rtu-gas-electric, split-ac-hp |
+
+Not done (needs Duet / a source): the gas-odor check (H12), complaint-driven and pass/fail rules (H7), Operational condition section (H13), humidity partners for psych points (H17), chiller suction line temp (H16).

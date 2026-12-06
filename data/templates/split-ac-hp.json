@@ -361,10 +361,6 @@
    "label": "Manifold pressure, high fire / single stage (spec at this altitude)",
    "type": "number",
    "unit": "in. w.c.",
-   "ocr_keys": [
-    "MANIFOLD",
-    "MANIFOLD PRESS"
-   ],
    "component": "indoor"
   },
   {
@@ -633,6 +629,7 @@
     "operational"
    ],
    "fields": [
+    "cb_ambient_co",
     "visit_type",
     "jb_scope",
     "complaint",
@@ -1221,7 +1218,6 @@
     "cb_draft_pa",
     "cb_draft_inwc",
     "cb_spillage_ok",
-    "cb_ambient_co",
     "cb_hx_ok",
     "cb_o2_shift_on_blower",
     "cb_vent_ok",
@@ -5311,13 +5307,15 @@
       {
        "severity": "critical",
        "text": "Below 1 uA minimum",
-       "max": 1.0
+       "max": 1.0,
+       "max_exclusive": true
       },
       {
        "severity": "watch",
        "text": "1-2 uA: below reliable level",
        "min": 1.0,
-       "max": 2.0
+       "max": 2.0,
+       "max_exclusive": true
       },
       {
        "severity": "ok",
@@ -5343,13 +5341,15 @@
       {
        "severity": "critical",
        "text": "At or below 0.4 uA: drop-out",
-       "max": 0.4
+       "max": 0.4,
+       "max_exclusive": true
       },
       {
        "severity": "watch",
        "text": "Low (0.5-1.4 uA)",
        "min": 0.4,
-       "max": 1.5
+       "max": 1.5,
+       "max_exclusive": true
       },
       {
        "severity": "ok",
@@ -6049,19 +6049,22 @@
      {
       "severity": "ok",
       "text": "Below 9 ppm",
-      "max": 9
+      "max": 9,
+      "max_exclusive": true
      },
      {
       "severity": "watch",
       "text": "9-35 ppm: advise occupant, check sources, open windows/doors",
       "min": 9,
-      "max": 36
+      "max": 36,
+      "max_exclusive": true
      },
      {
       "severity": "alert",
       "text": "36-69 ppm: elevated CO, ventilate",
       "min": 36,
-      "max": 70
+      "max": 70,
+      "max_exclusive": true
      },
      {
       "severity": "critical",
@@ -6069,7 +6072,46 @@
       "min": 70
      }
     ]
-   }
+   },
+   "show_if": {
+    "all": [
+     {
+      "any": [
+       {
+        "field": "asset:indoor.type",
+        "op": "empty"
+       },
+       {
+        "field": "asset:indoor.type",
+        "op": "eq",
+        "value": "furnace_gas"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "field": "jb_scope",
+        "op": "empty"
+       },
+       {
+        "field": "jb_scope",
+        "op": "in",
+        "value": [
+         "all",
+         "indoor"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "help": "Meter on and zeroed outdoors, carried in on entry and kept running during the visit (review H12)."
   },
   {
    "id": "cb_hx_ok",

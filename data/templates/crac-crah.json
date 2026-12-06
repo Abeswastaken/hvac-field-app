@@ -2180,13 +2180,15 @@
      {
       "severity": "critical",
       "text": "Below A1 allowable (59 F)",
-      "max": 59
+      "max": 59,
+      "max_exclusive": true
      },
      {
       "severity": "watch",
       "text": "Below recommended, inside A1 allowable",
       "min": 59,
-      "max": 64.4
+      "max": 64.4,
+      "max_exclusive": true
      },
      {
       "severity": "ok",
@@ -2269,13 +2271,15 @@
      {
       "severity": "critical",
       "text": "Below A1 allowable 10.4 F",
-      "max": 10.4
+      "max": 10.4,
+      "max_exclusive": true
      },
      {
       "severity": "watch",
       "text": "Below recommended",
       "min": 10.4,
-      "max": 15.8
+      "max": 15.8,
+      "max_exclusive": true
      },
      {
       "severity": "ok",
