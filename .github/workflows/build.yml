@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -36,6 +39,22 @@ jobs:
         with:
           name: field-checks-apk
           path: app/build/outputs/apk/release/*.apk
+      - name: Rename APK
+        run: |
+          mkdir -p dist
+          cp app/build/outputs/apk/release/*.apk "dist/field-checks-0.1.${{ github.run_number }}.apk"
+      - name: Publish to the "latest" release (download this on the phone)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Field Checks (latest build)
+          prerelease: true
+          make_latest: true
+          body: |
+            Build ${{ github.run_number }} from ${{ github.sha }}.
+            Open this page on the phone, tap the .apk under Assets, and allow installs from your browser if Android asks.
+          files: dist/*.apk
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
