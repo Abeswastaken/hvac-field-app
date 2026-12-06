@@ -1,0 +1,398 @@
+package fieldapp.engine
+
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
+import kotlinx.serialization.json.doubleOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonPrimitive
+import kotlin.math.abs
+
+enum class Severity(val word: String) { OK("ok"), WATCH("watch"), ALERT("alert"), CRITICAL("critical");
+    companion object { fun of(s: String?) = entries.firstOrNull { it.word == s } }
+}
+
+enum class Position { BELOW, IN, ABOVE }
+
+data class Evaluation(
+    val severity: Severity?,
+    val position: Position?,
+    val bandText: String?,
+    val target: Target?,
+    val lo: Double?,
+    val hi: Double?,
+    /** True when severity was lowered because the target is unverified/conflicting. */
+    val capped: Boolean = false,
+)
+
+data class MatchedRule(val rule: Rule, val instance: Int?)
+
+data class PatternScore(val row: PatternRow, val hits: Int, val compared: Int)
+
+data class Flag(val fieldId: String, val instance: Int?, val value: Double, val eval: Evaluation)
+
+/**
+ * The template engine (APP-SPEC §5), a port of handoff tools/reference_impl.py `Check`.
+ *
+ * Values are keyed `field_id` or `field_id[n]` (n from 1) for fields in repeat sections.
+ * [entered] holds what the tech typed; computed and auto-filled trend values are derived on every [recompute]
+ * and never overwrite entered values. A trend field that the tech set by hand is in [entered] (and in overrides).
+ */
+class CheckEngine(
+    val template: Template,
+    asset: Map<String, Any?>,
+    settings: Map<String, Any?>,
+    entered: Map<String, Any?>,
+    repeatCounts: Map<String, Int> = emptyMap(),
+    private val computer: Computer,
+) {
+    val asset: MutableMap<String, Any?> = asset.toMutableMap()
+    val settings: MutableMap<String, Any?> = settings.toMutableMap()
+    val entered: MutableMap<String, Any?> = entered.filterValues { !isEmptyValue(it) }.toMutableMap()
+    val repeatCounts: MutableMap<String, Int> = repeatCounts.toMutableMap()
+    val computed = mutableMapOf<String, Double>()
+    val auto = mutableMapOf<String, String>()
+
+    private val t = template
+    private val repeatOf = t.repeatOf
+
+    init { recompute() }
+
+    // ------------------------------------------------------------------ instances
+    fun groupRepeat(group: String): Repeat? = t.sections.firstOrNull { it.repeatGroup == group }?.repeat
+
+    fun instanceCount(group: String): Int {
+        val rep = groupRepeat(group)
+        val fromValues = entered.keys.mapNotNull { k ->
+            val b = k.indexOf('[')
+            if (b > 0 && repeatOf[k.substring(0, b)] == group) k.substring(b + 1, k.length - 1).toIntOrNull() else null
+        }.maxOrNull() ?: 0
+        val default = repeatCounts[group]
+            ?: rep?.countFromAsset?.let { numberOf(asset[it])?.toInt() }
+            ?: rep?.min ?: 1
+        return maxOf(default, fromValues, 1).coerceAtMost(maxOf(rep?.max ?: 8, fromValues))
+    }
+
+    fun instances(group: String): List<Int> = (1..instanceCount(group)).toList()
+
+    fun key(fid: String, inst: Int?): String = if (fid in repeatOf) "$fid[${inst ?: 1}]" else fid
+
+    // ------------------------------------------------------------------ value resolution
+    /** Resolve an argument / reference (field id, asset:, setting:, a|b, a+b, literal). */
+    fun get(ref: Any?, inst: Int? = null): Any? {
+        when (ref) {
+            null -> return null
+            is Number, is Boolean -> return ref
+            is JsonElement -> return get(jsonToAny(ref), inst)
+        }
+        val r = ref.toString()
+        if (r in LITERALS) return r
+        if ('|' in r) {
+            for (part in r.split('|')) {
+                val v = get(part, inst)
+                if (!isEmptyValue(v)) return v
+            }
+            return null
+        }
+        if ('+' in r && !r.startsWith("asset:") && !r.startsWith("setting:")) {
+            val parts = r.split('+').map { numberOf(get(it, inst)) }
+            return if (parts.any { it == null }) null else parts.sumOf { it!! }
+        }
+        if (r.startsWith("asset:")) {
+            val v = asset[r.substring(6)]
+            if (v is List<*>) return if (inst != null) v.getOrNull(inst - 1) else v.firstOrNull()
+            return v
+        }
+        if (r.startsWith("setting:")) return settings[r.substring(8)]
+        return fieldValue(r, inst)
+    }
+
+    /** Value of a field; non-repeat fields resolve to their single value from any instance. */
+    fun fieldValue(fid: String, inst: Int?): Any? {
+        val k = if (fid in repeatOf) "$fid[${inst ?: 1}]" else fid
+        if (fid in repeatOf && inst == null) {
+            // A repeat field read outside any instance: only meaningful with one instance.
+            val g = repeatOf[fid]!!
+            if (instanceCount(g) > 1) return null
+        }
+        return entered[k] ?: computed[k] ?: auto[k]
+    }
+
+    fun setEntered(fid: String, inst: Int?, value: Any?) {
+        val k = key(fid, inst)
+        if (isEmptyValue(value)) entered.remove(k) else entered[k] = value
+        recompute()
+    }
+
+    // ------------------------------------------------------------------ computes
+    fun recompute() {
+        computed.clear(); auto.clear()
+        for (pass in 0 until 12) {
+            var changed = false
+            for (f in t.fields) {
+                val c = f.compute ?: continue
+                for (inst in instancesFor(f.id)) {
+                    val args = c.args.map { get(it, inst) }
+                    val v = if (args.any { isEmptyValue(it) }) null else computer.call(c.fn, args)
+                    val k = key(f.id, inst)
+                    if (v == null) {
+                        if (computed.remove(k) != null) changed = true
+                    } else if (computed[k] != v) {
+                        computed[k] = v; changed = true
+                    }
+                }
+            }
+            changed = runAutoFrom() || changed
+            if (!changed) return
+        }
+    }
+
+    private fun instancesFor(fid: String): List<Int?> = repeatOf[fid]?.let { instances(it) } ?: listOf(null)
+
+    private fun runAutoFrom(): Boolean {
+        var changed = false
+        for (f in t.fields) {
+            val src = f.autoFrom ?: continue
+            for (inst in instancesFor(f.id)) {
+                val k = key(f.id, inst)
+                if (k in entered) continue  // tech's own choice wins
+                var newV: String? = null
+                for (a in src.split('|')) {
+                    val pos = evaluate(a, inst).position
+                    if (pos != null) {
+                        newV = when (pos) { Position.BELOW -> "low"; Position.IN -> "normal"; Position.ABOVE -> "high" }
+                        break
+                    }
+                }
+                if (newV == null) {
+                    if (auto.remove(k) != null) changed = true
+                } else if (auto[k] != newV) {
+                    auto[k] = newV; changed = true
+                }
+            }
+        }
+        return changed
+    }
+
+    fun isAuto(fid: String, inst: Int?) = key(fid, inst) in auto && key(fid, inst) !in entered
+
+    // ------------------------------------------------------------------ targets
+    fun pickTarget(f: Field, inst: Int?): Target? =
+        f.targets.firstOrNull { it.whenCond == null || cond(it.whenCond, inst) }
+
+    fun bounds(tg: Target, inst: Int?): Pair<Double?, Double?> {
+        var lo = tg.min; var hi = tg.max
+        if (tg.kind == "relative" && tg.relativeTo != null) {
+            numberOf(get(tg.relativeTo, inst))?.let { r ->
+                tg.minPct?.let { lo = r * (1 + it / 100.0) }
+                tg.maxPct?.let { hi = r * (1 + it / 100.0) }
+                tg.minOffset?.let { lo = r + it }
+                tg.maxOffset?.let { hi = r + it }
+            }
+        }
+        tg.minFrom?.let { numberOf(get(it, inst))?.let { v -> lo = v } }
+        tg.maxFrom?.let { numberOf(get(it, inst))?.let { v -> hi = v } }
+        return lo to hi
+    }
+
+    fun evaluate(fid: String, inst: Int? = null): Evaluation {
+        val f = t.fieldById[fid] ?: return Evaluation(null, null, null, null, null, null)
+        val raw = get(fid, inst)
+        val tg = pickTarget(f, inst)
+        val v = if (raw is Boolean) null else numberOf(raw)
+        if (v == null || tg == null || tg.kind == "info") return Evaluation(null, null, null, tg, null, null)
+        val x = if (tg.abs) abs(v) else v
+        var (lo, hi) = bounds(tg, inst)
+        if (tg.kind == "relative" && tg.relativeTo != null && numberOf(get(tg.relativeTo, inst)) == null &&
+            tg.minFrom == null && tg.maxFrom == null
+        ) { lo = tg.min; hi = tg.max }
+        if (lo == null && hi == null && tg.bands.isEmpty()) return Evaluation(null, null, null, tg, null, null)
+        val pos = when {
+            lo == null && hi == null -> null
+            lo != null && x < lo -> Position.BELOW
+            hi != null && x > hi -> Position.ABOVE
+            else -> Position.IN
+        }
+        var sev: Severity? = null; var text: String? = null
+        for (b in tg.bands) {
+            if ((b.min == null || x >= b.min) && (b.max == null || x <= b.max)) {
+                sev = Severity.of(b.severity); text = b.text; break
+            }
+        }
+        if (sev == null && pos != null) {
+            sev = if (pos == Position.IN) Severity.OK else Severity.of(tg.severityWhenOut) ?: Severity.ALERT
+        }
+        var capped = false
+        if (sev != null && tg.status in CAPPED_STATUS && sev.ordinal > Severity.WATCH.ordinal) {
+            sev = Severity.WATCH; capped = true
+        }
+        return Evaluation(sev, pos, text, tg, lo, hi, capped)
+    }
+
+    /** Every evaluated value with a non-ok severity, in template order. */
+    fun flags(): List<Flag> {
+        val out = mutableListOf<Flag>()
+        for (s in t.sections) for (fid in s.fields) {
+            val f = t.fieldById[fid] ?: continue
+            val insts: List<Int?> = s.repeatGroup?.let { instances(it) } ?: listOf(null)
+            for (inst in insts) {
+                if (out.any { it.fieldId == fid && it.instance == inst }) continue
+                val e = evaluate(fid, inst)
+                val v = numberOf(get(fid, inst)) ?: continue
+                if (e.severity != null && e.severity != Severity.OK) out += Flag(f.id, inst, v, e)
+            }
+        }
+        return out
+    }
+
+    // ------------------------------------------------------------------ conditions
+    fun cond(c: JsonElement?, inst: Int? = null): Boolean {
+        if (c == null || c is JsonNull) return true
+        val o = c as? JsonObject ?: return false
+        o["all"]?.let { a -> return a.jsonArray.all { cond(it, inst) } }
+        o["any"]?.let { a -> return a.jsonArray.any { cond(it, inst) } }
+        o["not"]?.let { return !cond(it, inst) }
+        val op = o.str("op") ?: return false
+        val ref = o.str("field") ?: return false
+        val value = o["value"]?.let { jsonToAny(it) }
+        when (op) {
+            "out_of_target", "above_target", "below_target", "in_target" -> {
+                val pos = evaluate(ref, inst).position
+                return when (op) {
+                    "out_of_target" -> pos == Position.BELOW || pos == Position.ABOVE
+                    "above_target" -> pos == Position.ABOVE
+                    "below_target" -> pos == Position.BELOW
+                    else -> pos == Position.IN
+                }
+            }
+        }
+        val v = get(ref, inst)
+        if (op == "empty") return isEmptyValue(v)
+        if (op == "not_empty") return !isEmptyValue(v)
+        if (isEmptyValue(v)) return false
+        return when (op) {
+            "eq" -> looseEq(v, value)
+            "ne" -> !looseEq(v, value)
+            "in" -> (value as? List<*>)?.any { looseEq(v, it) } ?: false
+            "not_in" -> (value as? List<*>)?.none { looseEq(v, it) } ?: true
+            "gt", "gte", "lt", "lte" -> {
+                val a = numberOf(v) ?: return false
+                val b = numberOf(value) ?: return false
+                when (op) { "gt" -> a > b; "gte" -> a >= b; "lt" -> a < b; else -> a <= b }
+            }
+            else -> false
+        }
+    }
+
+    private fun groupsIn(c: JsonElement?, acc: MutableSet<String>): Set<String> {
+        val o = c as? JsonObject ?: return acc
+        o.str("field")?.let { f -> repeatOf[f]?.let { acc += it } }
+        (o["all"] as? JsonArray)?.forEach { groupsIn(it, acc) }
+        (o["any"] as? JsonArray)?.forEach { groupsIn(it, acc) }
+        o["not"]?.let { groupsIn(it, acc) }
+        return acc
+    }
+
+    // ------------------------------------------------------------------ visibility / completion
+    fun sectionVisible(s: Section, mode: String, inst: Int? = null): Boolean =
+        mode in s.modes && cond(s.showIf, inst)
+
+    fun fieldVisible(f: Field, s: Section, mode: String, inst: Int? = null): Boolean =
+        sectionVisible(s, mode, inst) && (f.modes == null || mode in f.modes) && cond(f.showIf, inst)
+
+    /** Visible required fields still empty in this mode (soft warning). */
+    fun missingRequired(mode: String): List<Pair<Field, Int?>> {
+        val out = mutableListOf<Pair<Field, Int?>>()
+        for (s in t.sections) for (fid in s.fields) {
+            val f = t.fieldById[fid] ?: continue
+            if (mode !in f.requiredIn) continue
+            val insts: List<Int?> = s.repeatGroup?.let { instances(it) } ?: listOf(null)
+            for (inst in insts) if (fieldVisible(f, s, mode, inst) && isEmptyValue(get(fid, inst))) out += f to inst
+        }
+        return out.distinctBy { it.first.id to it.second }
+    }
+
+    // ------------------------------------------------------------------ rules, causes, patterns
+    fun matchedRules(): List<MatchedRule> {
+        val out = mutableListOf<MatchedRule>()
+        for (r in t.rules) {
+            val groups = groupsIn(r.whenCond, mutableSetOf())
+            val insts: List<Int?> = if (groups.size == 1) instances(groups.first()) else listOf(null)
+            for (inst in insts) if (cond(r.whenCond, inst)) out += MatchedRule(r, if (groups.size == 1) inst else null)
+        }
+        return out
+    }
+
+    /** Score = sum over matched rules of 1/position; ties keep first-seen order. */
+    fun rankedCauses(rules: List<MatchedRule> = matchedRules()): List<Pair<String, Double>> {
+        val score = LinkedHashMap<String, Double>()
+        for (m in rules) m.rule.possibleCauses.forEachIndexed { i, c -> score[c] = (score[c] ?: 0.0) + 1.0 / (i + 1) }
+        return score.entries.mapIndexed { i, e -> Triple(e.key, e.value, i) }
+            .sortedWith(compareBy({ -it.second }, { it.third })).map { it.first to it.second }
+    }
+
+    fun patternScores(table: PatternTable, inst: Int? = 1): List<PatternScore> {
+        return table.rows.map { row ->
+            var hits = 0; var n = 0
+            for (col in table.columns) {
+                val cell = row.cells[col.field] ?: "any"
+                val obs = get(col.field, inst)
+                if (cell == "any" || isEmptyValue(obs)) continue
+                n++
+                if (obs.toString() == cell) hits++
+            }
+            PatternScore(row, hits, n)
+        }.sortedWith(compareBy({ -it.hits }, { it.compared }))
+    }
+
+    fun patternApplies(table: PatternTable, inst: Int?): Boolean = cond(table.appliesWhen, inst)
+
+    // ------------------------------------------------------------------ known issues / manufacturer notes
+    fun makeMatches(make: String?, models: List<String>?): Boolean {
+        if (make == null) return true
+        val am = (asset["make"] as? String)?.trim() ?: return false
+        if (!am.contains(make.trim(), ignoreCase = true) && !make.trim().contains(am, ignoreCase = true)) return false
+        if (models.isNullOrEmpty()) return true
+        val model = (asset["model"] as? String) ?: return false
+        return models.any { globMatch(it, model) }
+    }
+
+    fun applicableKnownIssues(): List<KnownIssue> = t.knownIssues.filter { ki ->
+        val a = ki.appliesTo
+        a == null || (makeMatches(a.make, a.models) && cond(a.condition))
+    }
+
+    fun applicableManufacturerNotes(): List<ManufacturerNote> = t.manufacturerNotes.filter { makeMatches(it.make, it.models) }
+
+    companion object {
+        val LITERALS = setOf("dew", "bubble", "W", "kW")
+        val CAPPED_STATUS = setOf("unverified", "conflicting")
+
+        fun isEmptyValue(v: Any?): Boolean = v == null || (v is String && v.isBlank()) || (v is Collection<*> && v.isEmpty())
+
+        fun numberOf(v: Any?): Double? = when (v) {
+            null -> null
+            is Boolean -> null
+            is Number -> v.toDouble().takeIf { it.isFinite() }
+            is String -> v.trim().toDoubleOrNull()
+            else -> null
+        }
+
+        fun looseEq(a: Any?, b: Any?): Boolean {
+            if (a == null || b == null) return a == b
+            val na = numberOf(a); val nb = numberOf(b)
+            if (na != null && nb != null) return na == nb
+            return a.toString().equals(b.toString(), ignoreCase = false)
+        }
+
+        fun jsonToAny(e: JsonElement): Any? = when (e) {
+            is JsonNull -> null
+            is JsonPrimitive -> if (e.isString) e.content else e.booleanOrNull ?: e.doubleOrNull ?: e.content
+            is JsonArray -> e.map { jsonToAny(it) }
+            is JsonObject -> e.mapValues { jsonToAny(it.value) }
+        }
+    }
+}
