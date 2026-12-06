@@ -1,0 +1,251 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "refrigeration-walkin-reachin--danfoss",
+ "version": "1.0.0",
+ "title": "Danfoss add-on: Commercial refrigeration: walk-in / reach-in",
+ "extends": "refrigeration-walkin-reachin@1.1.0",
+ "equipment_types": [
+  "walk_in",
+  "reach_in"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Danfoss",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Danfoss Climate Solutions"
+  ],
+  "controllers": [
+   "ERC 11x / ETC",
+   "EET"
+  ],
+  "scope_note": "Families the research looked at for Danfoss: MP 54 / MP 55 / MP 55A oil differential pressure switches; NTC sensors for ETC/ERC controllers (NTC 5K); NTC 10K sensor for EET controllers. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "data_tables": [
+  {
+   "id": "danfoss-df-001",
+   "title": "MP 54 fixed oil differential 0.65 bar (one code 0.9 bar); release time 0/45/60/90/120 s by code",
+   "kind": "specs",
+   "models": [
+    "MP54*"
+   ],
+   "applies_to_text": "MP 54 oil differential pressure switch. models as printed: MP 54*. Source scope: Danfoss MP 54 per data sheets AI211986438834en (2021.02) and AI545031222570en (2025.12). The required setting for a given compressor comes from the compressor maker.",
+   "columns": [
+    "Differential (bar)",
+    "LP operating range (bar)",
+    "Release time (s)",
+    "Code"
+   ],
+   "rows": [
+    [
+     "0.65",
+     "-1 to 12",
+     "0 (no timer)",
+     "060B029791"
+    ],
+    [
+     "0.65",
+     "-1 to 12",
+     "45",
+     "060B016691"
+    ],
+    [
+     "0.9",
+     "-1 to 12",
+     "60",
+     "060B016791"
+    ],
+    [
+     "0.65",
+     "-1 to 12",
+     "90",
+     "060B016891"
+    ],
+    [
+     "0.65",
+     "-1 to 12",
+     "120",
+     "060B016991"
+    ]
+   ],
+   "page": "Table 3",
+   "refs": [
+    "P2-REFR-DF-001"
+   ],
+   "status": "verified",
+   "notes": "Converted: 0.65 bar = 9.4 psi, 0.9 bar = 13.1 psi. Rows from the 2021 sheet; 2025 sheet confirms 0.65 fixed / 0.9 for one code and the same release-time options. Bock kit 097B81139 = MP54 at 0.65 bar. Value as printed: 0.65 bar fixed (060B016791: 0.9 bar); release 45/60/90/120 s, or 0 = no timer."
+  },
+  {
+   "id": "danfoss-df-004",
+   "title": "Danfoss ERC/ETC NTC 5K sensor: 16,330 ohm at 32 F (0 C), 5,000 ohm at 77 F (25 C)",
+   "kind": "specs",
+   "controller": "ERC 11x / ETC",
+   "applies_to_text": "NTC 5K sensors for ETC/ERC. Source scope: Danfoss NTC sensors for ETC and ERC controller range (ERC 11x named). Silicone NTC 100K sensors (heating) are 346.9 kohm at 0 C / 100.0 kohm at 25 C - do not mix.",
+   "columns": [
+    "Temp (F)",
+    "Resistance (ohm)"
+   ],
+   "rows": [
+    [
+     32,
+     16330
+    ],
+    [
+     77,
+     5000
+    ]
+   ],
+   "page": "Technical data",
+   "refs": [
+    "P2-REFR-DF-004"
+   ],
+   "status": "verified",
+   "notes": "Two points only, not a full table; read twice, consistent. Converted C to F. Value as printed: PVC standard +/-2% at 0 C; TPE precision +/-1% at 0 C."
+  },
+  {
+   "id": "danfoss-df-005",
+   "title": "Danfoss NTC 10K (EET controllers): 32,654 ohm at 32 F (0 C), 10,000 ohm at 77 F (25 C), B25/100 = 3980 K",
+   "kind": "specs",
+   "controller": "EET",
+   "applies_to_text": "NTC 10K sensor for EET. Source scope: Danfoss NTC 10K sensor for EET controllers only.",
+   "columns": [
+    "Temp (F)",
+    "Resistance (ohm)"
+   ],
+   "rows": [
+    [
+     32,
+     32654
+    ],
+    [
+     77,
+     10000
+    ]
+   ],
+   "page": "Technical data",
+   "refs": [
+    "P2-REFR-DF-005"
+   ],
+   "status": "verified",
+   "notes": "Two points only; read twice, consistent. Converted C to F. Value as printed: +/-2% at 0 C; beta 3980 K +/-1.5%; -40 to 80 C."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Danfoss",
+   "id": "danfoss-df-002",
+   "kind": "spec",
+   "title": "MP 55/55A adjustable oil differential 0.3-4.5 bar; release time 0/45/60/90/120 s; contact differential max 0.2 bar",
+   "value": "0.3-4.5 bar adjustable; Bock kit 097B81140 set at 0.3 bar",
+   "models": [
+    "MP55*"
+   ],
+   "applies_to_text": "MP 55 / MP 55A oil differential pressure switch. models as printed: MP 55*. Source scope: Danfoss MP 55 / MP 55A (MP 55A for R717). Setting per compressor maker; Bock kit value applies to Bock compressors only.",
+   "page": "Tables 2-4",
+   "text": "0.3-4.5 bar adjustable; Bock kit 097B81140 set at 0.3 bar Read in two data sheet editions, consistent. MP 55E (ATEX) same 0.3-4.5 bar range (AI217686432357en).",
+   "refs": [
+    "P2-REFR-DF-002"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Danfoss",
+   "id": "danfoss-df-003",
+   "kind": "note",
+   "title": "After an MP oil safety trip, restart only after about 2 minutes; with the operational light out, compressor should not run longer than release time",
+   "models": [
+    "MP54*",
+    "MP55*"
+   ],
+   "applies_to_text": "MP 54 / MP 55 oil differential pressure switch. Source scope: Danfoss MP 54/55/55A.",
+   "page": "Function description",
+   "text": "After an MP oil safety trip, restart only after about 2 minutes; with the operational light out, compressor should not run longer than release time Second sentence from 2025 sheet: 'If the operational light goes out, the compressor should not run longer than the release time.'",
+   "refs": [
+    "P2-REFR-DF-003"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-REFR-DF-001",
+  "P2-REFR-DF-002",
+  "P2-REFR-DF-003",
+  "P2-REFR-DF-004",
+  "P2-REFR-DF-005"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 5
+  },
+  "documents_read": [
+   {
+    "title": "Differential pressure switch, Type MP 54, 55 and 55A (data sheet)",
+    "doc_number": "AI211986438834en-000901",
+    "revision": "000901",
+    "date": "2021.02",
+    "publisher": "Danfoss Climate Solutions",
+    "url": "https://assets.danfoss.com/documents/162736/AI211986438834en-001001.pdf",
+    "hosted_by": "assets.danfoss.com"
+   },
+   {
+    "title": "Differential pressure switch, MP54 / MP55 / MP55A (data sheet)",
+    "doc_number": "AI545031222570en-000101",
+    "revision": "000101",
+    "date": "2025.12",
+    "publisher": "Danfoss Climate Solutions",
+    "url": "https://assets.danfoss.com/documents/latest/561042/AI545031222570en-000101.pdf",
+    "hosted_by": "assets.danfoss.com"
+   },
+   {
+    "title": "Assembly instructions, Bock oil pressure safety switch kits (MP54/MP55/MP55A)",
+    "doc_number": "AN45143978771501-000201",
+    "date": "2023.06",
+    "publisher": "Danfoss Climate Solutions",
+    "url": "https://assets.danfoss.com/documents/284691/AN45143978771501-000201.pdf",
+    "hosted_by": "assets.danfoss.com"
+   },
+   {
+    "title": "NTC type temperature sensors for ETC & ERC controllers (data sheet)",
+    "doc_number": "AI201386422506en-000601",
+    "date": "September 2020",
+    "publisher": "Danfoss",
+    "url": "https://assets.danfoss.com/documents/151268/AI201386422506en-000601.pdf",
+    "hosted_by": "assets.danfoss.com"
+   },
+   {
+    "title": "Temperature sensor, Type NTC 10K (data sheet)",
+    "doc_number": "AI409938680599en-000201",
+    "date": "2023.09",
+    "publisher": "Danfoss",
+    "url": "https://assets.danfoss.com/documents/latest/317459/AI409938680599en-000201.pdf",
+    "hosted_by": "assets.danfoss.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 5 items from 5 document(s): 3 tables, 2 setpoints, specs, parameters and notes.",
+   "All Danfoss research (refrigeration-walkin-reachin): MP 54/55/55A oil differential switch settings (differential, release times, restart delay) from two data sheet editions; NTC 5K (ERC/ETC) and NTC 10K (EET) rated resistances at 0 and 25 C."
+  ],
+  "missing": [
+   "All Danfoss research (refrigeration-walkin-reachin): AK-CC 550 / AK-CC55, ERC 111/112/113, EKC 202/204 alarm codes and default parameters; AKS 11/AKS 12 Pt1000 and EKS 211 NTC resistance tables; AKS 32R output; ETS/EEV notes. Not researched: the session's shared web-search budget was exhausted before Danfoss controller manuals could be located, and danfoss.com product pages returned a client error. Full NTC resistance-vs-temperature tables are not in the two NTC data sheets read (only 0 C and 25 C values)."
+  ],
+  "blocked": [
+   "All Danfoss research (refrigeration-walkin-reachin): https://www.danfoss.com/en/products/dcs/sensors-and-transmitters/temperature-sensors/ (client_error)."
+  ]
+ },
+ "description": "Danfoss add-on for Commercial refrigeration: walk-in / reach-in: 5 entries read in Danfoss documents (5 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 5. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

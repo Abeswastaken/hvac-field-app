@@ -27,11 +27,19 @@ class Phase2GoldenTest {
     private fun JsonObject.map(k: String): Map<String, Any?> =
         (this[k] as? JsonObject)?.mapValues { CheckEngine.jsonToAny(it.value) } ?: emptyMap()
 
+    /** Phase 2 assets of a base re-built at 2.0.0 are migrated first (as handoff phase 3 component_impl.py does). */
+    private fun assetFor(c: JsonObject): Map<String, Any?> {
+        val a = c.map("asset")
+        val id = c.s("base") ?: c.s("template") ?: return a
+        val t = TestData.template(id)
+        return if (Components.needsMigration(t, 1)) Components.migrate(t, a, 1).asset else a
+    }
+
     private fun engineFor(c: JsonObject): CheckEngine {
         val base = TestData.template(c.s("base")!!)
         val ovs = c.list("overlays").map { TestData.overlay(it) } + listOfNotNull(c.s("overlay")?.let { TestData.overlay(it) })
         val m = Overlays.merge(base, ovs)
-        return CheckEngine(m.template, c.map("asset"), mapOf("site_elevation_ft" to 5000.0), c.map("values"),
+        return CheckEngine(m.template, assetFor(c), mapOf("site_elevation_ft" to 5000.0), c.map("values"),
             computer = TestData.computer, overlays = m.applied)
     }
 
@@ -47,7 +55,7 @@ class Phase2GoldenTest {
                     "model_list" -> modelListMatch(c.list("models"), c.s("text")) == exp!!.jsonPrimitive.booleanOrNull
                     "version" -> Overlays.versionCompatible(c.s("extends"), c.s("base_id")!!, c.s("base_version")!!) == exp!!.jsonPrimitive.booleanOrNull
                     "overlay_status" -> {
-                        val st = Overlays.status(TestData.overlay(c.s("overlay")!!), TestData.template(c.s("base")!!), c.map("asset"))
+                        val st = Overlays.status(TestData.overlay(c.s("overlay")!!), TestData.template(c.s("base")!!), assetFor(c))
                         val want = (exp as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content
                         st?.name?.lowercase() == want
                     }

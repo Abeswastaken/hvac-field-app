@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "crac-crah--vertiv",
- "version": "1.0.0",
+ "version": "2.0.0",
  "title": "Vertiv add-on: Computer room air conditioner / air handler (CRAC / CRAH)",
- "extends": "crac-crah@1.1.0",
+ "extends": "crac-crah@2.0.0",
  "equipment_types": [
   "crac",
   "crah"
@@ -25,13 +25,26 @@
    "iCOM",
    "iCOM (SL-18835 Rev02)"
   ],
-  "scope_note": "Families the research looked at for Vertiv: Liebert DS; Liebert Challenger 3000 / ITR; Liebert iCOM controller. Each entry carries its own model scope; an entry applies only to the models its source covers."
+  "scope_note": "Families the research looked at for Vertiv: Liebert DS; Liebert Challenger 3000 / ITR; Liebert iCOM controller. Each entry carries its own model scope; an entry applies only to the models its source covers.",
+  "component": "indoor",
+  "match_asset": {
+   "make": [
+    "indoor.make"
+   ],
+   "model": [
+    "indoor.model"
+   ],
+   "controller": [
+    "indoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "indoor.controller",
+   "label": "Unit controller",
+   "type": "text",
+   "component": "indoor"
   }
  ],
  "modes": [],
@@ -49,7 +62,24 @@
     "vertiv_vrt_027",
     "vertiv_vrt_028",
     "vertiv_vrt_029"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "vertiv_mfg_maint",
@@ -63,7 +93,24 @@
     "vertiv_vrt_023",
     "vertiv_vrt_025",
     "vertiv_vrt_026"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -672,7 +719,8 @@
    "refs": [
     "P2-CRAC-VRT-013"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Vertiv",
@@ -687,7 +735,8 @@
    "refs": [
     "P2-CRAC-VRT-016"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Vertiv",
@@ -702,7 +751,8 @@
    "refs": [
     "P2-CRAC-VRT-018"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Vertiv",
@@ -717,7 +767,8 @@
    "refs": [
     "P2-CRAC-VRT-020"
    ],
-   "status": "secondary"
+   "status": "secondary",
+   "component": "indoor"
   },
   {
    "make": "Vertiv",
@@ -732,7 +783,8 @@
    "refs": [
     "P2-CRAC-VRT-021"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Vertiv",
@@ -750,7 +802,8 @@
    "refs": [
     "P2-CRAC-VRT-022"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Vertiv",
@@ -765,7 +818,8 @@
    "refs": [
     "P2-CRAC-VRT-024"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Vertiv",
@@ -786,7 +840,8 @@
    "refs": [
     "P2-CRAC-VRT-031"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   }
  ],
  "references": [
@@ -802,25 +857,25 @@
   "P2-CRAC-VRT-010",
   "P2-CRAC-VRT-011",
   "P2-CRAC-VRT-012",
-  "P2-CRAC-VRT-013",
   "P2-CRAC-VRT-014",
   "P2-CRAC-VRT-015",
+  "P2-CRAC-VRT-030",
+  "P2-CRAC-VRT-013",
   "P2-CRAC-VRT-016",
-  "P2-CRAC-VRT-017",
   "P2-CRAC-VRT-018",
-  "P2-CRAC-VRT-019",
   "P2-CRAC-VRT-020",
   "P2-CRAC-VRT-021",
   "P2-CRAC-VRT-022",
-  "P2-CRAC-VRT-023",
   "P2-CRAC-VRT-024",
-  "P2-CRAC-VRT-025",
-  "P2-CRAC-VRT-026",
+  "P2-CRAC-VRT-031",
+  "P2-CRAC-VRT-017",
   "P2-CRAC-VRT-027",
   "P2-CRAC-VRT-028",
   "P2-CRAC-VRT-029",
-  "P2-CRAC-VRT-030",
-  "P2-CRAC-VRT-031"
+  "P2-CRAC-VRT-019",
+  "P2-CRAC-VRT-023",
+  "P2-CRAC-VRT-025",
+  "P2-CRAC-VRT-026"
  ],
  "coverage": {
   "items_by_status": {
@@ -883,6 +938,6 @@
    "All Vertiv research (crac-crah): Fetch tool's PDF text stops at ~100k characters: Liebert DS Installer/User Guide (vertiv.com, stops p. 45), iCOM SL-31075 (stops ~p. 60), Challenger 3000 O&M (archive.org, stops ~p. 45). manualslib.com: IP blocked. manualsonline.com: robots disallowed."
   ]
  },
- "description": "Vertiv add-on for Computer room air conditioner / air handler (CRAC / CRAH): 31 entries read in Vertiv documents (29 verified, 2 secondary). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 29, secondary 2. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Vertiv add-on for Computer room air conditioner / air handler (CRAC / CRAH): 31 entries read in Vertiv documents (29 verified, 2 secondary). Known issues apply only to the models named in their scope. Phase 3: matched on the room unit's make and model (indoor.make / indoor.model).",
+ "status_note": "Entry statuses: verified 29, secondary 2. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the crac / crah unit only; make, model and controller are read from that unit's data tag (indoor.make / indoor.model)."
 }

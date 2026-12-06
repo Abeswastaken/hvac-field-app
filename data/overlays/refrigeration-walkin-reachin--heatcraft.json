@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "refrigeration-walkin-reachin--heatcraft",
- "version": "1.0.0",
- "title": "Heatcraft add-on: Commercial refrigeration: walk-in / reach-in",
- "extends": "refrigeration-walkin-reachin@1.1.0",
+ "version": "2.0.0",
+ "title": "Heatcraft add-on (condensing unit): Walk-in / reach-in refrigeration",
+ "extends": "refrigeration-walkin-reachin@2.0.0",
  "equipment_types": [
   "walk_in",
   "reach_in"
@@ -28,7 +28,19 @@
    "Beacon II",
    "intelliGen iRC"
   ],
-  "scope_note": "Families the research looked at for Heatcraft: Unit coolers (LOP, CM, LVCM, MP, LUC); Bohn Low Velocity Center Mount; Condensing units (A1 and A2L refrigerants); Beacon II refrigeration system; intelliGen Refrigeration Controller (iRC). Each entry carries its own model scope; an entry applies only to the models its source covers."
+  "scope_note": "Families the research looked at for Heatcraft: Unit coolers (LOP, CM, LVCM, MP, LUC); Bohn Low Velocity Center Mount; Condensing units (A1 and A2L refrigerants); Beacon II refrigeration system; intelliGen Refrigeration Controller (iRC). Each entry carries its own model scope; an entry applies only to the models its source covers. Phase 3: condensing unit entries and the shared controller entries.",
+  "component": "condensing_unit",
+  "match_asset": {
+   "make": [
+    "condensing_unit.make"
+   ],
+   "model": [
+    "condensing_unit.model"
+   ],
+   "controller": [
+    "controller"
+   ]
+  }
  },
  "asset_fields": [
   {
@@ -49,10 +61,25 @@
    ],
    "fields": [
     "heatcraft_hc_013",
-    "heatcraft_hc_014",
-    "heatcraft_hc_015",
-    "heatcraft_hc_017"
-   ]
+    "heatcraft_hc_014"
+   ],
+   "component": "condensing_unit",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "condensing_unit"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -95,48 +122,6 @@
     "status": "verified",
     "refs": [
      "P2-REFR-HC-014"
-    ]
-   }
-  },
-  {
-   "id": "heatcraft_hc_015",
-   "label": "Fan delay / defrost termination thermostat: contacts switch above 55 F and below 35 F; fans won't start until coil ~35 F; not adjustable",
-   "type": "passfail",
-   "source_refs": [
-    "P2-REFR-HC-015"
-   ],
-   "tags": [
-    "manufacturer",
-    "heatcraft"
-   ],
-   "help": "Value: 55 F rising / 35 F falling. Steps: 1) Control must be below 35 F when checking black-red for a closed circuit. 2) If fan fails to start with control below 35 F, disconnect fan leads and check motor. Applies to: Source scope: Heatcraft unit coolers with the 3-wire (black/brown/red) fan delay & defrost termination control; H-IM-UC does not tie it to specific models. Source: H-IM-UC p. 4, Defrost Troubleshooting.",
-   "target": {
-    "kind": "info",
-    "text": "55 F rising / 35 F falling",
-    "status": "verified",
-    "refs": [
-     "P2-REFR-HC-015"
-    ]
-   }
-  },
-  {
-   "id": "heatcraft_hc_017",
-   "label": "Defrost heater: if little or no defrost, disconnect heater and test with correct voltage or continuity",
-   "type": "passfail",
-   "source_refs": [
-    "P2-REFR-HC-017"
-   ],
-   "tags": [
-    "manufacturer",
-    "heatcraft"
-   ],
-   "help": "Steps: 1) Disconnect heater. 2) Apply correct voltage across heater or use continuity tester. Applies to: Source scope: Heatcraft unit coolers; no ohm or amp values given. Source: p. 4.",
-   "target": {
-    "kind": "info",
-    "text": "Defrost heater: if little or no defrost, disconnect heater and test with correct voltage or continuity",
-    "status": "verified",
-    "refs": [
-     "P2-REFR-HC-017"
     ]
    }
   }
@@ -1259,83 +1244,6 @@
    "notes": "Text extraction lost column alignment; row grouping (2/4-fan, 3/6-fan, 8-fan) inferred from source order and the T1/T2/T3 pattern. Check against the printed table before using. kind=sensor_table used for a setting table."
   },
   {
-   "id": "heatcraft-hc-020",
-   "title": "WKE defrost heater watts and total amps (60 Hz)",
-   "kind": "specs",
-   "models": [
-    "WKE*"
-   ],
-   "applies_to_text": "Bohn Low Velocity Center Mount (electric defrost). Source scope: Bohn WKE electric defrost LVCM, 60 Hz; document BN-LVTB-0419 only.",
-   "columns": [
-    "Model",
-    "Defrost heaters (W)",
-    "Total amps 230/1/60",
-    "Total amps 460/1/60"
-   ],
-   "rows": [
-    [
-     "WKE050",
-     2000,
-     8.7,
-     4.4
-    ],
-    [
-     "WKE075",
-     2400,
-     10.5,
-     5.3
-    ],
-    [
-     "WKE100",
-     2800,
-     12.2,
-     6.1
-    ],
-    [
-     "WKE130",
-     4000,
-     17.4,
-     8.7
-    ],
-    [
-     "WKE155",
-     4000,
-     17.4,
-     8.7
-    ],
-    [
-     "WKE180",
-     4000,
-     17.4,
-     8.7
-    ],
-    [
-     "WKE210",
-     5200,
-     22.6,
-     11.3
-    ],
-    [
-     "WKE270",
-     5200,
-     22.6,
-     11.3
-    ],
-    [
-     "WKE340",
-     7000,
-     30.4,
-     15.2
-    ]
-   ],
-   "page": "Electrical data table, Model WKE Electric Defrost 60 Hz",
-   "refs": [
-    "P2-REFR-HC-020"
-   ],
-   "status": "secondary",
-   "notes": "Table headers were garbled in extraction; column assignment follows printed order. Read once. Heater amps ~ watts/volts for a check. Current CC-LVCM-0826 notes 'reduced heater wattages' so newer units may differ."
-  },
-  {
    "id": "heatcraft-hc-034",
    "title": "Beacon II factory defaults (Table 2 System Defaults)",
    "kind": "parameters",
@@ -1573,91 +1481,6 @@
  "manufacturer_notes": [
   {
    "make": "Heatcraft",
-   "id": "heatcraft-hc-001",
-   "kind": "setpoint",
-   "title": "LVCM defrost termination (DOE AWEF set point)",
-   "value": "80 F (H-IM-CU-0926 and first block of H-IM-UC); 50 F (second block of H-IM-UC)",
-   "models": [
-    "LVCM*"
-   ],
-   "applies_to_text": "Low Velocity Center Mount unit cooler. Source scope: AWEF set points are listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default. Use nameplate / controller setting.",
-   "page": "H-IM-UC p. 2-3 (DOE AWEF Set Points, two blocks); H-IM-CU p. 2",
-   "text": "80 F (H-IM-CU-0926 and first block of H-IM-UC); 50 F (second block of H-IM-UC) Both values appear identically in H-IM-UC-0620 (Jun 2020), H-IM-UC-0720 (Jul 2020) and H-IM-UC-0626 (Jun 2026), so the conflict has existed since 2020 and was never corrected. In H-IM-UC the fetch tool reports the 50 F block sits next to a '\u00a9 2019' footer (possibly a carried-over older page); cannot confirm visually. The newest document read, H-IM-CU-0926 (Sep 2026), lists LVCM once, at 80 F, and contains no 50 F unit cooler value (checked by a second read). LVCM product guides BN-LVTB-0419 and CC-LVCM-0826 give no temperature: only 'standard fixed defrost termination thermostat' (part 5521R; hot gas uses 4267W adjustable termination/fan delay). Weight of evidence favors 80 F but it is not resolved by Heatcraft; field value = what the installed thermostat/controller does.",
-   "refs": [
-    "P2-REFR-HC-001"
-   ],
-   "status": "conflicting"
-  },
-  {
-   "make": "Heatcraft",
-   "id": "heatcraft-hc-002",
-   "kind": "setpoint",
-   "title": "Low Profile (LOP) defrost termination (DOE AWEF set point)",
-   "value": "55 F",
-   "models": [
-    "LOP*"
-   ],
-   "applies_to_text": "Low Profile (LOP) unit cooler. Source scope: Listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default.",
-   "page": "H-IM-UC p. 2-3; H-IM-CU p. 2",
-   "text": "55 F Same value in both blocks of H-IM-UC (2020 and 2026 versions) and in H-IM-CU-0926.",
-   "refs": [
-    "P2-REFR-HC-002"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Heatcraft",
-   "id": "heatcraft-hc-003",
-   "kind": "setpoint",
-   "title": "Center Mount (CM) defrost termination (DOE AWEF set point)",
-   "value": "85 F",
-   "models": [
-    "CM*"
-   ],
-   "applies_to_text": "Center Mount (CM) unit cooler. Source scope: Listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default.",
-   "page": "H-IM-UC p. 2-3; H-IM-CU p. 2",
-   "text": "85 F Same value in both blocks of H-IM-UC (2020 and 2026 versions) and in H-IM-CU-0926.",
-   "refs": [
-    "P2-REFR-HC-003"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Heatcraft",
-   "id": "heatcraft-hc-004",
-   "kind": "setpoint",
-   "title": "Medium Profile (MP) defrost termination (DOE AWEF set point)",
-   "value": "55 F",
-   "models": [
-    "MP*"
-   ],
-   "applies_to_text": "Medium Profile (MP) unit cooler. Source scope: Listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default.",
-   "page": "H-IM-UC p. 2-3; H-IM-CU p. 2",
-   "text": "55 F Same value in both blocks of H-IM-UC (2020 and 2026 versions) and in H-IM-CU-0926.",
-   "refs": [
-    "P2-REFR-HC-004"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Heatcraft",
-   "id": "heatcraft-hc-005",
-   "kind": "setpoint",
-   "title": "Large Unit Cooler (LUC) defrost termination (DOE AWEF set point)",
-   "value": "55 F",
-   "models": [
-    "LUC*"
-   ],
-   "applies_to_text": "Large Unit Cooler (LUC) unit cooler. Source scope: Listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default.",
-   "page": "H-IM-UC p. 2-3; H-IM-CU p. 2",
-   "text": "55 F Same value in both blocks of H-IM-UC (2020 and 2026 versions) and in H-IM-CU-0926.",
-   "refs": [
-    "P2-REFR-HC-005"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Heatcraft",
    "id": "heatcraft-hc-006",
    "kind": "setpoint",
    "title": "Evaporator superheat for DOE AWEF test conditions",
@@ -1682,7 +1505,8 @@
    "refs": [
     "P2-REFR-HC-007"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "condensing_unit"
   },
   {
    "make": "Heatcraft",
@@ -1696,7 +1520,8 @@
    "refs": [
     "P2-REFR-HC-008"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "condensing_unit"
   },
   {
    "make": "Heatcraft",
@@ -1710,7 +1535,8 @@
    "refs": [
     "P2-REFR-HC-009"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "condensing_unit"
   },
   {
    "make": "Heatcraft",
@@ -1724,7 +1550,8 @@
    "refs": [
     "P2-REFR-HC-010"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "condensing_unit"
   },
   {
    "make": "Heatcraft",
@@ -1738,68 +1565,8 @@
    "refs": [
     "P2-REFR-HC-012"
    ],
-   "status": "verified"
-  },
-  {
-   "make": "Heatcraft",
-   "id": "heatcraft-hc-016",
-   "kind": "setpoint",
-   "title": "Defrost fail-safe = defrost length + 25%",
-   "value": "defrost length + 25% (e.g. 20 min defrost, 25 min fail-safe)",
-   "applies_to_text": "Source scope: Heatcraft unit coolers (time clock with fail-safe).",
-   "page": "p. 6",
-   "text": "defrost length + 25% (e.g. 20 min defrost, 25 min fail-safe)",
-   "refs": [
-    "P2-REFR-HC-016"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Heatcraft",
-   "id": "heatcraft-hc-018",
-   "kind": "spec",
-   "title": "Drain line heater: 20 W/ft for 0 F rooms, 30 W/ft for -20 F rooms, run continuously",
-   "value": "20 W/ft (0 F room); 30 W/ft (-20 F room)",
-   "applies_to_text": "Source scope: Heatcraft unit coolers, drain traps outside or long outside drain runs.",
-   "page": "p. 5",
-   "text": "20 W/ft (0 F room); 30 W/ft (-20 F room)",
-   "refs": [
-    "P2-REFR-HC-018"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Heatcraft",
-   "id": "heatcraft-hc-019",
-   "kind": "setpoint",
-   "title": "Unit cooler TXV superheat: 6-10 F at 10 F design TD; 12-15 F at higher TD; min 20 F compressor suction superheat may override",
-   "value": "6-10 F (10 F TD); 12-15 F (higher TD)",
-   "applies_to_text": "Source scope: Heatcraft unit coolers.",
-   "page": "p. 6",
-   "text": "6-10 F (10 F TD); 12-15 F (higher TD) Already in phase 1 (D9); repeated for overlay completeness.",
-   "refs": [
-    "P2-REFR-HC-019"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Heatcraft",
-   "id": "heatcraft-hc-021",
-   "kind": "note",
-   "title": "LVCM electric defrost uses a fixed (non-adjustable) termination thermostat; hot gas uses shipped-loose adjustable fan delay/termination thermostat",
-   "models": [
-    "WK*",
-    "WKE*",
-    "WKG*",
-    "LVCM*"
-   ],
-   "applies_to_text": "Low Velocity Center Mount. Source scope: Bohn BN-LVTB-0419 and Heatcraft CC-LVCM-0826.",
-   "page": "Coil / Defrost sections; replacement parts list",
-   "text": "LVCM electric defrost uses a fixed (non-adjustable) termination thermostat; hot gas uses shipped-loose adjustable fan delay/termination thermostat Replacement parts: '5521R Defrost Termination', '4267W Defrost Termination/Fan Delay Thermostat'. Neither document gives a termination temperature.",
-   "refs": [
-    "P2-REFR-HC-021"
-   ],
-   "status": "verified"
+   "status": "verified",
+   "component": "condensing_unit"
   },
   {
    "make": "Heatcraft",
@@ -1832,27 +1599,6 @@
   }
  ],
  "references": [
-  "P2-REFR-HC-001",
-  "P2-REFR-HC-002",
-  "P2-REFR-HC-003",
-  "P2-REFR-HC-004",
-  "P2-REFR-HC-005",
-  "P2-REFR-HC-006",
-  "P2-REFR-HC-007",
-  "P2-REFR-HC-008",
-  "P2-REFR-HC-009",
-  "P2-REFR-HC-010",
-  "P2-REFR-HC-011",
-  "P2-REFR-HC-012",
-  "P2-REFR-HC-013",
-  "P2-REFR-HC-014",
-  "P2-REFR-HC-015",
-  "P2-REFR-HC-016",
-  "P2-REFR-HC-017",
-  "P2-REFR-HC-018",
-  "P2-REFR-HC-019",
-  "P2-REFR-HC-020",
-  "P2-REFR-HC-021",
   "P2-REFR-HC-022",
   "P2-REFR-HC-023",
   "P2-REFR-HC-024",
@@ -1865,9 +1611,6 @@
   "P2-REFR-HC-031",
   "P2-REFR-HC-032",
   "P2-REFR-HC-033",
-  "P2-REFR-HC-034",
-  "P2-REFR-HC-035",
-  "P2-REFR-HC-036",
   "P2-REFR-HC-037",
   "P2-REFR-HC-038",
   "P2-REFR-HC-039",
@@ -1905,18 +1648,29 @@
   "P2-REFR-HC-071",
   "P2-REFR-HC-072",
   "P2-REFR-HC-073",
-  "P2-REFR-HC-074",
   "P2-REFR-HC-075",
   "P2-REFR-HC-076",
   "P2-REFR-HC-077",
   "P2-REFR-HC-078",
-  "P2-REFR-HC-079"
+  "P2-REFR-HC-079",
+  "P2-REFR-HC-011",
+  "P2-REFR-HC-034",
+  "P2-REFR-HC-074",
+  "P2-REFR-HC-006",
+  "P2-REFR-HC-007",
+  "P2-REFR-HC-008",
+  "P2-REFR-HC-009",
+  "P2-REFR-HC-010",
+  "P2-REFR-HC-012",
+  "P2-REFR-HC-035",
+  "P2-REFR-HC-036",
+  "P2-REFR-HC-013",
+  "P2-REFR-HC-014"
  ],
  "coverage": {
   "items_by_status": {
-   "verified": 70,
-   "secondary": 8,
-   "conflicting": 1
+   "verified": 60,
+   "secondary": 7
   },
   "documents_read": [
    {
@@ -2001,6 +1755,6 @@
    "All Heatcraft research (refrigeration-walkin-reachin): heatcraftrpd.com literature search pages (robots disallowed): https://www.heatcraftrpd.com/resources/literature/ ; LVCM thermostat rating not published in any Heatcraft doc found."
   ]
  },
- "description": "Heatcraft add-on for Commercial refrigeration: walk-in / reach-in: 79 entries read in Heatcraft documents (70 verified, 8 secondary, 1 conflicting). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 70, secondary 8, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Heatcraft add-on for Commercial refrigeration: walk-in / reach-in: 79 entries read in Heatcraft documents (70 verified, 8 secondary, 1 conflicting). Known issues apply only to the models named in their scope. Phase 3: condensing unit entries; unit cooler entries moved to refrigeration-walkin-reachin--heatcraft-evaporator. hc-006 and the Beacon II / intelliGen controller entries are in both files (same ids, same text) because that control spans both units.",
+ "status_note": "Entry statuses: verified 70, secondary 8, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the condensing unit only; make, model and controller are read from that unit's data tag (condensing_unit.make / condensing_unit.model)."
 }

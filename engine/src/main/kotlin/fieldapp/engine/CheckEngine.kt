@@ -60,6 +60,20 @@ class CheckEngine(
 
     private val t = template
     private val repeatOf = t.repeatOf
+    /** asset key -> repeat group its list elements belong to (asset_field.per_instance_of). */
+    private val akeyGroup: Map<String, String> = t.assetFields.mapNotNull { a -> a.perInstanceOf?.let { a.key to it } }.toMap()
+    /** asset key -> check field linked to it (asset_link): an entered value there wins over the asset (review WF1). */
+    private val linkedField: Map<String, String> =
+        t.fields.filter { it.assetLink != null }.associate { it.assetLink!!.removePrefix("asset:") to it.id }
+    /** Repeat group of the field / rule being worked on: inside it a per-instance asset list resolves per instance (C5). */
+    private var ctxGroup: String? = null
+
+    private inline fun <T> inGroup(g: String?, block: () -> T): T {
+        val prev = ctxGroup; ctxGroup = g
+        try { return block() } finally { ctxGroup = prev }
+    }
+
+    private fun inContext(key: String, inst: Int?) = inst != null && ctxGroup != null && akeyGroup[key] == ctxGroup
 
     init {
         // A plain key for a repeat field means instance 1.
@@ -76,10 +90,10 @@ class CheckEngine(
             val b = k.indexOf('[')
             if (b > 0 && repeatOf[k.substring(0, b)] == group) k.substring(b + 1, k.length - 1).toIntOrNull() else null
         }.maxOrNull() ?: 0
-        val default = repeatCounts[group]
-            ?: rep?.countFromAsset?.let { numberOf(asset[it])?.toInt() }
-            ?: rep?.min ?: 1
-        return maxOf(default, fromValues, 1).coerceAtMost(maxOf(rep?.max ?: 8, fromValues))
+        val fromAsset = rep?.countFromAsset?.let { numberOf(asset[it])?.toInt() } ?: 0
+        val default = repeatCounts[group] ?: rep?.min ?: 1
+        // A repeat counted from the asset shows at least that many instances (phase 3 C5).
+        return maxOf(default, fromAsset, fromValues, 1).coerceAtMost(maxOf(rep?.max ?: 8, fromValues))
     }
 
     fun instances(group: String): List<Int> = (1..instanceCount(group)).toList()
@@ -108,9 +122,9 @@ class CheckEngine(
             return if (parts.any { it == null }) null else parts.sumOf { it!! }
         }
         if (r.startsWith("asset:")) {
-            val v = asset[r.substring(6)]
-            if (v is List<*>) return if (inst != null) v.getOrNull(inst - 1) else v.firstOrNull()
-            return v
+            val k = r.substring(6)
+            linkedField[k]?.let { lf -> entered[key(lf, inst)]?.let { return it } }
+            return assetValue(k, inst)
         }
         if (r.startsWith("setting:")) return settings[r.substring(8)]
         return fieldValue(r, inst)
@@ -124,7 +138,23 @@ class CheckEngine(
             val g = repeatOf[fid]!!
             if (instanceCount(g) > 1) return null
         }
-        return entered[k] ?: computed[k] ?: auto[k]
+        return entered[k] ?: computed[k] ?: auto[k] ?: t.fieldById[fid]?.assetLink?.let { inGroup(repeatOf[fid]) { assetValue(it.removePrefix("asset:"), inst) } }
+    }
+
+    /** An asset key; a list resolves to the instance's element inside its own repeat group, else only when it has one element. */
+    fun assetValue(k: String, inst: Int?): Any? {
+        val v = asset[k]
+        if (v is List<*>) {
+            if (inContext(k, inst)) return v.getOrNull(inst!! - 1)
+            return if (v.size == 1) v[0] else null
+        }
+        return v
+    }
+
+    /** True when the field's linked asset value is shown because nothing was entered in the check. */
+    fun isFromAsset(fid: String, inst: Int?): Boolean {
+        val k = key(fid, inst)
+        return t.fieldById[fid]?.assetLink != null && k !in entered && k !in computed && k !in auto && !isEmptyValue(get(fid, inst))
     }
 
     fun setEntered(fid: String, inst: Int?, value: Any?) {
@@ -141,7 +171,7 @@ class CheckEngine(
             for (f in t.fields) {
                 val c = f.compute ?: continue
                 for (inst in instancesFor(f.id)) {
-                    val args = c.args.map { get(it, inst) }
+                    val args = inGroup(repeatOf[f.id]) { c.args.map { get(it, inst) } }
                     val v = if (args.any { isEmptyValue(it) }) null
                         else if (c.fn == "table_lookup_2d") tableLookup(args)
                         else computer.call(c.fn, args)
@@ -212,7 +242,9 @@ class CheckEngine(
         return lo to hi
     }
 
-    fun evaluate(fid: String, inst: Int? = null): Evaluation {
+    fun evaluate(fid: String, inst: Int? = null): Evaluation = inGroup(repeatOf[fid]) { evaluateIn(fid, inst) }
+
+    private fun evaluateIn(fid: String, inst: Int?): Evaluation {
         val f = t.fieldById[fid] ?: return Evaluation(null, null, null, null, null, null)
         val raw = get(fid, inst)
         val tg = pickTarget(f, inst)
@@ -232,7 +264,7 @@ class CheckEngine(
         }
         var sev: Severity? = null; var text: String? = null
         for (b in tg.bands) {
-            if ((b.min == null || x >= b.min) && (b.max == null || x <= b.max)) {
+            if (b.contains(x)) {
                 sev = Severity.of(b.severity); text = b.text; break
             }
         }
@@ -246,13 +278,24 @@ class CheckEngine(
         return Evaluation(sev, pos, text, tg, lo, hi, capped)
     }
 
-    /** Every evaluated value with a non-ok severity, in template order. */
+    /**
+     * Section and field show_if hold for this value (mode not considered). A reading hidden by a choice is kept
+     * but leaves flags, rules' report and the report (review WF4).
+     */
+    fun isShown(fid: String, inst: Int?): Boolean {
+        val s = t.sectionOf[fid] ?: return true
+        val f = t.fieldById[fid] ?: return true
+        return cond(s.showIf, inst) && cond(f.showIf, inst)
+    }
+
+    /** Every evaluated value with a non-ok severity, in template order; readings hidden by a choice are left out. */
     fun flags(): List<Flag> {
         val out = mutableListOf<Flag>()
         for (s in t.sections) for (fid in s.fields) {
             val f = t.fieldById[fid] ?: continue
             val insts: List<Int?> = s.repeatGroup?.let { instances(it) } ?: listOf(null)
             for (inst in insts) {
+                if (!isShown(fid, inst)) continue
                 if (out.any { it.fieldId == fid && it.instance == inst }) continue
                 val e = evaluate(fid, inst)
                 val v = numberOf(get(fid, inst)) ?: continue
@@ -281,6 +324,18 @@ class CheckEngine(
                     "below_target" -> pos == Position.BELOW
                     else -> pos == Position.IN
                 }
+            }
+        }
+        if (ref.startsWith("asset:") && '|' !in ref) {
+            val k = ref.substring(6)
+            val lv = asset[k]
+            if (lv is List<*> && !inContext(k, inst) && !(linkedField[k]?.let { entered.containsKey(key(it, inst)) } ?: false)) {
+                val vals = lv.filter { !isEmptyValue(it) }
+                if (op == "empty") return vals.isEmpty()
+                if (op == "not_empty") return vals.isNotEmpty()
+                if (vals.isEmpty()) return false
+                val hits = vals.map { Components.valueTest(op, it, value) }
+                return if (op in NEGATIVE_OPS) hits.all { it } else hits.any { it }
             }
         }
         val v = get(ref, inst)
@@ -340,8 +395,9 @@ class CheckEngine(
         val out = mutableListOf<MatchedRule>()
         for (r in t.rules) {
             val groups = groupsIn(r.whenCond, mutableSetOf())
-            val insts: List<Int?> = if (groups.size == 1) instances(groups.first()) else listOf(null)
-            for (inst in insts) if (cond(r.whenCond, inst)) out += MatchedRule(r, if (groups.size == 1) inst else null)
+            val g = if (groups.size == 1) groups.first() else null
+            val insts: List<Int?> = if (g != null) instances(g) else listOf(null)
+            for (inst in insts) if (inGroup(g) { cond(r.whenCond, inst) }) out += MatchedRule(r, if (g != null) inst else null)
         }
         return out
     }
@@ -377,42 +433,113 @@ class CheckEngine(
     fun patternApplies(table: PatternTable, inst: Int?): Boolean = cond(table.appliesWhen, inst)
 
     // ------------------------------------------------------------------ known issues / manufacturer notes
-    fun makeMatches(make: String?, models: List<String>?): Boolean {
-        if (make == null) return true
-        val am = (asset["make"] as? String)?.takeIf { it.isNotBlank() } ?: return false
-        val names = setOf(normMake(make)) + (t.manufacturer?.aliases ?: emptyList()).map(::normMake)
-        if (normMake(am) !in names && normMake(am) != normMake(t.manufacturer?.make ?: "\u0000")) return false
-        if (models.isNullOrEmpty()) return true
-        val model = (asset["model"] as? String) ?: return true
-        return modelListMatch(models, model)
-    }
+    /** Scope of an overlay item with a model list (A6, phase 3 C7). */
+    fun itemScope(models: List<String>?, entryId: String? = null, scopeKeys: List<String>? = null): ItemScope =
+        Overlays.itemScope(models, overlayFor(entryId), asset, scopeKeys)
 
-    /** Scope of an overlay item with a model list (APP-SPEC-phase2 A6). */
-    fun itemScope(models: List<String>?, entryId: String? = null): ItemScope =
-        Overlays.itemScope(models, overlayFor(entryId), asset)
-
-    private fun overlayFor(entryId: String?): Template? {
-        if (entryId == null) return overlays.firstOrNull()
-        return overlays.firstOrNull { o ->
+    /** The applied overlay an entry came from, or null for a base entry. */
+    fun overlayFor(entryId: String?): Template? {
+        if (entryId == null) return null
+        return overlays.lastOrNull { o ->
             o.faultCodes.any { it.id == entryId } || o.dataTables.any { it.id == entryId } ||
                 o.fields.any { it.id == entryId } || o.knownIssues.any { it.id == entryId } ||
                 o.manufacturerNotes.any { it.id == entryId }
-        } ?: overlays.firstOrNull()
+        }
     }
 
     /** Fault-code search across the merged template (A8). */
-    fun faultLookup(query: String): List<FaultHit> = Overlays.faultLookup(t, query) { models, id -> itemScope(models, id) }
+    fun faultLookup(query: String): List<FaultHit> = Overlays.faultLookup(t, query) { models, id, keys -> itemScope(models, id, keys) }
 
-    fun applicableKnownIssues(): List<KnownIssue> = t.knownIssues.filter { ki ->
-        val a = ki.appliesTo
-        a == null || (makeMatches(a.make, a.models) && cond(a.condition))
+    private fun scopeWord(s: ItemScope) = when (s) { ItemScope.IN -> SHOW; ItemScope.MODEL_NOT_ENTERED -> NOT_ENTERED; ItemScope.OUT -> HIDE }
+
+    /**
+     * show | not_entered | hide for a base item naming a make (phase 3 C7, review H5).
+     * With a component: that unit's make and model. Without: every make key of the asset (make, `<role>.make`,
+     * `<x>_make`), each with its paired model key, so a Copeland compressor or an ABB drive on another make's unit
+     * still matches. Aliases come from applied overlays of the same make.
+     */
+    private fun baseItemStatus(make: String?, models: List<String>?, component: String?, scopeKeys: List<String>?): String {
+        if (!scopeKeys.isNullOrEmpty()) {
+            if (models.isNullOrEmpty()) return SHOW
+            val vals = Components.valuesOf(asset, scopeKeys)
+            if (vals.isEmpty()) return NOT_ENTERED
+            return if (vals.any { modelListMatch(models, it.toString()) }) SHOW else HIDE
+        }
+        val pairs: List<Pair<String, String>> = if (component != null) listOf("$component.make" to "$component.model")
+            else buildList {
+                add("make" to "model")
+                asset.keys.filter { it.endsWith(".make") }.forEach { add(it to it.removeSuffix(".make") + ".model") }
+                asset.keys.filter { it.endsWith("_make") }.forEach { add(it to it.removeSuffix("_make") + "_model") }
+            }
+        var pending = false
+        var modelKeys = pairs.map { it.second }
+        if (make != null) {
+            val names = (listOf(make) + overlays.filter { o -> o.manufacturer?.make?.let { normMake(it) == normMake(make) } == true }
+                .flatMap { it.manufacturer!!.aliases } +
+                (t.manufacturer?.takeIf { m -> m.make?.let { normMake(it) == normMake(make) } == true }?.aliases ?: emptyList()))
+                .map(::normMake).toSet()
+            val filledPairs = pairs.filter { Components.filled(asset[it.first]) }
+            if (filledPairs.isEmpty()) pending = true
+            else {
+                val hit = filledPairs.filter { p -> Components.valuesOf(asset, listOf(p.first)).any { normMake(it.toString()) in names } }
+                if (hit.isEmpty()) return HIDE
+                modelKeys = hit.map { it.second }
+            }
+        }
+        if (!models.isNullOrEmpty()) {
+            val vals = modelKeys.flatMap { Components.valuesOf(asset, listOf(it)) }
+            if (vals.isEmpty()) return NOT_ENTERED
+            if (vals.none { modelListMatch(models, it.toString()) }) return HIDE
+        }
+        return if (pending) NOT_ENTERED else SHOW
     }
 
-    fun applicableManufacturerNotes(): List<ManufacturerNote> = t.manufacturerNotes.filter { makeMatches(it.make, it.models) }
+    /** show | not_entered | hide (phase 3 C7). In an overlay the overlay match settled the make: only item scope. */
+    fun knownIssueStatus(ki: KnownIssue): String {
+        val at = ki.appliesTo
+        if (at?.condition != null && !cond(at.condition)) return HIDE
+        overlayFor(ki.id)?.let { ov -> return scopeWord(Overlays.itemScope(ki.appliesTo?.models, ov, asset, ki.scopeKeys)) }
+        return baseItemStatus(at?.make, at?.models, at?.component, ki.scopeKeys)
+    }
+
+    fun manufacturerNoteStatus(n: ManufacturerNote): String {
+        overlayFor(n.id)?.let { ov -> return scopeWord(Overlays.itemScope(n.models, ov, asset, n.scopeKeys)) }
+        return baseItemStatus(n.make, n.models, n.component, n.scopeKeys)
+    }
+
+    fun applicableKnownIssues(): List<KnownIssue> = t.knownIssues.filter { knownIssueStatus(it) != HIDE }
+
+    fun applicableManufacturerNotes(): List<ManufacturerNote> = t.manufacturerNotes.filter { manufacturerNoteStatus(it) != HIDE }
+
+    // ------------------------------------------------------------------ fail notes
+    fun noteKey(fid: String, inst: Int?): String = Components.noteKey(t, fid, inst)
+
+    /** The fail note of a pass/fail item, only while the value is Fail (C8). */
+    fun failNote(fid: String, inst: Int?): String? {
+        val f = t.fieldById[fid] ?: return null
+        if (f.type != "passfail" || !f.failNote || get(fid, inst)?.toString() != "fail") return null
+        return entered[noteKey(fid, inst)]?.toString()?.trim()?.takeIf { it.isNotEmpty() }
+    }
+
+    /** "label: value" as the golden report_line cases give it (C8). */
+    fun reportLine(fid: String, inst: Int?): String {
+        val f = t.fieldById[fid] ?: return fid
+        val v = get(fid, inst)
+        if (f.type == "passfail") {
+            if (isEmptyValue(v)) return "${f.label}: not checked"
+            val word = when (v.toString()) { "pass" -> "PASS"; "fail" -> "FAIL"; "na" -> "N/A"; else -> v.toString() }
+            return failNote(fid, inst)?.let { "${f.label}: FAIL ($it)" } ?: "${f.label}: $word"
+        }
+        return "${f.label}: ${v ?: ""}${if (f.unit != null && v != null) " ${f.unit}" else ""}"
+    }
 
     companion object {
         val LITERALS = setOf("dew", "bubble", "W", "kW")
         val CAPPED_STATUS = setOf("unverified", "conflicting")
+        val NEGATIVE_OPS = setOf("ne", "not_in", "not_glob")
+        const val SHOW = "show"
+        const val NOT_ENTERED = "not_entered"
+        const val HIDE = "hide"
 
         fun isEmptyValue(v: Any?): Boolean = v == null || (v is String && v.isBlank()) || (v is Collection<*> && v.isEmpty())
 

@@ -1,0 +1,2323 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.2.0",
+ "template_kind": "overlay",
+ "id": "split-ac-hp--lennox-furnace",
+ "version": "1.0.0",
+ "title": "Lennox furnace add-on: Split system with a gas furnace indoor unit",
+ "extends": "split-ac-hp@2.0.0",
+ "equipment_types": [
+  "split_ac",
+  "split_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Lennox",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Lennox International",
+   "Lennox Commercial"
+  ],
+  "controllers": [
+   "SL280UHNV integrated control (7-segment)",
+   "Ignition control 107163-01"
+  ],
+  "scope_note": "Families the research looked at for Lennox: Energence / Strategos rooftop (Prodigy 2.0 M3); LGH 3-6 ton rooftop; LGH 7.5-12.5 ton rooftop; EL296 gas furnaces; SL280UHNV communicating furnace; ML180 gas furnaces; G61MP (legacy, 2003-2004 literature). Each entry carries its own model scope; an entry applies only to the models its source covers. Allied, Armstrong Air, Ducane and AirEase are not matched automatically (own model numbers). Phase 3: same entries as furnace-gas--lennox, read against the split system's indoor unit.",
+  "component": "indoor",
+  "match_asset": {
+   "make": [
+    "indoor.make"
+   ],
+   "model": [
+    "indoor.model"
+   ],
+   "controller": [
+    "indoor.controller"
+   ]
+  },
+  "applies_when": {
+   "any": [
+    {
+     "field": "asset:indoor.type",
+     "op": "empty"
+    },
+    {
+     "field": "asset:indoor.type",
+     "op": "eq",
+     "value": "furnace_gas"
+    }
+   ]
+  }
+ },
+ "asset_fields": [
+  {
+   "key": "indoor.controller",
+   "label": "Indoor unit control board / system control",
+   "type": "text",
+   "component": "indoor"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "lennox_furnace_mfg_checks",
+   "title": "Lennox furnace: manufacturer checks",
+   "description": "Checks from Lennox documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "lennox_lnx_029",
+    "lennox_lnx_030",
+    "lennox_lnx_095"
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   },
+   "after": "gas_heat"
+  }
+ ],
+ "fields": [
+  {
+   "id": "lennox_lnx_029",
+   "label": "4501-7500 ft: install high altitude pressure switch kit 80W52 (030-090)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-LENN-LNX-029"
+   ],
+   "tags": [
+    "manufacturer",
+    "lennox"
+   ],
+   "help": "Value: 80W52 (4501-7500 ft); 80W51 (7501-10000 ft); 0-4500 ft no change. Applies to: ML180UHV. Source scope: ML180UHV 030, 045, 070, 090. Source: Table 13 Pressure Switch and Gas Conversion Kits at all Altitudes.",
+   "target": {
+    "kind": "info",
+    "text": "80W52 (4501-7500 ft); 80W51 (7501-10000 ft); 0-4500 ft no change",
+    "status": "verified",
+    "refs": [
+     "P2-LENN-LNX-029"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:indoor.model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.model",
+      "op": "glob",
+      "value": [
+       "ML180UH030V36A*",
+       "ML180UH045V36A*",
+       "ML180UH070V36A*",
+       "ML180UH070V36B*",
+       "ML180UH070V48B*",
+       "ML180UH090V48B*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lennox_lnx_030",
+   "label": "4501-7500 ft pressure switch kit for 110 model: 80W52 or 80W57 (table ambiguous)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-LENN-LNX-030"
+   ],
+   "tags": [
+    "manufacturer",
+    "lennox"
+   ],
+   "help": "Value: 80W52 or 80W57. Applies to: ML180UHV. Source scope: ML180UH110V60C Source: Table 13.",
+   "target": {
+    "kind": "info",
+    "text": "80W52 or 80W57",
+    "status": "conflicting",
+    "refs": [
+     "P2-LENN-LNX-030"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:indoor.model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.model",
+      "op": "glob",
+      "value": [
+       "ML180UH110V60C*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lennox_lnx_095",
+   "label": "4501-7500 ft high altitude pressure switch kit (80W52 per structured read; 80W51 per summary read)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-LENN-LNX-095"
+   ],
+   "tags": [
+    "manufacturer",
+    "lennox"
+   ],
+   "help": "Value: Read 2: 80W52 for 045, 070, 090, 110, 135 at 4501-7500 ft; 80W51 at 7501-10,000 ft (110: 80W52). Read 1: 80W51 for 045/070/090/135 and 80W52 for 110.. Applies to: ML180UHE(X). Source scope: ML180UHE(X) Source: p. 3 kit table; p. 25 Table 13.",
+   "target": {
+    "kind": "info",
+    "text": "Read 2: 80W52 for 045, 070, 090, 110, 135 at 4501-7500 ft; 80W51 at 7501-10,000 ft (110: 80W52). Read 1: 80W51 for 045/070/090/135 and 80W52 for 110.",
+    "status": "conflicting",
+    "refs": [
+     "P2-LENN-LNX-095"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:indoor.model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.model",
+      "op": "glob",
+      "value": [
+       "ML180UH045E36A*",
+       "ML180UH070E36A*",
+       "ML180UH070E36B*",
+       "ML180UH090E48B*",
+       "ML180UH090E60C*",
+       "ML180UH110E60C*",
+       "ML180UH135E60D*",
+       "ML180UH*XE*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "target_overrides": [
+  {
+   "field": "gh_igniter_ohms",
+   "targets": [
+    {
+     "when": {
+      "field": "asset:indoor.model",
+      "op": "glob",
+      "value": [
+       "G61MP-36B-045*",
+       "G61MP-36B-070*",
+       "G61MP-48C-090*",
+       "G61MP-60C-090*",
+       "G61MP-48C-110*",
+       "G61MP-60C-110*",
+       "G61MP-60D-135*"
+      ]
+     },
+     "kind": "range",
+     "min": 10.9,
+     "max": 19.7,
+     "unit": "ohm",
+     "severity_when_out": "watch",
+     "text": "Lennox G61MP (2004 literature, voltage-ramping SureLight control): 10.9-19.7 ohm. Single older source.",
+     "status": "secondary",
+     "refs": [
+      "P2-LENN-LNX-023",
+      "C5"
+     ]
+    },
+    {
+     "when": {
+      "field": "asset:indoor.model",
+      "op": "glob",
+      "value": [
+       "EL296UH045XE36B*",
+       "EL296UH070XE36B*",
+       "EL296UH090XE48C*",
+       "EL296UH110XE60C*",
+       "EL296UH135XE60D*",
+       "EL296DF045XE36B*",
+       "EL296DF070XE48B*",
+       "EL296DF090XE48C*",
+       "EL296DF110XE60C*",
+       "EL296DF045XV36B*",
+       "EL296DF070XV48B*",
+       "EL296DF090XV60C*",
+       "EL296DF110XV60C*",
+       "SL280UH060NV36A*",
+       "SL280UH080NV48B*",
+       "SL280UH080NV60C*",
+       "SL280UH100NV60C*",
+       "ML180UH045E36A*",
+       "ML180UH070E36A*",
+       "ML180UH070E36B*",
+       "ML180UH090E48B*",
+       "ML180UH090E60C*",
+       "ML180UH110E60C*",
+       "ML180UH135E60D*",
+       "ML180UH*XE*",
+       "ML180DF045E36A*",
+       "ML180DF070E36A*",
+       "ML180DF070E36B*",
+       "ML180DF090E48B*",
+       "ML180DF110E60C*",
+       "ML180UH030V36A*",
+       "ML180UH045V36A*",
+       "ML180UH070V36A*",
+       "ML180UH070V36B*",
+       "ML180UH070V48B*",
+       "ML180UH090V48B*",
+       "ML180UH110V60C*"
+      ]
+     },
+     "kind": "range",
+     "min": 39,
+     "max": 70,
+     "unit": "ohm",
+     "text": "Lennox (EL296UHE, EL296DFE, EL296DFV, SL280UHNV, ML180 models listed): a good ignitor reads 39-70 ohm at room temperature.",
+     "status": "verified",
+     "refs": [
+      "P2-LENN-LNX-016",
+      "P2-LENN-LNX-017",
+      "P2-LENN-LNX-018",
+      "P2-LENN-LNX-019",
+      "P2-LENN-LNX-020",
+      "P2-LENN-LNX-021",
+      "P2-LENN-LNX-022",
+      "C5"
+     ]
+    }
+   ]
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "lennox-lnx-045",
+   "code": "E200",
+   "match": [
+    "E200"
+   ],
+   "title": "Hard lockout - rollout circuit open or previously open.",
+   "meaning": "Hard lockout - rollout circuit open or previously open.",
+   "checks": [
+    "Correct cause of rollout trip or replace rollout switch"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-045"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-046",
+   "code": "E201",
+   "match": [
+    "E201"
+   ],
+   "title": "Indoor blower communication failure.",
+   "meaning": "Indoor blower communication failure.",
+   "checks": [
+    "Check power and wiring to blower motor"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-046"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-047",
+   "code": "E202",
+   "match": [
+    "E202"
+   ],
+   "title": "Indoor blower motor horsepower does not match unit capacity.",
+   "meaning": "Indoor blower motor horsepower does not match unit capacity.",
+   "checks": [
+    "Select correct unit capacity code"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-047"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-048",
+   "code": "E203",
+   "match": [
+    "E203"
+   ],
+   "title": "Appliance capacity/size not programmed (invalid unit code).",
+   "meaning": "Appliance capacity/size not programmed (invalid unit code).",
+   "checks": [
+    "Program a valid unit code (see configuration)"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-048"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-049",
+   "code": "E204",
+   "match": [
+    "E204"
+   ],
+   "title": "Gas valve mis-wired.",
+   "meaning": "Gas valve mis-wired.",
+   "checks": [
+    "Check gas valve operation and wiring"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-049"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-050",
+   "code": "E205",
+   "match": [
+    "E205"
+   ],
+   "title": "Gas valve control relay contact shorted.",
+   "meaning": "Gas valve control relay contact shorted.",
+   "checks": [
+    "Check wiring on control and gas valve; replace control if wiring correct"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-050"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-051",
+   "code": "E206",
+   "match": [
+    "E206"
+   ],
+   "title": "Gas valve second-stage relay failure; furnace runs on 1st stage.",
+   "meaning": "Gas valve second-stage relay failure; furnace runs on 1st stage.",
+   "checks": [
+    "Replace control if needed"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-051"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-052",
+   "code": "E207",
+   "match": [
+    "E207"
+   ],
+   "title": "Hot surface ignitor sensed open.",
+   "meaning": "Hot surface ignitor sensed open.",
+   "checks": [
+    "Measure ignitor resistance; replace if out of range (39-70 ohm for this model)"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-052"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-053",
+   "code": "E223",
+   "match": [
+    "E223"
+   ],
+   "title": "Low pressure switch failed open.",
+   "meaning": "Low pressure switch failed open.",
+   "checks": [
+    "Check pressure at switch",
+    "Inspect vent and inducer"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-053"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-054",
+   "code": "E224",
+   "match": [
+    "E224"
+   ],
+   "title": "Low pressure switch failed closed.",
+   "meaning": "Low pressure switch failed closed.",
+   "checks": [
+    "Check switch operation and pressure",
+    "Inspect vent and inducer"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-054"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-055",
+   "code": "E225",
+   "match": [
+    "E225"
+   ],
+   "title": "High pressure switch failed open.",
+   "meaning": "High pressure switch failed open.",
+   "checks": [
+    "Check pressure at switch",
+    "Inspect vent and inducer"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-055"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-056",
+   "code": "E226",
+   "match": [
+    "E226"
+   ],
+   "title": "High pressure switch failed closed.",
+   "meaning": "High pressure switch failed closed.",
+   "checks": [
+    "Check switch operation and pressure",
+    "Inspect vent and inducer"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-056"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-057",
+   "code": "E227",
+   "match": [
+    "E227"
+   ],
+   "title": "Low pressure switch open during trial for ignition or run mode.",
+   "meaning": "Low pressure switch open during trial for ignition or run mode.",
+   "checks": [
+    "Check pressure",
+    "Inspect vent and inducer"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-057"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-058",
+   "code": "E228",
+   "match": [
+    "E228"
+   ],
+   "title": "Combustion air inducer calibration failure.",
+   "meaning": "Combustion air inducer calibration failure.",
+   "checks": [
+    "Check vent system and pressure switch wiring"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-058"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-059",
+   "code": "E229",
+   "match": [
+    "E229"
+   ],
+   "title": "Ignition on high fire: low fire switch did not close in time.",
+   "meaning": "Ignition on high fire: low fire switch did not close in time.",
+   "checks": [
+    "No action required by document"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-059"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-060",
+   "code": "E240",
+   "match": [
+    "E240"
+   ],
+   "title": "Low flame current - run mode.",
+   "meaning": "Low flame current - run mode.",
+   "checks": [
+    "Check flame microamps (flame signal mode)",
+    "Clean or replace sensor",
+    "Check ground"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-060"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-061",
+   "code": "E241",
+   "match": [
+    "E241"
+   ],
+   "title": "Flame sensed out of sequence - flame still present.",
+   "meaning": "Flame sensed out of sequence - flame still present.",
+   "checks": [
+    "Shut off gas; check for gas valve leak"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-061"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-062",
+   "code": "E250",
+   "match": [
+    "E250"
+   ],
+   "title": "Limit switch circuit open.",
+   "meaning": "Limit switch circuit open.",
+   "checks": [
+    "Check firing rate",
+    "Check airflow and blockages"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-062"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-063",
+   "code": "E252",
+   "match": [
+    "E252"
+   ],
+   "title": "Discharge air temperature too high (gas heat only).",
+   "meaning": "Discharge air temperature too high (gas heat only).",
+   "checks": [
+    "Check temperature rise, airflow and input rate"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-063"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-064",
+   "code": "E270",
+   "match": [
+    "E270"
+   ],
+   "title": "Soft lockout - max retries exceeded, no flame current sensed.",
+   "meaning": "Soft lockout - max retries exceeded, no flame current sensed.",
+   "checks": [
+    "Check gas flow, ignitor and flame current"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-064"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-065",
+   "code": "E271",
+   "match": [
+    "E271"
+   ],
+   "title": "Soft lockout - max retries; last retry failed on pressure switch.",
+   "meaning": "Soft lockout - max retries; last retry failed on pressure switch.",
+   "checks": [
+    "Check pressure",
+    "Inspect vent and inducer"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-065"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-066",
+   "code": "E272",
+   "match": [
+    "E272"
+   ],
+   "title": "Soft lockout - max recycles; last recycle due to pressure switch.",
+   "meaning": "Soft lockout - max recycles; last recycle due to pressure switch.",
+   "checks": [
+    "Check for low switch stuck closed",
+    "Check pressure and vent"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-066"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-067",
+   "code": "E273",
+   "match": [
+    "E273"
+   ],
+   "title": "Soft lockout - max recycles; last recycle due to flame failure.",
+   "meaning": "Soft lockout - max recycles; last recycle due to flame failure.",
+   "checks": [
+    "Check flame microamps",
+    "Clean or replace sensor",
+    "Check ground"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-067"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-068",
+   "code": "E274",
+   "match": [
+    "E274"
+   ],
+   "title": "Soft lockout - max recycles; last recycle failed on limit circuit.",
+   "meaning": "Soft lockout - max recycles; last recycle failed on limit circuit.",
+   "checks": [
+    "Check firing rate, airflow and blockages"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-068"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-069",
+   "code": "E275",
+   "match": [
+    "E275"
+   ],
+   "title": "Soft lockout - flame sensed out of sequence; flame now gone.",
+   "meaning": "Soft lockout - flame sensed out of sequence; flame now gone.",
+   "checks": [
+    "Shut off gas; check for gas valve leak"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-069"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-070",
+   "code": "E276",
+   "match": [
+    "E276"
+   ],
+   "title": "Watchguard calibration failure.",
+   "meaning": "Watchguard calibration failure.",
+   "checks": [
+    "Check vent and pressure switch wiring"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-070"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-071",
+   "code": "E290",
+   "match": [
+    "E290"
+   ],
+   "title": "Ignitor circuit fault - failed ignitor or triggering circuitry.",
+   "meaning": "Ignitor circuit fault - failed ignitor or triggering circuitry.",
+   "checks": [
+    "Measure ignitor resistance; replace if needed"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-071"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-072",
+   "code": "E291",
+   "match": [
+    "E291"
+   ],
+   "title": "Heat airflow restricted below the minimum.",
+   "meaning": "Heat airflow restricted below the minimum.",
+   "checks": [
+    "Check filter and duct restrictions",
+    "Check blower"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-072"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-073",
+   "code": "E292",
+   "match": [
+    "E292"
+   ],
+   "title": "Indoor blower motor unable to start (obstructed wheel, seized bearings).",
+   "meaning": "Indoor blower motor unable to start (obstructed wheel, seized bearings).",
+   "checks": [
+    "Check wheel and bearings; replace motor or wheel if needed"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-073"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-074",
+   "code": "E294",
+   "match": [
+    "E294"
+   ],
+   "title": "Combustion air inducer over current.",
+   "meaning": "Combustion air inducer over current.",
+   "checks": [
+    "Check inducer bearings, wiring and amps"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-074"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-075",
+   "code": "E295",
+   "match": [
+    "E295"
+   ],
+   "title": "Indoor blower motor temperature too high.",
+   "meaning": "Indoor blower motor temperature too high.",
+   "checks": [
+    "Check motor bearings and amps"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-075"
+   ],
+   "status": "verified",
+   "notes": "Code and opening words confirmed on two reads; check steps condensed from the first read's summary."
+  },
+  {
+   "id": "lennox-lnx-076",
+   "code": "E110",
+   "match": [
+    "E110"
+   ],
+   "title": "Low line voltage",
+   "meaning": "Low line voltage",
+   "checks": [
+    "Check and correct supply voltage"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-076"
+   ],
+   "status": "secondary",
+   "notes": "Single read, paraphrased; not double-checked."
+  },
+  {
+   "id": "lennox-lnx-077",
+   "code": "E111",
+   "match": [
+    "E111"
+   ],
+   "title": "Line power wiring reversed (polarity)",
+   "meaning": "Line power wiring reversed (polarity)",
+   "checks": [
+    "Reverse line voltage wiring"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-077"
+   ],
+   "status": "secondary",
+   "notes": "Single read, paraphrased; not double-checked."
+  },
+  {
+   "id": "lennox-lnx-078",
+   "code": "E112",
+   "match": [
+    "E112"
+   ],
+   "title": "Ground not detected",
+   "meaning": "Ground not detected",
+   "checks": [
+    "Provide proper earth ground"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-078"
+   ],
+   "status": "secondary",
+   "notes": "Single read, paraphrased; not double-checked."
+  },
+  {
+   "id": "lennox-lnx-079",
+   "code": "E113",
+   "match": [
+    "E113"
+   ],
+   "title": "High line voltage",
+   "meaning": "High line voltage",
+   "checks": [
+    "Provide voltage within rating"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-079"
+   ],
+   "status": "secondary",
+   "notes": "Single read, paraphrased; not double-checked."
+  },
+  {
+   "id": "lennox-lnx-080",
+   "code": "E115",
+   "match": [
+    "E115"
+   ],
+   "title": "Low 24V",
+   "meaning": "Low 24V",
+   "checks": [
+    "Check 24 V; look for power-robbing equipment; larger VA transformer may be needed"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-080"
+   ],
+   "status": "secondary",
+   "notes": "Single read, paraphrased; not double-checked."
+  },
+  {
+   "id": "lennox-lnx-081",
+   "code": "E180",
+   "match": [
+    "E180"
+   ],
+   "title": "Outdoor air sensor failure",
+   "meaning": "Outdoor air sensor failure",
+   "checks": [
+    "Check sensor resistance; replace sensor if needed"
+   ],
+   "controller": "SL280UHNV integrated control (7-segment)",
+   "models": [
+    "SL280UH*NV*"
+   ],
+   "applies_to_text": "SL280UHNV. Source scope: Document covers SL280UHNV (SL280UH060NV36A, 080NV48B, 080NV60C, 100NV60C), Table 5 'Integrated Diagnostic Codes/Status of Equipment'; other Lennox furnaces with 7-segment controls likely share codes but were not checked.",
+   "page": "pp. 16-21, Table 5",
+   "refs": [
+    "P2-LENN-LNX-081"
+   ],
+   "status": "secondary",
+   "notes": "Single read, paraphrased; not double-checked."
+  },
+  {
+   "id": "lennox-lnx-082",
+   "code": "1 flashes",
+   "match": [
+    "1",
+    "1FLASH",
+    "1FLASHES"
+   ],
+   "title": "Reverse line voltage polarity or phasing of 120V",
+   "meaning": "Reverse line voltage polarity or phasing of 120V",
+   "checks": [
+    "Correct line wiring; sequence will not proceed"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-082"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-083",
+   "code": "2 flashes",
+   "match": [
+    "2",
+    "2FLASH",
+    "2FLASHES"
+   ],
+   "title": "Improper earth ground",
+   "meaning": "Improper earth ground",
+   "checks": [
+    "Correct grounding"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-083"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-084",
+   "code": "3 flashes",
+   "match": [
+    "3",
+    "3FLASH",
+    "3FLASHES"
+   ],
+   "title": "Burner failed to light, or lost flame during heat demand",
+   "meaning": "Burner failed to light, or lost flame during heat demand",
+   "checks": [
+    "Review ignition sequence and flame sensing"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-084"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-085",
+   "code": "4 flashes",
+   "match": [
+    "4",
+    "4FLASH",
+    "4FLASHES"
+   ],
+   "title": "Low flame signal - check flame sensor (does not stop operation)",
+   "meaning": "Low flame signal - check flame sensor (does not stop operation)",
+   "checks": [
+    "Check/clean flame sensor"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-085"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-086",
+   "code": "5 flashes",
+   "match": [
+    "5",
+    "5FLASH",
+    "5FLASHES"
+   ],
+   "title": "Watchguard - burner failed to light, exceeded max retries (1-hour lockout)",
+   "meaning": "Watchguard - burner failed to light, exceeded max retries (1-hour lockout)",
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-086"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-087",
+   "code": "7 flashes",
+   "match": [
+    "7",
+    "7FLASH",
+    "7FLASHES"
+   ],
+   "title": "Primary or secondary limit switch open, or Watchguard (limit open 3 min)",
+   "meaning": "Primary or secondary limit switch open, or Watchguard (limit open 3 min)",
+   "checks": [
+    "Check airflow and firing rate"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-087"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-088",
+   "code": "8 flashes",
+   "match": [
+    "8",
+    "8FLASH",
+    "8FLASHES"
+   ],
+   "title": "Roll-out switch open (gas valve off; holds until switch reset and power cycled)",
+   "meaning": "Roll-out switch open (gas valve off; holds until switch reset and power cycled)",
+   "checks": [
+    "Find cause of rollout before reset"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-088"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-089",
+   "code": "9 flashes",
+   "match": [
+    "9",
+    "9FLASH",
+    "9FLASHES"
+   ],
+   "title": "Pressure switch failed to close or opened during heat demand",
+   "meaning": "Pressure switch failed to close or opened during heat demand",
+   "checks": [
+    "Check vent, inducer and switch"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-089"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-090",
+   "code": "10 flashes",
+   "match": [
+    "10",
+    "10FLASH",
+    "10FLASHES"
+   ],
+   "title": "Watchguard - pressure switch opened 5 times during one heat demand (1 hour)",
+   "meaning": "Watchguard - pressure switch opened 5 times during one heat demand (1 hour)",
+   "checks": [
+    "Check vent, inducer and switch"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-090"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-091",
+   "code": "11 flashes",
+   "match": [
+    "11",
+    "11FLASH",
+    "11FLASHES"
+   ],
+   "title": "Pressure switch stuck closed prior to inducer activation",
+   "meaning": "Pressure switch stuck closed prior to inducer activation",
+   "checks": [
+    "Check switch and tubing"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-091"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-092",
+   "code": "12 flashes",
+   "match": [
+    "12",
+    "12FLASH",
+    "12FLASHES"
+   ],
+   "title": "Flame sensed without gas valve energized",
+   "meaning": "Flame sensed without gas valve energized",
+   "checks": [
+    "Check gas valve for leak-through"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-092"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  },
+  {
+   "id": "lennox-lnx-093",
+   "code": "13 flashes",
+   "match": [
+    "13",
+    "13FLASH",
+    "13FLASHES"
+   ],
+   "title": "Low line voltage (control waits for voltage above 75 V)",
+   "meaning": "Low line voltage (control waits for voltage above 75 V)",
+   "checks": [
+    "Check supply voltage"
+   ],
+   "controller": "Ignition control 107163-01",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Table on p. 12 of Corp 1120-L4 for ignition control 107163-01 on ML180UHE(X). Controls 103217-02 (Table 4) and 103217-03 (Table 5) have their own tables, not reproduced. Check the control part number first.",
+   "page": "p. 12 (ignition control 107163-01)",
+   "refs": [
+    "P2-LENN-LNX-093"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on code and meaning; action text from first read summary. Code 6 not used. Slow heartbeat = idle/fan/cool; fast heartbeat = heat call. Control stores last 10 codes (press and release button to recall; hold >5 s to clear)."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "lennox-lnx-024",
+   "title": "Flame signal (microamps) - ML180 (UHE, DFE, UHV)",
+   "kind": "specs",
+   "models": [
+    "ML180UH*E*",
+    "ML180DF*E*",
+    "ML180UH*V*"
+   ],
+   "applies_to_text": "ML180 (UHE, DFE, UHV). Source scope: Applies to the models the document names.",
+   "columns": [
+    "Normal (uA)",
+    "Low (uA)",
+    "Drop out (uA)"
+   ],
+   "rows": [
+    [
+     "1.5 or greater",
+     "0.5 - 1.4",
+     "0.4 or less"
+    ]
+   ],
+   "page": "Table 6 (same in Corp 1121-L4 Table 6 and Corp 1909-L6 Table 6)",
+   "refs": [
+    "P2-LENN-LNX-024"
+   ],
+   "status": "verified",
+   "notes": "Three Lennox documents agree. Value as printed: Normal 1.5 or greater; Low 0.5 - 1.4; Drop out 0.4 or less."
+  },
+  {
+   "id": "lennox-lnx-025",
+   "title": "Flame signal (microamps) - SL280UHNV, EL296DFV",
+   "kind": "specs",
+   "models": [
+    "SL280UH*NV*",
+    "EL296DF*V*"
+   ],
+   "applies_to_text": "SL280UHNV, EL296DFV. Source scope: Applies to the models the document names.",
+   "columns": [
+    "Normal (uA)",
+    "Low (uA)",
+    "Drop out (uA)"
+   ],
+   "rows": [
+    [
+     "2.6 or greater",
+     "2.5 or less",
+     "1.1"
+    ]
+   ],
+   "page": "Table 15 (same in Corp 1126-L5 Table 15)",
+   "refs": [
+    "P2-LENN-LNX-025"
+   ],
+   "status": "verified",
+   "notes": "Two Lennox documents agree. Control shows flame current on its 7-segment display in uA (flame signal mode). Value as printed: Normal 2.6 or greater; Low 2.5 or less; Drop out 1.1."
+  },
+  {
+   "id": "lennox-lnx-026",
+   "title": "Flame signal (microamps) - EL296UHE, EL296DFE",
+   "kind": "specs",
+   "models": [
+    "EL296UH*E*",
+    "EL296DF*E*"
+   ],
+   "applies_to_text": "EL296UHE, EL296DFE. Source scope: Applies to the models the document names.",
+   "columns": [
+    "Normal (uA)",
+    "Low (uA)",
+    "Drop out (uA)"
+   ],
+   "rows": [
+    [
+     "2.6 or greater",
+     "2.5 or less",
+     ".06"
+    ]
+   ],
+   "page": "Flame Signal in Microamps table (same in Corp 1247-L10 Table 9)",
+   "refs": [
+    "P2-LENN-LNX-026"
+   ],
+   "status": "secondary",
+   "notes": "Drop-out '.06' printed in both EL296 E documents, but sibling V-series documents show 1.1; may be a misprint or extraction artifact. Use normal/low values; treat drop-out as unconfirmed. Value as printed: Normal 2.6 or greater; Low 2.5 or less; Drop out .06."
+  },
+  {
+   "id": "lennox-lnx-027",
+   "title": "Flame signal (microamps) - G61MP (2004)",
+   "kind": "specs",
+   "models": [
+    "G61MP-*"
+   ],
+   "applies_to_text": "G61MP (2004). Source scope: Applies to the models the document names.",
+   "columns": [
+    "Normal (uA)",
+    "Low (uA)",
+    "Drop out (uA)"
+   ],
+   "rows": [
+    [
+     "> 0.23",
+     "< 0.22",
+     "0.16"
+    ]
+   ],
+   "page": "flame signal table",
+   "refs": [
+    "P2-LENN-LNX-027"
+   ],
+   "status": "secondary",
+   "notes": "Old SureLight system; very different scale from current models. Archive.org mirror. Value as printed: Normal > 0.23; Low < 0.22; Drop out 0.16."
+  },
+  {
+   "id": "lennox-lnx-028",
+   "title": "Manifold pressure by altitude (Table 12) - 4501-7500 ft band applies at ~5,000 ft",
+   "kind": "setpoints",
+   "models": [
+    "ML180UH030V36A",
+    "ML180UH045V36A",
+    "ML180UH070V36A",
+    "ML180UH070V36B",
+    "ML180UH070V48B",
+    "ML180UH090V48B",
+    "ML180UH110V60C"
+   ],
+   "applies_to_text": "ML180UHV. Source scope: Document covers ML180UHV 030-110; other ML180 versions not checked.",
+   "columns": [
+    "Model",
+    "Gas",
+    "0-2000 ft",
+    "2001-4500 ft",
+    "4501-7500 ft",
+    "7501-10000 ft",
+    "Line min",
+    "Line max"
+   ],
+   "rows": [
+    [
+     "030",
+     "Nat",
+     3.5,
+     3.2,
+     3.0,
+     3.5,
+     4.5,
+     13.0
+    ],
+    [
+     "030",
+     "LP",
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     11.0,
+     13.0
+    ],
+    [
+     "045",
+     "Nat",
+     3.5,
+     3.2,
+     3.0,
+     3.5,
+     4.5,
+     13.0
+    ],
+    [
+     "045",
+     "LP",
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     11.0,
+     13.0
+    ],
+    [
+     "070",
+     "Nat",
+     3.5,
+     3.2,
+     2.8,
+     3.5,
+     4.5,
+     13.0
+    ],
+    [
+     "070",
+     "LP",
+     10.0,
+     10.0,
+     10.0,
+     10.0,
+     11.0,
+     13.0
+    ],
+    [
+     "090",
+     "Nat",
+     3.5,
+     3.2,
+     2.7,
+     3.5,
+     4.5,
+     13.0
+    ],
+    [
+     "090",
+     "LP",
+     10.0,
+     10.0,
+     9.6,
+     10.0,
+     11.0,
+     13.0
+    ],
+    [
+     "110",
+     "Nat",
+     3.5,
+     3.5,
+     3.0,
+     3.5,
+     4.5,
+     13.0
+    ],
+    [
+     "110",
+     "LP",
+     10.0,
+     10.0,
+     9.6,
+     10.0,
+     11.0,
+     13.0
+    ]
+   ],
+   "page": "Table 12 Supply Line and Manifold Pressure Settings at all Altitudes",
+   "refs": [
+    "P2-LENN-LNX-028"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on the 4501-7500 values. 7501-10000 ft NG returns to 3.5 with the high altitude NG orifice kit (Table 13). Units in. w.g. Value as printed: 4501-7500 ft NG manifold: 030 3.0, 045 3.0, 070 2.8, 090 2.7, 110 3.0 in. w.g.; LP 10.0 (030-070), 9.6 (090,110)."
+  },
+  {
+   "id": "lennox-lnx-094",
+   "title": "Manifold pressure by altitude - 4501-7500 ft band applies at ~5,000 ft",
+   "kind": "setpoints",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: ML180UHE(X) per Corp 1120-L4.",
+   "columns": [
+    "Model",
+    "Gas",
+    "0-2000 ft",
+    "2001-4500 ft",
+    "4501-7500 ft",
+    "7501-10000 ft"
+   ],
+   "rows": [
+    [
+     "045",
+     "Nat",
+     3.5,
+     3.2,
+     3.0,
+     3.5
+    ],
+    [
+     "045",
+     "LP",
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ],
+    [
+     "070",
+     "Nat",
+     3.5,
+     3.2,
+     2.8,
+     3.5
+    ],
+    [
+     "070",
+     "LP",
+     10.0,
+     10.0,
+     10.0,
+     10.0
+    ],
+    [
+     "090",
+     "Nat",
+     3.5,
+     3.2,
+     2.7,
+     3.5
+    ],
+    [
+     "090",
+     "LP",
+     10.0,
+     10.0,
+     9.6,
+     10.0
+    ],
+    [
+     "110",
+     "Nat",
+     3.5,
+     3.5,
+     3.0,
+     3.5
+    ],
+    [
+     "110",
+     "LP",
+     10.0,
+     10.0,
+     9.6,
+     10.0
+    ],
+    [
+     "135",
+     "Nat",
+     3.5,
+     3.5,
+     2.9,
+     3.5
+    ],
+    [
+     "135",
+     "LP",
+     10.0,
+     10.0,
+     9.6,
+     10.0
+    ]
+   ],
+   "page": "p. 25, Table 12",
+   "refs": [
+    "P2-LENN-LNX-094"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed. Line pressure NG 4.5 min / 13.0 max; LP 11.0 min / 13.0 max. Value as printed: 4501-7500 ft NG manifold: 045 3.0, 070 2.8, 090 2.7, 110 3.0, 135 2.9 in. w.g.; LP 10.0 (045, 070), 9.6 (090, 110, 135)."
+  },
+  {
+   "id": "lennox-lnx-096",
+   "title": "Pressure switch set points at 4501-7500 ft (in. w.c.)",
+   "kind": "setpoints",
+   "models": [
+    "EL296UH045XE36B",
+    "EL296UH070XE36B",
+    "EL296UH090XE48C",
+    "EL296UH110XE60C",
+    "EL296UH135XE60D"
+   ],
+   "applies_to_text": "EL296UHE. Source scope: EL296UHE per Corp 1246-L10.",
+   "columns": [
+    "Unit",
+    "Set point low (in. w.c.)",
+    "Set point high (in. w.c.)"
+   ],
+   "rows": [
+    [
+     "-045",
+     0.35,
+     0.55
+    ],
+    [
+     "-070-1 & -2",
+     0.45,
+     0.81
+    ],
+    [
+     "-070-3 & later",
+     0.45,
+     0.75
+    ],
+    [
+     "-090",
+     0.5,
+     0.85
+    ],
+    [
+     "-110",
+     0.45,
+     0.81
+    ],
+    [
+     "-135",
+     0.45,
+     0.85
+    ]
+   ],
+   "page": "Table 12 (titled '4501 - 7500’')",
+   "refs": [
+    "P2-LENN-LNX-096"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed for the 4501-7500 ft column. Document does not say whether these are kit switches; it gives no kit numbers or altitude manifold table in readable text. 0-4500 ft column extracted with gaps, not included."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Lennox",
+   "id": "lennox-lnx-016",
+   "kind": "spec",
+   "title": "Hot surface ignitor cold resistance - EL296UHE",
+   "value": "39-70 ohms (room temperature, good ignitor)",
+   "models": [
+    "EL296UH045XE36B",
+    "EL296UH070XE36B",
+    "EL296UH090XE48C",
+    "EL296UH110XE60C",
+    "EL296UH135XE60D"
+   ],
+   "applies_to_text": "EL296UHE. Source scope: Value applies to the models the document names; igniter part number not given in the document.",
+   "page": "ignitor section and service test",
+   "text": "39-70 ohms (room temperature, good ignitor) Ignitor material per document: silicon nitride (SureLight); control supplies 120 V. Voltage check: 120 V + 10%.",
+   "refs": [
+    "P2-LENN-LNX-016"
+   ],
+   "status": "verified",
+   "component": "indoor"
+  },
+  {
+   "make": "Lennox",
+   "id": "lennox-lnx-017",
+   "kind": "spec",
+   "title": "Hot surface ignitor cold resistance - EL296DFE",
+   "value": "39-70 ohms (room temperature, good ignitor)",
+   "models": [
+    "EL296DF045XE36B",
+    "EL296DF070XE48B",
+    "EL296DF090XE48C",
+    "EL296DF110XE60C"
+   ],
+   "applies_to_text": "EL296DFE. Source scope: Value applies to the models the document names; igniter part number not given in the document.",
+   "page": "ignitor section",
+   "text": "39-70 ohms (room temperature, good ignitor) Ignitor material per document: silicon nitride (SureLight); control supplies 120 V.",
+   "refs": [
+    "P2-LENN-LNX-017"
+   ],
+   "status": "verified",
+   "component": "indoor"
+  },
+  {
+   "make": "Lennox",
+   "id": "lennox-lnx-018",
+   "kind": "spec",
+   "title": "Hot surface ignitor cold resistance - EL296DFV(X)",
+   "value": "39-70 ohms (room temperature, good ignitor)",
+   "models": [
+    "EL296DF045XV36B",
+    "EL296DF070XV48B",
+    "EL296DF090XV60C",
+    "EL296DF110XV60C"
+   ],
+   "applies_to_text": "EL296DFV(X). Source scope: Value applies to the models the document names; igniter part number not given in the document.",
+   "page": "ignitor section",
+   "text": "39-70 ohms (room temperature, good ignitor) Ignitor material per document: silicon nitride (SureLight); regulated 120 V.",
+   "refs": [
+    "P2-LENN-LNX-018"
+   ],
+   "status": "verified",
+   "component": "indoor"
+  },
+  {
+   "make": "Lennox",
+   "id": "lennox-lnx-019",
+   "kind": "spec",
+   "title": "Hot surface ignitor cold resistance - SL280UHNV (Corp 1601)",
+   "value": "39-70 ohms (room temperature, good ignitor)",
+   "models": [
+    "SL280UH060NV36A",
+    "SL280UH080NV48B",
+    "SL280UH080NV60C",
+    "SL280UH100NV60C"
+   ],
+   "applies_to_text": "SL280UHNV (Corp 1601). Source scope: Value applies to the models the document names; igniter part number not given in the document.",
+   "page": "ignitor section, Figure 15",
+   "text": "39-70 ohms (room temperature, good ignitor) Ignitor material per document: silicon nitride (SureLight); regulated 120 V. Communicating SL280UHNV (Corp 1116-L4) defers the value to the IOM; not read.",
+   "refs": [
+    "P2-LENN-LNX-019"
+   ],
+   "status": "verified",
+   "component": "indoor"
+  },
+  {
+   "make": "Lennox",
+   "id": "lennox-lnx-020",
+   "kind": "spec",
+   "title": "Hot surface ignitor cold resistance - ML180UHE(X)",
+   "value": "39-70 ohms (room temperature, good ignitor)",
+   "models": [
+    "ML180UH045E36A",
+    "ML180UH070E36A",
+    "ML180UH070E36B",
+    "ML180UH090E48B",
+    "ML180UH090E60C",
+    "ML180UH110E60C",
+    "ML180UH135E60D",
+    "ML180UH*XE*"
+   ],
+   "applies_to_text": "ML180UHE(X). Source scope: Value applies to the models the document names; igniter part number not given in the document.",
+   "page": "pp. 16-17",
+   "text": "39-70 ohms (room temperature, good ignitor) Ignitor material per document: nitride, proprietary ceramic; 120 VAC to ignitor.",
+   "refs": [
+    "P2-LENN-LNX-020"
+   ],
+   "status": "verified",
+   "component": "indoor"
+  },
+  {
+   "make": "Lennox",
+   "id": "lennox-lnx-021",
+   "kind": "spec",
+   "title": "Hot surface ignitor cold resistance - ML180DFE",
+   "value": "39-70 ohms (room temperature, good ignitor)",
+   "models": [
+    "ML180DF045E36A",
+    "ML180DF070E36A",
+    "ML180DF070E36B",
+    "ML180DF090E48B",
+    "ML180DF110E60C"
+   ],
+   "applies_to_text": "ML180DFE. Source scope: Value applies to the models the document names; igniter part number not given in the document.",
+   "page": "p. 14",
+   "text": "39-70 ohms (room temperature, good ignitor) Ignitor material per document: nitride, proprietary ceramic; 120 VAC to ignitor.",
+   "refs": [
+    "P2-LENN-LNX-021"
+   ],
+   "status": "verified",
+   "component": "indoor"
+  },
+  {
+   "make": "Lennox",
+   "id": "lennox-lnx-022",
+   "kind": "spec",
+   "title": "Hot surface ignitor cold resistance - ML180UHV",
+   "value": "39-70 ohms (room temperature, good ignitor)",
+   "models": [
+    "ML180UH030V36A",
+    "ML180UH045V36A",
+    "ML180UH070V36A",
+    "ML180UH070V36B",
+    "ML180UH070V48B",
+    "ML180UH090V48B",
+    "ML180UH110V60C"
+   ],
+   "applies_to_text": "ML180UHV. Source scope: Value applies to the models the document names; igniter part number not given in the document.",
+   "page": "ignitor section",
+   "text": "39-70 ohms (room temperature, good ignitor) Ignitor material per document: non-porous high strength proprietary ceramic.",
+   "refs": [
+    "P2-LENN-LNX-022"
+   ],
+   "status": "verified",
+   "component": "indoor"
+  },
+  {
+   "make": "Lennox",
+   "id": "lennox-lnx-023",
+   "kind": "spec",
+   "title": "Hot surface ignitor cold resistance - G61MP (2004 literature, voltage-ramping SureLight)",
+   "value": "10.9 to 19.7 (ohms)",
+   "models": [
+    "G61MP-36B-045",
+    "G61MP-36B-070",
+    "G61MP-48C-090",
+    "G61MP-60C-090",
+    "G61MP-48C-110",
+    "G61MP-60C-110",
+    "G61MP-60D-135"
+   ],
+   "applies_to_text": "G61MP (2004 literature, voltage-ramping SureLight). Source scope: Value applies to the models the document names; igniter part number not given in the document.",
+   "page": "p. 12, Section C-4 Ignitor",
+   "text": "10.9 to 19.7 (ohms) Ignitor material per document: silicon nitride (SureLight); board ramps ignitor voltage down, so voltage cannot be measured. Source typo 'Ohme' preserved; unit not printed but text says ignitor 'must be ohmed'. Two reads agreed. Hosted on archive.org mirror of the Lennox document; 2004 revision of a discontinued line, so status secondary. This older low-resistance SureLight ignitor explains the 11-19 ohm figure in distributor charts.",
+   "refs": [
+    "P2-LENN-LNX-023"
+   ],
+   "status": "secondary",
+   "component": "indoor"
+  }
+ ],
+ "references": [
+  "P2-LENN-LNX-045",
+  "P2-LENN-LNX-046",
+  "P2-LENN-LNX-047",
+  "P2-LENN-LNX-048",
+  "P2-LENN-LNX-049",
+  "P2-LENN-LNX-050",
+  "P2-LENN-LNX-051",
+  "P2-LENN-LNX-052",
+  "P2-LENN-LNX-053",
+  "P2-LENN-LNX-054",
+  "P2-LENN-LNX-055",
+  "P2-LENN-LNX-056",
+  "P2-LENN-LNX-057",
+  "P2-LENN-LNX-058",
+  "P2-LENN-LNX-059",
+  "P2-LENN-LNX-060",
+  "P2-LENN-LNX-061",
+  "P2-LENN-LNX-062",
+  "P2-LENN-LNX-063",
+  "P2-LENN-LNX-064",
+  "P2-LENN-LNX-065",
+  "P2-LENN-LNX-066",
+  "P2-LENN-LNX-067",
+  "P2-LENN-LNX-068",
+  "P2-LENN-LNX-069",
+  "P2-LENN-LNX-070",
+  "P2-LENN-LNX-071",
+  "P2-LENN-LNX-072",
+  "P2-LENN-LNX-073",
+  "P2-LENN-LNX-074",
+  "P2-LENN-LNX-075",
+  "P2-LENN-LNX-076",
+  "P2-LENN-LNX-077",
+  "P2-LENN-LNX-078",
+  "P2-LENN-LNX-079",
+  "P2-LENN-LNX-080",
+  "P2-LENN-LNX-081",
+  "P2-LENN-LNX-082",
+  "P2-LENN-LNX-083",
+  "P2-LENN-LNX-084",
+  "P2-LENN-LNX-085",
+  "P2-LENN-LNX-086",
+  "P2-LENN-LNX-087",
+  "P2-LENN-LNX-088",
+  "P2-LENN-LNX-089",
+  "P2-LENN-LNX-090",
+  "P2-LENN-LNX-091",
+  "P2-LENN-LNX-092",
+  "P2-LENN-LNX-093",
+  "P2-LENN-LNX-024",
+  "P2-LENN-LNX-025",
+  "P2-LENN-LNX-026",
+  "P2-LENN-LNX-027",
+  "P2-LENN-LNX-028",
+  "P2-LENN-LNX-094",
+  "P2-LENN-LNX-096",
+  "P2-LENN-LNX-016",
+  "P2-LENN-LNX-017",
+  "P2-LENN-LNX-018",
+  "P2-LENN-LNX-019",
+  "P2-LENN-LNX-020",
+  "P2-LENN-LNX-021",
+  "P2-LENN-LNX-022",
+  "P2-LENN-LNX-023",
+  "P2-LENN-LNX-029",
+  "P2-LENN-LNX-030",
+  "P2-LENN-LNX-095",
+  "C5"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 56,
+   "secondary": 9,
+   "conflicting": 2
+  },
+  "documents_read": [
+   {
+    "title": "EL296UHE Series Units, Unit Information",
+    "doc_number": "Corp 1246-L10",
+    "revision": "revised 08/2023",
+    "date": "08/2023",
+    "publisher": "Lennox Industries Inc.",
+    "url": "https://www.lennox.com/dA/c39fdebb9d/1246k.pdf",
+    "hosted_by": "lennox.com"
+   },
+   {
+    "title": "EL296DFE Series Units, Unit Information",
+    "doc_number": "Corp 1247-L10",
+    "revision": "revised 08/2023",
+    "date": "08/2023",
+    "publisher": "Lennox Industries Inc.",
+    "url": "https://www.lennox.com/dA/f608317319/1247k.pdf",
+    "hosted_by": "lennox.com"
+   },
+   {
+    "title": "EL296DFV(X) Unit Information",
+    "doc_number": "Corp 1126-L5",
+    "revision": "revised 08/2022",
+    "date": "08/2022",
+    "publisher": "Lennox Industries Inc.",
+    "url": "https://www.lennox.com/dA/5440a706f5/1126.pdf",
+    "hosted_by": "lennox.com"
+   },
+   {
+    "title": "Communicating-Enabled SL280UHNV Series Units, Unit Information",
+    "doc_number": "Corp 1601-L8",
+    "revision": "revised 04/2024",
+    "date": "04/2024",
+    "publisher": "Lennox Industries Inc.",
+    "url": "https://www.lennox.com/dA/a5fffa461f/1601e.pdf",
+    "hosted_by": "lennox.com"
+   },
+   {
+    "title": "ML180UHE(X) Unit Information",
+    "doc_number": "Corp 1120-L4",
+    "revision": "revised 04-2024",
+    "date": "04-2024",
+    "publisher": "Lennox Industries Inc.",
+    "url": "https://www.lennox.com/dA/b94334c4e1/1120.pdf",
+    "hosted_by": "lennox.com"
+   },
+   {
+    "title": "ML180DFE Series Units, Unit Information",
+    "doc_number": "Corp 1121-L4",
+    "revision": "revised 04/2024",
+    "date": "04/2024",
+    "publisher": "Lennox Industries Inc.",
+    "url": "https://www.lennox.com/dA/b936aec2a5/1121.pdf",
+    "hosted_by": "lennox.com"
+   },
+   {
+    "title": "ML180UHV Unit Information",
+    "doc_number": "Corp 1909-L6",
+    "revision": "revised 04/2024",
+    "date": "04/2024",
+    "publisher": "Lennox Industries Inc.",
+    "url": "https://www.lennox.com/dA/0bf827340d/1909.pdf",
+    "hosted_by": "lennox.com"
+   },
+   {
+    "title": "G61MP Series Units, Service Literature",
+    "doc_number": "Corp 0308-L6",
+    "revision": "revised 10-2004",
+    "date": "10-2004",
+    "publisher": "Lennox Industries Inc.",
+    "url": "https://archive.org/download/manualsonline-id-ed79772a-ad67-4743-b9c7-be9a3800d342/ed79772a-ad67-4743-b9c7-be9a3800d342.pdf",
+    "hosted_by": "archive.org (ManualsOnline mirror of the Lennox document)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 67 items from 8 document(s): 49 fault / alarm codes, 7 tables, 3 manufacturer checks, 8 setpoints, specs, parameters and notes.",
+   "All Lennox research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU: Prodigy 2.0 M3 alarm codes 1, 4, 5, 6, 8, 192, 193; M3 RT16/RT6/RT17 and A2 room sensor resistance tables; CO2/static sensor voltage scales; economizer checkout (P262 2/10 VDC, enthalpy 4-20 mA, PT5 limit); M3 parameters 98, 108, 110, 159; LGH 3-6 and 7.5-12.5 ton high altitude manifold tables (2001-4500 ft) and the Lennox rule above 4500 ft (2% per 1000 ft above sea level); LGH 7.5-12.5 ton high pressure switch settings by coil type, burner control and scroll vacuum protector notes. Split: ELXP 6-10 ton and EL16KP1 defrost LED tables, defrost settings, pressure switches; XP16 ambient/coil sensor table (secondary, gaps). Furnace: igniter resistance for 8 Lennox lines (39-70 ohm on current EL296, SL280UHNV, ML180; 10.9-19.7 on 2004 G61MP); flame signal tables by line; SL280UHNV 7-segment codes E200-E295; ML180UHE LED codes for control 107163-01; ML180UHE/ML180UHV altitude manifold tables and pressure switch kits; EL296UHE pressure switch set points at 4501-7500 ft."
+  ],
+  "unverified": [
+   "All Lennox research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): None included as unverified."
+  ],
+  "missing": [
+   "All Lennox research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): M3 alarm codes 9 and up (table truncated); M2 and CORE/M4 (Enlight, Xion, Model L) alarm tables; RTU ignition control flash codes; RTU low pressure/freezestat/low ambient settings and charging tables; Raider, Landmark, Strategos-specific data; heat pump RTU (rtu-heat-pump) defrost data beyond the shared M3 controller items; split-system known issues/service bulletins (none found); SL297, ML296, EL180 (EL180 is in phase 1) codes; SL280/EL296 high altitude kit numbers; igniter part numbers (no Lennox service document read here prints one); Allied/Armstrong/Ducane/AirEase documents."
+  ],
+  "blocked": [
+   "All Lennox research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Text truncation (not a site block): https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (stops about p. 38 of 151); https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (stops in Table 15 at code 8); https://www.lennox.com/dA/938bc0aefe/508676-01e.pdf and https://www.lennox.com/dA/a685dd6f45/508685-01g.pdf (CORE alarm sections not reached); https://lennox-commercial-prod.dotcms.cloud/dA/7ce34e7d10/file/1069939~1008f.pdf (stops p. 35). Site refusals: manualslib.com (IP blocked), manualshive.com (bot check). Web search budget exhausted before heat pump RTU and Raider searches."
+  ]
+ },
+ "description": "The phase 2 Lennox gas furnace entries (furnace-gas--lennox 1.0.0), placed on the indoor unit of a split system. Applies when the indoor unit's make is Lennox and its type is a gas furnace (or not yet entered). Entry text, models, values and sources are those of furnace-gas--lennox; only the asset keys are renamed to the indoor unit's keys.",
+ "status_note": "Entry statuses: verified 56, secondary 9, conflicting 2. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the indoor gas furnace only; make, model and controller are read from that unit's data tag (indoor.make / indoor.model)."
+}

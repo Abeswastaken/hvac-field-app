@@ -1,0 +1,2150 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "refrigeration-walkin-reachin--copeland",
+ "version": "1.0.0",
+ "title": "Copeland add-on: Commercial refrigeration: walk-in / reach-in",
+ "extends": "refrigeration-walkin-reachin@1.1.0",
+ "equipment_types": [
+  "walk_in",
+  "reach_in"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Copeland",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Emerson Climate Technologies",
+   "Copeland Scroll"
+  ],
+  "match_asset": {
+   "make": [
+    "compressor_make",
+    "make"
+   ],
+   "model": [
+    "compressor_model",
+    "model"
+   ]
+  },
+  "controllers": [
+   "Oil pressure switch",
+   "OPS1 / SENTRONIC+ / electro-mechanical",
+   "SENTRONIC+",
+   "FD113-ZUK",
+   "Comfort Alert",
+   "CoreSense Protection",
+   "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "CoreSense Diagnostics",
+   "Dixell XR06CX",
+   "Dixell XR70CX"
+  ],
+  "scope_note": "Families the research looked at for Copeland: Copeland Discus semi-hermetic (2D/3D/4D/6D) with CoreSense Protection; Copeland semi-hermetic (European D-series) oil pressure safety; Copeland Scroll refrigeration ZB/ZS/ZF with CoreSense Diagnostics; Copeland Scroll ZS**KAE refrigeration 1.3-4.5 HP; Comfort Alert (single-phase scroll module); Dixell XR06CX / XR70CX controllers. Each entry carries its own model scope; an entry applies only to the models its source covers. Matched on the compressor make first (asset compressor_make), then the unit make; offered when the controller is a CoreSense, Comfort Alert or Dixell module."
+ },
+ "asset_fields": [
+  {
+   "key": "compressor_make",
+   "label": "Compressor make",
+   "type": "text"
+  },
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "copeland_mfg_checks",
+   "title": "Copeland: manufacturer checks",
+   "description": "Checks from Copeland documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "copeland_cp_003"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "copeland_cp_003",
+   "label": "SENTRONIC+ shutdown test: power off, remove sensor connection, power on; L-M opens and L-A closes after 2 min +/- 15 s",
+   "type": "passfail",
+   "source_refs": [
+    "P2-REFR-CP-003"
+   ],
+   "tags": [
+    "manufacturer",
+    "copeland"
+   ],
+   "help": "Steps: 1) Turn off power. 2) Remove sensor connection. 3) Turn on power. 4) After 2 min +/- 15 s: L-M open, L-A closed. 5) Sensor check: infinity with compressor stopped, 0 ohm running with sufficient oil pressure. 6) Hold reset no longer than 2 s (OPS bypassed while pressed). Controller: SENTRONIC+. Applies to: Copeland semi-hermetic (European D-series). Source scope: SENTRONIC+ module per Copeland Europe document. Source: Section 3.",
+   "target": {
+    "kind": "info",
+    "text": "SENTRONIC+ shutdown test: power off, remove sensor connection, power on; L-M opens and L-A closes after 2 min +/- 15 s",
+    "status": "verified",
+    "refs": [
+     "P2-REFR-CP-003"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:compressor_model",
+        "op": "empty"
+       },
+       {
+        "field": "asset:model",
+        "op": "empty"
+       }
+      ]
+     },
+     {
+      "field": "asset:compressor_model",
+      "op": "glob",
+      "value": [
+       "DLH*",
+       "D2S*",
+       "D3S*",
+       "D4S*",
+       "D6S*",
+       "D6T*",
+       "D8S*",
+       "D9R*",
+       "D9T*"
+      ]
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "DLH*",
+       "D2S*",
+       "D3S*",
+       "D4S*",
+       "D6S*",
+       "D6T*",
+       "D8S*",
+       "D9R*",
+       "D9T*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "copeland-cp-005",
+   "code": "ALERT 1 flash",
+   "match": [
+    "1",
+    "1FLASH",
+    "1FLASHES",
+    "ALERT1FLASH"
+   ],
+   "title": "Long Run Time / Low Refrigerant Charge",
+   "meaning": "Long Run Time / Low Refrigerant Charge",
+   "checks": [
+    "Low charge",
+    "Evaporator blower not running",
+    "Frozen evaporator coil",
+    "Faulty metering device",
+    "Dirty condenser coil",
+    "Liquid line restriction",
+    "Faulty thermostat",
+    "Second-stage wiring"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-005"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-006",
+   "code": "ALERT 2 flash",
+   "match": [
+    "2",
+    "2FLASH",
+    "2FLASHES",
+    "ALERT2FLASH"
+   ],
+   "title": "System Pressure Trip / High Refrigerant Charge",
+   "meaning": "System Pressure Trip / High Refrigerant Charge",
+   "checks": [
+    "High head pressure (overcharge, non-condensables)",
+    "Poor condenser airflow",
+    "Condenser fan not running",
+    "Return duct leakage"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-006"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-007",
+   "code": "ALERT 3 flash",
+   "match": [
+    "3",
+    "3FLASH",
+    "3FLASHES",
+    "ALERT3FLASH"
+   ],
+   "title": "Short Cycling",
+   "meaning": "Short Cycling",
+   "checks": [
+    "Intermittent thermostat demand",
+    "Defective time delay relay or control board",
+    "If high pressure switch present, see code 2"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-007"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-008",
+   "code": "ALERT 4 flash",
+   "match": [
+    "4",
+    "4FLASH",
+    "4FLASHES",
+    "ALERT4FLASH"
+   ],
+   "title": "Locked Rotor",
+   "meaning": "Locked Rotor",
+   "checks": [
+    "Failed run capacitor",
+    "Low line voltage",
+    "Excess liquid refrigerant in compressor",
+    "Seized bearings (check oil level)"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-008"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-009",
+   "code": "ALERT 5 flash",
+   "match": [
+    "5",
+    "5FLASH",
+    "5FLASHES",
+    "ALERT5FLASH"
+   ],
+   "title": "Open Circuit",
+   "meaning": "Open Circuit",
+   "checks": [
+    "Disconnect/breaker/fuse open",
+    "Contactor failed open",
+    "Manual-reset high pressure switch open",
+    "Open supply wiring",
+    "Long protector reset in extreme ambient",
+    "Damaged windings"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-009"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-010",
+   "code": "ALERT 6 flash",
+   "match": [
+    "6",
+    "6FLASH",
+    "6FLASHES",
+    "ALERT6FLASH"
+   ],
+   "title": "Open Start Circuit",
+   "meaning": "Open Start Circuit",
+   "checks": [
+    "Failed run capacitor",
+    "Open wiring at S terminal",
+    "Damaged start winding"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-010"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-011",
+   "code": "ALERT 7 flash",
+   "match": [
+    "7",
+    "7FLASH",
+    "7FLASHES",
+    "ALERT7FLASH"
+   ],
+   "title": "Open Run Circuit",
+   "meaning": "Open Run Circuit",
+   "checks": [
+    "Open wiring at R terminal",
+    "Damaged run winding"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-011"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-012",
+   "code": "ALERT 8 flash",
+   "match": [
+    "8",
+    "8FLASH",
+    "8FLASHES",
+    "ALERT8FLASH"
+   ],
+   "title": "Welded Contactor",
+   "meaning": "Welded Contactor",
+   "checks": [
+    "Contactor failed closed",
+    "Thermostat demand signal not connected to module (disabled on 543-0010-01 and 943-0010-01)"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-012"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-013",
+   "code": "ALERT 9 flash",
+   "match": [
+    "9",
+    "9FLASH",
+    "9FLASHES",
+    "ALERT9FLASH"
+   ],
+   "title": "Low Voltage (control circuit < 17 VAC)",
+   "meaning": "Low Voltage (control circuit < 17 VAC)",
+   "checks": [
+    "Overloaded control transformer",
+    "Low line voltage"
+   ],
+   "controller": "Comfort Alert",
+   "applies_to_text": "Comfort Alert (single-phase). Source scope: Comfort Alert sticker 2006ECT-54 R7 (part numbers 543-0010-01, 943-0010-01, 543-0012-00 cited); single-phase module (S/R circuits). Not a 3-phase commercial module.",
+   "page": "sticker",
+   "refs": [
+    "P2-REFR-CP-013"
+   ],
+   "status": "verified",
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+  },
+  {
+   "id": "copeland-cp-014",
+   "code": "Green 1 flash",
+   "match": [
+    "1",
+    "1FLASH",
+    "1FLASHES",
+    "GREEN1FLASH"
+   ],
+   "title": "Low oil pressure warning",
+   "meaning": "Low oil pressure detected for over 2 s; compressor may keep running; clears after 2 s of good oil pressure",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-014"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-015",
+   "code": "Green 3 flashes",
+   "match": [
+    "3",
+    "3FLASH",
+    "3FLASHES",
+    "GREEN3FLASHES"
+   ],
+   "title": "Discharge temperature probe open/disconnected",
+   "meaning": "Warning; clears when valid probe data read for over 2 s",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-015"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-016",
+   "code": "Green 4 flashes",
+   "match": [
+    "4",
+    "4FLASH",
+    "4FLASHES",
+    "GREEN4FLASHES"
+   ],
+   "title": "Current sensor disconnected",
+   "meaning": "Warning; clears when sensor connected for over 2 s",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-016"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-017",
+   "code": "Green 5 flashes",
+   "match": [
+    "5",
+    "5FLASH",
+    "5FLASHES",
+    "GREEN5FLASHES"
+   ],
+   "title": "Communication error with E2 (also E2 config mismatch)",
+   "meaning": "Warning; clears when valid message received from rack controller",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-017"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-018",
+   "code": "Yellow 2 flashes",
+   "match": [
+    "2",
+    "2FLASH",
+    "2FLASHES",
+    "YELLOW2FLASHES"
+   ],
+   "title": "Motor protector trip (motor sensors overheated)",
+   "meaning": "Trip; off at least 2 min and until sensors cool",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-018"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-019",
+   "code": "Yellow 3 flashes",
+   "match": [
+    "3",
+    "3FLASH",
+    "3FLASHES",
+    "YELLOW3FLASHES"
+   ],
+   "title": "Discharge temperature trip (probe above 310 F)",
+   "meaning": "Trip; off at least 2 min and until compressor cools (restart about 267 F)",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-019"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-020",
+   "code": "Red 1 flash",
+   "match": [
+    "1",
+    "1FLASH",
+    "1FLASHES",
+    "RED1FLASH"
+   ],
+   "title": "Low oil pressure lockout",
+   "meaning": "Two minutes of accumulated run time with insufficient oil pressure (< 7-9 PSID); manual/remote reset or power cycle",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-020"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-021",
+   "code": "Red 3 flashes",
+   "match": [
+    "3",
+    "3FLASH",
+    "3FLASHES",
+    "RED3FLASHES"
+   ],
+   "title": "Discharge temperature lockout",
+   "meaning": "Probe above 310 F with discharge temp lockout enabled in rack controller; reset required",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-021"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-022",
+   "code": "Solid red",
+   "match": [
+    "SOLIDRED"
+   ],
+   "title": "Module failure lockout",
+   "meaning": "Highest priority event",
+   "controller": "CoreSense Protection",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6: Discus 2D, 3D, 4D, 6D with CoreSense Protection. Solid green = normal running/off.",
+   "page": "Tables 3-6",
+   "refs": [
+    "P2-REFR-CP-022"
+   ],
+   "status": "secondary",
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+  },
+  {
+   "id": "copeland-cp-025",
+   "code": "Alert 1",
+   "match": [
+    "ALERT1"
+   ],
+   "title": "High Discharge Temp",
+   "meaning": "High Discharge Temp - see diagram for setting. Protection shutdown (default): Yes; off time: 20 Min.; consecutive detections until lockout: 4.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-025"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-026",
+   "code": "Alert 2",
+   "match": [
+    "ALERT2"
+   ],
+   "title": "Excess System Limit Trips",
+   "meaning": "Excess System Limit Trips - 4 consecutive system limit trips having 1-15 min runtime each. Protection shutdown (default): Yes; off time: 5 Min.; consecutive detections until lockout: No Lockout.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-026"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-027",
+   "code": "Alert 3",
+   "match": [
+    "ALERT3"
+   ],
+   "title": "Excessive Demand Cycling",
+   "meaning": "Excessive Demand Cycling - Default is 240 cycles per 24 hr. period. Protection shutdown (default): No; off time: -; consecutive detections until lockout: -.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-027"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-028",
+   "code": "Alert 4",
+   "match": [
+    "ALERT4"
+   ],
+   "title": "Locked Rotor",
+   "meaning": "Locked Rotor. Protection shutdown (default): Yes; off time: 20 Min.; consecutive detections until lockout: 4.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-028"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-029",
+   "code": "Alert 5",
+   "match": [
+    "ALERT5"
+   ],
+   "title": "Compressor did not start within allotted time",
+   "meaning": "Compressor did not start within allotted time. Protection shutdown (default): No; off time: -; consecutive detections until lockout: -.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-029"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-030",
+   "code": "Alert 6",
+   "match": [
+    "ALERT6"
+   ],
+   "title": "Phase Loss Detected",
+   "meaning": "Phase Loss Detected. Protection shutdown (default): Yes; off time: 20 Min.; consecutive detections until lockout: 10.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-030"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-031",
+   "code": "Alert 7",
+   "match": [
+    "ALERT7"
+   ],
+   "title": "Reversed Phase Detected",
+   "meaning": "Reversed Phase Detected. Protection shutdown (default): Yes; off time: Until Module Is Reset; consecutive detections until lockout: 1.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-031"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-032",
+   "code": "Alert 8",
+   "match": [
+    "ALERT8"
+   ],
+   "title": "Welded Contactor",
+   "meaning": "Welded Contactor - Current detected without demand. Protection shutdown (default): No; off time: -; consecutive detections until lockout: -.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-032"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-033",
+   "code": "Alert 9",
+   "match": [
+    "ALERT9"
+   ],
+   "title": "Low Module Voltage",
+   "meaning": "Low Module Voltage. Protection shutdown (default): Yes; off time: 5 Min.; consecutive detections until lockout: No Lockout.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-033"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-034",
+   "code": "Alert 10",
+   "match": [
+    "ALERT10"
+   ],
+   "title": "Module Communications Error",
+   "meaning": "Module Communications Error. Protection shutdown (default): No; off time: -; consecutive detections until lockout: -.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-034"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-035",
+   "code": "Alert 11",
+   "match": [
+    "ALERT11"
+   ],
+   "title": "Discharge Temperature Sensor Error",
+   "meaning": "Discharge Temperature Sensor Error. Protection shutdown (default): No; off time: -; consecutive detections until lockout: -.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-035"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-036",
+   "code": "Alert 12",
+   "match": [
+    "ALERT12"
+   ],
+   "title": "Current Transducer Error",
+   "meaning": "Current Transducer Error. Protection shutdown (default): No; off time: -; consecutive detections until lockout: -.",
+   "controller": "CoreSense Diagnostics 543-0223-00 / 543-0209-00",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424 (Oct 2017): 2-4 HP ZB*KC/ZS*K4, 4-7.5 HP ZB*KC/ZF*K4/KVE (panel module 543-0223-00); 7.5-15 HP ZB*K5/ZF*K5 (543-0209-00). LED: green flash = alert no shutdown; yellow flash = trip, auto reset after off time; red flash = lockout, power-cycle reset.",
+   "page": "Table 2",
+   "refs": [
+    "P2-REFR-CP-036"
+   ],
+   "status": "secondary",
+   "notes": "Table read twice from manuals.plus reproduction (consistent); copeland.com PDF text lacked Table 2. DIP switch 6 enables lockouts for high discharge temp, missing phase and locked rotor; reverse phase always locks out. Code 8 displays 24 h after last detection. Discharge temp cut-out: 'See inside label to determine cut out temp.'"
+  },
+  {
+   "id": "copeland-cp-046",
+   "code": "P1",
+   "match": [
+    "P1"
+   ],
+   "title": "Room probe failure",
+   "meaning": "Room probe failure; outputs: Compressor output according to Cy and Cn",
+   "checks": [
+    "Check connections before replacing the probe"
+   ],
+   "controller": "Dixell XR06CX",
+   "models": [
+    "XR06CX*"
+   ],
+   "applies_to_text": "Dixell XR06CX. Source scope: XR06CX manual r1.2 (2015).",
+   "page": "Alarm signalling",
+   "refs": [
+    "P2-REFR-CP-046"
+   ],
+   "status": "verified",
+   "notes": "Read once (table quoted verbatim by fetch tool)."
+  },
+  {
+   "id": "copeland-cp-047",
+   "code": "P2",
+   "match": [
+    "P2"
+   ],
+   "title": "Evaporator probe failure",
+   "meaning": "Evaporator probe failure; outputs: Defrost end is timed",
+   "checks": [
+    "Check connections before replacing the probe"
+   ],
+   "controller": "Dixell XR06CX",
+   "models": [
+    "XR06CX*"
+   ],
+   "applies_to_text": "Dixell XR06CX. Source scope: XR06CX manual r1.2 (2015).",
+   "page": "Alarm signalling",
+   "refs": [
+    "P2-REFR-CP-047"
+   ],
+   "status": "verified",
+   "notes": "Read once (table quoted verbatim by fetch tool)."
+  },
+  {
+   "id": "copeland-cp-048",
+   "code": "HA",
+   "match": [
+    "HA"
+   ],
+   "title": "Maximum temperature alarm",
+   "meaning": "Maximum temperature alarm; outputs: Outputs unchanged",
+   "controller": "Dixell XR06CX",
+   "models": [
+    "XR06CX*"
+   ],
+   "applies_to_text": "Dixell XR06CX. Source scope: XR06CX manual r1.2 (2015).",
+   "page": "Alarm signalling",
+   "refs": [
+    "P2-REFR-CP-048"
+   ],
+   "status": "verified",
+   "notes": "Read once (table quoted verbatim by fetch tool)."
+  },
+  {
+   "id": "copeland-cp-049",
+   "code": "LA",
+   "match": [
+    "LA"
+   ],
+   "title": "Minimum temperature alarm",
+   "meaning": "Minimum temperature alarm; outputs: Outputs unchanged",
+   "controller": "Dixell XR06CX",
+   "models": [
+    "XR06CX*"
+   ],
+   "applies_to_text": "Dixell XR06CX. Source scope: XR06CX manual r1.2 (2015).",
+   "page": "Alarm signalling",
+   "refs": [
+    "P2-REFR-CP-049"
+   ],
+   "status": "verified",
+   "notes": "Read once (table quoted verbatim by fetch tool)."
+  },
+  {
+   "id": "copeland-cp-050",
+   "code": "EA",
+   "match": [
+    "EA"
+   ],
+   "title": "External alarm",
+   "meaning": "External alarm; outputs: Outputs unchanged",
+   "controller": "Dixell XR06CX",
+   "models": [
+    "XR06CX*"
+   ],
+   "applies_to_text": "Dixell XR06CX. Source scope: XR06CX manual r1.2 (2015).",
+   "page": "Alarm signalling",
+   "refs": [
+    "P2-REFR-CP-050"
+   ],
+   "status": "verified",
+   "notes": "Read once (table quoted verbatim by fetch tool)."
+  },
+  {
+   "id": "copeland-cp-051",
+   "code": "CA",
+   "match": [
+    "CA"
+   ],
+   "title": "Serious external alarm",
+   "meaning": "Serious external alarm; outputs: All outputs OFF",
+   "controller": "Dixell XR06CX",
+   "models": [
+    "XR06CX*"
+   ],
+   "applies_to_text": "Dixell XR06CX. Source scope: XR06CX manual r1.2 (2015).",
+   "page": "Alarm signalling",
+   "refs": [
+    "P2-REFR-CP-051"
+   ],
+   "status": "verified",
+   "notes": "Read once (table quoted verbatim by fetch tool)."
+  },
+  {
+   "id": "copeland-cp-052",
+   "code": "dA",
+   "match": [
+    "DA"
+   ],
+   "title": "Door Open",
+   "meaning": "Door Open; outputs: Compressor and fans restarts",
+   "controller": "Dixell XR06CX",
+   "models": [
+    "XR06CX*"
+   ],
+   "applies_to_text": "Dixell XR06CX. Source scope: XR06CX manual r1.2 (2015).",
+   "page": "Alarm signalling",
+   "refs": [
+    "P2-REFR-CP-052"
+   ],
+   "status": "verified",
+   "notes": "Read once (table quoted verbatim by fetch tool)."
+  },
+  {
+   "id": "copeland-cp-053",
+   "code": "P1",
+   "match": [
+    "P1"
+   ],
+   "title": "Room probe failure",
+   "meaning": "Room probe failure; outputs: Compressor follows Con/CoF",
+   "checks": [
+    "Check connections before replacing the probe"
+   ],
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-053"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-054",
+   "code": "P2",
+   "match": [
+    "P2"
+   ],
+   "title": "Evaporator probe failure",
+   "meaning": "Evaporator probe failure; outputs: Defrost end is timed",
+   "checks": [
+    "Check connections before replacing the probe"
+   ],
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-054"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-055",
+   "code": "P3",
+   "match": [
+    "P3"
+   ],
+   "title": "Third probe failure",
+   "meaning": "Third probe failure; outputs: Outputs unchanged",
+   "checks": [
+    "Check connections before replacing the probe"
+   ],
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-055"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-056",
+   "code": "P4",
+   "match": [
+    "P4"
+   ],
+   "title": "Fourth probe failure",
+   "meaning": "Fourth probe failure; outputs: Outputs unchanged",
+   "checks": [
+    "Check connections before replacing the probe"
+   ],
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-056"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-057",
+   "code": "HA",
+   "match": [
+    "HA"
+   ],
+   "title": "Maximum temperature alarm",
+   "meaning": "Maximum temperature alarm; outputs: Outputs unchanged",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-057"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-058",
+   "code": "LA",
+   "match": [
+    "LA"
+   ],
+   "title": "Minimum temperature alarm",
+   "meaning": "Minimum temperature alarm; outputs: Outputs unchanged",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-058"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-059",
+   "code": "HA2",
+   "match": [
+    "HA2"
+   ],
+   "title": "Condenser high temperature",
+   "meaning": "Condenser high temperature; outputs: Depends on AC2",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-059"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-060",
+   "code": "LA2",
+   "match": [
+    "LA2"
+   ],
+   "title": "Condenser low temperature",
+   "meaning": "Condenser low temperature; outputs: Depends on bLL",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-060"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-061",
+   "code": "dA",
+   "match": [
+    "DA"
+   ],
+   "title": "Door open",
+   "meaning": "Door open; outputs: Compressor and fans restart",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-061"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-062",
+   "code": "EA",
+   "match": [
+    "EA"
+   ],
+   "title": "External alarm",
+   "meaning": "External alarm; outputs: Outputs unchanged",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-062"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-063",
+   "code": "CA",
+   "match": [
+    "CA"
+   ],
+   "title": "Serious external alarm (i2F=bAL) or pressure switch alarm (i2F=PAL)",
+   "meaning": "Serious external alarm (i2F=bAL) or pressure switch alarm (i2F=PAL); outputs: All outputs off; PAL clears only by power cycle",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-063"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-064",
+   "code": "rtc",
+   "match": [
+    "RTC"
+   ],
+   "title": "Real time clock alarm",
+   "meaning": "Real time clock alarm; outputs: Alarm output on; defrosts follow idF; set clock",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-064"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  },
+  {
+   "id": "copeland-cp-065",
+   "code": "rtF",
+   "match": [
+    "RTF"
+   ],
+   "title": "Real time clock board failure",
+   "meaning": "Real time clock board failure; outputs: Alarm output on; defrosts follow idF; contact service",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual r1.3 (2015).",
+   "page": "Section 14 Alarm signals",
+   "refs": [
+    "P2-REFR-CP-065"
+   ],
+   "status": "verified",
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "copeland-cp-002",
+   "title": "Oil pressure safety device settings",
+   "kind": "specs",
+   "controller": "OPS1 / SENTRONIC+ / electro-mechanical",
+   "models": [
+    "DLH*",
+    "D2S*",
+    "D3S*",
+    "D4S*",
+    "D6S*",
+    "D6T*",
+    "D8S*",
+    "D9R*",
+    "D9T*"
+   ],
+   "applies_to_text": "Copeland semi-hermetic (European D-series). Source scope: Copeland Europe semi-hermetics DLH, D2-D8 (approved switch list), D9R/T named in figures.",
+   "columns": [
+    "Device",
+    "Cut-out (bar)",
+    "Cut-in (bar)",
+    "Time delay (s)",
+    "Reset"
+   ],
+   "rows": [
+    [
+     "OPS1",
+     "0.63 +/- 0.15",
+     "0.95 +/- 0.15",
+     "120",
+     "Manual"
+    ],
+    [
+     "SENTRONIC+",
+     "0.55 +/- 0.1",
+     "0.90 +/- 0.1",
+     "120 +/- 15",
+     "Manual"
+    ],
+    [
+     "Electro-mechanical switch",
+     "0.63 +/- 0.14",
+     "0.90 +/- 0.1",
+     "120 +/- 15",
+     "Manual"
+    ]
+   ],
+   "page": "Table 1, Sections 3-4",
+   "refs": [
+    "P2-REFR-CP-002"
+   ],
+   "status": "verified",
+   "notes": "Converted approx.: 0.55 bar = 8.0 psi, 0.63 bar = 9.1 psi, 0.90 bar = 13.1 psi, 0.95 bar = 13.8 psi. Read twice, consistent. SENTRONIC+ accumulates low-pressure time; 4 min good pressure resets timer."
+  },
+  {
+   "id": "copeland-cp-038",
+   "title": "Pressure control limits (low minimum / high maximum) by refrigerant",
+   "kind": "setpoints",
+   "models": [
+    "ZS09KAE*",
+    "ZS11KAE*",
+    "ZS13KAE*",
+    "ZS15KAE*",
+    "ZS19KAE*",
+    "ZS21KAE*",
+    "ZS26KAE*",
+    "ZS29KAE*",
+    "ZS33KAE*"
+   ],
+   "applies_to_text": "Copeland Scroll ZS**KAE. Source scope: AE4-1387 R7 (Mar 2015): ZS09-ZS33KAE refrigeration scrolls 1.3-4.5 HP only.",
+   "columns": [
+    "Refrigerant",
+    "Low (min.)",
+    "High (max.)"
+   ],
+   "rows": [
+    [
+     "R-404A/R-507",
+     "8 psig",
+     "450 psig"
+    ],
+    [
+     "R-134a",
+     "4 psig",
+     "340 psig"
+    ],
+    [
+     "R-22",
+     "17 psig",
+     "425 psig"
+    ],
+    [
+     "R-407A/R-448A/R-449A",
+     "6 psig",
+     "428 psig"
+    ],
+    [
+     "R-407C",
+     "1 in Hg",
+     "425 psig"
+    ]
+   ],
+   "page": "p. 11, Table 5",
+   "refs": [
+    "P2-REFR-CP-038"
+   ],
+   "status": "verified",
+   "notes": "Low row read twice (consistent); high row read once (second read only)."
+  },
+  {
+   "id": "copeland-cp-041",
+   "title": "Crankcase heater required above charge limit: ZS09-19KAE 8 lb (40 W), ZS21-33KAE 10 lb (70 W)",
+   "kind": "specs",
+   "models": [
+    "ZS09KAE*",
+    "ZS11KAE*",
+    "ZS13KAE*",
+    "ZS15KAE*",
+    "ZS19KAE*",
+    "ZS21KAE*",
+    "ZS26KAE*",
+    "ZS29KAE*",
+    "ZS33KAE*"
+   ],
+   "applies_to_text": "Copeland Scroll ZS**KAE. Source scope: AE4-1387 R7 (Mar 2015): ZS09-ZS33KAE refrigeration scrolls 1.3-4.5 HP only.",
+   "columns": [
+    "Models",
+    "Charge limit (lb)",
+    "Heater W",
+    "Volts available"
+   ],
+   "rows": [
+    [
+     "ZS09-19KAE",
+     8,
+     40,
+     "120/240/480"
+    ],
+    [
+     "ZS21-33KAE",
+     10,
+     70,
+     "120/240/480/575"
+    ]
+   ],
+   "page": "pp. 4, 10 (Tables 2-3)",
+   "refs": [
+    "P2-REFR-CP-041"
+   ],
+   "status": "verified",
+   "notes": "Read twice, consistent. Expected amps ~ W / V."
+  },
+  {
+   "id": "copeland-cp-066",
+   "title": "XR70CX manual default parameters (units C unless noted)",
+   "kind": "parameters",
+   "controller": "Dixell XR70CX",
+   "models": [
+    "XR70CX*"
+   ],
+   "applies_to_text": "Dixell XR70CX. Source scope: XR70CX manual defaults only; units leaving an OEM (e.g. condensing unit or case maker) are usually pre-programmed differently. Read the controller.",
+   "columns": [
+    "Label",
+    "Name",
+    "Range",
+    "Default"
+   ],
+   "rows": [
+    [
+     "SEt",
+     "Set point",
+     "LS to US",
+     "-5.0 C"
+    ],
+    [
+     "HY",
+     "Differential",
+     "0.1-25.5 C / 1-45 F",
+     "2.0"
+    ],
+    [
+     "AC",
+     "Anti-short cycle delay",
+     "0-50 min",
+     "1"
+    ],
+    [
+     "Con",
+     "Compressor ON time with faulty probe",
+     "0-255 min",
+     "15"
+    ],
+    [
+     "CoF",
+     "Compressor OFF time with faulty probe",
+     "0-255 min",
+     "30"
+    ],
+    [
+     "tdF",
+     "Defrost type",
+     "EL; in",
+     "EL"
+    ],
+    [
+     "dtE",
+     "Defrost termination temperature",
+     "-55 to 50.0 C / -67 to 122 F",
+     "8 (C)"
+    ],
+    [
+     "idF",
+     "Interval between defrost cycles",
+     "0-120 h",
+     "6"
+    ],
+    [
+     "MdF",
+     "Maximum length for defrost",
+     "0-255 min",
+     "30"
+    ],
+    [
+     "dSd",
+     "Start defrost delay",
+     "0-255 min",
+     "0"
+    ],
+    [
+     "Fdt",
+     "Draining (drip) time",
+     "0-255 min",
+     "0"
+    ],
+    [
+     "dPo",
+     "First defrost after start-up",
+     "n; Y",
+     "n"
+    ],
+    [
+     "FnC",
+     "Fan operating mode",
+     "C-n; o-n; C-Y; o-Y",
+     "o-n"
+    ],
+    [
+     "Fnd",
+     "Fan delay after defrost",
+     "0-255 min",
+     "10"
+    ],
+    [
+     "FSt",
+     "Fan stop temperature",
+     "-55 to 50.0 C / -67 to 122 F",
+     "2 (C)"
+    ],
+    [
+     "ALU",
+     "Maximum temperature alarm",
+     "Rel 0-50 C; AbS ALL-150 C",
+     "110.0"
+    ],
+    [
+     "ALL",
+     "Minimum temperature alarm",
+     "Rel 0-50 C; AbS -100 C-ALU",
+     "-50.0"
+    ],
+    [
+     "AFH",
+     "Alarm recovery differential",
+     "0.1-25.5 C / 1-45 F",
+     "1.0"
+    ],
+    [
+     "ALd",
+     "Temperature alarm delay",
+     "0-255 min",
+     "15"
+    ],
+    [
+     "dAo",
+     "Temperature alarm delay at start-up",
+     "0.0-24h00",
+     "1.3 (1 h 30 min)"
+    ],
+    [
+     "nPS",
+     "Number of pressure switch activations",
+     "0-15",
+     "15"
+    ],
+    [
+     "PbC",
+     "Kind of probe",
+     "PtC; ntC",
+     "ntC"
+    ]
+   ],
+   "page": "Section 17 Default setting values",
+   "refs": [
+    "P2-REFR-CP-066"
+   ],
+   "status": "verified",
+   "notes": "Read twice, consistent. CF default is C, so dtE 8 = 46 F (converted), FSt 2 = 36 F (converted). Probe: NTC -40 to 110 C or PTC -100 to 150 C."
+  },
+  {
+   "id": "copeland-cp-067",
+   "title": "XR06CX manual default parameters",
+   "kind": "parameters",
+   "controller": "Dixell XR06CX",
+   "models": [
+    "XR06CX*"
+   ],
+   "applies_to_text": "Dixell XR06CX. Source scope: XR06CX manual defaults; OEM programming may differ.",
+   "columns": [
+    "Label",
+    "Name",
+    "Range",
+    "Default"
+   ],
+   "rows": [
+    [
+     "Hy",
+     "Differential",
+     "0.1-25 C / 1-45 F",
+     "2.0 C / 4 F"
+    ],
+    [
+     "AC",
+     "Anti-short cycle delay",
+     "0-50 min",
+     "1"
+    ],
+    [
+     "Cy",
+     "Compressor ON time faulty probe",
+     "0-99 min",
+     "15"
+    ],
+    [
+     "Cn",
+     "Compressor OFF time faulty probe",
+     "0-99 min",
+     "30"
+    ],
+    [
+     "Ad",
+     "Temperature alarm delay",
+     "0-99 min",
+     "15"
+    ],
+    [
+     "dA",
+     "Exclusion of temperature alarm at startup",
+     "0-99 min",
+     "90"
+    ],
+    [
+     "td",
+     "Defrost type",
+     "EL - in",
+     "EL"
+    ],
+    [
+     "dE",
+     "Defrost termination temperature",
+     "-55-50 C / -67-99 F",
+     "8.0 C / 46 F"
+    ],
+    [
+     "id",
+     "Interval between defrost cycles",
+     "0-99 h",
+     "6"
+    ],
+    [
+     "Md",
+     "Maximum length for defrost",
+     "0-99 min",
+     "30"
+    ],
+    [
+     "Fd",
+     "Fans delay after defrost",
+     "0-99 min",
+     "10"
+    ],
+    [
+     "FS",
+     "Fans stop temperature",
+     "-55-50 C / -67-99 F",
+     "2.0 C / 36 F"
+    ],
+    [
+     "FC",
+     "Fans operating mode",
+     "cn-on-cY-oY",
+     "on"
+    ]
+   ],
+   "page": "Default setting values",
+   "refs": [
+    "P2-REFR-CP-067"
+   ],
+   "status": "secondary",
+   "notes": "Read once; manual itself is inconsistent on id units (minutes in section 7, hours in table)."
+  }
+ ],
+ "known_issues": [
+  {
+   "id": "copeland-cp-042",
+   "title": "Pump-down short cycling on ZS09-ZS33KAE; use 3-minute time delay",
+   "applies_to": {
+    "make": "Copeland",
+    "scope_note": "Document limits this to ZS09KAE through ZS33KAE. Known on the models listed in the source; not documented for other Copeland models in the documents read.",
+    "models": [
+     "ZS09KAE*",
+     "ZS11KAE*",
+     "ZS13KAE*",
+     "ZS15KAE*",
+     "ZS19KAE*",
+     "ZS21KAE*",
+     "ZS26KAE*",
+     "ZS29KAE*",
+     "ZS33KAE*"
+    ]
+   },
+   "text": "Pump-down short cycling on ZS09-ZS33KAE; use 3-minute time delay Read twice.",
+   "refs": [
+    "P2-REFR-CP-042"
+   ],
+   "status": "verified",
+   "checks": [
+    "Check low-pressure control location and setting (close differential increases short cycling)",
+    "Add 3-minute time delay if short cycling cannot be avoided"
+   ],
+   "page": "p. 5"
+  },
+  {
+   "id": "copeland-cp-043",
+   "title": "ZS09-19KAE three-phase motors (TFD/TFE/TF7/TF5) use Scott-T connection: winding resistances unequal by design",
+   "applies_to": {
+    "make": "Copeland",
+    "scope_note": "ZS09-19KAE-(TFD, TFE, TF7, TF5) only. Known on the models listed in the source; not documented for other Copeland models in the documents read.",
+    "models": [
+     "ZS09KAE-TFD",
+     "ZS09KAE-TFE",
+     "ZS19KAE-TF5",
+     "ZS*KAE-TF7"
+    ]
+   },
+   "text": "ZS09-19KAE three-phase motors (TFD/TFE/TF7/TF5) use Scott-T connection: winding resistances unequal by design models list is a glob approximation of 'ZS09-19KAE-(TFD, TFE, TF7, TF5)'.",
+   "refs": [
+    "P2-REFR-CP-043"
+   ],
+   "status": "verified",
+   "checks": [
+    "Compare winding readings with the two published resistance values before condemning"
+   ],
+   "page": "p. 8, NOTICE"
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-001",
+   "kind": "setpoint",
+   "title": "Net oil pressure normal range and trip point",
+   "value": "Normal 1.05-4.2 bar above crankcase; switch should trip below 0.63 bar differential after 120 s",
+   "models": [
+    "DLH*",
+    "D2S*",
+    "D3S*",
+    "D4S*",
+    "D6S*",
+    "D6T*",
+    "D8S*",
+    "D9R*",
+    "D9T*"
+   ],
+   "controller": "Oil pressure switch",
+   "applies_to_text": "Copeland semi-hermetic (European D-series). Source scope: Copeland Application Engineering Europe document; covers DLH, D2S-D8S, D9R/T. US Discus models not named.",
+   "page": "Section 1-2",
+   "text": "Normal 1.05-4.2 bar above crankcase; switch should trip below 0.63 bar differential after 120 s Converted: 1.05 bar = 15.2 psi, 4.2 bar = 60.9 psi, 0.63 bar = 9.1 psi. Net oil = pump outlet minus crankcase. Read twice, consistent.",
+   "refs": [
+    "P2-REFR-CP-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-004",
+   "kind": "spec",
+   "title": "FD113-ZUK oil pressure safety: 4-65 psid adjustable, time delay 20-150 s (factory 120 s), manual reset",
+   "value": "4-65 psid; 20-150 s, factory 120 s; timer stop 3 psid above timer start",
+   "controller": "FD113-ZUK",
+   "applies_to_text": "Source scope: Copeland/White-Rodgers FD113-ZUK (item 097456); approved for DLH, D2-D8 in D7.8.1 Table 2 (as FD 113 ZU). Specific cut-out for a given compressor not given here.",
+   "page": "Specifications",
+   "text": "4-65 psid; 20-150 s, factory 120 s; timer stop 3 psid above timer start Read once; the setting to use comes from the compressor bulletin.",
+   "refs": [
+    "P2-REFR-CP-004"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-023",
+   "kind": "setpoint",
+   "title": "CoreSense Protection thresholds: oil < 7-9 PSID for 120 s accumulated = lockout; discharge trip > 310 F, restart ~267 F",
+   "value": "Oil: < 7-9 PSID, 120 s accumulated. Discharge temp: trip > 310 F, restart approx. 267 F.",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "controller": "CoreSense Protection",
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6 Discus 2D-6D.",
+   "page": "Oil pressure / discharge temperature sections",
+   "text": "Oil: < 7-9 PSID, 120 s accumulated. Discharge temp: trip > 310 F, restart approx. 267 F. Read twice, consistent.",
+   "refs": [
+    "P2-REFR-CP-023"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-024",
+   "kind": "setpoint",
+   "title": "Motor PTC trip/reset resistance",
+   "value": "FS_/ES_ motors and 4D/6D: trip > 13 kohm, reset < 3.2 kohm after 5 min off. AWX/M/D motors: trip > 4.5 kohm, reset < 2.75 kohm after 5 min off.",
+   "models": [
+    "2D*",
+    "3D*",
+    "4D*",
+    "6D*"
+   ],
+   "controller": "CoreSense Protection",
+   "applies_to_text": "Copeland Discus with CoreSense Protection. Source scope: AE8-1367 R6 Discus 2D-6D by motor code.",
+   "page": "Motor protection section",
+   "text": "FS_/ES_ motors and 4D/6D: trip > 13 kohm, reset < 3.2 kohm after 5 min off. AWX/M/D motors: trip > 4.5 kohm, reset < 2.75 kohm after 5 min off. Read twice, consistent.",
+   "refs": [
+    "P2-REFR-CP-024"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-037",
+   "kind": "spec",
+   "title": "CoreSense Diagnostics module power 110-230 VAC (85-265 VAC range); current not accurate below 1 A (2-7.5 HP) / 3 A (7.5-15 HP)",
+   "value": "85-265 VAC 50/60 Hz; min accurate current 1 A / 3 A",
+   "models": [
+    "ZB*KC",
+    "ZS*K4",
+    "ZF*K4",
+    "ZF*KVE",
+    "ZB*K5",
+    "ZF*K5"
+   ],
+   "controller": "CoreSense Diagnostics",
+   "applies_to_text": "Copeland Scroll refrigeration with CoreSense Diagnostics. Source scope: AE8-1424.",
+   "page": "Specifications",
+   "text": "85-265 VAC 50/60 Hz; min accurate current 1 A / 3 A Read once.",
+   "refs": [
+    "P2-REFR-CP-037"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-039",
+   "kind": "setpoint",
+   "title": "Minimum 20 F suction superheat 6 in. from suction valve; crankcase-to-saturated suction difference min 50 F (not below 25 F, max 2 min below 50 F in transitions)",
+   "value": "20 F min superheat; 50 F min crankcase differential",
+   "models": [
+    "ZS09KAE*",
+    "ZS11KAE*",
+    "ZS13KAE*",
+    "ZS15KAE*",
+    "ZS19KAE*",
+    "ZS21KAE*",
+    "ZS26KAE*",
+    "ZS29KAE*",
+    "ZS33KAE*"
+   ],
+   "applies_to_text": "Copeland Scroll ZS**KAE. Source scope: AE4-1387 R7 (Mar 2015): ZS09-ZS33KAE refrigeration scrolls 1.3-4.5 HP only.",
+   "page": "p. 4",
+   "text": "20 F min superheat; 50 F min crankcase differential Read twice, consistent. Crankcase differential supersedes superheat during continuous operation.",
+   "refs": [
+    "P2-REFR-CP-039"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-040",
+   "kind": "setpoint",
+   "title": "Discharge line thermostat keeps discharge line below 275 F maximum; mount ~6 in. from discharge tube outlet",
+   "value": "275 F max",
+   "models": [
+    "ZS09KAE*",
+    "ZS11KAE*",
+    "ZS13KAE*",
+    "ZS15KAE*",
+    "ZS19KAE*",
+    "ZS21KAE*",
+    "ZS26KAE*",
+    "ZS29KAE*",
+    "ZS33KAE*"
+   ],
+   "applies_to_text": "Copeland Scroll ZS**KAE. Source scope: AE4-1387 R7 (Mar 2015): ZS09-ZS33KAE refrigeration scrolls 1.3-4.5 HP only.",
+   "page": "p. 5",
+   "text": "275 F max Read twice. Differs from the generic 225 F guidance in AE17-1260 (phase 1): this is a model-specific maximum, not a target.",
+   "refs": [
+    "P2-REFR-CP-040"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-044",
+   "kind": "note",
+   "title": "Internal pressure relief opens at 375-450 psi discharge-to-suction differential; not approved for racks; never run in deep vacuum",
+   "models": [
+    "ZS09KAE*",
+    "ZS11KAE*",
+    "ZS13KAE*",
+    "ZS15KAE*",
+    "ZS19KAE*",
+    "ZS21KAE*",
+    "ZS26KAE*",
+    "ZS29KAE*",
+    "ZS33KAE*"
+   ],
+   "applies_to_text": "Copeland Scroll ZS**KAE. Source scope: AE4-1387 R7 (Mar 2015): ZS09-ZS33KAE refrigeration scrolls 1.3-4.5 HP only.",
+   "page": "pp. 5-7",
+   "text": "Internal pressure relief opens at 375-450 psi discharge-to-suction differential; not approved for racks; never run in deep vacuum Read twice.",
+   "refs": [
+    "P2-REFR-CP-044"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Copeland",
+   "id": "copeland-cp-045",
+   "kind": "spec",
+   "title": "ZS29KAE-PFV and ZS33KAE-PFV not qualified for full +/-10% voltage range",
+   "models": [
+    "ZS29KAE-PFV",
+    "ZS33KAE-PFV"
+   ],
+   "applies_to_text": "Copeland Scroll ZS**KAE. Source scope: Only these two models per Table 8 note.",
+   "page": "p. 11, Table 8 note",
+   "text": "ZS29KAE-PFV and ZS33KAE-PFV not qualified for full +/-10% voltage range Exact allowed range not captured; check Table 8.",
+   "refs": [
+    "P2-REFR-CP-045"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "references": [
+  "P2-REFR-CP-001",
+  "P2-REFR-CP-002",
+  "P2-REFR-CP-003",
+  "P2-REFR-CP-004",
+  "P2-REFR-CP-005",
+  "P2-REFR-CP-006",
+  "P2-REFR-CP-007",
+  "P2-REFR-CP-008",
+  "P2-REFR-CP-009",
+  "P2-REFR-CP-010",
+  "P2-REFR-CP-011",
+  "P2-REFR-CP-012",
+  "P2-REFR-CP-013",
+  "P2-REFR-CP-014",
+  "P2-REFR-CP-015",
+  "P2-REFR-CP-016",
+  "P2-REFR-CP-017",
+  "P2-REFR-CP-018",
+  "P2-REFR-CP-019",
+  "P2-REFR-CP-020",
+  "P2-REFR-CP-021",
+  "P2-REFR-CP-022",
+  "P2-REFR-CP-023",
+  "P2-REFR-CP-024",
+  "P2-REFR-CP-025",
+  "P2-REFR-CP-026",
+  "P2-REFR-CP-027",
+  "P2-REFR-CP-028",
+  "P2-REFR-CP-029",
+  "P2-REFR-CP-030",
+  "P2-REFR-CP-031",
+  "P2-REFR-CP-032",
+  "P2-REFR-CP-033",
+  "P2-REFR-CP-034",
+  "P2-REFR-CP-035",
+  "P2-REFR-CP-036",
+  "P2-REFR-CP-037",
+  "P2-REFR-CP-038",
+  "P2-REFR-CP-039",
+  "P2-REFR-CP-040",
+  "P2-REFR-CP-041",
+  "P2-REFR-CP-042",
+  "P2-REFR-CP-043",
+  "P2-REFR-CP-044",
+  "P2-REFR-CP-045",
+  "P2-REFR-CP-046",
+  "P2-REFR-CP-047",
+  "P2-REFR-CP-048",
+  "P2-REFR-CP-049",
+  "P2-REFR-CP-050",
+  "P2-REFR-CP-051",
+  "P2-REFR-CP-052",
+  "P2-REFR-CP-053",
+  "P2-REFR-CP-054",
+  "P2-REFR-CP-055",
+  "P2-REFR-CP-056",
+  "P2-REFR-CP-057",
+  "P2-REFR-CP-058",
+  "P2-REFR-CP-059",
+  "P2-REFR-CP-060",
+  "P2-REFR-CP-061",
+  "P2-REFR-CP-062",
+  "P2-REFR-CP-063",
+  "P2-REFR-CP-064",
+  "P2-REFR-CP-065",
+  "P2-REFR-CP-066",
+  "P2-REFR-CP-067"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 44,
+   "secondary": 23
+  },
+  "documents_read": [
+   {
+    "title": "Oil Pressure Safety Control for Semi-Hermetics (Technical Information)",
+    "doc_number": "D7.8.1/0704-0705/E",
+    "date": "Jul-05",
+    "publisher": "Copeland (Emerson Climate Technologies, Application Engineering Europe)",
+    "url": "https://media.copeland.com/af2a4d25-e3a9-4834-ae22-b16b01043bc8/EN_TI_D070801_OilPressureSafety.pdf",
+    "hosted_by": "media.copeland.com"
+   },
+   {
+    "title": "FD113-ZUK Oil Pressure Safety Control (catalog page)",
+    "doc_number": "footer R-4899_148_12.16.20",
+    "date": "possibly 12/16/20 (footer)",
+    "publisher": "Copeland / White-Rodgers",
+    "url": "https://d1-live.copeland.com/documents/fd113-zuk-oil-pressure-safety-control-catalog-en-us-1568804.pdf",
+    "hosted_by": "d1-live.copeland.com"
+   },
+   {
+    "title": "Comfort Alert status LED / troubleshooting sticker",
+    "doc_number": "2006ECT-54 R7",
+    "revision": "R7",
+    "date": "6/09",
+    "publisher": "Emerson Climate Technologies (Copeland)",
+    "url": "https://d1-live.copeland.com/documents/comfort-alert-troubleshooting-guide-en-2884896.pdf",
+    "hosted_by": "d1-live.copeland.com"
+   },
+   {
+    "title": "CoreSense Protection for Copeland Discus Compressors",
+    "doc_number": "AE8-1367",
+    "revision": "R6",
+    "date": "August 2018",
+    "publisher": "Emerson Climate Technologies",
+    "url": "https://www.industrialstores.com/media/industrialstores/product/attachments/CopelandCoreSenseProtectionModuleTechnicalDatasheet.pdf",
+    "hosted_by": "industrialstores.com (distributor copy of Emerson bulletin)"
+   },
+   {
+    "title": "CoreSense Diagnostic Modules for Copeland Scroll Refrigeration Compressors",
+    "doc_number": "AE8-1424",
+    "revision": "not stated",
+    "date": "October 2017",
+    "publisher": "Emerson Climate Technologies",
+    "url": "https://d1-live.copeland.com/documents/ae-bulletin-ae81424-coresense-diagnostics-for-copeland-scroll-compressors-en-us-5245874.pdf ; table read from https://manuals.plus/m/e1b01100f190ca6132795cba12eda54f3ae1a7adea0a40f78c06906ce6e2797b",
+    "hosted_by": "d1-live.copeland.com (Table 2 missing from text extraction); manuals.plus reproduction for Table 2"
+   },
+   {
+    "title": "Application Guidelines for ZS**KAE Refrigeration Copeland Scroll Compressors 1.3-4.5 HP",
+    "doc_number": "AE4-1387",
+    "revision": "R7",
+    "date": "March 2015",
+    "publisher": "Emerson Climate Technologies",
+    "url": "https://webapps2.copeland.com/ci/zska/ae1387.pdf",
+    "hosted_by": "webapps2.copeland.com"
+   },
+   {
+    "title": "XR06CX Digital Controller with Defrost and Fans Management",
+    "doc_number": "1592020160 XR06CX GB",
+    "revision": "r1.2",
+    "date": "27.07.2015",
+    "publisher": "Dixell (Emerson)",
+    "url": "https://webapps.emerson.com/Dixell/Content/Pages/Manuals/E-CLASS/XR06CX/XR06CX-GB.pdf",
+    "hosted_by": "webapps.emerson.com"
+   },
+   {
+    "title": "XR70CX Digital Controller with Defrost and Fans Management",
+    "doc_number": "1592020070 XR70CX GB",
+    "revision": "r1.3",
+    "date": "27.03.2015",
+    "publisher": "Dixell (Emerson)",
+    "url": "https://webapps.emerson.com/Dixell/Content/Pages/Manuals/XR-CX/XR70CX/XR70CX-GB.pdf",
+    "hosted_by": "webapps.emerson.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 67 items from 8 document(s): 50 fault / alarm codes, 5 tables, 2 known issues, 1 manufacturer checks, 9 setpoints, specs, parameters and notes.",
+   "All Copeland research (refrigeration-walkin-reachin): Discus CoreSense Protection LED codes, thresholds (oil 7-9 PSID/120 s, discharge 310/267 F, PTC ohms); CoreSense Diagnostics alert codes 1-12 for ZB/ZS/ZF refrigeration scrolls; ZS**KAE pressure control limits, superheat/crankcase differential, discharge 275 F max, crankcase heater table, pump-down short-cycle issue, Scott-T winding note; European D-series OPS settings (bar); FD113 adjustable range; Comfort Alert flash codes 1-9; Dixell XR06CX/XR70CX alarm codes and manual defaults."
+  ],
+  "missing": [
+   "All Copeland research (refrigeration-walkin-reachin): Dixell/Copeland NTC resistance table (no Dixell document with a table found before the shared web-search budget ran out); Dixell XR60CX and XR75CX manuals not read (XR60CX GB only on Scribd/manualslib); Copeland Discus CoreSense Diagnostics bulletin (AE8 number not found; only a 2011 presentation without codes); Discus Demand Cooling set points (AE4-1287 copy truncated); US Discus OPS bulletin in psi (only Europe bar values and FD113 range); ZF/ZB K5 application guidelines not read."
+  ],
+  "blocked": [
+   "All Copeland research (refrigeration-walkin-reachin): Copeland AE8-1424 Table 2 not present in text extraction of the copeland.com PDF (read from manuals.plus copy instead); AE4-1287 on manualmachine.com truncated (+12 hidden pages); XR60CX GB on scribd.com not read."
+  ]
+ },
+ "description": "Copeland add-on for Commercial refrigeration: walk-in / reach-in: 67 entries read in Copeland documents (44 verified, 23 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 44, secondary 23. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

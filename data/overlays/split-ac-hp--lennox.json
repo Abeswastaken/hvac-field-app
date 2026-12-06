@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "split-ac-hp--lennox",
- "version": "1.0.0",
- "title": "Lennox add-on: Split system air conditioner / heat pump",
- "extends": "split-ac-hp@1.1.0",
+ "version": "2.0.0",
+ "title": "Lennox add-on (outdoor unit): Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@2.0.0",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
@@ -23,16 +23,28 @@
   "controllers": [
    "Defrost control (100269-07 or higher per doc for 90 min default)",
    "Demand defrost control",
-   "Demand defrost control (XP16)",
-   "RDS (refrigerant detection system)"
+   "Demand defrost control (XP16)"
   ],
-  "scope_note": "Families the research looked at for Lennox: Energence / Strategos rooftop (Prodigy 2.0 M3); LGH 3-6 ton rooftop; LGH 7.5-12.5 ton rooftop; EL296 gas furnaces; SL280UHNV communicating furnace; ML180 gas furnaces; G61MP (legacy, 2003-2004 literature); Merit CBK45UHET air handler (R454B); Merit CBK43UHET air handler (R454B). Each entry carries its own model scope; an entry applies only to the models its source covers. Allied, Armstrong Air, Ducane and AirEase are not matched automatically (own model numbers)."
+  "scope_note": "Families the research looked at for Lennox: Energence / Strategos rooftop (Prodigy 2.0 M3); LGH 3-6 ton rooftop; LGH 7.5-12.5 ton rooftop; EL296 gas furnaces; SL280UHNV communicating furnace; ML180 gas furnaces; G61MP (legacy, 2003-2004 literature); Merit CBK45UHET air handler (R454B); Merit CBK43UHET air handler (R454B). Each entry carries its own model scope; an entry applies only to the models its source covers. Allied, Armstrong Air, Ducane and AirEase are not matched automatically (own model numbers). Phase 3: this file holds the outdoor unit (condenser / heat pump) entries; indoor unit entries are in split-ac-hp--lennox-indoor and gas furnace entries (from furnace-gas--lennox) are in split-ac-hp--lennox-furnace.",
+  "component": "outdoor",
+  "match_asset": {
+   "make": [
+    "outdoor.make"
+   ],
+   "model": [
+    "outdoor.model"
+   ],
+   "controller": [
+    "outdoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "outdoor.controller",
+   "label": "Outdoor unit control / defrost board",
+   "type": "text",
+   "component": "outdoor"
   }
  ],
  "modes": [],
@@ -47,7 +59,24 @@
    ],
    "fields": [
     "lennox_lnx_108"
-   ]
+   ],
+   "component": "outdoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "outdoor"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -74,11 +103,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "glob",
       "value": [
        "EL072XPSS*",
@@ -1401,7 +1430,8 @@
    "refs": [
     "P2-LENN-LNX-104"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Lennox",
@@ -1420,7 +1450,8 @@
    "refs": [
     "P2-LENN-LNX-105"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Lennox",
@@ -1439,7 +1470,8 @@
    "refs": [
     "P2-LENN-LNX-106"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Lennox",
@@ -1458,7 +1490,8 @@
    "refs": [
     "P2-LENN-LNX-107"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Lennox",
@@ -1481,13 +1514,14 @@
    "refs": [
     "P2-LENN-LNX-119"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Lennox",
    "id": "lennox-lnx-120",
    "kind": "setpoint",
-   "title": "Pressure switches: high S4 opens 590 \u00b1 15, resets 418 \u00b1 15 psig; low S87 closes above 40 \u00b1 5 psig",
+   "title": "Pressure switches: high S4 opens 590 ± 15, resets 418 ± 15 psig; low S87 closes above 40 ± 5 psig",
    "value": "HP 590/418 psig; LP close 40 psig",
    "models": [
     "EL16KP1-018-230",
@@ -1504,7 +1538,8 @@
    "refs": [
     "P2-LENN-LNX-120"
    ],
-   "status": "secondary"
+   "status": "secondary",
+   "component": "outdoor"
   },
   {
    "make": "Lennox",
@@ -1524,43 +1559,8 @@
    "refs": [
     "P2-LENN-LNX-122"
    ],
-   "status": "secondary"
-  },
-  {
-   "make": "Lennox",
-   "id": "lennox-o2-013",
-   "kind": "spec",
-   "title": "Cooling speed set for 400 CFM per nominal ton at 0.5 in. static; adjust to ~400 CFM/ton when matched with other sizes",
-   "value": "400 cfm per nominal ton at 0.5 in. w.c.",
-   "models": [
-    "CBK45UHET*",
-    "CBK43UHET*"
-   ],
-   "applies_to_text": "Merit CBK45UHET / CBK43UHET. Source scope: Lennox Merit CBK45UHET (and CBK43UHET p. 4 states the same 400 CFM per nominal ton cooling speed). No separate HP heating airflow; tap 4 (electric heat) also 400 SCFM per ton.",
-   "page": "p. 4, Table 1 and Air Flow",
-   "text": "400 cfm per nominal ton at 0.5 in. w.c. CBK43UHET (LEN-S2 p. 4) also says cooling speed about \"400 CFM per nominal ton\".",
-   "refs": [
-    "P2-O2-O2-013"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Lennox",
-   "id": "lennox-o2-014",
-   "kind": "spec",
-   "title": "Minimum airflow when RDS initiates mitigation: factory set 350 CFM per ton",
-   "value": "350 CFM Per Ton",
-   "models": [
-    "CBK45UHET*"
-   ],
-   "controller": "RDS (refrigerant detection system)",
-   "applies_to_text": "Merit CBK45UHET. Source scope: Lennox CBK45UHET R454B air handler with RDS; A2L leak mitigation only, not a heating or cooling airflow target.",
-   "page": "p. 4, Air Flow",
-   "text": "350 CFM Per Ton",
-   "refs": [
-    "P2-O2-O2-014"
-   ],
-   "status": "verified"
+   "status": "secondary",
+   "component": "outdoor"
   }
  ],
  "references": [
@@ -1571,11 +1571,6 @@
   "P2-LENN-LNX-101",
   "P2-LENN-LNX-102",
   "P2-LENN-LNX-103",
-  "P2-LENN-LNX-104",
-  "P2-LENN-LNX-105",
-  "P2-LENN-LNX-106",
-  "P2-LENN-LNX-107",
-  "P2-LENN-LNX-108",
   "P2-LENN-LNX-109",
   "P2-LENN-LNX-110",
   "P2-LENN-LNX-111",
@@ -1586,16 +1581,19 @@
   "P2-LENN-LNX-116",
   "P2-LENN-LNX-117",
   "P2-LENN-LNX-118",
+  "P2-LENN-LNX-121",
+  "P2-LENN-LNX-104",
+  "P2-LENN-LNX-105",
+  "P2-LENN-LNX-106",
+  "P2-LENN-LNX-107",
   "P2-LENN-LNX-119",
   "P2-LENN-LNX-120",
-  "P2-LENN-LNX-121",
   "P2-LENN-LNX-122",
-  "P2-O2-O2-013",
-  "P2-O2-O2-014"
+  "P2-LENN-LNX-108"
  ],
  "coverage": {
   "items_by_status": {
-   "verified": 25,
+   "verified": 23,
    "secondary": 3
   },
   "documents_read": [
@@ -1651,6 +1649,6 @@
    "Heat pump airflow research: Lennox XC21 and XP21 manual pages with likely Delta-T tables on manualslib.com (IP blocked) and manualshive.com (bot check): https://www.manualslib.com/manual/1064839/Lennox-Xc21.html?page=26 , https://manualshive.com/en/manual/lennox/xp21-024/1876736?page=28"
   ]
  },
- "description": "Lennox add-on for Split system air conditioner / heat pump: 28 entries read in Lennox documents (25 verified, 3 secondary). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 25, secondary 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Lennox add-on for Split system air conditioner / heat pump: 28 entries read in Lennox documents (25 verified, 3 secondary). Known issues apply only to the models named in their scope. Phase 3: applies when the outdoor unit's make is Lennox; entries scoped by model are compared with the outdoor unit's model.",
+ "status_note": "Entry statuses: verified 25, secondary 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the outdoor unit only; make, model and controller are read from that unit's data tag (outdoor.make / outdoor.model)."
 }

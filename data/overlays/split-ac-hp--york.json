@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "split-ac-hp--york",
- "version": "1.0.0",
- "title": "York add-on: Split system air conditioner / heat pump",
- "extends": "split-ac-hp@1.1.0",
+ "version": "2.0.0",
+ "title": "York add-on (outdoor unit): Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@2.0.0",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
@@ -27,13 +27,26 @@
    "Simplicity SE UCB",
    "Defrost control (DC) on PC/PD heat pumps"
   ],
-  "scope_note": "Families the research looked at for York: York RTUs with Smart Equipment control (Sun/Predator/Choice ZF/ZR/ZH/ZJ/ZT etc., Series 40/Millennium mentioned); Predator DM (export 380 V); JCI PHG4 single-package heat pump with gas heat (dual fuel), 2-5 ton residential; York PC/PD commercial split condensing units and heat pumps, 7.5-20 ton (Simplicity SE UCB); York Affinity YP9C modulating furnace (also CP9C/LP9C/TP9C); York TM9E / TM9V residential furnaces. Each entry carries its own model scope; an entry applies only to the models its source covers. Coleman, Luxaire, Champion and Fraser-Johnston are not matched automatically; one furnace item names Coleman and Luxaire in its own scope."
+  "scope_note": "Families the research looked at for York: York RTUs with Smart Equipment control (Sun/Predator/Choice ZF/ZR/ZH/ZJ/ZT etc., Series 40/Millennium mentioned); Predator DM (export 380 V); JCI PHG4 single-package heat pump with gas heat (dual fuel), 2-5 ton residential; York PC/PD commercial split condensing units and heat pumps, 7.5-20 ton (Simplicity SE UCB); York Affinity YP9C modulating furnace (also CP9C/LP9C/TP9C); York TM9E / TM9V residential furnaces. Each entry carries its own model scope; an entry applies only to the models its source covers. Coleman, Luxaire, Champion and Fraser-Johnston are not matched automatically; one furnace item names Coleman and Luxaire in its own scope. Phase 3: this file holds the outdoor unit (condenser / heat pump) entries; gas furnace entries (from furnace-gas--york) are in split-ac-hp--york-furnace.",
+  "component": "outdoor",
+  "match_asset": {
+   "make": [
+    "outdoor.make"
+   ],
+   "model": [
+    "outdoor.model"
+   ],
+   "controller": [
+    "outdoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "outdoor.controller",
+   "label": "Outdoor unit control / defrost board",
+   "type": "text",
+   "component": "outdoor"
   }
  ],
  "modes": [],
@@ -49,7 +62,24 @@
    "fields": [
     "york_yk_301",
     "york_yk_307"
-   ]
+   ],
+   "component": "outdoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "outdoor"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -76,11 +106,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "glob",
       "value": [
        "PC090*",
@@ -117,11 +147,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "glob",
       "value": [
        "PC090*",
@@ -190,7 +220,8 @@
    "refs": [
     "P2-YORK-YK-303"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "York",
@@ -213,7 +244,8 @@
    "refs": [
     "P2-YORK-YK-304"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "York",
@@ -236,7 +268,8 @@
    "refs": [
     "P2-YORK-YK-305"
    ],
-   "status": "secondary"
+   "status": "secondary",
+   "component": "outdoor"
   },
   {
    "make": "York",
@@ -259,7 +292,8 @@
    "refs": [
     "P2-YORK-YK-306"
    ],
-   "status": "secondary"
+   "status": "secondary",
+   "component": "outdoor"
   },
   {
    "make": "York",
@@ -281,18 +315,19 @@
    "refs": [
     "P2-YORK-YK-308"
    ],
-   "status": "secondary"
+   "status": "secondary",
+   "component": "outdoor"
   }
  ],
  "references": [
-  "P2-YORK-YK-301",
   "P2-YORK-YK-302",
   "P2-YORK-YK-303",
   "P2-YORK-YK-304",
   "P2-YORK-YK-305",
   "P2-YORK-YK-306",
-  "P2-YORK-YK-307",
-  "P2-YORK-YK-308"
+  "P2-YORK-YK-308",
+  "P2-YORK-YK-301",
+  "P2-YORK-YK-307"
  ],
  "coverage": {
   "items_by_status": {
@@ -324,6 +359,6 @@
    "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): manualslib.com (IP blocked), manualshive.com (Anubis bot wall), all-guidesbox.com and usair-eng.com (fetch errors), homeappliance.manualsonline.com other pages (robots). PDFs truncated by the fetch tool: ZF036-072 5188244-YIM-B-1016 (fwwebb, text ends p. 38; flash codes p. 58), ZF180-300 5287207-YIM-G-0119 (docs.johnsoncontrols.com/ductedsystems/api/khub/documents/_7A9tiJG6dsNCI9usyDdqw/content, ends p. 31), ZF 15-25 5168270-YIM-C-0516 (ends p. 34), TM9E 6019630-UIM-F-0423 (ends p. 26), YP9C 1083292-UIM-H-0817 (ends p. 30). ZE036-060 5188235-YIM-B-1016 on manualmachine.com: flash-code tables are figures (Figure 30 Simplicity Lite UCB codes, Figure 31 ignition codes), text absent."
   ]
  },
- "description": "York add-on for Split system air conditioner / heat pump: 8 entries read in York documents (4 verified, 4 secondary). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 4, secondary 4. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "York add-on for Split system air conditioner / heat pump: 8 entries read in York documents (4 verified, 4 secondary). Known issues apply only to the models named in their scope. Phase 3: applies when the outdoor unit's make is York; entries scoped by model are compared with the outdoor unit's model.",
+ "status_note": "Entry statuses: verified 4, secondary 4. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the outdoor unit only; make, model and controller are read from that unit's data tag (outdoor.make / outdoor.model)."
 }

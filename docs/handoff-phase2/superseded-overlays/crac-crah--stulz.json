@@ -1,0 +1,147 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "crac-crah--stulz",
+ "version": "1.0.0",
+ "title": "Stulz add-on: Computer room air conditioner / air handler (CRAC / CRAH)",
+ "extends": "crac-crah@1.1.0",
+ "equipment_types": [
+  "crac",
+  "crah"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Stulz",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "STULZ Air Technology Systems"
+  ],
+  "controllers": [
+   "E2"
+  ],
+  "scope_note": "Families the research looked at for Stulz: CyberRow CW; CyberAir 3 / CyberAir 3PRO. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "manufacturer_notes": [
+  {
+   "make": "Stulz",
+   "id": "stulz-stz-001",
+   "kind": "setpoint",
+   "title": "E2 start-up sequence delays (CyberRow CW)",
+   "value": "CW valve opens, 45 s before fans start; fans stage on 5 s apart; air proving switch polled 45 s after first fan starts",
+   "models": [
+    "CRS-090-C",
+    "CRS-180-C"
+   ],
+   "controller": "E2",
+   "applies_to_text": "CyberRow CW (in-row chilled water). Source scope: Document covers STULZ CyberRow CW CRS-090-C/CRS-180-C with E2 (Dec. 2013); other Stulz models and E2 versions not checked.",
+   "page": "p. 4-8",
+   "text": "CW valve opens, 45 s before fans start; fans stage on 5 s apart; air proving switch polled 45 s after first fan starts Read twice; agrees.",
+   "refs": [
+    "P2-CRAC-STZ-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Stulz",
+   "id": "stulz-stz-002",
+   "kind": "setpoint",
+   "title": "E2 temperature/humidity alarm masking after start-up (CyberRow CW)",
+   "value": "30 minutes",
+   "models": [
+    "CRS-090-C",
+    "CRS-180-C"
+   ],
+   "controller": "E2",
+   "applies_to_text": "CyberRow CW (in-row chilled water). Source scope: Document covers STULZ CyberRow CW CRS-090-C/CRS-180-C with E2 (Dec. 2013); other Stulz models and E2 versions not checked.",
+   "page": "p. 4-8",
+   "text": "30 minutes Read twice; agrees. Don't expect temp/hum alarms in the first 30 min after start.",
+   "refs": [
+    "P2-CRAC-STZ-002"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Stulz",
+   "id": "stulz-stz-003",
+   "kind": "setpoint",
+   "title": "E2 dehumidification low temperature cut-out (CyberRow CW)",
+   "value": "Temperature setpoint minus 4 F (default); cooling stops below it in dehum mode",
+   "models": [
+    "CRS-090-C",
+    "CRS-180-C"
+   ],
+   "controller": "E2",
+   "applies_to_text": "CyberRow CW (in-row chilled water). Source scope: Document covers STULZ CyberRow CW CRS-090-C/CRS-180-C with E2 (Dec. 2013); other Stulz models and E2 versions not checked.",
+   "page": "p. 4-13",
+   "text": "Temperature setpoint minus 4 F (default); cooling stops below it in dehum mode Read twice; agrees.",
+   "refs": [
+    "P2-CRAC-STZ-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Stulz",
+   "id": "stulz-stz-004",
+   "kind": "note",
+   "title": "E2 alarm acknowledge/clear: press the alarm key (CyberRow CW)",
+   "models": [
+    "CRS-090-C",
+    "CRS-180-C"
+   ],
+   "controller": "E2",
+   "applies_to_text": "CyberRow CW (in-row chilled water). Source scope: Document covers STULZ CyberRow CW CRS-090-C/CRS-180-C with E2 (Dec. 2013); other Stulz models and E2 versions not checked.",
+   "page": "p. 4-9",
+   "text": "E2 alarm acknowledge/clear: press the alarm key (CyberRow CW) Single quote; alarm list itself (sec. 4.5.3) not reachable.",
+   "refs": [
+    "P2-CRAC-STZ-004"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-CRAC-STZ-001",
+  "P2-CRAC-STZ-002",
+  "P2-CRAC-STZ-003",
+  "P2-CRAC-STZ-004"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 4
+  },
+  "documents_read": [
+   {
+    "title": "STULZ CyberRow Chilled Water Series Installation, Operation & Maintenance Manual (CRS-090-C, CRS-180-C)",
+    "doc_number": "not shown",
+    "date": "Dec. 2013 ((c)2012)",
+    "publisher": "STULZ Air Technology Systems, Inc. (Frederick, MD)",
+    "url": "https://www.globalpwr.com/wp-content/uploads/cut-sheets/gps-stulz-cyberrow-cw-installation-op-maintenance.pdf",
+    "hosted_by": "globalpwr.com (distributor copy of Stulz IOM)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 4 items from 1 document(s): 4 setpoints, specs, parameters and notes.",
+   "All Stulz research (crac-crah): CyberRow CW E2 start-up delays, alarm masking, dehum low-temp cut-out, alarm clear."
+  ],
+  "missing": [
+   "All Stulz research (crac-crah): E2 alarm list with meanings; E2 factory default temp/humidity setpoints and alarm limits; CyberAir 3/3PRO maintenance intervals; pressure switch settings; special checks; sensor tables; service bulletins."
+  ],
+  "blocked": [
+   "All Stulz research (crac-crah): stulz.com document links go to dam.stulz.com (robots_disallowed): E2 Series Microprocessor Controller IOM (pinCode=9YXGQsrXxdvR), CyberAir DX IOM (pinCode=jmVeaWZMAmiF), CyberAir CW IOM, CyberRow DX IOM. manualslib (IP blocked), manualshive (bot check), scribd copies not tried (not manufacturer-hosted, usually gated). manuals.online shows only single excerpt pages (TOC / sec. 1-2), no alarm or maintenance text. globalpwr.com CyberRow CW IOM truncated at p. 4-13 by the fetch tool."
+  ]
+ },
+ "description": "Stulz add-on for Computer room air conditioner / air handler (CRAC / CRAH): 4 entries read in Stulz documents (4 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 4. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

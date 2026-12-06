@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "crac-crah--data-aire",
- "version": "1.0.0",
+ "version": "2.0.0",
  "title": "Data Aire add-on: Computer room air conditioner / air handler (CRAC / CRAH)",
- "extends": "crac-crah@1.1.0",
+ "extends": "crac-crah@2.0.0",
  "equipment_types": [
   "crac",
   "crah"
@@ -23,13 +23,26 @@
   "controllers": [
    "Mini dap4"
   ],
-  "scope_note": "Families the research looked at for Data Aire: Mini dap4 controller units; gForce (DX/CW/GT/Ultra). Each entry carries its own model scope; an entry applies only to the models its source covers."
+  "scope_note": "Families the research looked at for Data Aire: Mini dap4 controller units; gForce (DX/CW/GT/Ultra). Each entry carries its own model scope; an entry applies only to the models its source covers.",
+  "component": "indoor",
+  "match_asset": {
+   "make": [
+    "indoor.make"
+   ],
+   "model": [
+    "indoor.model"
+   ],
+   "controller": [
+    "indoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "indoor.controller",
+   "label": "Unit controller",
+   "type": "text",
+   "component": "indoor"
   }
  ],
  "modes": [],
@@ -125,6 +138,6 @@
    "All Data Aire research (crac-crah): dap4 IOM and gForce DX IOM found only on scribd (scribd.com/document/606406256/DAP4-IOM, /606406631/G-Force-DX-IOM; not manufacturer-hosted, not opened). manualshive (bot check), manualslib (IP blocked). manuals.online and manualmachine copies of dap4 touch / gForce GT show only TOC or navigation pages. Expanded dap4 Conversion Kit instructions (manualmachine) have no alarm/setpoint content."
   ]
  },
- "description": "Data Aire add-on for Computer room air conditioner / air handler (CRAC / CRAH): 1 entries read in Data Aire documents (1 secondary). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: secondary 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Data Aire add-on for Computer room air conditioner / air handler (CRAC / CRAH): 1 entries read in Data Aire documents (1 secondary). Known issues apply only to the models named in their scope. Phase 3: matched on the room unit's make and model (indoor.make / indoor.model).",
+ "status_note": "Entry statuses: secondary 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the crac / crah unit only; make, model and controller are read from that unit's data tag (indoor.make / indoor.model)."
 }

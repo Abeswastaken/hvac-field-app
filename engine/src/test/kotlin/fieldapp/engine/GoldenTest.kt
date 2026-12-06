@@ -58,10 +58,11 @@ class GoldenTest {
 
     @Test fun splitStaticPressureTemplateCase() {
         val t = TestData.template("split-ac-hp")
+        // Phase 1 asset keys, migrated to the 2.0.0 split template's unit keys (phase 3 C3; same as phase 3 case ev-5).
         val ck = CheckEngine(
             t,
-            mapOf("refrigerant" to "R-410A", "phase" to "1", "nominal_tons" to 3.0, "system_type" to "ac",
-                "nameplate_volts_min" to 197.0, "nameplate_volts_max" to 253.0),
+            Components.migrate(t, mapOf("refrigerant" to "R-410A", "phase" to "1", "nominal_tons" to 3.0, "system_type" to "ac",
+                "nameplate_volts_min" to 197.0, "nameplate_volts_max" to 253.0)).asset,
             mapOf("site_elevation_ft" to 5000.0),
             mapOf("sp_rated" to 0.5, "sp_return_duct" to -0.07, "sp_after_filter" to -0.33, "sp_unit_in" to -0.46,
                 "sp_unit_out" to 0.48, "sp_after_coil" to 0.37, "air_cfm" to 1050.0, "pw_v_l1_l2" to 231.0),

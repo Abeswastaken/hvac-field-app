@@ -1,38 +1,88 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "id": "crac-crah",
- "version": "1.1.0",
- "title": "Computer room air conditioner / air handler (CRAC / CRAH)",
+ "version": "2.0.0",
+ "title": "Computer room air conditioner / air handler (CRAC / CRAH) with remote condenser",
  "equipment_types": [
   "crac",
   "crah"
  ],
- "description": "Data room cooling: DX CRAC (air- or water/glycol-cooled) or chilled water CRAH. IT inlet envelope per ASHRAE TC 9.9.",
+ "description": "Data room cooling: DX CRAC (air- or water/glycol-cooled) or chilled water CRAH, plus its remote air-cooled condenser, condensing unit or drycooler where there is one. IT inlet envelope per ASHRAE TC 9.9.",
  "units_system": "IP",
+ "components": [
+  {
+   "role": "indoor",
+   "label": "CRAC / CRAH unit",
+   "primary": true,
+   "description": "The room unit: evaporator or chilled water coil, fans, humidifier, controls (and compressors on most DX units)."
+  },
+  {
+   "role": "condenser",
+   "label": "Remote condenser / condensing unit / drycooler",
+   "optional": true,
+   "description": "Outdoor heat rejection for DX units: air-cooled condenser, remote condensing unit, or glycol drycooler. None on chilled water units or units on building water."
+  }
+ ],
  "asset_fields": [
   {
-   "key": "nameplate_volts_min",
+   "key": "indoor.tag",
+   "label": "Unit tag / number on this unit",
+   "type": "text",
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.make",
+   "label": "Make",
+   "type": "text",
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.model",
+   "label": "Model number",
+   "type": "text",
+   "component": "indoor",
+   "ocr_keys": [
+    "MODEL",
+    "MODEL NO",
+    "M/N"
+   ]
+  },
+  {
+   "key": "indoor.serial",
+   "label": "Serial number",
+   "type": "text",
+   "component": "indoor",
+   "ocr_keys": [
+    "SERIAL",
+    "SERIAL NO",
+    "S/N"
+   ]
+  },
+  {
+   "key": "indoor.nameplate_volts_min",
    "label": "Minimum operating voltage (from tag; else rated -10%)",
    "type": "number",
    "unit": "V",
    "ocr_keys": [
     "MIN VOLTS",
     "VOLTAGE RANGE MIN"
-   ]
+   ],
+   "component": "indoor"
   },
   {
-   "key": "nameplate_volts_max",
+   "key": "indoor.nameplate_volts_max",
    "label": "Maximum operating voltage (from tag; else upper rating +10%)",
    "type": "number",
    "unit": "V",
    "ocr_keys": [
     "MAX VOLTS",
     "VOLTAGE RANGE MAX"
-   ]
+   ],
+   "component": "indoor"
   },
   {
-   "key": "phase",
+   "key": "indoor.phase",
    "label": "Phase",
    "type": "choice",
    "choices": [
@@ -48,10 +98,11 @@
    "ocr_keys": [
     "PH",
     "PHASE"
-   ]
+   ],
+   "component": "indoor"
   },
   {
-   "key": "mocp",
+   "key": "indoor.mocp",
    "label": "Max overcurrent protection (MOCP / max fuse)",
    "type": "number",
    "unit": "A",
@@ -61,19 +112,21 @@
     "MAX FUSE",
     "MAX OCPD",
     "MAX BREAKER"
-   ]
+   ],
+   "component": "indoor"
   },
   {
-   "key": "transformer_va",
+   "key": "indoor.transformer_va",
    "label": "Control transformer rating",
    "type": "number",
    "unit": "VA",
    "ocr_keys": [
     "VA"
-   ]
+   ],
+   "component": "indoor"
   },
   {
-   "key": "rated_tesp",
+   "key": "indoor.rated_tesp",
    "label": "Rated / design external static pressure",
    "type": "number",
    "unit": "in. w.c.",
@@ -81,7 +134,140 @@
     "ESP",
     "EXT. STATIC",
     "MAX EXT STATIC"
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.efm_fla",
+   "label": "Evaporator fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "condenser.tag",
+   "label": "Unit tag / number on this unit",
+   "type": "text",
+   "component": "condenser"
+  },
+  {
+   "key": "condenser.make",
+   "label": "Make",
+   "type": "text",
+   "component": "condenser"
+  },
+  {
+   "key": "condenser.model",
+   "label": "Model number",
+   "type": "text",
+   "component": "condenser",
+   "ocr_keys": [
+    "MODEL",
+    "MODEL NO",
+    "M/N"
    ]
+  },
+  {
+   "key": "condenser.serial",
+   "label": "Serial number",
+   "type": "text",
+   "component": "condenser",
+   "ocr_keys": [
+    "SERIAL",
+    "SERIAL NO",
+    "S/N"
+   ]
+  },
+  {
+   "key": "condenser.type",
+   "label": "Unit type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "air_cooled",
+     "label": "Air-cooled condenser"
+    },
+    {
+     "value": "condensing_unit",
+     "label": "Remote condensing unit (with compressor)"
+    },
+    {
+     "value": "drycooler",
+     "label": "Drycooler / fluid cooler (glycol)"
+    }
+   ],
+   "component": "condenser"
+  },
+  {
+   "key": "condenser.nameplate_volts_min",
+   "label": "Minimum operating voltage (from tag; else rated -10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MIN VOLTS",
+    "VOLTAGE RANGE MIN"
+   ],
+   "component": "condenser"
+  },
+  {
+   "key": "condenser.nameplate_volts_max",
+   "label": "Maximum operating voltage (from tag; else upper rating +10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MAX VOLTS",
+    "VOLTAGE RANGE MAX"
+   ],
+   "component": "condenser"
+  },
+  {
+   "key": "condenser.phase",
+   "label": "Phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "ocr_keys": [
+    "PH",
+    "PHASE"
+   ],
+   "component": "condenser"
+  },
+  {
+   "key": "condenser.mocp",
+   "label": "Max overcurrent protection (MOCP / max fuse)",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "MOCP",
+    "MOP",
+    "MAX FUSE",
+    "MAX OCPD",
+    "MAX BREAKER"
+   ],
+   "component": "condenser"
+  },
+  {
+   "key": "condenser.rcf_fla",
+   "label": "Remote condenser / drycooler fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ],
+   "component": "condenser"
   },
   {
    "key": "nominal_tons",
@@ -153,16 +339,6 @@
    "per_instance_of": "compressor"
   },
   {
-   "key": "efm_fla",
-   "label": "Evaporator fan FLA",
-   "type": "number",
-   "unit": "A",
-   "ocr_keys": [
-    "FLA",
-    "F.L.A."
-   ]
-  },
-  {
    "key": "crac_cooling",
    "label": "Cooling type",
    "type": "choice",
@@ -190,6 +366,54 @@
    "key": "compressor_count",
    "label": "Number of compressors",
    "type": "integer"
+  }
+ ],
+ "asset_key_migrations": [
+  {
+   "from_major": 1,
+   "note": "Phase 1 / 2 CRAC assets were the room unit; its make / model / serial and electrical keys move to the indoor component. The remote condenser starts empty.",
+   "map": [
+    {
+     "from": "make",
+     "to": "indoor.make"
+    },
+    {
+     "from": "model",
+     "to": "indoor.model"
+    },
+    {
+     "from": "serial",
+     "to": "indoor.serial"
+    },
+    {
+     "from": "phase",
+     "to": "indoor.phase"
+    },
+    {
+     "from": "nameplate_volts_min",
+     "to": "indoor.nameplate_volts_min"
+    },
+    {
+     "from": "nameplate_volts_max",
+     "to": "indoor.nameplate_volts_max"
+    },
+    {
+     "from": "mocp",
+     "to": "indoor.mocp"
+    },
+    {
+     "from": "transformer_va",
+     "to": "indoor.transformer_va"
+    },
+    {
+     "from": "rated_tesp",
+     "to": "indoor.rated_tesp"
+    },
+    {
+     "from": "efm_fla",
+     "to": "indoor.efm_fla"
+    }
+   ]
   }
  ],
  "modes": [
@@ -220,6 +444,7 @@
    ],
    "fields": [
     "visit_type",
+    "jb_scope",
     "complaint",
     "status_on_arrival",
     "alarms_on_arrival",
@@ -230,7 +455,7 @@
   },
   {
    "id": "pw_power",
-   "title": "Incoming power (at unit disconnect)",
+   "title": "CRAC / CRAH power (at unit disconnect)",
    "modes": [
     "troubleshooting",
     "comprehensive",
@@ -248,7 +473,74 @@
     "pw_ocpd_a",
     "pw_disconnect_ok",
     "pw_ground_ok"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pc_power",
+   "title": "Remote condenser / condensing unit / drycooler power",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "pc_v_l1_l2",
+    "pc_v_l2_l3",
+    "pc_v_l1_l3",
+    "pc_v_imbalance",
+    "pc_v_l1_g",
+    "pc_v_l2_g",
+    "pc_v_l3_g",
+    "pc_v_drop_start",
+    "pc_ocpd_a",
+    "pc_disconnect_ok",
+    "pc_ground_ok"
+   ],
+   "show_if": {
+    "all": [
+     {
+      "field": "asset:crac_cooling",
+      "op": "in",
+      "value": [
+       "dx_air",
+       "dx_glycol"
+      ]
+     },
+     {
+      "any": [
+       {
+        "field": "jb_scope",
+        "op": "empty"
+       },
+       {
+        "field": "jb_scope",
+        "op": "in",
+        "value": [
+         "all",
+         "condenser"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "component": "condenser"
   },
   {
    "id": "ctl_power",
@@ -268,7 +560,24 @@
     "ctl_fuse_ok",
     "ctl_calls",
     "ctl_safety_open"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "room",
@@ -314,7 +623,24 @@
     "air_cfm_method",
     "air_cfm_ton",
     "blower_setting"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "circ_design",
@@ -707,7 +1033,84 @@
     "group": "evap_fan",
     "min": 1,
     "max": 6
+   },
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
    }
+  },
+  {
+   "id": "rcf_motor",
+   "title": "Remote condenser / drycooler fan",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "rcf_phase",
+    "rcf_type",
+    "rcf_fla",
+    "rcf_a_l1",
+    "rcf_a_l2",
+    "rcf_a_l3",
+    "rcf_a_pct",
+    "rcf_cap_rated",
+    "rcf_cap_tol",
+    "rcf_cap_meas",
+    "rcf_cap_dev",
+    "rcf_setting",
+    "rcf_bearings_ok",
+    "rcf_wheel_ok"
+   ],
+   "group": "Remote condenser",
+   "repeat": {
+    "label": "Condenser fan",
+    "group": "rc_fan",
+    "min": 1,
+    "max": 8
+   },
+   "show_if": {
+    "all": [
+     {
+      "field": "asset:crac_cooling",
+      "op": "in",
+      "value": [
+       "dx_air",
+       "dx_glycol"
+      ]
+     },
+     {
+      "any": [
+       {
+        "field": "jb_scope",
+        "op": "empty"
+       },
+       {
+        "field": "jb_scope",
+        "op": "in",
+        "value": [
+         "all",
+         "condenser"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "component": "condenser"
   },
   {
    "id": "humid",
@@ -722,7 +1125,24 @@
     "hu_amps",
     "rh_reheat_ok",
     "cdp_pump_ok"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "filters",
@@ -735,7 +1155,24 @@
     "fl_size",
     "fl_condition",
     "fl_replaced"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "drain",
@@ -747,7 +1184,24 @@
    "fields": [
     "dr_pan_ok",
     "dr_trap_ok"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "steps",
@@ -897,6 +1351,26 @@
    ]
   },
   {
+   "id": "jb_scope",
+   "label": "Units worked on this visit",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "all",
+     "label": "Whole system"
+    },
+    {
+     "value": "indoor",
+     "label": "CRAC / CRAH unit only"
+    },
+    {
+     "value": "condenser",
+     "label": "Remote condenser / condensing unit / drycooler only"
+    }
+   ],
+   "help": "Pick one unit to hide the other unit's sections on this check (values already entered are kept). Leave empty or 'Whole system' to see everything."
+  },
+  {
    "id": "pw_v_l1_l2",
    "label": "Voltage L1-L2 (running)",
    "type": "number",
@@ -912,8 +1386,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:indoor.nameplate_volts_min",
+     "max_from": "asset:indoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -953,7 +1427,7 @@
    "short_label": "V L2-L3",
    "decimals": 0,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:indoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -966,8 +1440,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:indoor.nameplate_volts_min",
+     "max_from": "asset:indoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -1005,7 +1479,7 @@
    "short_label": "V L1-L3",
    "decimals": 0,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:indoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1018,8 +1492,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:indoor.nameplate_volts_min",
+     "max_from": "asset:indoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -1057,7 +1531,7 @@
    "short_label": "V imbalance",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:indoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1141,7 +1615,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:indoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1178,7 +1652,7 @@
     "kind": "relative",
     "text": "Not larger than the nameplate MOCP / max fuse.",
     "status": "practice",
-    "max_from": "asset:mocp"
+    "max_from": "asset:indoor.mocp"
    }
   },
   {
@@ -1207,6 +1681,316 @@
    }
   },
   {
+   "id": "pc_v_l1_l2",
+   "label": "Voltage L1-L2 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L2",
+   "decimals": 0,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:condenser.nameplate_volts_min",
+     "max_from": "asset:condenser.nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ],
+   "help": "Measure at the load side of the disconnect with the unit running at full load (all stages called).",
+   "safety": "Verify absence of voltage with a rated tester checked on a known live source before and after (live-dead-live) before touching terminals."
+  },
+  {
+   "id": "pc_v_l2_l3",
+   "label": "Voltage L2-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L2-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:condenser.phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:condenser.nameplate_volts_min",
+     "max_from": "asset:condenser.nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pc_v_l1_l3",
+   "label": "Voltage L1-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:condenser.phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:condenser.nameplate_volts_min",
+     "max_from": "asset:condenser.nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pc_v_imbalance",
+   "label": "Voltage imbalance",
+   "type": "computed",
+   "unit": "%",
+   "short_label": "V imbalance",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:condenser.phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "pc_v_l1_l2",
+     "pc_v_l2_l3",
+     "pc_v_l1_l3"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "NEMA: % unbalance = max deviation from average / average x 100; above 1% motors need derating; do not operate above 5%. Trane Foundation RTU limit 2%. Use the equipment IOM limit where given.",
+    "status": "verified",
+    "refs": [
+     "A3"
+    ],
+    "max": 2,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "1% or less",
+      "max": 1
+     },
+     {
+      "severity": "watch",
+      "text": "Above 1%: NEMA motor derating applies",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "severity": "alert",
+      "text": "Above 2% (Trane RTU limit); check supply and connections",
+      "min": 2,
+      "max": 5
+     },
+     {
+      "severity": "critical",
+      "text": "Above 5%: NEMA does not recommend operating",
+      "min": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "pc_v_l1_g",
+   "label": "Voltage L1-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   },
+   "help": "Leg-to-ground readings show a corner-grounded or high-leg delta service; matters for VFDs and single-phase loads."
+  },
+  {
+   "id": "pc_v_l2_g",
+   "label": "Voltage L2-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pc_v_l3_g",
+   "label": "Voltage L3-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:condenser.phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pc_v_drop_start",
+   "label": "Lowest voltage during compressor/motor start",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No numeric limit verified in this pass; compare with the running reading and the nameplate minimum.",
+    "status": "unverified"
+   },
+   "help": "Min/max capture on the meter while the largest motor starts."
+  },
+  {
+   "id": "pc_ocpd_a",
+   "label": "Breaker / fuse size feeding the unit",
+   "type": "number",
+   "unit": "A",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Not larger than the nameplate MOCP / max fuse.",
+    "status": "practice",
+    "max_from": "asset:condenser.mocp"
+   }
+  },
+  {
+   "id": "pc_disconnect_ok",
+   "label": "Disconnect, fuses and lugs: no heat damage, tight",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pc_ground_ok",
+   "label": "Equipment ground conductor landed and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No universal ohm limit was found. Under load, neutral-to-ground of about 2 V or less is typical (not pass/fail); 0 V N-G under load suggests an improper downstream bond.",
+    "status": "secondary",
+    "refs": [
+     "A12"
+    ]
+   }
+  },
+  {
    "id": "ctl_xfmr_va",
    "label": "Control transformer VA",
    "type": "number",
@@ -1214,7 +1998,7 @@
    "modes": [
     "comprehensive"
    ],
-   "asset_link": "transformer_va",
+   "asset_link": "indoor.transformer_va",
    "target": {
     "kind": "info",
     "text": "A single NEC/UL Class 2 source at 24 V is limited to 100 VA.",
@@ -1623,7 +2407,7 @@
    "type": "number",
    "unit": "in. w.c.",
    "decimals": 2,
-   "asset_link": "rated_tesp",
+   "asset_link": "indoor.rated_tesp",
    "target": {
     "kind": "info",
     "text": "Typical residential rating 0.5 in. w.c.; RTUs/AHUs use the nameplate or fan-table external static.",
@@ -2659,9 +3443,44 @@
    "unit": "A",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "3"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -2671,9 +3490,44 @@
    "unit": "A",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "3"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -2708,9 +3562,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "3"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     }
+    ]
    },
    "compute": {
     "fn": "imbalance_pct",
@@ -2764,9 +3653,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "1"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     }
+    ]
    },
    "safety": "Power off, locked out, verified zero voltage. Discharge capacitors."
   },
@@ -2781,9 +3705,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "1"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -2797,9 +3756,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "1"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -2813,9 +3807,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "1"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     }
+    ]
    },
    "compute": {
     "fn": "difference",
@@ -2844,9 +3873,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "3"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     }
+    ]
    },
    "safety": "Power off, locked out, verified zero voltage."
   },
@@ -2861,9 +3925,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "3"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -2877,9 +3976,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "3"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -2893,9 +4027,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "3"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "3"
+       }
+      ]
+     }
+    ]
    },
    "compute": {
     "fn": "imbalance_pct",
@@ -3074,9 +4243,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "1"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     }
+    ]
    }
   },
   {
@@ -3090,9 +4294,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "1"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     }
+    ]
    },
    "target": {
     "kind": "info",
@@ -3114,9 +4353,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "1"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     }
+    ]
    },
    "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
@@ -3131,9 +4405,44 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
-    "op": "eq",
-    "value": "1"
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:condenser.type",
+        "op": "eq",
+        "value": "condensing_unit"
+       },
+       {
+        "field": "asset:condenser.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     },
+     {
+      "all": [
+       {
+        "any": [
+         {
+          "field": "asset:condenser.type",
+          "op": "empty"
+         },
+         {
+          "field": "asset:condenser.type",
+          "op": "ne",
+          "value": "condensing_unit"
+         }
+        ]
+       },
+       {
+        "field": "asset:indoor.phase",
+        "op": "eq",
+        "value": "1"
+       }
+      ]
+     }
+    ]
    },
    "compute": {
     "fn": "deviation_pct",
@@ -3318,7 +4627,7 @@
    "label": "Evaporator fan FLA (nameplate)",
    "type": "number",
    "unit": "A",
-   "asset_link": "efm_fla"
+   "asset_link": "indoor.efm_fla"
   },
   {
    "id": "efm_a_l1",
@@ -3594,6 +4903,238 @@
    ]
   },
   {
+   "id": "rcf_phase",
+   "label": "Remote condenser / drycooler fan: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "rcf_type",
+   "label": "Remote condenser / drycooler fan: motor type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "psc",
+     "label": "PSC"
+    },
+    {
+     "value": "ecm",
+     "label": "ECM / EC"
+    },
+    {
+     "value": "3ph",
+     "label": "Three-phase induction"
+    },
+    {
+     "value": "vfd",
+     "label": "On a VFD"
+    },
+    {
+     "value": "sp",
+     "label": "Shaded pole"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "rcf_fla",
+   "label": "Remote condenser / drycooler fan FLA (nameplate)",
+   "type": "number",
+   "unit": "A",
+   "asset_link": "condenser.rcf_fla"
+  },
+  {
+   "id": "rcf_a_l1",
+   "label": "Remote condenser / drycooler fan amps L1",
+   "type": "number",
+   "unit": "A",
+   "short_label": "Remote condenser / drycooler fan A",
+   "decimals": 1
+  },
+  {
+   "id": "rcf_a_l2",
+   "label": "Remote condenser / drycooler fan amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rcf_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "rcf_a_l3",
+   "label": "Remote condenser / drycooler fan amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rcf_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "rcf_a_pct",
+   "label": "Remote condenser / drycooler fan amps, % of FLA",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "rcf_a_l1",
+     "rcf_fla"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "At or below nameplate FLA (service factor amps, if marked, are the absolute limit).",
+    "status": "practice",
+    "max": 100,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "rcf_cap_rated",
+   "label": "Remote condenser / drycooler fan capacitor rating",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rcf_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "rcf_cap_tol",
+   "label": "Remote condenser / drycooler fan capacitor tolerance (label)",
+   "type": "number",
+   "unit": "%",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rcf_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "target": {
+    "kind": "info",
+    "text": "From the label (Supco +/-5%, Genteq +/-6% examples).",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ]
+   }
+  },
+  {
+   "id": "rcf_cap_meas",
+   "label": "Remote condenser / drycooler fan capacitor measured",
+   "type": "number",
+   "unit": "uF",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rcf_type",
+    "op": "eq",
+    "value": "psc"
+   }
+  },
+  {
+   "id": "rcf_cap_dev",
+   "label": "Remote condenser / drycooler fan capacitor deviation",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "rcf_type",
+    "op": "eq",
+    "value": "psc"
+   },
+   "compute": {
+    "fn": "deviation_pct",
+    "args": [
+     "rcf_cap_meas",
+     "rcf_cap_rated"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Within the label tolerance.",
+    "status": "verified",
+    "refs": [
+     "A6-run"
+    ],
+    "abs": true,
+    "max_from": "rcf_cap_tol"
+   }
+  },
+  {
+   "id": "rcf_setting",
+   "label": "Remote condenser / drycooler fan: speed tap / ECM program / VFD Hz",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "rcf_bearings_ok",
+   "label": "Remote condenser / drycooler fan: bearings quiet, no play; rotation correct",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "rcf_wheel_ok",
+   "label": "Remote condenser / drycooler fan: wheel / blade clean and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
    "id": "hu_type",
    "label": "Humidifier type",
    "type": "choice",
@@ -3863,6 +5404,67 @@
    "title": "Voltage imbalance above 2%",
    "when": {
     "field": "pw_v_imbalance",
+    "op": "gt",
+    "value": 2
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Re-measure all three legs at the panel and at the unit",
+    "Check each phase connection and fuse for heat or high resistance",
+    "If the imbalance is at the service, it is a utility issue: document readings"
+   ],
+   "possible_causes": [
+    "Loose / corroded connection on one leg",
+    "Uneven single-phase loads on the building service",
+    "Utility supply"
+   ],
+   "refs": [
+    "A3",
+    "A4"
+   ],
+   "notes": "Current imbalance on motors typically runs several times the voltage imbalance (Trane: 2% voltage can mean up to 20% current)."
+  },
+  {
+   "id": "pc_r_volt_range",
+   "title": "Supply voltage outside the nameplate range",
+   "when": {
+    "any": [
+     {
+      "field": "pc_v_l1_l2",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pc_v_l2_l3",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pc_v_l1_l3",
+      "op": "out_of_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Measure at the service / panel to see whether the drop is in the building or the utility supply",
+    "Check for loose or heat-damaged lugs and undersized or long feeders",
+    "Confirm the transformer tap / utility voltage before condemning components"
+   ],
+   "possible_causes": [
+    "Utility supply voltage",
+    "Voltage drop in feeders or connections",
+    "Wrong transformer tap"
+   ],
+   "refs": [
+    "A1",
+    "A2"
+   ],
+   "notes": "Running outside the nameplate range voids the motor tolerance assumption (NEMA MG 1 +/-10%)."
+  },
+  {
+   "id": "pc_r_v_imb",
+   "title": "Voltage imbalance above 2%",
+   "when": {
+    "field": "pc_v_imbalance",
     "op": "gt",
     "value": 2
    },
@@ -4404,7 +6006,8 @@
    "text": "Liebert / Stulz user manuals carry a Preventive Maintenance Checklist (e.g. Liebert DataMate guide section 11). Those unit-specific items were not retrieved.",
    "status": "secondary",
    "applies_to": {
-    "make": "Vertiv"
+    "make": "Vertiv",
+    "component": "indoor"
    },
    "refs": [
     "B11b"
@@ -4448,6 +6051,9 @@
    "refs": [
     "A8",
     "A4"
+   ],
+   "scope_keys": [
+    "compressor_model"
    ]
   },
   {
@@ -4512,5 +6118,5 @@
   "TS-EMERSON-TABLE",
   "TS-SP-BUDGET"
  ],
- "status_note": "Normal values by status: verified 26, secondary 12, training_sheet 1, practice 13, unverified 9. Hints by status: verified 5, secondary 5, practice 4. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+ "status_note": "Normal values by status: verified 32, secondary 13, training_sheet 1, practice 18, unverified 10. Hints by status: verified 7, secondary 5, practice 4. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

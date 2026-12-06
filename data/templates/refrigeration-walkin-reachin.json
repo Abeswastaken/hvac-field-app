@@ -1,38 +1,94 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "id": "refrigeration-walkin-reachin",
- "version": "1.1.0",
- "title": "Commercial refrigeration: walk-in / reach-in",
+ "version": "2.0.0",
+ "title": "Commercial refrigeration: walk-in / reach-in (condensing unit + evaporators)",
  "equipment_types": [
   "walk_in",
   "reach_in"
  ],
- "description": "Cooler or freezer with a condensing unit (hermetic, scroll or semi-hermetic). Refrigerant readings follow the Emerson 2018ECT-3 layout including box temperature, TD and sump temperature.",
+ "description": "Cooler or freezer: a condensing unit (hermetic, scroll or semi-hermetic) and one or more evaporators (unit coolers), each with its own data tag. Evaporator sections repeat once per evaporator. Refrigerant readings follow the Emerson 2018ECT-3 layout including box temperature, TD and sump temperature.",
  "units_system": "IP",
+ "components": [
+  {
+   "role": "condensing_unit",
+   "label": "Condensing unit",
+   "primary": true,
+   "description": "Compressor, condenser coil and fans, receiver and head pressure control. On a self-contained reach-in, enter the cabinet's data tag here."
+  },
+  {
+   "role": "evaporator",
+   "label": "Evaporator (unit cooler)",
+   "description": "Unit cooler / evaporator coil with its fans, defrost and drain; one per evaporator. Leave blank on a self-contained reach-in.",
+   "repeat": {
+    "label": "Evaporator",
+    "group": "evaporator",
+    "min": 1,
+    "max": 6,
+    "count_from_asset": "evaporator_count"
+   }
+  }
+ ],
  "asset_fields": [
   {
-   "key": "nameplate_volts_min",
+   "key": "condensing_unit.tag",
+   "label": "Unit tag / number on this unit",
+   "type": "text",
+   "component": "condensing_unit"
+  },
+  {
+   "key": "condensing_unit.make",
+   "label": "Make",
+   "type": "text",
+   "component": "condensing_unit"
+  },
+  {
+   "key": "condensing_unit.model",
+   "label": "Model number",
+   "type": "text",
+   "component": "condensing_unit",
+   "ocr_keys": [
+    "MODEL",
+    "MODEL NO",
+    "M/N"
+   ]
+  },
+  {
+   "key": "condensing_unit.serial",
+   "label": "Serial number",
+   "type": "text",
+   "component": "condensing_unit",
+   "ocr_keys": [
+    "SERIAL",
+    "SERIAL NO",
+    "S/N"
+   ]
+  },
+  {
+   "key": "condensing_unit.nameplate_volts_min",
    "label": "Minimum operating voltage (from tag; else rated -10%)",
    "type": "number",
    "unit": "V",
    "ocr_keys": [
     "MIN VOLTS",
     "VOLTAGE RANGE MIN"
-   ]
+   ],
+   "component": "condensing_unit"
   },
   {
-   "key": "nameplate_volts_max",
+   "key": "condensing_unit.nameplate_volts_max",
    "label": "Maximum operating voltage (from tag; else upper rating +10%)",
    "type": "number",
    "unit": "V",
    "ocr_keys": [
     "MAX VOLTS",
     "VOLTAGE RANGE MAX"
-   ]
+   ],
+   "component": "condensing_unit"
   },
   {
-   "key": "phase",
+   "key": "condensing_unit.phase",
    "label": "Phase",
    "type": "choice",
    "choices": [
@@ -48,10 +104,11 @@
    "ocr_keys": [
     "PH",
     "PHASE"
-   ]
+   ],
+   "component": "condensing_unit"
   },
   {
-   "key": "mocp",
+   "key": "condensing_unit.mocp",
    "label": "Max overcurrent protection (MOCP / max fuse)",
    "type": "number",
    "unit": "A",
@@ -61,7 +118,151 @@
     "MAX FUSE",
     "MAX OCPD",
     "MAX BREAKER"
-   ]
+   ],
+   "component": "condensing_unit"
+  },
+  {
+   "key": "condensing_unit.compressor_model",
+   "label": "Compressor model",
+   "type": "text",
+   "per_instance_of": "compressor",
+   "component": "condensing_unit"
+  },
+  {
+   "key": "condensing_unit.compressor_rla",
+   "label": "Compressor RLA",
+   "type": "number",
+   "unit": "A",
+   "per_instance_of": "compressor",
+   "ocr_keys": [
+    "RLA",
+    "R.L.A.",
+    "COMP RLA"
+   ],
+   "component": "condensing_unit"
+  },
+  {
+   "key": "condensing_unit.crankcase_heater_w",
+   "label": "Crankcase heater rating",
+   "type": "number",
+   "unit": "W",
+   "per_instance_of": "compressor",
+   "component": "condensing_unit"
+  },
+  {
+   "key": "condensing_unit.cfm_fla",
+   "label": "Condenser fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ],
+   "component": "condensing_unit"
+  },
+  {
+   "key": "condensing_unit.compressor_count",
+   "label": "Number of compressors",
+   "type": "integer",
+   "component": "condensing_unit"
+  },
+  {
+   "key": "evaporator.tag",
+   "label": "Unit tag / number on this unit",
+   "type": "text",
+   "component": "evaporator",
+   "per_instance_of": "evaporator"
+  },
+  {
+   "key": "evaporator.make",
+   "label": "Make",
+   "type": "text",
+   "component": "evaporator",
+   "per_instance_of": "evaporator"
+  },
+  {
+   "key": "evaporator.model",
+   "label": "Model number",
+   "type": "text",
+   "component": "evaporator",
+   "ocr_keys": [
+    "MODEL",
+    "MODEL NO",
+    "M/N"
+   ],
+   "per_instance_of": "evaporator"
+  },
+  {
+   "key": "evaporator.serial",
+   "label": "Serial number",
+   "type": "text",
+   "component": "evaporator",
+   "ocr_keys": [
+    "SERIAL",
+    "SERIAL NO",
+    "S/N"
+   ],
+   "per_instance_of": "evaporator"
+  },
+  {
+   "key": "evaporator.nameplate_volts_min",
+   "label": "Minimum operating voltage (from tag; else rated -10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MIN VOLTS",
+    "VOLTAGE RANGE MIN"
+   ],
+   "component": "evaporator",
+   "per_instance_of": "evaporator"
+  },
+  {
+   "key": "evaporator.nameplate_volts_max",
+   "label": "Maximum operating voltage (from tag; else upper rating +10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MAX VOLTS",
+    "VOLTAGE RANGE MAX"
+   ],
+   "component": "evaporator",
+   "per_instance_of": "evaporator"
+  },
+  {
+   "key": "evaporator.phase",
+   "label": "Phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "ocr_keys": [
+    "PH",
+    "PHASE"
+   ],
+   "component": "evaporator",
+   "per_instance_of": "evaporator"
+  },
+  {
+   "key": "evaporator.mocp",
+   "label": "Max overcurrent protection (MOCP / max fuse)",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "MOCP",
+    "MOP",
+    "MAX FUSE",
+    "MAX OCPD",
+    "MAX BREAKER"
+   ],
+   "component": "evaporator",
+   "per_instance_of": "evaporator"
   },
   {
    "key": "transformer_va",
@@ -159,41 +360,6 @@
    ]
   },
   {
-   "key": "compressor_model",
-   "label": "Compressor model",
-   "type": "text",
-   "per_instance_of": "compressor"
-  },
-  {
-   "key": "compressor_rla",
-   "label": "Compressor RLA",
-   "type": "number",
-   "unit": "A",
-   "per_instance_of": "compressor",
-   "ocr_keys": [
-    "RLA",
-    "R.L.A.",
-    "COMP RLA"
-   ]
-  },
-  {
-   "key": "crankcase_heater_w",
-   "label": "Crankcase heater rating",
-   "type": "number",
-   "unit": "W",
-   "per_instance_of": "compressor"
-  },
-  {
-   "key": "cfm_fla",
-   "label": "Condenser fan FLA",
-   "type": "number",
-   "unit": "A",
-   "ocr_keys": [
-    "FLA",
-    "F.L.A."
-   ]
-  },
-  {
    "key": "efm_fla",
    "label": "Evaporator fan FLA",
    "type": "number",
@@ -204,14 +370,77 @@
    ]
   },
   {
-   "key": "circuit_count",
-   "label": "Number of refrigerant circuits",
+   "key": "evaporator_count",
+   "label": "Number of evaporators (unit coolers)",
    "type": "integer"
   },
   {
-   "key": "compressor_count",
-   "label": "Number of compressors",
+   "key": "circuit_count",
+   "label": "Number of refrigerant circuits",
    "type": "integer"
+  }
+ ],
+ "asset_key_migrations": [
+  {
+   "from_major": 1,
+   "note": "Phase 1 / 2 walk-in assets held one set of nameplate data. Compressor and condenser fan keys move to the condensing unit. Make / model / serial and the supply electrical keys are assigned to the condensing unit by inference (inferred: true): confirm them on the asset screen (move them to evaporator 1 if they were read from the unit cooler's tag). evaporator_count starts at 1 with an empty evaporator.",
+   "map": [
+    {
+     "from": "make",
+     "to": "condensing_unit.make",
+     "inferred": true
+    },
+    {
+     "from": "model",
+     "to": "condensing_unit.model",
+     "inferred": true
+    },
+    {
+     "from": "serial",
+     "to": "condensing_unit.serial",
+     "inferred": true
+    },
+    {
+     "from": "phase",
+     "to": "condensing_unit.phase",
+     "inferred": true
+    },
+    {
+     "from": "nameplate_volts_min",
+     "to": "condensing_unit.nameplate_volts_min",
+     "inferred": true
+    },
+    {
+     "from": "nameplate_volts_max",
+     "to": "condensing_unit.nameplate_volts_max",
+     "inferred": true
+    },
+    {
+     "from": "mocp",
+     "to": "condensing_unit.mocp",
+     "inferred": true
+    },
+    {
+     "from": "compressor_model",
+     "to": "condensing_unit.compressor_model"
+    },
+    {
+     "from": "compressor_rla",
+     "to": "condensing_unit.compressor_rla"
+    },
+    {
+     "from": "crankcase_heater_w",
+     "to": "condensing_unit.crankcase_heater_w"
+    },
+    {
+     "from": "compressor_count",
+     "to": "condensing_unit.compressor_count"
+    },
+    {
+     "from": "cfm_fla",
+     "to": "condensing_unit.cfm_fla"
+    }
+   ]
   }
  ],
  "modes": [
@@ -242,6 +471,7 @@
    ],
    "fields": [
     "visit_type",
+    "jb_scope",
     "complaint",
     "status_on_arrival",
     "alarms_on_arrival",
@@ -252,7 +482,7 @@
   },
   {
    "id": "pw_power",
-   "title": "Incoming power (at unit disconnect)",
+   "title": "Condensing unit power (at disconnect)",
    "modes": [
     "troubleshooting",
     "comprehensive",
@@ -270,7 +500,70 @@
     "pw_ocpd_a",
     "pw_disconnect_ok",
     "pw_ground_ok"
-   ]
+   ],
+   "component": "condensing_unit",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "condensing_unit"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "pe_power",
+   "title": "Evaporator power (at unit cooler disconnect)",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "fields": [
+    "pe_v_l1_l2",
+    "pe_v_l2_l3",
+    "pe_v_l1_l3",
+    "pe_v_imbalance",
+    "pe_v_l1_g",
+    "pe_v_l2_g",
+    "pe_v_l3_g",
+    "pe_v_drop_start",
+    "pe_ocpd_a",
+    "pe_disconnect_ok",
+    "pe_ground_ok"
+   ],
+   "repeat": {
+    "label": "Evaporator",
+    "group": "evaporator",
+    "min": 1,
+    "max": 6,
+    "count_from_asset": "evaporator_count"
+   },
+   "group": "Evaporator",
+   "component": "evaporator",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "evaporator"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ctl_power",
@@ -305,14 +598,50 @@
     "bx_setpoint",
     "bx_product_temp",
     "bx_thermo_ok",
-    "bx_evap_coil",
-    "bx_airflow_ok",
     "bx_gaskets_ok",
     "bx_heaters_ok",
-    "bx_ice",
+    "bx_ice"
+   ]
+  },
+  {
+   "id": "evap_unit",
+   "title": "Evaporator (unit cooler)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "bx_evap_coil",
+    "bx_airflow_ok",
     "bx_drain_ok",
     "bx_drain_heater_ok"
-   ]
+   ],
+   "group": "Evaporator",
+   "repeat": {
+    "label": "Evaporator",
+    "group": "evaporator",
+    "min": 1,
+    "max": 6,
+    "count_from_asset": "evaporator_count"
+   },
+   "component": "evaporator",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "evaporator"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "circ_design",
@@ -557,7 +886,24 @@
     "group": "compressor",
     "min": 1,
     "max": 4,
-    "count_from_asset": "compressor_count"
+    "count_from_asset": "condensing_unit.compressor_count"
+   },
+   "component": "condensing_unit",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "condensing_unit"
+      ]
+     }
+    ]
    }
   },
   {
@@ -590,17 +936,35 @@
     "group": "cond_fan",
     "min": 1,
     "max": 4
+   },
+   "component": "condensing_unit",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "condensing_unit"
+      ]
+     }
+    ]
    }
   },
   {
    "id": "efm_motor",
-   "title": "Evaporator fan",
+   "title": "Evaporator fans (every fan, all evaporators)",
    "modes": [
     "troubleshooting",
     "comprehensive",
     "operational"
    ],
    "fields": [
+    "efm_evap_no",
     "efm_phase",
     "efm_type",
     "efm_fla",
@@ -622,11 +986,27 @@
     "group": "evap_fan",
     "min": 1,
     "max": 6
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "evaporator"
+      ]
+     }
+    ]
    }
   },
   {
    "id": "defrost",
-   "title": "Defrost",
+   "title": "Defrost (per evaporator)",
    "modes": [
     "comprehensive",
     "troubleshooting"
@@ -644,10 +1024,39 @@
     "df_heater_ok"
    ],
    "show_if": {
-    "field": "asset:defrost_type",
-    "op": "ne",
-    "value": "none"
-   }
+    "all": [
+     {
+      "field": "asset:defrost_type",
+      "op": "ne",
+      "value": "none"
+     },
+     {
+      "any": [
+       {
+        "field": "jb_scope",
+        "op": "empty"
+       },
+       {
+        "field": "jb_scope",
+        "op": "in",
+        "value": [
+         "all",
+         "evaporator"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "repeat": {
+    "label": "Evaporator",
+    "group": "evaporator",
+    "min": 1,
+    "max": 6,
+    "count_from_asset": "evaporator_count"
+   },
+   "group": "Evaporator",
+   "component": "evaporator"
   },
   {
    "id": "head_pressure",
@@ -661,7 +1070,24 @@
     "hpc_setting",
     "hpc_receiver",
     "hpc_flood_charge_ok"
-   ]
+   ],
+   "component": "condensing_unit",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "condensing_unit"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "steps",
@@ -811,6 +1237,26 @@
    ]
   },
   {
+   "id": "jb_scope",
+   "label": "Units worked on this visit",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "all",
+     "label": "Whole system"
+    },
+    {
+     "value": "condensing_unit",
+     "label": "Condensing unit only"
+    },
+    {
+     "value": "evaporator",
+     "label": "Evaporator (unit cooler) only"
+    }
+   ],
+   "help": "Pick one unit to hide the other unit's sections on this check (values already entered are kept). Leave empty or 'Whole system' to see everything."
+  },
+  {
    "id": "pw_v_l1_l2",
    "label": "Voltage L1-L2 (running)",
    "type": "number",
@@ -826,8 +1272,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:condensing_unit.nameplate_volts_min",
+     "max_from": "asset:condensing_unit.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -867,7 +1313,7 @@
    "short_label": "V L2-L3",
    "decimals": 0,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    },
@@ -880,8 +1326,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:condensing_unit.nameplate_volts_min",
+     "max_from": "asset:condensing_unit.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -919,7 +1365,7 @@
    "short_label": "V L1-L3",
    "decimals": 0,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    },
@@ -932,8 +1378,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:condensing_unit.nameplate_volts_min",
+     "max_from": "asset:condensing_unit.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -971,7 +1417,7 @@
    "short_label": "V imbalance",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1055,7 +1501,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1092,7 +1538,7 @@
     "kind": "relative",
     "text": "Not larger than the nameplate MOCP / max fuse.",
     "status": "practice",
-    "max_from": "asset:mocp"
+    "max_from": "asset:condensing_unit.mocp"
    }
   },
   {
@@ -1106,6 +1552,316 @@
   },
   {
    "id": "pw_ground_ok",
+   "label": "Equipment ground conductor landed and tight",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No universal ohm limit was found. Under load, neutral-to-ground of about 2 V or less is typical (not pass/fail); 0 V N-G under load suggests an improper downstream bond.",
+    "status": "secondary",
+    "refs": [
+     "A12"
+    ]
+   }
+  },
+  {
+   "id": "pe_v_l1_l2",
+   "label": "Voltage L1-L2 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L2",
+   "decimals": 0,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:evaporator.nameplate_volts_min",
+     "max_from": "asset:evaporator.nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ],
+   "help": "Measure at the load side of the disconnect with the unit running at full load (all stages called).",
+   "safety": "Verify absence of voltage with a rated tester checked on a known live source before and after (live-dead-live) before touching terminals."
+  },
+  {
+   "id": "pe_v_l2_l3",
+   "label": "Voltage L2-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L2-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:evaporator.phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:evaporator.nameplate_volts_min",
+     "max_from": "asset:evaporator.nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pe_v_l1_l3",
+   "label": "Voltage L1-L3 (running)",
+   "type": "number",
+   "unit": "V",
+   "short_label": "V L1-L3",
+   "decimals": 0,
+   "show_if": {
+    "field": "asset:evaporator.phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the nameplate minimum/maximum operating voltage. If the tag does not print a range, the app pre-fills rated -10% / upper rating +10% (NEMA MG 1 motor tolerance).",
+     "status": "verified",
+     "refs": [
+      "A1",
+      "A1-compressor"
+     ],
+     "min_from": "asset:evaporator.nameplate_volts_min",
+     "max_from": "asset:evaporator.nameplate_volts_max",
+     "examples": [
+      {
+       "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
+       "min": 197,
+       "max": 253,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "Tecumseh dual-rated 208-230/1/60: 187-254 V (codes DA, NA) or 197-254 V (XD, XN)",
+       "min": 187,
+       "max": 254,
+       "ref": "A1-compressor"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 480 V system: 456-504 V",
+       "min": 456,
+       "max": 504,
+       "ref": "A2"
+      },
+      {
+       "text": "ANSI C84.1 Range A service voltage, 240 V system: 228-252 V",
+       "min": 228,
+       "max": 252,
+       "ref": "A2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pe_v_imbalance",
+   "label": "Voltage imbalance",
+   "type": "computed",
+   "unit": "%",
+   "short_label": "V imbalance",
+   "decimals": 1,
+   "show_if": {
+    "field": "asset:evaporator.phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "compute": {
+    "fn": "imbalance_pct",
+    "args": [
+     "pe_v_l1_l2",
+     "pe_v_l2_l3",
+     "pe_v_l1_l3"
+    ]
+   },
+   "target": {
+    "kind": "max",
+    "text": "NEMA: % unbalance = max deviation from average / average x 100; above 1% motors need derating; do not operate above 5%. Trane Foundation RTU limit 2%. Use the equipment IOM limit where given.",
+    "status": "verified",
+    "refs": [
+     "A3"
+    ],
+    "max": 2,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "1% or less",
+      "max": 1
+     },
+     {
+      "severity": "watch",
+      "text": "Above 1%: NEMA motor derating applies",
+      "min": 1,
+      "max": 2
+     },
+     {
+      "severity": "alert",
+      "text": "Above 2% (Trane RTU limit); check supply and connections",
+      "min": 2,
+      "max": 5
+     },
+     {
+      "severity": "critical",
+      "text": "Above 5%: NEMA does not recommend operating",
+      "min": 5
+     }
+    ]
+   }
+  },
+  {
+   "id": "pe_v_l1_g",
+   "label": "Voltage L1-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   },
+   "help": "Leg-to-ground readings show a corner-grounded or high-leg delta service; matters for VFDs and single-phase loads."
+  },
+  {
+   "id": "pe_v_l2_g",
+   "label": "Voltage L2-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pe_v_l3_g",
+   "label": "Voltage L3-ground",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:evaporator.phase",
+    "op": "eq",
+    "value": "3"
+   },
+   "target": {
+    "kind": "info",
+    "text": "For context only.",
+    "status": "practice"
+   }
+  },
+  {
+   "id": "pe_v_drop_start",
+   "label": "Lowest voltage during compressor/motor start",
+   "type": "number",
+   "unit": "V",
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "No numeric limit verified in this pass; compare with the running reading and the nameplate minimum.",
+    "status": "unverified"
+   },
+   "help": "Min/max capture on the meter while the largest motor starts."
+  },
+  {
+   "id": "pe_ocpd_a",
+   "label": "Breaker / fuse size feeding the unit",
+   "type": "number",
+   "unit": "A",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Not larger than the nameplate MOCP / max fuse.",
+    "status": "practice",
+    "max_from": "asset:evaporator.mocp"
+   }
+  },
+  {
+   "id": "pe_disconnect_ok",
+   "label": "Disconnect, fuses and lugs: no heat damage, tight",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "pe_ground_ok",
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
@@ -2349,7 +3105,7 @@
    "modes": [
     "comprehensive"
    ],
-   "asset_link": "compressor_model"
+   "asset_link": "condensing_unit.compressor_model"
   },
   {
    "id": "cp_rla",
@@ -2361,7 +3117,7 @@
     "comprehensive",
     "operational"
    ],
-   "asset_link": "compressor_rla",
+   "asset_link": "condensing_unit.compressor_rla",
    "target": {
     "kind": "info",
     "text": "Rated load amps: a rating, not the expected running current.",
@@ -2383,7 +3139,7 @@
    "unit": "A",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    }
@@ -2395,7 +3151,7 @@
    "unit": "A",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    }
@@ -2432,7 +3188,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    },
@@ -2488,7 +3244,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "1"
    },
@@ -2505,7 +3261,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "1"
    }
@@ -2521,7 +3277,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "1"
    }
@@ -2537,7 +3293,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "1"
    },
@@ -2568,7 +3324,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    },
@@ -2585,7 +3341,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    }
@@ -2601,7 +3357,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    }
@@ -2617,7 +3373,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "3"
    },
@@ -2813,7 +3569,7 @@
    "compute": {
     "fn": "expected_amps_resistive",
     "args": [
-     "asset:crankcase_heater_w",
+     "asset:condensing_unit.crankcase_heater_w",
      "pw_v_l1_l2",
      1,
      "W"
@@ -2866,7 +3622,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "1"
    }
@@ -2882,7 +3638,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "1"
    },
@@ -2906,7 +3662,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "1"
    },
@@ -2923,7 +3679,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:condensing_unit.phase",
     "op": "eq",
     "value": "1"
    },
@@ -3021,7 +3777,7 @@
    "label": "Condenser fan FLA (nameplate)",
    "type": "number",
    "unit": "A",
-   "asset_link": "cfm_fla"
+   "asset_link": "condensing_unit.cfm_fla"
   },
   {
    "id": "cfm_a_l1",
@@ -3431,6 +4187,16 @@
    ]
   },
   {
+   "id": "efm_evap_no",
+   "label": "On evaporator number",
+   "type": "integer",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "help": "Which evaporator (1, 2, ...) this fan belongs to, when there is more than one."
+  },
+  {
    "id": "df_per_day",
    "label": "Defrosts per day / schedule",
    "type": "text",
@@ -3800,6 +4566,67 @@
    "title": "Voltage imbalance above 2%",
    "when": {
     "field": "pw_v_imbalance",
+    "op": "gt",
+    "value": 2
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Re-measure all three legs at the panel and at the unit",
+    "Check each phase connection and fuse for heat or high resistance",
+    "If the imbalance is at the service, it is a utility issue: document readings"
+   ],
+   "possible_causes": [
+    "Loose / corroded connection on one leg",
+    "Uneven single-phase loads on the building service",
+    "Utility supply"
+   ],
+   "refs": [
+    "A3",
+    "A4"
+   ],
+   "notes": "Current imbalance on motors typically runs several times the voltage imbalance (Trane: 2% voltage can mean up to 20% current)."
+  },
+  {
+   "id": "pe_r_volt_range",
+   "title": "Supply voltage outside the nameplate range",
+   "when": {
+    "any": [
+     {
+      "field": "pe_v_l1_l2",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pe_v_l2_l3",
+      "op": "out_of_target"
+     },
+     {
+      "field": "pe_v_l1_l3",
+      "op": "out_of_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Measure at the service / panel to see whether the drop is in the building or the utility supply",
+    "Check for loose or heat-damaged lugs and undersized or long feeders",
+    "Confirm the transformer tap / utility voltage before condemning components"
+   ],
+   "possible_causes": [
+    "Utility supply voltage",
+    "Voltage drop in feeders or connections",
+    "Wrong transformer tap"
+   ],
+   "refs": [
+    "A1",
+    "A2"
+   ],
+   "notes": "Running outside the nameplate range voids the motor tolerance assumption (NEMA MG 1 +/-10%)."
+  },
+  {
+   "id": "pe_r_v_imb",
+   "title": "Voltage imbalance above 2%",
+   "when": {
+    "field": "pe_v_imbalance",
     "op": "gt",
     "value": 2
    },
@@ -4302,7 +5129,8 @@
     "make": "Heatcraft",
     "models": [
      "LVCM*"
-    ]
+    ],
+    "component": "evaporator"
    },
    "refs": [
     "D11"
@@ -4334,7 +5162,10 @@
    "status": "secondary",
    "refs": [
     "A7-compressor"
-   ]
+   ],
+   "applies_to": {
+    "component": "condensing_unit"
+   }
   },
   {
    "id": "ki_crankcase",
@@ -4343,7 +5174,10 @@
    "status": "verified",
    "refs": [
     "A10"
-   ]
+   ],
+   "applies_to": {
+    "component": "condensing_unit"
+   }
   },
   {
    "id": "ki_zp_windings",
@@ -4360,11 +5194,15 @@
      "ZP26K5*",
      "ZP29K5*",
      "ZP31K5*"
-    ]
+    ],
+    "component": "condensing_unit"
    },
    "refs": [
     "A8",
     "A4"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
    ]
   }
  ],
@@ -4405,5 +5243,5 @@
   "TS-EMERSON-CHECKLIST",
   "TS-EMERSON-TABLE"
  ],
- "status_note": "Normal values by status: verified 23, secondary 13, training_sheet 1, practice 11, unverified 8. Hints by status: verified 4, secondary 3, practice 5. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+ "status_note": "Normal values by status: verified 27, secondary 14, training_sheet 1, practice 15, unverified 9. Hints by status: verified 6, secondary 3, practice 5. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

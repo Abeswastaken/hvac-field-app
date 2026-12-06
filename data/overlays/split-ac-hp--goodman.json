@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "split-ac-hp--goodman",
- "version": "1.0.0",
- "title": "Goodman add-on: Split system air conditioner / heat pump",
- "extends": "split-ac-hp@1.1.0",
+ "version": "2.0.0",
+ "title": "Goodman add-on (outdoor unit): Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@2.0.0",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
@@ -22,16 +22,28 @@
    "Goodman Manufacturing"
   ],
   "controllers": [
-   "UC PCB",
-   "ComfortBridge"
+   "UC PCB"
   ],
-  "scope_note": "Families the research looked at for Goodman: Single-stage 92/96% furnaces (GM9S92/GM9S96/GC9S96, Amana AM9S92/AM9S96/AC9S96); Single-stage 92/96% furnaces (GR9S92/GR9S96/GD9S96, Amana AR9S92/AR9S96/AD9S96); 80% single-stage furnaces (GR9S80/GD9S80, Amana AR9S80/AD9S80); Communicating split ACs / heat pumps GSXC / GSZC (Amana ASXC/ASZC, Daikin DSXC/DSZC); R-32 horizontal package AC / heat pump (PCH3, PHH3, PHH5; Goodman and Amana); A/GPG 13.4 SEER2 M-series package gas-electric (GPGM3*, APGM3*); 80% two-stage furnaces GM9C80/GC9C80 (Amana AM9C80/AC9C80); R-410A multi-position package AC / heat pump (GPCM3, A/GPHM3, A/GPHM5); GPG 16 SEER M-series package gas-electric (GPG16**M41); AVPTC**14 ComfortBridge air handler; AVPVC**14 air handler. Each entry carries its own model scope; an entry applies only to the models its source covers. Goodman documents list the Amana model numbers alongside the Goodman ones; Daikin is a separate overlay."
+  "scope_note": "Families the research looked at for Goodman: Single-stage 92/96% furnaces (GM9S92/GM9S96/GC9S96, Amana AM9S92/AM9S96/AC9S96); Single-stage 92/96% furnaces (GR9S92/GR9S96/GD9S96, Amana AR9S92/AR9S96/AD9S96); 80% single-stage furnaces (GR9S80/GD9S80, Amana AR9S80/AD9S80); Communicating split ACs / heat pumps GSXC / GSZC (Amana ASXC/ASZC, Daikin DSXC/DSZC); R-32 horizontal package AC / heat pump (PCH3, PHH3, PHH5; Goodman and Amana); A/GPG 13.4 SEER2 M-series package gas-electric (GPGM3*, APGM3*); 80% two-stage furnaces GM9C80/GC9C80 (Amana AM9C80/AC9C80); R-410A multi-position package AC / heat pump (GPCM3, A/GPHM3, A/GPHM5); GPG 16 SEER M-series package gas-electric (GPG16**M41); AVPTC**14 ComfortBridge air handler; AVPVC**14 air handler. Each entry carries its own model scope; an entry applies only to the models its source covers. Goodman documents list the Amana model numbers alongside the Goodman ones; Daikin is a separate overlay. Phase 3: this file holds the outdoor unit (condenser / heat pump) entries; indoor unit entries are in split-ac-hp--goodman-indoor and gas furnace entries (from furnace-gas--goodman) are in split-ac-hp--goodman-furnace.",
+  "component": "outdoor",
+  "match_asset": {
+   "make": [
+    "outdoor.make"
+   ],
+   "model": [
+    "outdoor.model"
+   ],
+   "controller": [
+    "outdoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "outdoor.controller",
+   "label": "Outdoor unit control / defrost board",
+   "type": "text",
+   "component": "outdoor"
   }
  ],
  "modes": [],
@@ -171,7 +183,7 @@
    "make": "Goodman",
    "id": "goodman-gdm-011",
    "kind": "setpoint",
-   "title": "High pressure switch (R-410A): opens 610 \u00b110 psig, closes 420 \u00b125 psig; low pressure opens 21 psig, resets ~50 psig",
+   "title": "High pressure switch (R-410A): opens 610 ±10 psig, closes 420 ±25 psig; low pressure opens 21 psig, resets ~50 psig",
    "value": "HP open at 610 PSIG +/- 10 PSIG, close at 420 PSIG +/- 25 PSIG; LP open at 21 PSIG, auto reset at approximately 50 PSIG",
    "models": [
     "GSXC*",
@@ -187,13 +199,14 @@
    "refs": [
     "P2-DKGD-GDM-011"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Goodman",
    "id": "goodman-gdm-012",
    "kind": "setpoint",
-   "title": "Defrost: interval 30/60/90/120 min by UC PCB dipswitch; terminates at OCT ~75\u00b0F or 10 min max; test = TEST+RECALL ~3 s",
+   "title": "Defrost: interval 30/60/90/120 min by UC PCB dipswitch; terminates at OCT ~75°F or 10 min max; test = TEST+RECALL ~3 s",
    "value": "30, 60, 90 or 120 minutes; terminate approximately 75 F coil or 10 minutes maximum",
    "models": [
     "GSZC*",
@@ -211,37 +224,18 @@
    "refs": [
     "P2-DKGD-GDM-012"
    ],
-   "status": "verified"
-  },
-  {
-   "make": "Goodman",
-   "id": "goodman-o2-015",
-   "kind": "setpoint",
-   "title": "Non-communicating indoor airflow = tonnage selection x 400 CFM; heat pump heating airflow trim -10% to +10% (default 0%); low-stage HP heat 70% of high stage (default)",
-   "value": "Airflow = Tonnage Selection x 400; Heat Pump Indoor Airflow Trim default 0% (range -10% to +10%, 2% steps); low stage HP heating 70% default",
-   "models": [
-    "AVPTC*14*"
-   ],
-   "controller": "ComfortBridge",
-   "applies_to_text": "AVPTC**14 ComfortBridge. Source scope: Goodman/Amana AVPTC**14 air handlers with non-communicating outdoor units. The document does not state outright that HP heating base airflow equals the 400 CFM/ton cooling base; it gives a separate HP airflow trim.",
-   "page": "pp. 19 and 22",
-   "text": "Airflow = Tonnage Selection x 400; Heat Pump Indoor Airflow Trim default 0% (range -10% to +10%, 2% steps); low stage HP heating 70% default Status secondary: distributor-hosted copy (Alpine Home Air) of a 2018 Goodman manual; also the document's two non-communicating default tonnages disagree (3.0 ton on p. 19 vs 6.0 ton on p. 22) per the fetch tool. Duct sizing: \"sized to accommodate 350-450 CFM per ton of cooling\" (p. 9; same wording in AVPVC IOA-4012B p. 8).",
-   "refs": [
-    "P2-O2-O2-015"
-   ],
-   "status": "secondary"
+   "status": "verified",
+   "component": "outdoor"
   }
  ],
  "references": [
   "P2-DKGD-GDM-010",
   "P2-DKGD-GDM-011",
-  "P2-DKGD-GDM-012",
-  "P2-O2-O2-015"
+  "P2-DKGD-GDM-012"
  ],
  "coverage": {
   "items_by_status": {
-   "verified": 3,
-   "secondary": 1
+   "verified": 3
   },
   "documents_read": [
    {
@@ -275,6 +269,6 @@
    "All Goodman research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): manualslib.com: 'Your ip blocked due to suspicious activity' (https://www.manualslib.com/manual/1188865/Goodman-Gmvm.html?page=71). Truncated extraction: RS6612015r8 GMVM97 servicing pp. 42-48 not in text; RS6621301 stops p. 32; RS6621007r2 stops p. 31; RS6200007r27 stops p. 43; RS6215002r11 (VZC20, https://hvacdirect.com/media/pdf/GVZC20 Service Manual.pdf) stops p. 34 with garbled HP switch value. RT6612021 (2009 GMVC95 technical manual, manualmachine.com) trip-point chart columns scrambled, not usable."
   ]
  },
- "description": "Goodman add-on for Split system air conditioner / heat pump: 4 entries read in Goodman documents (3 verified, 1 secondary). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 3, secondary 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Goodman add-on for Split system air conditioner / heat pump: 4 entries read in Goodman documents (3 verified, 1 secondary). Known issues apply only to the models named in their scope. Phase 3: applies when the outdoor unit's make is Goodman; entries scoped by model are compared with the outdoor unit's model.",
+ "status_note": "Entry statuses: verified 3, secondary 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the outdoor unit only; make, model and controller are read from that unit's data tag (outdoor.make / outdoor.model)."
 }

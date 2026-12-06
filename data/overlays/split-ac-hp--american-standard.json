@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "split-ac-hp--american-standard",
- "version": "1.0.0",
- "title": "American Standard add-on: Split system air conditioner / heat pump",
- "extends": "split-ac-hp@1.1.0",
+ "version": "2.0.0",
+ "title": "American Standard add-on (outdoor unit): Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@2.0.0",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
@@ -23,13 +23,26 @@
   "controllers": [
    "Defrost coil sensor (CBS)"
   ],
-  "scope_note": "Families the research looked at for American Standard: Shared Trane/American Standard documents. Each entry carries its own model scope; an entry applies only to the models its source covers. The Trane overlay can be added by hand; its items keep Trane's model scope."
+  "scope_note": "Families the research looked at for American Standard: Shared Trane/American Standard documents. Each entry carries its own model scope; an entry applies only to the models its source covers. The Trane overlay can be added by hand; its items keep Trane's model scope. Phase 3: this file holds the outdoor unit (condenser / heat pump) entries; gas furnace entries (from furnace-gas--american-standard) are in split-ac-hp--american-standard-furnace.",
+  "component": "outdoor",
+  "match_asset": {
+   "make": [
+    "outdoor.make"
+   ],
+   "model": [
+    "outdoor.model"
+   ],
+   "controller": [
+    "outdoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "outdoor.controller",
+   "label": "Outdoor unit control / defrost board",
+   "type": "text",
+   "component": "outdoor"
   }
  ],
  "modes": [],
@@ -44,7 +57,8 @@
     "scope_note": "18-HH40D1-1A-EN Defrost Coil Sensor Kit KIT19795, 'used on all HP models except Side Discharge models'. Known on the models listed in the source; not documented for other American Standard models in the documents read.",
     "controllers": [
      "Defrost coil sensor (CBS)"
-    ]
+    ],
+    "component": "outdoor"
    },
    "text": "Normal variation in feeding of outdoor refrigerant circuits can show as frost banding / short defrost Read twice. Same content as TRN-050 (shared Trane/American Standard document). Models as printed: American Standard and RunTru/Tyler (Ameristar) heat pumps except side discharge.",
    "refs": [
@@ -88,6 +102,6 @@
    "All American Standard research (split-ac-hp, furnace-gas): Same PDF truncation as Trane entry; search budget exhausted before American Standard-specific documents could be located."
   ]
  },
- "description": "American Standard add-on for Split system air conditioner / heat pump: 1 entries read in American Standard documents (1 verified). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "American Standard add-on for Split system air conditioner / heat pump: 1 entries read in American Standard documents (1 verified). Known issues apply only to the models named in their scope. Phase 3: applies when the outdoor unit's make is American Standard; entries scoped by model are compared with the outdoor unit's model.",
+ "status_note": "Entry statuses: verified 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the outdoor unit only; make, model and controller are read from that unit's data tag (outdoor.make / outdoor.model)."
 }

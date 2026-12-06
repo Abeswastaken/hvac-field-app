@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "split-ac-hp--rheem",
- "version": "1.0.0",
- "title": "Rheem add-on: Split system air conditioner / heat pump",
- "extends": "split-ac-hp@1.1.0",
+ "version": "2.0.0",
+ "title": "Rheem add-on (outdoor unit): Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@2.0.0",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
@@ -25,13 +25,26 @@
    "Outdoor control board",
    "VSODC / EcoNet"
   ],
-  "scope_note": "Families the research looked at for Rheem: Renaissance RKNL (package gas/electric, 6-12.5 ton); RGEC package gas/electric 3-6 ton; EcoNet communicating gas heat (residential package units; IFC alarm set ending _F); EcoNet inverter outdoor units (drive board + VSODC); RA20 variable-speed AC with EcoNet; RQNL/RQPL package heat pump 2-4 ton; Renaissance RKKN 6 ton package gas/electric; R801T 80% single-stage furnace, Ultra Low NOx version; R802V / 80MDV two-stage communicating 80% furnace; RLNL-C / RLNL-H Commercial Classic 15-25 ton package AC (gas variants RLNL? not confirmed); Single package heat pump (2008). Each entry carries its own model scope; an entry applies only to the models its source covers. Ruud is matched as an alias. No Ruud-branded document was read; some Rheem documents print a brand-letter placeholder in the model number."
+  "scope_note": "Families the research looked at for Rheem: Renaissance RKNL (package gas/electric, 6-12.5 ton); RGEC package gas/electric 3-6 ton; EcoNet communicating gas heat (residential package units; IFC alarm set ending _F); EcoNet inverter outdoor units (drive board + VSODC); RA20 variable-speed AC with EcoNet; RQNL/RQPL package heat pump 2-4 ton; Renaissance RKKN 6 ton package gas/electric; R801T 80% single-stage furnace, Ultra Low NOx version; R802V / 80MDV two-stage communicating 80% furnace; RLNL-C / RLNL-H Commercial Classic 15-25 ton package AC (gas variants RLNL? not confirmed); Single package heat pump (2008). Each entry carries its own model scope; an entry applies only to the models its source covers. Ruud is matched as an alias. No Ruud-branded document was read; some Rheem documents print a brand-letter placeholder in the model number. Phase 3: this file holds the outdoor unit (condenser / heat pump) entries; gas furnace entries (from furnace-gas--rheem) are in split-ac-hp--rheem-furnace.",
+  "component": "outdoor",
+  "match_asset": {
+   "make": [
+    "outdoor.make"
+   ],
+   "model": [
+    "outdoor.model"
+   ],
+   "controller": [
+    "outdoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "outdoor.controller",
+   "label": "Outdoor unit control / defrost board",
+   "type": "text",
+   "component": "outdoor"
   }
  ],
  "modes": [],
@@ -46,7 +59,24 @@
    ],
    "fields": [
     "rheem_rhm_030"
-   ]
+   ],
+   "component": "outdoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "outdoor"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -73,11 +103,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "glob",
       "value": [
        "?A2024AJVCA*",
@@ -300,7 +330,7 @@
    "id": "rheem-rhm-031",
    "kind": "spec",
    "title": "Subcooling/pressure charging valid at 55 F outdoor dry bulb and above",
-   "value": "55\u00b0F [12.8\u00b0C] outdoor dry bulb and above",
+   "value": "55°F [12.8°C] outdoor dry bulb and above",
    "models": [
     "?A2024AJVCA",
     "?A2036AJVCA",
@@ -309,24 +339,25 @@
    ],
    "applies_to_text": "RA20 variable-speed AC with EcoNet. Source scope: Document covers (-)A2024/36/48/60AJVCA (RA20 EcoNet variable-speed AC); other models not checked.",
    "page": "5.8.3-5.8.4 (pp. 28-29)",
-   "text": "55\u00b0F [12.8\u00b0C] outdoor dry bulb and above Read twice.",
+   "text": "55°F [12.8°C] outdoor dry bulb and above Read twice.",
    "refs": [
     "P2-RHEE-RHM-031"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   }
  ],
  "references": [
   "P2-RHEE-RHM-023",
   "P2-RHEE-RHM-024",
-  "P2-RHEE-RHM-030",
-  "P2-RHEE-RHM-031",
-  "P2-RHEE-RHM-032",
   "P2-RHEE-RHM-061",
   "P2-RHEE-RHM-062",
   "P2-RHEE-RHM-063",
   "P2-RHEE-RHM-064",
-  "P2-RHEE-RHM-065"
+  "P2-RHEE-RHM-065",
+  "P2-RHEE-RHM-032",
+  "P2-RHEE-RHM-031",
+  "P2-RHEE-RHM-030"
  ],
  "coverage": {
   "items_by_status": {
@@ -368,6 +399,6 @@
    "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Truncated by fetch length limit (diagnostics not reached): RKNL 92-23577-80-06 (stops p. 20), RGEC 92-106691-01-02 (stops ~p. 38 of 115), RA20 92-104921-12-07 (stops p. 30; codes pp. 40-66), RP17 92-105074-05-08, RP14AZ 92-104921-26-05, RP14 92-105074-04-15, R801T 92-24161-164-01 (codes pp. 30-41), RGFG 92-24161-104-01 and RGFE/RGGE/RGJF 92-24161-75-04 (codes pp. 74-105), RLNL/RLPL 92-23577-76-05. Refused: manualslib.com (IP blocked) e.g. https://www.manualslib.com/manual/836282/Rheem-Rknl-13-Seer-Series.html ; manualshive.com (Anubis bot wall) e.g. https://manualshive.com/en/manual/rheem/rkkl-series/1451284?page=44 ; Gemaire client errors on https://resource.gemaire.com/is/content/Watscocom/Gemaire/rheem_rknl-b151dl15edng_article_4901791418379922_en_ii.pdf , rheem_racczr060ajt000aaaa0 II and rheem_rgedzr090-120_ii.pdf. MyRheem A011_F detail page loaded blank."
   ]
  },
- "description": "Rheem add-on for Split system air conditioner / heat pump: 10 entries read in Rheem documents (3 verified, 7 secondary). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 3, secondary 7. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Rheem add-on for Split system air conditioner / heat pump: 10 entries read in Rheem documents (3 verified, 7 secondary). Known issues apply only to the models named in their scope. Phase 3: applies when the outdoor unit's make is Rheem; entries scoped by model are compared with the outdoor unit's model.",
+ "status_note": "Entry statuses: verified 3, secondary 7. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the outdoor unit only; make, model and controller are read from that unit's data tag (outdoor.make / outdoor.model)."
 }

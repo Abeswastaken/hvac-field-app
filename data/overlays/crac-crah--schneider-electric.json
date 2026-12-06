@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "crac-crah--schneider-electric",
- "version": "1.0.0",
+ "version": "2.0.0",
  "title": "Schneider Electric add-on: Computer room air conditioner / air handler (CRAC / CRAH)",
- "extends": "crac-crah@1.1.0",
+ "extends": "crac-crah@2.0.0",
  "equipment_types": [
   "crac",
   "crah"
@@ -23,13 +23,26 @@
   "controllers": [
    "InRow display / NMC"
   ],
-  "scope_note": "Families the research looked at for Schneider Electric: InRow RC 300 mm; InRow RC 600 mm; InRow RD / RP (DX). Each entry carries its own model scope; an entry applies only to the models its source covers."
+  "scope_note": "Families the research looked at for Schneider Electric: InRow RC 300 mm; InRow RC 600 mm; InRow RD / RP (DX). Each entry carries its own model scope; an entry applies only to the models its source covers.",
+  "component": "indoor",
+  "match_asset": {
+   "make": [
+    "indoor.make"
+   ],
+   "model": [
+    "indoor.model"
+   ],
+   "controller": [
+    "indoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "indoor.controller",
+   "label": "Unit controller",
+   "type": "text",
+   "component": "indoor"
   }
  ],
  "modes": [],
@@ -45,7 +58,24 @@
     "schneider_electric_se_017",
     "schneider_electric_se_018",
     "schneider_electric_se_019"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -72,11 +102,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:indoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:indoor.model",
       "op": "glob",
       "value": [
        "ACRC301S*",
@@ -109,11 +139,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:indoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:indoor.model",
       "op": "glob",
       "value": [
        "ACRC301S*",
@@ -146,11 +176,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:indoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:indoor.model",
       "op": "glob",
       "value": [
        "ACRC301S*",
@@ -567,7 +597,8 @@
    "refs": [
     "P2-CRAC-SE-016"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Schneider Electric",
@@ -591,7 +622,8 @@
    "refs": [
     "P2-CRAC-SE-020"
    ],
-   "status": "secondary"
+   "status": "secondary",
+   "component": "indoor"
   },
   {
    "make": "Schneider Electric",
@@ -607,11 +639,12 @@
    "controller": "InRow display / NMC",
    "applies_to_text": "InRow RC (600 mm chilled water). Source scope: Document covers InRow RC ACRC500/501/502 (990-3237B, 2014); other InRow models not checked.",
    "page": "p. 20",
-   "text": "Air filter 18 weeks (alarm enabled by default); condensate pump 52 weeks and fan 52 weeks (alarms disabled by default) Read twice; agrees. Setpoint ranges in this manual printed as 'Cool: 18.0 \u2013 25.0 \u00b0C (64.4 \u2013 90.0\u00b0F)' and 'Supply Air: 17.0 \u2013 23.0 \u00b0C (59.0\u201386.4\u00b0F)' - C and F values do not match each other as printed (read twice); differs from ACRC301 manual. Alarm names in this manual differ from ACRC301 (e.g. 'Cooling Failure', 'Fan #n Fault', 'Rack Inlet #n High Temperature Violation', 'Water Detection Fault', 'Containment Differential Pressure High').",
+   "text": "Air filter 18 weeks (alarm enabled by default); condensate pump 52 weeks and fan 52 weeks (alarms disabled by default) Read twice; agrees. Setpoint ranges in this manual printed as 'Cool: 18.0 – 25.0 °C (64.4 – 90.0°F)' and 'Supply Air: 17.0 – 23.0 °C (59.0–86.4°F)' - C and F values do not match each other as printed (read twice); differs from ACRC301 manual. Alarm names in this manual differ from ACRC301 (e.g. 'Cooling Failure', 'Fan #n Fault', 'Rack Inlet #n High Temperature Violation', 'Water Detection Fault', 'Containment Differential Pressure High').",
    "refs": [
     "P2-CRAC-SE-021"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Schneider Electric",
@@ -631,7 +664,8 @@
    "refs": [
     "P2-CRAC-SE-022"
    ],
-   "status": "conflicting"
+   "status": "conflicting",
+   "component": "indoor"
   }
  ],
  "references": [
@@ -651,12 +685,12 @@
   "P2-CRAC-SE-014",
   "P2-CRAC-SE-015",
   "P2-CRAC-SE-016",
-  "P2-CRAC-SE-017",
-  "P2-CRAC-SE-018",
-  "P2-CRAC-SE-019",
   "P2-CRAC-SE-020",
   "P2-CRAC-SE-021",
-  "P2-CRAC-SE-022"
+  "P2-CRAC-SE-022",
+  "P2-CRAC-SE-017",
+  "P2-CRAC-SE-018",
+  "P2-CRAC-SE-019"
  ],
  "coverage": {
   "items_by_status": {
@@ -695,6 +729,6 @@
    "All Schneider Electric research (crac-crah): Search budget ran out before InRow RD/RP O&M manuals could be located; manualsonline per-page copies (robots_disallowed)."
   ]
  },
- "description": "Schneider Electric add-on for Computer room air conditioner / air handler (CRAC / CRAH): 22 entries read in Schneider Electric documents (11 verified, 10 secondary, 1 conflicting). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 11, secondary 10, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Schneider Electric add-on for Computer room air conditioner / air handler (CRAC / CRAH): 22 entries read in Schneider Electric documents (11 verified, 10 secondary, 1 conflicting). Known issues apply only to the models named in their scope. Phase 3: matched on the room unit's make and model (indoor.make / indoor.model).",
+ "status_note": "Entry statuses: verified 11, secondary 10, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the crac / crah unit only; make, model and controller are read from that unit's data tag (indoor.make / indoor.model)."
 }

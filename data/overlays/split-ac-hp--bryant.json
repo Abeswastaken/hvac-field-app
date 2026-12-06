@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "split-ac-hp--bryant",
- "version": "1.0.0",
- "title": "Bryant add-on: Split system air conditioner / heat pump",
- "extends": "split-ac-hp@1.1.0",
+ "version": "2.0.0",
+ "title": "Bryant add-on (outdoor unit): Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@2.0.0",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
@@ -19,13 +19,26 @@
   "controllers": [
    "HK32EA001, HK32EA003"
   ],
-  "scope_note": "Families the research looked at for Bryant: Legacy Line 580J (gas/electric RTU, Carrier 48TC equivalent); Bryant residential split AC/HP 2006+ (Carrier 24/25 equivalent). Each entry carries its own model scope; an entry applies only to the models its source covers. Only items read in Bryant-branded documents are here. The Carrier overlay can be added by hand; its items keep Carrier's model scope."
+  "scope_note": "Families the research looked at for Bryant: Legacy Line 580J (gas/electric RTU, Carrier 48TC equivalent); Bryant residential split AC/HP 2006+ (Carrier 24/25 equivalent). Each entry carries its own model scope; an entry applies only to the models its source covers. Only items read in Bryant-branded documents are here. The Carrier overlay can be added by hand; its items keep Carrier's model scope. Phase 3: this file holds the outdoor unit (condenser / heat pump) entries.",
+  "component": "outdoor",
+  "match_asset": {
+   "make": [
+    "outdoor.make"
+   ],
+   "model": [
+    "outdoor.model"
+   ],
+   "controller": [
+    "outdoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "outdoor.controller",
+   "label": "Outdoor unit control / defrost board",
+   "type": "text",
+   "component": "outdoor"
   }
  ],
  "modes": [],
@@ -44,7 +57,8 @@
    "refs": [
     "P2-CARR-BRY-020"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Bryant",
@@ -59,7 +73,8 @@
    "refs": [
     "P2-CARR-BRY-021"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Bryant",
@@ -73,7 +88,8 @@
    "refs": [
     "P2-CARR-BRY-022"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   }
  ],
  "references": [
@@ -106,6 +122,6 @@
    "All Bryant research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): manualshive.com Bryant 580J/582J copies (bot check). Search budget exhausted before furnace documents were located."
   ]
  },
- "description": "Bryant add-on for Split system air conditioner / heat pump: 3 entries read in Bryant documents (3 verified). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Bryant add-on for Split system air conditioner / heat pump: 3 entries read in Bryant documents (3 verified). Known issues apply only to the models named in their scope. Phase 3: applies when the outdoor unit's make is Bryant; entries scoped by model are compared with the outdoor unit's model.",
+ "status_note": "Entry statuses: verified 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the outdoor unit only; make, model and controller are read from that unit's data tag (outdoor.make / outdoor.model)."
 }

@@ -42,6 +42,8 @@ data class Section(
     val repeat: Repeat? = null,
     @SerialName("show_if") val showIf: JsonElement? = null,
     val after: String? = null,
+    /** Phase 3: the unit (component role) this section checks; null = whole system. */
+    val component: String? = null,
 ) {
     val repeatGroup: String? get() = repeat?.let { it.group ?: id }
 }
@@ -50,7 +52,19 @@ data class Section(
 data class ComputeSpec(val fn: String, val args: List<JsonElement>)
 
 @Serializable
-data class Band(val min: Double? = null, val max: Double? = null, val severity: String, val text: String)
+data class Band(
+    val min: Double? = null,
+    val max: Double? = null,
+    val severity: String,
+    val text: String,
+    /** Edge belongs to the next band (review C3): x > min instead of x >= min. */
+    @SerialName("min_exclusive") val minExclusive: Boolean = false,
+    /** Edge belongs to the next band (review C3): x < max instead of x <= max. */
+    @SerialName("max_exclusive") val maxExclusive: Boolean = false,
+) {
+    fun contains(x: Double): Boolean =
+        (min == null || (if (minExclusive) x > min else x >= min)) && (max == null || (if (maxExclusive) x < max else x <= max))
+}
 
 @Serializable
 data class Example(val text: String, val min: Double? = null, val max: Double? = null, val ref: String? = null)
@@ -99,6 +113,9 @@ data class Field(
     @SerialName("source_refs") val sourceRefs: List<String> = emptyList(),
     val tags: List<String> = emptyList(),
     val report: Boolean = true,
+    /** Pass/fail fields: show a note box when Fail is picked (phase 3 C8, Jake's R6). */
+    @SerialName("fail_note") val failNote: Boolean = true,
+    @SerialName("fail_note_hint") val failNoteHint: String? = null,
 ) {
     /** `target` may be one object or a list; first matching entry applies. */
     val targets: List<Target> by lazy {
@@ -149,7 +166,12 @@ data class PatternTable(
 )
 
 @Serializable
-data class AppliesTo(val make: String? = null, val models: List<String>? = null, val condition: JsonElement? = null)
+data class AppliesTo(
+    val make: String? = null,
+    val models: List<String>? = null,
+    val condition: JsonElement? = null,
+    val component: String? = null,
+)
 
 @Serializable
 data class FaultCode(
@@ -165,6 +187,7 @@ data class FaultCode(
     @SerialName("applies_to_text") val appliesToText: String? = null,
     val page: String? = null,
     val table: JsonElement? = null,
+    @SerialName("scope_keys") val scopeKeys: List<String>? = null,
     val refs: List<String> = emptyList(),
     val status: String,
     val notes: String? = null,
@@ -194,6 +217,7 @@ data class DataTable(
     val columns: List<String> = emptyList(),
     val rows: List<List<JsonElement?>> = emptyList(),
     val grid: Grid? = null,
+    @SerialName("scope_keys") val scopeKeys: List<String>? = null,
     val page: String? = null,
     val refs: List<String> = emptyList(),
     val status: String,
@@ -209,6 +233,7 @@ data class KnownIssue(
     val title: String,
     @SerialName("applies_to") val appliesTo: AppliesTo? = null,
     val text: String,
+    @SerialName("scope_keys") val scopeKeys: List<String>? = null,
     val checks: List<String> = emptyList(),
     val page: String? = null,
     val refs: List<String> = emptyList(),
@@ -228,6 +253,8 @@ data class ManufacturerNote(
     @SerialName("applies_to_text") val appliesToText: String? = null,
     val page: String? = null,
     val text: String,
+    @SerialName("scope_keys") val scopeKeys: List<String>? = null,
+    val component: String? = null,
     val refs: List<String> = emptyList(),
     val status: String? = null,
 )
@@ -241,10 +268,13 @@ data class AssetField(
     val choices: List<Choice> = emptyList(),
     @SerialName("per_instance_of") val perInstanceOf: String? = null,
     @SerialName("ocr_keys") val ocrKeys: List<String> = emptyList(),
+    /** Phase 3: the unit whose card / data tag holds this key. */
+    val component: String? = null,
+    val help: String? = null,
 )
 
 @Serializable
-data class MatchAsset(val make: List<String>? = null, val model: List<String>? = null)
+data class MatchAsset(val make: List<String>? = null, val model: List<String>? = null, val controller: List<String>? = null)
 
 @Serializable
 data class ManufacturerMatch(
@@ -254,6 +284,36 @@ data class ManufacturerMatch(
     val controllers: List<String> = emptyList(),
     @SerialName("scope_note") val scopeNote: String? = null,
     @SerialName("match_asset") val matchAsset: MatchAsset? = null,
+    /** Phase 3: the overlay reads this unit's make / model / controller keys. */
+    val component: String? = null,
+    /** Phase 3: condition over asset keys; false = neither applied nor offered. */
+    @SerialName("applies_when") val appliesWhen: JsonElement? = null,
+)
+
+/** Phase 3 C2: one unit of a system asset. */
+@Serializable
+data class Component(
+    val role: String,
+    val label: String,
+    val description: String? = null,
+    val primary: Boolean = false,
+    val optional: Boolean = false,
+    val repeat: Repeat? = null,
+)
+
+@Serializable
+data class KeyMigrationEntry(
+    val from: String,
+    val to: String,
+    val values: Map<String, String>? = null,
+    val inferred: Boolean = false,
+)
+
+@Serializable
+data class KeyMigration(
+    @SerialName("from_major") val fromMajor: Int,
+    val note: String? = null,
+    val map: List<KeyMigrationEntry> = emptyList(),
 )
 
 @Serializable
@@ -270,6 +330,8 @@ data class Template(
     val manufacturer: ManufacturerMatch? = null,
     @SerialName("units_system") val unitsSystem: String? = null,
     @SerialName("asset_fields") val assetFields: List<AssetField> = emptyList(),
+    val components: List<Component> = emptyList(),
+    @SerialName("asset_key_migrations") val assetKeyMigrations: List<KeyMigration> = emptyList(),
     val modes: List<Mode>,
     val sections: List<Section>,
     val fields: List<Field>,
@@ -285,6 +347,9 @@ data class Template(
     @SerialName("status_note") val statusNote: String? = null,
 ) {
     val isOverlay: Boolean get() = templateKind == "overlay"
+    val majorVersion: Int get() = version.substringBefore('.').toIntOrNull() ?: 0
+    val assetFieldByKey: Map<String, AssetField> by lazy { assetFields.associateBy { it.key } }
+    val componentByRole: Map<String, Component> by lazy { components.associateBy { it.role } }
     val dataTableById: Map<String, DataTable> by lazy { dataTables.associateBy { it.id } }
     val fieldById: Map<String, Field> by lazy { fields.associateBy { it.id } }
     val sectionById: Map<String, Section> by lazy { sections.associateBy { it.id } }

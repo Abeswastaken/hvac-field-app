@@ -1,0 +1,888 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "crac-crah--vertiv",
+ "version": "1.0.0",
+ "title": "Vertiv add-on: Computer room air conditioner / air handler (CRAC / CRAH)",
+ "extends": "crac-crah@1.1.0",
+ "equipment_types": [
+  "crac",
+  "crah"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Vertiv",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Liebert",
+   "Emerson Network Power",
+   "Vertiv Liebert"
+  ],
+  "controllers": [
+   "iCOM",
+   "iCOM (SL-18835 Rev02)"
+  ],
+  "scope_note": "Families the research looked at for Vertiv: Liebert DS; Liebert Challenger 3000 / ITR; Liebert iCOM controller. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "vertiv_mfg_checks",
+   "title": "Vertiv: manufacturer checks",
+   "description": "Checks from Vertiv documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "vertiv_vrt_017",
+    "vertiv_vrt_027",
+    "vertiv_vrt_028",
+    "vertiv_vrt_029"
+   ]
+  },
+  {
+   "id": "vertiv_mfg_maint",
+   "title": "Vertiv: manufacturer maintenance",
+   "description": "Maintenance items from Vertiv documents.",
+   "modes": [
+    "comprehensive"
+   ],
+   "fields": [
+    "vertiv_vrt_019",
+    "vertiv_vrt_023",
+    "vertiv_vrt_025",
+    "vertiv_vrt_026"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "vertiv_vrt_017",
+   "label": "Lee-Temp (floodback) receiver charge by sight glass vs ambient (Challenger 3000/ITR)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-VRT-017"
+   ],
+   "tags": [
+    "manufacturer",
+    "vertiv"
+   ],
+   "help": "Value: 40 F and lower: midway on bottom sight glass; 40-60 F: bottom glass clear with liquid; 60 F and above: midway on top sight glass. Controller: iCOM. Applies to: Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked. Source: p. 43, Checking Refrigerant Charge.",
+   "target": {
+    "kind": "info",
+    "text": "40 F and lower: midway on bottom sight glass; 40-60 F: bottom glass clear with liquid; 60 F and above: midway on top sight glass",
+    "status": "secondary",
+    "refs": [
+     "P2-CRAC-VRT-017"
+    ]
+   }
+  },
+  {
+   "id": "vertiv_vrt_027",
+   "label": "Filter clog switch set point (Liebert DS): with panels closed and blower running, turn switch CCW until alarm, then one turn CW",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-VRT-027"
+   ],
+   "tags": [
+    "manufacturer",
+    "vertiv"
+   ],
+   "help": "Value: One turn clockwise from alarm point (or to desired change point). Controller: iCOM. Applies to: Liebert DS (2008 manual). models as printed: DS028-DS105; VS025-VS105. Source scope: Document covers Liebert DS 28-105 kW upflow/downflow (SL-18825 Rev07, 2008, superseded); current DS manual's maintenance section could not be read. Source: printed p. 112, sec. 12.1.",
+   "target": {
+    "kind": "info",
+    "text": "One turn clockwise from alarm point (or to desired change point)",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-VRT-027"
+    ]
+   }
+  },
+  {
+   "id": "vertiv_vrt_028",
+   "label": "Condensate pump: clear gravity lines to pump, discharge check valve and float mechanism, check for leaks (Liebert DS)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-VRT-028"
+   ],
+   "tags": [
+    "manufacturer",
+    "vertiv"
+   ],
+   "help": "Controller: iCOM. Applies to: Liebert DS (2008 manual). models as printed: DS028-DS105; VS025-VS105. Source scope: Document covers Liebert DS 28-105 kW upflow/downflow (SL-18825 Rev07, 2008, superseded); current DS manual's maintenance section could not be read. Source: printed p. 116, sec. 12.4.2.",
+   "target": {
+    "kind": "info",
+    "text": "Condensate pump: clear gravity lines to pump, discharge check valve and float mechanism, check for leaks (Liebert DS)",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-VRT-028"
+    ]
+   }
+  },
+  {
+   "id": "vertiv_vrt_029",
+   "label": "Compressor replacement: mark suction pressure transducer vs discharge pressure switch before removal (they look alike) (Liebert DS)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-VRT-029"
+   ],
+   "tags": [
+    "manufacturer",
+    "vertiv"
+   ],
+   "help": "Controller: iCOM. Applies to: Liebert DS (2008 manual). models as printed: DS028-DS105; VS025-VS105. Source scope: Document covers Liebert DS 28-105 kW upflow/downflow (SL-18825 Rev07, 2008, superseded); current DS manual's maintenance section could not be read. Source: printed p. 118, sec. 12.8.",
+   "target": {
+    "kind": "info",
+    "text": "Compressor replacement: mark suction pressure transducer vs discharge pressure switch before removal (they look alike) (Liebert DS)",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-VRT-029"
+    ]
+   }
+  },
+  {
+   "id": "vertiv_vrt_019",
+   "label": "Check filters monthly, change as required; drive belt monthly; refrigerant lines every 6 months (Challenger 3000/ITR)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-VRT-019"
+   ],
+   "tags": [
+    "manufacturer",
+    "vertiv"
+   ],
+   "help": "Value: Filters: monthly check; belt: monthly; refrigerant lines: every six months. Controller: iCOM. Applies to: Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked. Source: pp. 39-42.",
+   "target": {
+    "kind": "info",
+    "text": "Filters: monthly check; belt: monthly; refrigerant lines: every six months",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-VRT-019"
+    ]
+   }
+  },
+  {
+   "id": "vertiv_vrt_023",
+   "label": "Liebert DS HVAC maintenance checklist items (no intervals printed)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-VRT-023"
+   ],
+   "tags": [
+    "manufacturer",
+    "vertiv"
+   ],
+   "help": "Steps: 1) Filters: check/replace; grille area unrestricted; wipe section clean; coil clean. 2) Blower: wheels free of debris; belt tension/condition; check/lube bearings; sheave/pulley; motor mount; motor amps L1/L2/L3 vs nameplate. 3) Reheat: inspect elements; wire connections inside reheat box; amps per stage #1/#2/#3. 4) Steam humidifier: drain valve/lines/trap; make-up valve and hoses for leaks; clean strainer; replace bottle if necessary; operation; amps. 5) Infrared humidifier: drain lines/trap; clean pan of mineral deposits; clean reflector; make-up valve leaks; lamps (replace burnt out); wire connections; amps. 6) Condensate pump: debris in sump; float(s) move freely. 7) Refrigeration piping: clamps secure/no rubbing/leaks; moisture (sight glass). 8) Water-cooled condensers: water regulating valve operation; cap tubes not rubbing; water/glycol leaks; entering/leaving water temp. 9) Compressor: oil level; oil leaks; mounts (springs/bushings); cap tubes; wire connections; vibration/noise; suction and discharge pressure per circuit; superheat; low pressure cut-out and cut-in; high pressure cut-out; amps L1/L2/L3. 10) Electrical panel: fuses; contactors for pitting; wire connections. 11) Controls: sequence of operation; humidifier high water alarm; air safety switch; filter clog switch setting; changeover devices; water detection devices. 12) Air-cooled condenser/drycooler: coil clean; motor mounts; motor bearings; piping clamps; wire connections; stat settings; refrigerant level (Lee-Temp); glycol level; glycol solution %; fan speed control; motor amps. 13) Glycol pump: rotation; leaks; pump pressures; amps; changeover (multiple pumps). Controller: iCOM. Applies to: Liebert DS (2008 manual). models as printed: DS028-DS105; VS025-VS105. Source scope: Document covers Liebert DS 28-105 kW upflow/downflow (SL-18825 Rev07, 2008, superseded); current DS manual's maintenance section could not be read. Source: printed pp. 122-124, sec. 13.0 HVAC Maintenance Checklist.",
+   "target": {
+    "kind": "info",
+    "text": "Liebert DS HVAC maintenance checklist items (no intervals printed)",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-VRT-023"
+    ]
+   }
+  },
+  {
+   "id": "vertiv_vrt_025",
+   "label": "Blower bearings: no field lube; motor bearings with grease fittings: 5-year lube interval (Liebert DS)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-VRT-025"
+   ],
+   "tags": [
+    "manufacturer",
+    "vertiv"
+   ],
+   "help": "Value: Bearings: inspect set screws/mounting bolts, noise, play; motors with grease fittings: 5-year interval. Controller: iCOM. Applies to: Liebert DS (2008 manual). models as printed: DS028-DS105; VS025-VS105. Source scope: Document covers Liebert DS 28-105 kW upflow/downflow (SL-18825 Rev07, 2008, superseded); current DS manual's maintenance section could not be read. Source: printed p. 114.",
+   "target": {
+    "kind": "info",
+    "text": "Bearings: inspect set screws/mounting bolts, noise, play; motors with grease fittings: 5-year interval",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-VRT-025"
+    ]
+   }
+  },
+  {
+   "id": "vertiv_vrt_026",
+   "label": "Infrared humidifier pan and float switch cleaning (Liebert DS)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-VRT-026"
+   ],
+   "tags": [
+    "manufacturer",
+    "vertiv"
+   ],
+   "help": "Value: Interval locally established (humidifier usage, water quality); autoflush lengthens but does not eliminate cleaning. Controller: iCOM. Applies to: Liebert DS (2008 manual). models as printed: DS028-DS105; VS025-VS105. Source scope: Document covers Liebert DS 28-105 kW upflow/downflow (SL-18825 Rev07, 2008, superseded); current DS manual's maintenance section could not be read. Source: printed p. 115, sec. 12.3.1-12.3.2.",
+   "target": {
+    "kind": "info",
+    "text": "Interval locally established (humidifier usage, water quality); autoflush lengthens but does not eliminate cleaning",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-VRT-026"
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "vertiv-vrt-001",
+   "code": "HIGH HEAD PRESSURE",
+   "match": [
+    "HIGHHEADPRESSURE"
+   ],
+   "title": "High Head Pressure",
+   "meaning": "Head pressure switch opens the compressor contactor above 360 psig and signals the control.",
+   "checks": [
+    "Air-cooled: power to condenser off?",
+    "Condenser fans not working",
+    "Defective head pressure control valves",
+    "Closed service valves",
+    "Dirty condenser coils",
+    "Crimped lines",
+    "Contactor side switch closes?",
+    "Water/glycol: water regulating valves",
+    "Water/glycol flow (pumps running, service valves open)",
+    "Water tower / drycooler operating",
+    "Entering coolant at or below design",
+    "Relay R5 operates during cooling"
+   ],
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 33, sec. 6.1.3",
+   "refs": [
+    "P2-CRAC-VRT-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-002",
+   "code": "LOW SUCTION PRESSURE",
+   "match": [
+    "LOWSUCTIONPRESSURE"
+   ],
+   "title": "Low Suction Pressure",
+   "meaning": "Pressure switch at compressor inlet opens below factory preset while cooling.",
+   "checks": [
+    "Conditions causing loss of refrigerant",
+    "Piping problems: leaks, crimped lines",
+    "Inoperative components: liquid line solenoid valve, low pressure switch, expansion valve, head pressure control valve",
+    "Closed service valves in liquid line or at condenser/receiver"
+   ],
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 34, sec. 6.1.12",
+   "refs": [
+    "P2-CRAC-VRT-002"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-003",
+   "code": "LOSS OF AIR FLOW",
+   "match": [
+    "LOSSOFAIRFLOW"
+   ],
+   "title": "Loss of Air Flow",
+   "meaning": "Differential air pressure switch indicates loss of airflow.",
+   "checks": [
+    "Blockage of unit air outlet or inlet",
+    "Blower motor fuses and overload reset",
+    "Broken belts",
+    "Blower wheels tight to shaft",
+    "Run diagnostics: fan contactor working"
+   ],
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 34, sec. 6.1.9",
+   "refs": [
+    "P2-CRAC-VRT-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-004",
+   "code": "HUMIDIFIER PROBLEM",
+   "match": [
+    "HUMIDIFIERPROBLEM"
+   ],
+   "title": "Humidifier Problem",
+   "meaning": "Infrared: high-water float switch in humidifier pan opened (normally closed). Steam canister: canister needs replacement.",
+   "checks": [
+    "Infrared: drain clog (clean drain)",
+    "Infrared: float switch stuck high (replace)",
+    "Infrared: humidifier water make-up valve operation",
+    "Canister type: replace canister"
+   ],
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 33, sec. 6.1.8",
+   "refs": [
+    "P2-CRAC-VRT-004"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-005",
+   "code": "SHORT CYCLE",
+   "match": [
+    "SHORTCYCLE"
+   ],
+   "title": "Short Cycle",
+   "meaning": "Compressor exceeded 10 cooling starts in one hour (or 5 low-pressure-switch cycles in 10 min during non-cooling).",
+   "checks": [
+    "Leaks, crimped lines, defective components",
+    "If room load is low, increase sensitivity (proportional control)",
+    "GLYCOOL: dirty filters can make coil freeze stats cycle the compressor"
+   ],
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 34, sec. 6.1.15",
+   "refs": [
+    "P2-CRAC-VRT-005"
+   ],
+   "status": "verified",
+   "notes": "Manual lists low refrigerant (not low enough for low suction alarm) or small room load vs capacity as causes."
+  },
+  {
+   "id": "vertiv-vrt-006",
+   "code": "HIGH TEMPERATURE + LOW TEMPERATURE",
+   "match": [
+    "HIGHTEMPERATURELOWTEMPERATURE"
+   ],
+   "title": "High and Low Temperature at the same time",
+   "meaning": "Temperature input signal lost.",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 33",
+   "refs": [
+    "P2-CRAC-VRT-006"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-007",
+   "code": "HIGH HUMIDITY + LOW HUMIDITY",
+   "match": [
+    "HIGHHUMIDITYLOWHUMIDITY"
+   ],
+   "title": "High and Low Humidity at the same time",
+   "meaning": "Humidity input signal lost.",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 33",
+   "refs": [
+    "P2-CRAC-VRT-007"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-008",
+   "code": "CHANGE FILTER",
+   "match": [
+    "CHANGEFILTER"
+   ],
+   "title": "Change Filter",
+   "meaning": "Filter clog differential pressure switch closed (excessive drop across filters).",
+   "checks": [
+    "Change filters",
+    "Adjust switch per procedure on switch label"
+   ],
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 32, sec. 6.1.1",
+   "refs": [
+    "P2-CRAC-VRT-008"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-009",
+   "code": "COMPRESSOR OVERLOAD",
+   "match": [
+    "COMPRESSOROVERLOAD"
+   ],
+   "title": "Compressor Overload",
+   "meaning": "Optional tri-block compressor overload tripped; manual or automatic reset depending on model. Located at compressor electrical box.",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 32, sec. 6.1.2",
+   "refs": [
+    "P2-CRAC-VRT-009"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-010",
+   "code": "MAIN FAN OVERLOAD",
+   "match": [
+    "MAINFANOVERLOAD"
+   ],
+   "title": "Main Fan Overload",
+   "meaning": "Main fan overload (next to main fan contactor) tripped.",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 34, sec. 6.1.14",
+   "refs": [
+    "P2-CRAC-VRT-010"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "vertiv-vrt-011",
+   "code": "LOSS OF WATER FLOW",
+   "match": [
+    "LOSSOFWATERFLOW"
+   ],
+   "title": "Loss of Water Flow",
+   "meaning": "No flow detected in chilled water or condenser water supply line.",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 35",
+   "refs": [
+    "P2-CRAC-VRT-011"
+   ],
+   "status": "verified",
+   "notes": "Source: the Loss of Water Flow alarm is available only with 3-way valves and needs the optional flow switch. Erratum: Spot check: added the source's condition (3-way valves, optional flow switch)."
+  },
+  {
+   "id": "vertiv-vrt-012",
+   "code": "STANDBY GC PUMP ON",
+   "match": [
+    "STANDBYGCPUMPON"
+   ],
+   "title": "Standby GC Pump On",
+   "meaning": "Primary glycol pump failed; standby pump activated (glycol-cooled and GLYCOOL only).",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 35",
+   "refs": [
+    "P2-CRAC-VRT-012"
+   ],
+   "status": "verified"
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "vertiv-vrt-014",
+   "title": "Suction pressure min/max, R-407C (Challenger 3000/ITR)",
+   "kind": "setpoints",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "columns": [
+    "System",
+    "Minimum psig (kPa)",
+    "Maximum psig (kPa)"
+   ],
+   "rows": [
+    [
+     "Air w/FSC (Fan Speed Control)",
+     "15 (103)",
+     "95 (654)"
+    ],
+    [
+     "Air w/Lee-Temp Control (Floodback head pressure control)",
+     "20 (137)",
+     "95 (654)"
+    ],
+    [
+     "Water Cooled",
+     "20 (137)",
+     "95 (654)"
+    ],
+    [
+     "Glycol Cooled",
+     "20 (137)",
+     "95 (654)"
+    ]
+   ],
+   "page": "p. 40, Table 6 'Suction pressures - R407c'",
+   "refs": [
+    "P2-CRAC-VRT-014"
+   ],
+   "status": "verified",
+   "notes": "Read twice; rows agree. Value as printed: see table."
+  },
+  {
+   "id": "vertiv-vrt-015",
+   "title": "Typical discharge pressure by condenser type (Challenger 3000/ITR)",
+   "kind": "setpoints",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "columns": [
+    "System design",
+    "Discharge psig (kPa)"
+   ],
+   "rows": [
+    [
+     "Air Cooled",
+     "260 (1795)"
+    ],
+    [
+     "Water/Glycol Cooled 65-75 F (18-24 C) fluid",
+     "210 (1450)"
+    ],
+    [
+     "85 F (29 C) fluid",
+     "225 (1550)"
+    ],
+    [
+     "115 F (46 C) fluid",
+     "295 (2035)"
+    ],
+    [
+     "Maximum",
+     "330 (2275)"
+    ],
+    [
+     "High Pressure Cut-Out",
+     "360 (2482)"
+    ]
+   ],
+   "page": "p. 41, Table 7 'Discharge pressures'",
+   "refs": [
+    "P2-CRAC-VRT-015"
+   ],
+   "status": "verified",
+   "notes": "Read twice; rows agree. Value as printed: see table."
+  },
+  {
+   "id": "vertiv-vrt-030",
+   "title": "iCOM default event delays and types (2008 iCOM firmware/manual)",
+   "kind": "setpoints",
+   "controller": "iCOM (SL-18835 Rev02)",
+   "applies_to_text": "Liebert units with iCOM (2008 manual). models as printed: Liebert units with iCOM (models not listed in table). Source scope: Document is the 2008 iCOM user manual; table says 'some events not available in all units'. Newer iCOM (SL-31075) defaults not read.",
+   "columns": [
+    "Event",
+    "Internal delay",
+    "Default delay / selectable",
+    "Type"
+   ],
+   "rows": [
+    [
+     "MAIN FAN OVERLOAD",
+     "2 s",
+     "5 s / 0-9999",
+     "ALM"
+    ],
+    [
+     "LOSS OF AIRFLOW",
+     "3 s",
+     "3 s / 0-9999",
+     "ALM"
+    ],
+    [
+     "CLOGGED FILTERS",
+     "2 s",
+     "2 s / 0-9999",
+     "WRN"
+    ],
+    [
+     "HIGH/LOW ROOM TEMP, HIGH/LOW ROOM HUM, HIGH/LOW TEMP/HUM SENSOR A",
+     "1 min after fan on",
+     "30 s / 0-9999",
+     "fixed WRN"
+    ],
+    [
+     "COMP 1/2 OVERLOAD, HIGH PRESSURE, LOW PRESSURE, PUMPDOWN FAIL; DIG SCROLL1/2 HIGH TEMP",
+     "internal calc.",
+     "not adjustable",
+     "ALM"
+    ],
+    [
+     "EL HEAT HIGH TEMP",
+     "5 s",
+     "0 s / 0-9999",
+     "WRN"
+    ],
+    [
+     "WORKING HRS EXCEEDED",
+     "0 s",
+     "0 s / 0-9999",
+     "fixed WRN"
+    ],
+    [
+     "SMOKE DETECTED, WATER UNDER FLOOR, COND PUMP-HIGH WATER, STBY GLYCOL PUMP ON, STANDBY UNIT ON, HUMIDIFIER PROBLEM, CUSTOMER INPUT 1-4, LOSS OF AIR BLOWER 1",
+     "2 s",
+     "2 s / 0-9999",
+     "ALM"
+    ],
+    [
+     "LOSS OF FLOW",
+     "5 s (reset delay 10 s)",
+     "2 s / 0-9999",
+     "ALM"
+    ],
+    [
+     "LOSS OF POWER",
+     "0 s",
+     "not adjustable",
+     "ALM"
+    ],
+    [
+     "CALL SERVICE, HIGH TEMPERATURE",
+     "2 s",
+     "2 s / 0-9999",
+     "MSG"
+    ],
+    [
+     "REHEAT, HUMIDIFIER, FC, COMPRESSOR(S) LOCKOUT",
+     "2 s",
+     "2 s / 0-9999",
+     "WRN"
+    ],
+    [
+     "COMP 1/2 SHORT CYCLE",
+     "0 s",
+     "0-9999",
+     "MSG"
+    ]
+   ],
+   "page": "printed p. 35, Table 8 'Possible event settings'",
+   "refs": [
+    "P2-CRAC-VRT-030"
+   ],
+   "status": "verified",
+   "notes": "Read twice; types agree. Manual gives no meanings in this table; asterisk not explained on page. Table 9 (p. 36) adds e.g. ROOM SENSOR FAILURE (ALM), SENSOR A FAILURE (WRN), SUPPLY SENSOR FAILURE (WRN), LOSS OF CW FLOW (WRN), HIGH CW TEMP (WRN), GLYCOL TEMP SENSOR (WRN), NETWORK FAILURE (WRN). Value as printed: see table (rows grouped where identical)."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Vertiv",
+   "id": "vertiv-vrt-013",
+   "kind": "setpoint",
+   "title": "High pressure cut-out (Challenger 3000/ITR)",
+   "value": "High Pressure Cut-Out 360 psig (2482 kPa); Maximum discharge 330 psig (2275 kPa)",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 41, Table 7",
+   "text": "High Pressure Cut-Out 360 psig (2482 kPa); Maximum discharge 330 psig (2275 kPa)",
+   "refs": [
+    "P2-CRAC-VRT-013"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Vertiv",
+   "id": "vertiv-vrt-016",
+   "kind": "setpoint",
+   "title": "TXV superheat (Challenger 3000/ITR)",
+   "value": "10 to 15 F (5.6 to 8.3 C); adjust stem one turn at a time, allow up to 30 min to rebalance",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 41-42, sec. 7.4.3",
+   "text": "10 to 15 F (5.6 to 8.3 C); adjust stem one turn at a time, allow up to 30 min to rebalance",
+   "refs": [
+    "P2-CRAC-VRT-016"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Vertiv",
+   "id": "vertiv-vrt-018",
+   "kind": "spec",
+   "title": "Belt deflection (Challenger 3000/ITR)",
+   "value": "1/2 in. to 1 in. (12-25 mm) pressing midway between sheave and pulley; check belt monthly",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "pp. 39-40, sec. 7.3.2",
+   "text": "1/2 in. to 1 in. (12-25 mm) pressing midway between sheave and pulley; check belt monthly",
+   "refs": [
+    "P2-CRAC-VRT-018"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Vertiv",
+   "id": "vertiv-vrt-020",
+   "kind": "spec",
+   "title": "Digital scroll motorized ball valve signal (Challenger 3000/ITR)",
+   "value": "Closed at 2 VDC, fully open at 10 VDC; 60 s full stroke",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert Challenger 3000 / ITR. models as printed: Challenger 3000; Challenger ITR. Source scope: Document covers Liebert Challenger 3000 / Challenger ITR with iCOM (R-407C); other Liebert models not checked.",
+   "page": "p. 44, sec. 7.4.8",
+   "text": "Closed at 2 VDC, fully open at 10 VDC; 60 s full stroke Seen in one extraction summary only (no verbatim quote captured); confirm before use.",
+   "refs": [
+    "P2-CRAC-VRT-020"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Vertiv",
+   "id": "vertiv-vrt-021",
+   "kind": "setpoint",
+   "title": "High pressure cut-out safety switch (current Liebert DS)",
+   "value": "High Pressure Cut Out Safety Switch 400 psig (2758 kPa) nominal; Maximum Design Operating Pressure (high side) 364 psig (2510 kPa), noted on unit serial tag",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert DS. models as printed: DS035-DS105. Source scope: Document covers current Liebert DS (Vertiv, R-407C references); other models not checked.",
+   "page": "p. 37, Table 5.4 System Refrigerant Pressures (DPN000788 Rev. 16)",
+   "text": "High Pressure Cut Out Safety Switch 400 psig (2758 kPa) nominal; Maximum Design Operating Pressure (high side) 364 psig (2510 kPa), noted on unit serial tag Read twice; agrees. Differs from Challenger 3000 (360 psig) - use the unit's own manual.",
+   "refs": [
+    "P2-CRAC-VRT-021"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Vertiv",
+   "id": "vertiv-vrt-022",
+   "kind": "spec",
+   "title": "Infrared humidifier water supply (current Liebert DS)",
+   "value": "1/4 in. supply, size for 1 gpm, 20 psi min to 150 psi max; no de-ionized water; no hot water source",
+   "models": [
+    "DS*"
+   ],
+   "controller": "iCOM",
+   "applies_to_text": "Liebert DS. Source scope: Document covers current Liebert DS with optional humidifier; other models not checked.",
+   "page": "p. 36",
+   "text": "1/4 in. supply, size for 1 gpm, 20 psi min to 150 psi max; no de-ionized water; no hot water source",
+   "refs": [
+    "P2-CRAC-VRT-022"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Vertiv",
+   "id": "vertiv-vrt-024",
+   "kind": "spec",
+   "title": "Semi-hermetic compressor oil level (Liebert DS)",
+   "value": "1/4 to 3/4 up the sight glass; run at least 5 min before reading (foaming after idle)",
+   "controller": "iCOM",
+   "applies_to_text": "Liebert DS (2008 manual). models as printed: DS028-DS105; VS025-VS105. Source scope: Document covers Liebert DS 28-105 kW upflow/downflow (SL-18825 Rev07, 2008, superseded); current DS manual's maintenance section could not be read.",
+   "page": "printed p. 117, sec. 12.7.2",
+   "text": "1/4 to 3/4 up the sight glass; run at least 5 min before reading (foaming after idle) Scroll/digital scroll compressors have no sight glass. Oils: Carlyle semi-hermetic mineral (R-22) / POE ISO 68 (R-407C); Copeland scroll POE ISO 22 (Table 55 column mapping unclear in extraction).",
+   "refs": [
+    "P2-CRAC-VRT-024"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Vertiv",
+   "id": "vertiv-vrt-031",
+   "kind": "setpoint",
+   "title": "iCOM low pressure time delay at compressor start (factory default)",
+   "value": "3 minutes air-cooled; 0-1 minute water-cooled",
+   "models": [
+    "CW",
+    "CWA",
+    "DS",
+    "DSE"
+   ],
+   "controller": "iCOM",
+   "applies_to_text": "Liebert units with iCOM (SL-31075). models as printed: PDX/PCW. Source scope: Document covers iCOM on CW, CWA, DS, DSE, PDX/PCW.",
+   "page": "sec. 3.3 compressor options (approx. pp. 53-60)",
+   "text": "3 minutes air-cooled; 0-1 minute water-cooled Seen in two reads of overlapping text.",
+   "refs": [
+    "P2-CRAC-VRT-031"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-CRAC-VRT-001",
+  "P2-CRAC-VRT-002",
+  "P2-CRAC-VRT-003",
+  "P2-CRAC-VRT-004",
+  "P2-CRAC-VRT-005",
+  "P2-CRAC-VRT-006",
+  "P2-CRAC-VRT-007",
+  "P2-CRAC-VRT-008",
+  "P2-CRAC-VRT-009",
+  "P2-CRAC-VRT-010",
+  "P2-CRAC-VRT-011",
+  "P2-CRAC-VRT-012",
+  "P2-CRAC-VRT-013",
+  "P2-CRAC-VRT-014",
+  "P2-CRAC-VRT-015",
+  "P2-CRAC-VRT-016",
+  "P2-CRAC-VRT-017",
+  "P2-CRAC-VRT-018",
+  "P2-CRAC-VRT-019",
+  "P2-CRAC-VRT-020",
+  "P2-CRAC-VRT-021",
+  "P2-CRAC-VRT-022",
+  "P2-CRAC-VRT-023",
+  "P2-CRAC-VRT-024",
+  "P2-CRAC-VRT-025",
+  "P2-CRAC-VRT-026",
+  "P2-CRAC-VRT-027",
+  "P2-CRAC-VRT-028",
+  "P2-CRAC-VRT-029",
+  "P2-CRAC-VRT-030",
+  "P2-CRAC-VRT-031"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 29,
+   "secondary": 2
+  },
+  "documents_read": [
+   {
+    "title": "Liebert Challenger 3000 / Liebert Challenger ITR with Liebert iCOM Control Operation & Maintenance Manual - 50 & 60Hz",
+    "doc_number": "not shown in extracted text",
+    "date": "not shown (screen samples dated 2009-2011)",
+    "publisher": "Liebert Corporation (Emerson Network Power)",
+    "url": "https://dn790008.ca.archive.org/0/items/manualsonline-id-a40fc98e-10dc-42bb-b9f8-aed9c72ffff2/a40fc98e-10dc-42bb-b9f8-aed9c72ffff2.pdf",
+    "hosted_by": "archive.org (copy of manualsonline upload)"
+   },
+   {
+    "title": "Vertiv Liebert DS Installer/User Guide (50/60 Hz)",
+    "doc_number": "not printed in extracted text (Table 5.4 source DPN000788 Rev. 16)",
+    "date": "(c)2026",
+    "publisher": "Vertiv",
+    "url": "https://www.vertiv.com/globalassets/products/thermal-management/room-cooling/liebert-ds-5060hz-user-manual.pdf",
+    "hosted_by": "vertiv.com"
+   },
+   {
+    "title": "Liebert DS User Manual, 28-105 kW, 8-30 Tons, Upflow and Downflow, 50/60 Hz",
+    "doc_number": "SL-18825",
+    "revision": "REV07",
+    "date": "05-08 (2008)",
+    "publisher": "Liebert Corporation / Emerson Network Power",
+    "url": "https://www.manualsdir.com/manuals/169140/liebert-precision-cooling-system-ds.html",
+    "hosted_by": "manualsdir.com (manufacturer manual, per-page text view; older revision superseded by VRT-S1)"
+   },
+   {
+    "title": "Liebert iCOM User Manual",
+    "doc_number": "SL-18835",
+    "revision": "REV02",
+    "date": "10-08 (2008)",
+    "publisher": "Liebert Corporation / Emerson Network Power",
+    "url": "https://www.manualsdir.com/manuals/84616/emerson-liebert-icom.html",
+    "hosted_by": "manualsdir.com (manufacturer manual, per-page text view)"
+   },
+   {
+    "title": "Liebert iCOM Installer/User Guide - Intelligent Communication and Monitoring for CW, CWA, DS, DSE, PDX/PCW",
+    "doc_number": "SL-31075",
+    "revision": "not shown",
+    "date": "not shown",
+    "publisher": "Vertiv",
+    "url": "https://www.vertiv.com/globalassets/shared/liebert-icom-user-manual_sl-31075.pdf",
+    "hosted_by": "vertiv.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 31 items from 5 document(s): 12 fault / alarm codes, 3 tables, 4 manufacturer checks, 4 maintenance items, 8 setpoints, specs, parameters and notes.",
+   "All Vertiv research (crac-crah): Challenger 3000/ITR alarm meanings + checks, HP cut-out 360 psig, suction/discharge tables, TXV superheat, belt deflection, intervals; DS HP cut-out 400 psig nominal, IR humidifier supply, DS 2008 HVAC maintenance checklist (all sections), oil level, bearing lube, humidifier pan, condensate pump; iCOM 2008 event types/default delays; iCOM low-pressure start delay."
+  ],
+  "missing": [
+   "All Vertiv research (crac-crah): iCOM event meanings/what-to-check for current firmware (SL-31075 sec. 4); iCOM factory default temp/humidity setpoints and high/low alarm limits (SL-31075 App. B); current DS and CW maintenance sections; EEV notes; CW (chilled water) unit specifics; PDX/PCW; DataMate; Liebert sensor resistance tables; Vertiv service bulletins."
+  ],
+  "blocked": [
+   "All Vertiv research (crac-crah): Fetch tool's PDF text stops at ~100k characters: Liebert DS Installer/User Guide (vertiv.com, stops p. 45), iCOM SL-31075 (stops ~p. 60), Challenger 3000 O&M (archive.org, stops ~p. 45). manualslib.com: IP blocked. manualsonline.com: robots disallowed."
+  ]
+ },
+ "description": "Vertiv add-on for Computer room air conditioner / air handler (CRAC / CRAH): 31 entries read in Vertiv documents (29 verified, 2 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 29, secondary 2. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

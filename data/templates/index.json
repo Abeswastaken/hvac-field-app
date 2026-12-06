@@ -1,7 +1,7 @@
 {
  "format": "fieldapp.template_index",
- "schema_version": "1.1.0",
- "note": "Complete index of the base templates, replacing the phase 1 index. shipped_in 'phase2': the file is in this folder (changed in phase 2, with changed_from giving the phase 1 counts). shipped_in 'phase1': the phase 1 file of the same name is still current (chiller-water-cooled, chiller-air-cooled, version 1.0.0). Overlays are listed in overlays/index.json.",
+ "schema_version": "1.2.0",
+ "note": "Complete index of the base templates after phase 3. shipped_in 'phase3': the file is in this folder (re-built with units/components; changed_from gives the phase 2 counts). 'phase2' and 'phase1': the file in that folder is still current; file paths are relative to this index. Overlays are listed in overlays/index.json. Templates without components load exactly as before.",
  "templates": [
   {
    "id": "rtu-gas-electric",
@@ -11,7 +11,6 @@
     "rtu"
    ],
    "file": "rtu-gas-electric.json",
-   "readable": "rtu-gas-electric.md",
    "fields": 210,
    "sections": 22,
    "rules": 24,
@@ -23,20 +22,6 @@
     "unverified": 6,
     "conflicting": 0
    },
-   "changed_from": {
-    "version": "1.0.0",
-    "fields": 208,
-    "sections": 22,
-    "rules": 22,
-    "target_status_counts": {
-     "verified": 69,
-     "secondary": 15,
-     "training_sheet": 1,
-     "practice": 14,
-     "unverified": 7,
-     "conflicting": 1
-    }
-   },
    "shipped_in": "phase2"
   },
   {
@@ -47,7 +32,6 @@
     "rtu_heat_pump"
    ],
    "file": "rtu-heat-pump.json",
-   "readable": "rtu-heat-pump.md",
    "fields": 189,
    "sections": 23,
    "rules": 15,
@@ -59,58 +43,48 @@
     "unverified": 6,
     "conflicting": 0
    },
-   "changed_from": {
-    "version": "1.0.0",
-    "fields": 189,
-    "sections": 23,
-    "rules": 15,
-    "target_status_counts": {
-     "verified": 35,
-     "secondary": 12,
-     "training_sheet": 1,
-     "practice": 13,
-     "unverified": 6,
-     "conflicting": 0
-    }
-   },
    "shipped_in": "phase2"
   },
   {
    "id": "split-ac-hp",
-   "version": "1.1.0",
-   "title": "Split system air conditioner / heat pump",
+   "version": "2.0.0",
+   "title": "Split system: AC or heat pump with furnace, air handler or fan coil",
    "equipment_types": [
     "split_ac",
     "split_heat_pump"
    ],
    "file": "split-ac-hp.json",
-   "readable": "split-ac-hp.md",
-   "fields": 186,
-   "sections": 23,
-   "rules": 22,
+   "fields": 240,
+   "sections": 25,
+   "rules": 31,
    "target_status_counts": {
-    "verified": 31,
-    "secondary": 18,
+    "verified": 71,
+    "secondary": 21,
     "training_sheet": 1,
-    "practice": 16,
-    "unverified": 8,
+    "practice": 18,
+    "unverified": 9,
     "conflicting": 0
    },
+   "components": [
+    "outdoor",
+    "indoor"
+   ],
    "changed_from": {
-    "version": "1.0.0",
-    "fields": 185,
+    "version": "1.1.0",
+    "fields": 186,
     "sections": 23,
-    "rules": 20,
+    "rules": 22,
     "target_status_counts": {
      "verified": 31,
-     "secondary": 16,
+     "secondary": 18,
      "training_sheet": 1,
      "practice": 16,
      "unverified": 8,
      "conflicting": 0
-    }
+    },
+    "shipped_in": "phase2"
    },
-   "shipped_in": "phase2"
+   "shipped_in": "phase3"
   },
   {
    "id": "furnace-gas",
@@ -120,7 +94,6 @@
     "furnace"
    ],
    "file": "furnace-gas.json",
-   "readable": "furnace-gas.md",
    "fields": 106,
    "sections": 9,
    "rules": 18,
@@ -132,20 +105,6 @@
     "unverified": 4,
     "conflicting": 0
    },
-   "changed_from": {
-    "version": "1.0.0",
-    "fields": 104,
-    "sections": 9,
-    "rules": 16,
-    "target_status_counts": {
-     "verified": 43,
-     "secondary": 13,
-     "training_sheet": 0,
-     "practice": 10,
-     "unverified": 5,
-     "conflicting": 1
-    }
-   },
    "shipped_in": "phase2"
   },
   {
@@ -156,7 +115,6 @@
     "boiler_hot_water"
    ],
    "file": "boiler-hot-water.json",
-   "readable": "boiler-hot-water.md",
    "fields": 99,
    "sections": 8,
    "rules": 10,
@@ -168,20 +126,6 @@
     "unverified": 4,
     "conflicting": 0
    },
-   "changed_from": {
-    "version": "1.0.0",
-    "fields": 99,
-    "sections": 8,
-    "rules": 10,
-    "target_status_counts": {
-     "verified": 46,
-     "secondary": 7,
-     "training_sheet": 0,
-     "practice": 11,
-     "unverified": 7,
-     "conflicting": 1
-    }
-   },
    "shipped_in": "phase2"
   },
   {
@@ -192,7 +136,6 @@
     "boiler_steam"
    ],
    "file": "boiler-steam-low-pressure.json",
-   "readable": "boiler-steam-low-pressure.md",
    "fields": 86,
    "sections": 7,
    "rules": 10,
@@ -204,20 +147,6 @@
     "unverified": 5,
     "conflicting": 0
    },
-   "changed_from": {
-    "version": "1.0.0",
-    "fields": 86,
-    "sections": 7,
-    "rules": 10,
-    "target_status_counts": {
-     "verified": 44,
-     "secondary": 7,
-     "training_sheet": 0,
-     "practice": 8,
-     "unverified": 8,
-     "conflicting": 1
-    }
-   },
    "shipped_in": "phase2"
   },
   {
@@ -228,7 +157,6 @@
     "chiller_water_cooled"
    ],
    "file": "chiller-water-cooled.json",
-   "readable": "chiller-water-cooled.md",
    "fields": 151,
    "sections": 15,
    "rules": 6,
@@ -250,7 +178,6 @@
     "chiller_air_cooled"
    ],
    "file": "chiller-air-cooled.json",
-   "readable": "chiller-air-cooled.md",
    "fields": 111,
    "sections": 12,
    "rules": 5,
@@ -266,27 +193,30 @@
   },
   {
    "id": "crac-crah",
-   "version": "1.1.0",
-   "title": "Computer room air conditioner / air handler (CRAC / CRAH)",
+   "version": "2.0.0",
+   "title": "Computer room air conditioner / air handler (CRAC / CRAH) with remote condenser",
    "equipment_types": [
     "crac",
     "crah"
    ],
    "file": "crac-crah.json",
-   "readable": "crac-crah.md",
-   "fields": 165,
-   "sections": 22,
-   "rules": 14,
+   "fields": 191,
+   "sections": 24,
+   "rules": 16,
    "target_status_counts": {
-    "verified": 26,
-    "secondary": 12,
+    "verified": 32,
+    "secondary": 13,
     "training_sheet": 1,
-    "practice": 13,
-    "unverified": 9,
+    "practice": 18,
+    "unverified": 10,
     "conflicting": 0
    },
+   "components": [
+    "indoor",
+    "condenser"
+   ],
    "changed_from": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "fields": 165,
     "sections": 22,
     "rules": 14,
@@ -297,9 +227,10 @@
      "practice": 13,
      "unverified": 9,
      "conflicting": 0
-    }
+    },
+    "shipped_in": "phase2"
    },
-   "shipped_in": "phase2"
+   "shipped_in": "phase3"
   },
   {
    "id": "ahu",
@@ -309,7 +240,6 @@
     "ahu"
    ],
    "file": "ahu.json",
-   "readable": "ahu.md",
    "fields": 136,
    "sections": 14,
    "rules": 6,
@@ -321,45 +251,34 @@
     "unverified": 2,
     "conflicting": 0
    },
-   "changed_from": {
-    "version": "1.0.0",
-    "fields": 135,
-    "sections": 14,
-    "rules": 6,
-    "target_status_counts": {
-     "verified": 22,
-     "secondary": 7,
-     "training_sheet": 0,
-     "practice": 13,
-     "unverified": 3,
-     "conflicting": 0
-    }
-   },
    "shipped_in": "phase2"
   },
   {
    "id": "refrigeration-walkin-reachin",
-   "version": "1.1.0",
-   "title": "Commercial refrigeration: walk-in / reach-in",
+   "version": "2.0.0",
+   "title": "Commercial refrigeration: walk-in / reach-in (condensing unit + evaporators)",
    "equipment_types": [
     "walk_in",
     "reach_in"
    ],
    "file": "refrigeration-walkin-reachin.json",
-   "readable": "refrigeration-walkin-reachin.md",
-   "fields": 167,
-   "sections": 19,
-   "rules": 12,
+   "fields": 180,
+   "sections": 21,
+   "rules": 14,
    "target_status_counts": {
-    "verified": 23,
-    "secondary": 13,
+    "verified": 27,
+    "secondary": 14,
     "training_sheet": 1,
-    "practice": 11,
-    "unverified": 8,
+    "practice": 15,
+    "unverified": 9,
     "conflicting": 0
    },
+   "components": [
+    "condensing_unit",
+    "evaporator"
+   ],
    "changed_from": {
-    "version": "1.0.0",
+    "version": "1.1.0",
     "fields": 167,
     "sections": 19,
     "rules": 12,
@@ -370,9 +289,10 @@
      "practice": 11,
      "unverified": 8,
      "conflicting": 0
-    }
+    },
+    "shipped_in": "phase2"
    },
-   "shipped_in": "phase2"
+   "shipped_in": "phase3"
   },
   {
    "id": "vfd",
@@ -382,7 +302,6 @@
     "vfd"
    ],
    "file": "vfd.json",
-   "readable": "vfd.md",
    "fields": 75,
    "sections": 8,
    "rules": 5,
@@ -393,20 +312,6 @@
     "practice": 6,
     "unverified": 6,
     "conflicting": 0
-   },
-   "changed_from": {
-    "version": "1.0.0",
-    "fields": 75,
-    "sections": 8,
-    "rules": 5,
-    "target_status_counts": {
-     "verified": 16,
-     "secondary": 3,
-     "training_sheet": 0,
-     "practice": 6,
-     "unverified": 7,
-     "conflicting": 0
-    }
    },
    "shipped_in": "phase2"
   }

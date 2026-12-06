@@ -1,38 +1,103 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "id": "split-ac-hp",
- "version": "1.1.0",
- "title": "Split system air conditioner / heat pump",
+ "version": "2.0.0",
+ "title": "Split system: AC or heat pump with furnace, air handler or fan coil",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
  ],
- "description": "Outdoor condensing unit or heat pump with an indoor furnace or air handler. Static pressure follows the training diagram layout (external filter, coil on the furnace / air handler).",
+ "description": "Two units, two data tags: an outdoor condensing unit or heat pump and an indoor gas furnace, air handler or fan coil. Gas furnace + condenser is the usual gas split; a heat pump pairs with a fan coil / air handler, or with a gas furnace (dual fuel). Sections are marked with the unit they check; the refrigerant circuit, line set and airflow are system-level. Static pressure follows the training diagram layout (external filter, coil on the furnace / air handler).",
  "units_system": "IP",
+ "components": [
+  {
+   "role": "outdoor",
+   "label": "Outdoor unit",
+   "primary": true,
+   "description": "Condensing unit (cooling only) or heat pump outdoor unit: compressor, outdoor coil and fan."
+  },
+  {
+   "role": "indoor",
+   "label": "Indoor unit",
+   "description": "Gas furnace, air handler or fan coil, with its evaporator (indoor) coil."
+  }
+ ],
  "asset_fields": [
   {
-   "key": "nameplate_volts_min",
+   "key": "outdoor.tag",
+   "label": "Unit tag / number on this unit",
+   "type": "text",
+   "component": "outdoor"
+  },
+  {
+   "key": "outdoor.make",
+   "label": "Make",
+   "type": "text",
+   "component": "outdoor"
+  },
+  {
+   "key": "outdoor.model",
+   "label": "Model number",
+   "type": "text",
+   "component": "outdoor",
+   "ocr_keys": [
+    "MODEL",
+    "MODEL NO",
+    "M/N"
+   ]
+  },
+  {
+   "key": "outdoor.serial",
+   "label": "Serial number",
+   "type": "text",
+   "component": "outdoor",
+   "ocr_keys": [
+    "SERIAL",
+    "SERIAL NO",
+    "S/N"
+   ]
+  },
+  {
+   "key": "outdoor.type",
+   "label": "Unit type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "condenser",
+     "label": "Condensing unit (cooling only)"
+    },
+    {
+     "value": "heat_pump",
+     "label": "Heat pump"
+    }
+   ],
+   "component": "outdoor"
+  },
+  {
+   "key": "outdoor.nameplate_volts_min",
    "label": "Minimum operating voltage (from tag; else rated -10%)",
    "type": "number",
    "unit": "V",
    "ocr_keys": [
     "MIN VOLTS",
     "VOLTAGE RANGE MIN"
-   ]
+   ],
+   "component": "outdoor"
   },
   {
-   "key": "nameplate_volts_max",
+   "key": "outdoor.nameplate_volts_max",
    "label": "Maximum operating voltage (from tag; else upper rating +10%)",
    "type": "number",
    "unit": "V",
    "ocr_keys": [
     "MAX VOLTS",
     "VOLTAGE RANGE MAX"
-   ]
+   ],
+   "component": "outdoor"
   },
   {
-   "key": "phase",
+   "key": "outdoor.phase",
    "label": "Phase",
    "type": "choice",
    "choices": [
@@ -48,10 +113,11 @@
    "ocr_keys": [
     "PH",
     "PHASE"
-   ]
+   ],
+   "component": "outdoor"
   },
   {
-   "key": "mocp",
+   "key": "outdoor.mocp",
    "label": "Max overcurrent protection (MOCP / max fuse)",
    "type": "number",
    "unit": "A",
@@ -61,23 +127,133 @@
     "MAX FUSE",
     "MAX OCPD",
     "MAX BREAKER"
+   ],
+   "component": "outdoor"
+  },
+  {
+   "key": "outdoor.compressor_model",
+   "label": "Compressor model",
+   "type": "text",
+   "per_instance_of": "compressor",
+   "component": "outdoor"
+  },
+  {
+   "key": "outdoor.compressor_rla",
+   "label": "Compressor RLA",
+   "type": "number",
+   "unit": "A",
+   "per_instance_of": "compressor",
+   "ocr_keys": [
+    "RLA",
+    "R.L.A.",
+    "COMP RLA"
+   ],
+   "component": "outdoor"
+  },
+  {
+   "key": "outdoor.crankcase_heater_w",
+   "label": "Crankcase heater rating",
+   "type": "number",
+   "unit": "W",
+   "per_instance_of": "compressor",
+   "component": "outdoor"
+  },
+  {
+   "key": "outdoor.cfm_fla",
+   "label": "Outdoor fan FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ],
+   "component": "outdoor"
+  },
+  {
+   "key": "outdoor.compressor_count",
+   "label": "Number of compressors",
+   "type": "integer",
+   "component": "outdoor"
+  },
+  {
+   "key": "indoor.tag",
+   "label": "Unit tag / number on this unit",
+   "type": "text",
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.make",
+   "label": "Make",
+   "type": "text",
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.model",
+   "label": "Model number",
+   "type": "text",
+   "component": "indoor",
+   "ocr_keys": [
+    "MODEL",
+    "MODEL NO",
+    "M/N"
    ]
   },
   {
-   "key": "indoor_volts_min",
-   "label": "Indoor unit minimum operating voltage (from tag; else rated -10%)",
-   "type": "number",
-   "unit": "V"
+   "key": "indoor.serial",
+   "label": "Serial number",
+   "type": "text",
+   "component": "indoor",
+   "ocr_keys": [
+    "SERIAL",
+    "SERIAL NO",
+    "S/N"
+   ]
   },
   {
-   "key": "indoor_volts_max",
-   "label": "Indoor unit maximum operating voltage (from tag; else upper rating +10%)",
-   "type": "number",
-   "unit": "V"
+   "key": "indoor.type",
+   "label": "Unit type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "furnace_gas",
+     "label": "Gas furnace (with cased or uncased coil)"
+    },
+    {
+     "value": "air_handler",
+     "label": "Air handler (includes electric furnaces and commercial DX air handlers)"
+    },
+    {
+     "value": "fan_coil",
+     "label": "Fan coil"
+    }
+   ],
+   "component": "indoor"
   },
   {
-   "key": "indoor_phase",
-   "label": "Indoor unit phase",
+   "key": "indoor.nameplate_volts_min",
+   "label": "Minimum operating voltage (from tag; else rated -10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MIN VOLTS",
+    "VOLTAGE RANGE MIN"
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.nameplate_volts_max",
+   "label": "Maximum operating voltage (from tag; else upper rating +10%)",
+   "type": "number",
+   "unit": "V",
+   "ocr_keys": [
+    "MAX VOLTS",
+    "VOLTAGE RANGE MAX"
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.phase",
+   "label": "Phase",
    "type": "choice",
    "choices": [
     {
@@ -88,25 +264,39 @@
      "value": "3",
      "label": "Three phase"
     }
-   ]
+   ],
+   "ocr_keys": [
+    "PH",
+    "PHASE"
+   ],
+   "component": "indoor"
   },
   {
-   "key": "indoor_mocp",
-   "label": "Indoor unit MOCP / max fuse",
+   "key": "indoor.mocp",
+   "label": "Max overcurrent protection (MOCP / max fuse)",
    "type": "number",
-   "unit": "A"
+   "unit": "A",
+   "ocr_keys": [
+    "MOCP",
+    "MOP",
+    "MAX FUSE",
+    "MAX OCPD",
+    "MAX BREAKER"
+   ],
+   "component": "indoor"
   },
   {
-   "key": "transformer_va",
+   "key": "indoor.transformer_va",
    "label": "Control transformer rating",
    "type": "number",
    "unit": "VA",
    "ocr_keys": [
     "VA"
-   ]
+   ],
+   "component": "indoor"
   },
   {
-   "key": "rated_tesp",
+   "key": "indoor.rated_tesp",
    "label": "Rated / design external static pressure",
    "type": "number",
    "unit": "in. w.c.",
@@ -114,7 +304,152 @@
     "ESP",
     "EXT. STATIC",
     "MAX EXT STATIC"
-   ]
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.blw_fla",
+   "label": "Indoor blower FLA",
+   "type": "number",
+   "unit": "A",
+   "ocr_keys": [
+    "FLA",
+    "F.L.A."
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.fuel",
+   "label": "Fuel",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "ng",
+     "label": "Natural gas"
+    },
+    {
+     "value": "lp",
+     "label": "LP / propane"
+    }
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.gas_inlet_min_inwc",
+   "label": "Gas inlet pressure, minimum (rating plate)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "ocr_keys": [
+    "MIN INLET",
+    "MIN SUPPLY PRESS"
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.gas_inlet_max_inwc",
+   "label": "Gas inlet pressure, maximum (rating plate)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "ocr_keys": [
+    "MAX INLET",
+    "MAX SUPPLY PRESS"
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.manifold_high_inwc",
+   "label": "Manifold pressure, high fire / single stage (spec at this altitude)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "ocr_keys": [
+    "MANIFOLD",
+    "MANIFOLD PRESS"
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.manifold_low_inwc",
+   "label": "Manifold pressure, low fire (spec at this altitude)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.temp_rise_min",
+   "label": "Rating plate temperature rise, minimum",
+   "type": "number",
+   "unit": "F",
+   "ocr_keys": [
+    "TEMP RISE",
+    "AIR TEMP RISE"
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.temp_rise_max",
+   "label": "Rating plate temperature rise, maximum",
+   "type": "number",
+   "unit": "F",
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.flame_control",
+   "label": "Ignition / flame control",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "wr_50e47",
+     "label": "White-Rodgers 50E47 universal HSI"
+    },
+    {
+     "value": "hon_s8610u",
+     "label": "Honeywell/Resideo S8610U (intermittent pilot)"
+    },
+    {
+     "value": "lennox_surelight",
+     "label": "Lennox SureLight"
+    },
+    {
+     "value": "other",
+     "label": "Other (enter spec)"
+    }
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.heat_type",
+   "label": "Burner / venting type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "atmospheric",
+     "label": "Atmospheric (natural draft)"
+    },
+    {
+     "value": "induced",
+     "label": "Induced draft, non-condensing (80%)"
+    },
+    {
+     "value": "condensing",
+     "label": "Condensing / sealed combustion (90%+)"
+    },
+    {
+     "value": "power",
+     "label": "Power burner"
+    }
+   ],
+   "component": "indoor"
+  },
+  {
+   "key": "indoor.aux_heat_kw",
+   "label": "Electric / auxiliary heat",
+   "type": "number",
+   "unit": "kW",
+   "ocr_keys": [
+    "KW",
+    "HEATER KW"
+   ],
+   "component": "indoor"
   },
   {
    "key": "nominal_tons",
@@ -123,19 +458,9 @@
    "unit": "tons"
   },
   {
-   "key": "system_type",
-   "label": "System type",
-   "type": "choice",
-   "choices": [
-    {
-     "value": "ac",
-     "label": "Cooling only"
-    },
-    {
-     "value": "heat_pump",
-     "label": "Heat pump"
-    }
-   ]
+   "key": "thermostat_model",
+   "label": "Thermostat / system control model",
+   "type": "text"
   },
   {
    "key": "metering_device",
@@ -176,69 +501,109 @@
    ]
   },
   {
-   "key": "compressor_model",
-   "label": "Compressor model",
-   "type": "text",
-   "per_instance_of": "compressor"
-  },
-  {
-   "key": "compressor_rla",
-   "label": "Compressor RLA",
-   "type": "number",
-   "unit": "A",
-   "per_instance_of": "compressor",
-   "ocr_keys": [
-    "RLA",
-    "R.L.A.",
-    "COMP RLA"
-   ]
-  },
-  {
-   "key": "crankcase_heater_w",
-   "label": "Crankcase heater rating",
-   "type": "number",
-   "unit": "W",
-   "per_instance_of": "compressor"
-  },
-  {
-   "key": "cfm_fla",
-   "label": "Outdoor fan FLA",
-   "type": "number",
-   "unit": "A",
-   "ocr_keys": [
-    "FLA",
-    "F.L.A."
-   ]
-  },
-  {
-   "key": "blw_fla",
-   "label": "Indoor blower FLA",
-   "type": "number",
-   "unit": "A",
-   "ocr_keys": [
-    "FLA",
-    "F.L.A."
-   ]
-  },
-  {
-   "key": "aux_heat_kw",
-   "label": "Electric / auxiliary heat",
-   "type": "number",
-   "unit": "kW",
-   "ocr_keys": [
-    "KW",
-    "HEATER KW"
-   ]
-  },
-  {
    "key": "circuit_count",
    "label": "Number of refrigerant circuits",
    "type": "integer"
-  },
+  }
+ ],
+ "asset_key_migrations": [
   {
-   "key": "compressor_count",
-   "label": "Number of compressors",
-   "type": "integer"
+   "from_major": 1,
+   "note": "Phase 1 / 2 split assets held one set of nameplate data. Electrical, compressor and outdoor fan keys were the outdoor unit's (the phase 2 sections were titled that way) and indoor_* keys the indoor unit's. Make / model / serial and the control transformer are assigned by inference (inferred: true): confirm them on the asset screen. Indoor make / model / serial start empty.",
+   "map": [
+    {
+     "from": "make",
+     "to": "outdoor.make",
+     "inferred": true
+    },
+    {
+     "from": "model",
+     "to": "outdoor.model",
+     "inferred": true
+    },
+    {
+     "from": "serial",
+     "to": "outdoor.serial",
+     "inferred": true
+    },
+    {
+     "from": "system_type",
+     "to": "outdoor.type",
+     "values": {
+      "ac": "condenser",
+      "heat_pump": "heat_pump"
+     }
+    },
+    {
+     "from": "transformer_va",
+     "to": "indoor.transformer_va",
+     "inferred": true
+    },
+    {
+     "from": "phase",
+     "to": "outdoor.phase"
+    },
+    {
+     "from": "nameplate_volts_min",
+     "to": "outdoor.nameplate_volts_min"
+    },
+    {
+     "from": "nameplate_volts_max",
+     "to": "outdoor.nameplate_volts_max"
+    },
+    {
+     "from": "mocp",
+     "to": "outdoor.mocp"
+    },
+    {
+     "from": "compressor_model",
+     "to": "outdoor.compressor_model"
+    },
+    {
+     "from": "compressor_rla",
+     "to": "outdoor.compressor_rla"
+    },
+    {
+     "from": "crankcase_heater_w",
+     "to": "outdoor.crankcase_heater_w"
+    },
+    {
+     "from": "compressor_count",
+     "to": "outdoor.compressor_count"
+    },
+    {
+     "from": "cfm_fla",
+     "to": "outdoor.cfm_fla"
+    },
+    {
+     "from": "indoor_phase",
+     "to": "indoor.phase"
+    },
+    {
+     "from": "indoor_volts_min",
+     "to": "indoor.nameplate_volts_min"
+    },
+    {
+     "from": "indoor_volts_max",
+     "to": "indoor.nameplate_volts_max"
+    },
+    {
+     "from": "indoor_mocp",
+     "to": "indoor.mocp"
+    },
+    {
+     "from": "blw_fla",
+     "to": "indoor.blw_fla"
+    },
+    {
+     "from": "aux_heat_kw",
+     "to": "indoor.aux_heat_kw"
+    },
+    {
+     "from": "rated_tesp",
+     "to": "indoor.rated_tesp"
+    }
+   ]
   }
  ],
  "modes": [
@@ -269,6 +634,7 @@
    ],
    "fields": [
     "visit_type",
+    "jb_scope",
     "complaint",
     "status_on_arrival",
     "alarms_on_arrival",
@@ -297,11 +663,28 @@
     "pw_ocpd_a",
     "pw_disconnect_ok",
     "pw_ground_ok"
-   ]
+   ],
+   "component": "outdoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "outdoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "pi_power",
-   "title": "Indoor unit power (furnace / air handler)",
+   "title": "Indoor unit power (furnace / air handler / fan coil)",
    "modes": [
     "comprehensive",
     "troubleshooting"
@@ -318,7 +701,24 @@
     "pi_ocpd_a",
     "pi_disconnect_ok",
     "pi_ground_ok"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "ctl_power",
@@ -338,7 +738,24 @@
     "ctl_fuse_ok",
     "ctl_calls",
     "ctl_safety_open"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "static",
@@ -368,7 +785,24 @@
     "air_cfm_method",
     "air_cfm_ton",
     "blower_setting"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "airside",
@@ -389,6 +823,26 @@
     "air_split_dev",
     "ra_rh"
    ]
+  },
+  {
+   "id": "lineset",
+   "title": "Line set and thermostat (between the units)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "ls_length",
+    "ls_indoor_pos",
+    "ls_lift",
+    "ls_liquid_od",
+    "ls_suction_od",
+    "ls_insulation_ok",
+    "ts_model",
+    "ts_type",
+    "ts_calls_ok"
+   ],
+   "description": "System-level: belongs to neither unit's data tag."
   },
   {
    "id": "circ_design",
@@ -622,7 +1076,24 @@
     "group": "compressor",
     "min": 1,
     "max": 4,
-    "count_from_asset": "compressor_count"
+    "count_from_asset": "outdoor.compressor_count"
+   },
+   "component": "outdoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "outdoor"
+      ]
+     }
+    ]
    }
   },
   {
@@ -645,7 +1116,24 @@
     "cfm_setting",
     "cfm_bearings_ok",
     "cfm_wheel_ok"
-   ]
+   ],
+   "component": "outdoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "outdoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "blw_motor",
@@ -656,18 +1144,125 @@
     "operational"
    ],
    "fields": [
+    "blw_phase",
     "blw_type",
     "blw_fla",
     "blw_a_l1",
+    "blw_a_l2",
+    "blw_a_l3",
     "blw_a_pct",
     "blw_cap_rated",
     "blw_cap_tol",
     "blw_cap_meas",
     "blw_cap_dev",
     "blw_setting",
+    "blw_drive",
+    "blw_belt_span",
+    "blw_belt_defl_target",
+    "blw_belt_ok",
+    "blw_belt_size",
     "blw_bearings_ok",
     "blw_wheel_ok"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "gas_heat",
+   "title": "Gas heat and combustion",
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "fields": [
+    "gh_fuel",
+    "gh_inlet_static",
+    "gh_inlet_run",
+    "gh_manifold_high",
+    "gh_manifold_low",
+    "gh_altitude_ok",
+    "gh_ra_temp",
+    "gh_sa_temp",
+    "gh_rise",
+    "gh_flame_control",
+    "gh_flame_ua",
+    "gh_igniter_type",
+    "gh_igniter_ohms",
+    "gh_ps_close_s",
+    "gh_ps_rating_inwc",
+    "gh_ps_inwc",
+    "gh_sequence_ok",
+    "gh_sequence_fail_step",
+    "gh_flash_code",
+    "gh_limits_ok",
+    "cb_type",
+    "cb_o2",
+    "cb_co2",
+    "cb_co_asmeasured",
+    "cb_co_airfree",
+    "cb_stack",
+    "cb_draft_min",
+    "cb_draft_pa",
+    "cb_draft_inwc",
+    "cb_spillage_ok",
+    "cb_ambient_co",
+    "cb_hx_ok",
+    "cb_o2_shift_on_blower",
+    "cb_vent_ok",
+    "gh_leak_ok",
+    "gh_condensate_ok"
+   ],
+   "group": "Heating",
+   "component": "indoor",
+   "show_if": {
+    "all": [
+     {
+      "any": [
+       {
+        "field": "asset:indoor.type",
+        "op": "empty"
+       },
+       {
+        "field": "asset:indoor.type",
+        "op": "eq",
+        "value": "furnace_gas"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "field": "jb_scope",
+        "op": "empty"
+       },
+       {
+        "field": "jb_scope",
+        "op": "in",
+        "value": [
+         "all",
+         "indoor"
+        ]
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "heat_pump",
@@ -689,10 +1284,31 @@
    ],
    "group": "Heating",
    "show_if": {
-    "field": "asset:system_type",
-    "op": "eq",
-    "value": "heat_pump"
-   }
+    "all": [
+     {
+      "field": "asset:outdoor.type",
+      "op": "eq",
+      "value": "heat_pump"
+     },
+     {
+      "any": [
+       {
+        "field": "jb_scope",
+        "op": "empty"
+       },
+       {
+        "field": "jb_scope",
+        "op": "in",
+        "value": [
+         "all",
+         "outdoor"
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "component": "outdoor"
   },
   {
    "id": "elec_heat",
@@ -708,7 +1324,44 @@
     "eh_a_expected",
     "eh_stages_ok"
    ],
-   "group": "Heating"
+   "group": "Heating",
+   "component": "indoor",
+   "show_if": {
+    "all": [
+     {
+      "any": [
+       {
+        "field": "asset:indoor.type",
+        "op": "empty"
+       },
+       {
+        "field": "asset:indoor.type",
+        "op": "in",
+        "value": [
+         "air_handler",
+         "fan_coil"
+        ]
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "field": "jb_scope",
+        "op": "empty"
+       },
+       {
+        "field": "jb_scope",
+        "op": "in",
+        "value": [
+         "all",
+         "indoor"
+        ]
+       }
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "filters",
@@ -721,7 +1374,24 @@
     "fl_size",
     "fl_condition",
     "fl_replaced"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "drain",
@@ -736,7 +1406,24 @@
     "dr_neg_static",
     "dr_trap_h",
     "dr_trap_j"
-   ]
+   ],
+   "component": "indoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "indoor"
+      ]
+     }
+    ]
+   }
   },
   {
    "id": "steps",
@@ -886,6 +1573,26 @@
    ]
   },
   {
+   "id": "jb_scope",
+   "label": "Units worked on this visit",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "all",
+     "label": "Whole system"
+    },
+    {
+     "value": "outdoor",
+     "label": "Outdoor unit only"
+    },
+    {
+     "value": "indoor",
+     "label": "Indoor unit only"
+    }
+   ],
+   "help": "Pick one unit to hide the other unit's sections on this check (values already entered are kept). Leave empty or 'Whole system' to see everything."
+  },
+  {
    "id": "pw_v_l1_l2",
    "label": "Voltage L1-L2 (running)",
    "type": "number",
@@ -901,8 +1608,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:outdoor.nameplate_volts_min",
+     "max_from": "asset:outdoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -942,7 +1649,7 @@
    "short_label": "V L2-L3",
    "decimals": 0,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -955,8 +1662,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:outdoor.nameplate_volts_min",
+     "max_from": "asset:outdoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -994,7 +1701,7 @@
    "short_label": "V L1-L3",
    "decimals": 0,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1007,8 +1714,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:nameplate_volts_min",
-     "max_from": "asset:nameplate_volts_max",
+     "min_from": "asset:outdoor.nameplate_volts_min",
+     "max_from": "asset:outdoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -1046,7 +1753,7 @@
    "short_label": "V imbalance",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1130,7 +1837,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1167,7 +1874,7 @@
     "kind": "relative",
     "text": "Not larger than the nameplate MOCP / max fuse.",
     "status": "practice",
-    "max_from": "asset:mocp"
+    "max_from": "asset:outdoor.mocp"
    }
   },
   {
@@ -1211,8 +1918,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:indoor_volts_min",
-     "max_from": "asset:indoor_volts_max",
+     "min_from": "asset:indoor.nameplate_volts_min",
+     "max_from": "asset:indoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -1252,7 +1959,7 @@
    "short_label": "V L2-L3",
    "decimals": 0,
    "show_if": {
-    "field": "asset:indoor_phase",
+    "field": "asset:indoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1265,8 +1972,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:indoor_volts_min",
-     "max_from": "asset:indoor_volts_max",
+     "min_from": "asset:indoor.nameplate_volts_min",
+     "max_from": "asset:indoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -1304,7 +2011,7 @@
    "short_label": "V L1-L3",
    "decimals": 0,
    "show_if": {
-    "field": "asset:indoor_phase",
+    "field": "asset:indoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1317,8 +2024,8 @@
       "A1",
       "A1-compressor"
      ],
-     "min_from": "asset:indoor_volts_min",
-     "max_from": "asset:indoor_volts_max",
+     "min_from": "asset:indoor.nameplate_volts_min",
+     "max_from": "asset:indoor.nameplate_volts_max",
      "examples": [
       {
        "text": "Copeland PFV (208-230/1/60) compressors: 197-253 V under maximum load",
@@ -1356,7 +2063,7 @@
    "short_label": "V imbalance",
    "decimals": 1,
    "show_if": {
-    "field": "asset:indoor_phase",
+    "field": "asset:indoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1440,7 +2147,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:indoor_phase",
+    "field": "asset:indoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -1477,7 +2184,7 @@
     "kind": "relative",
     "text": "Not larger than the nameplate MOCP / max fuse.",
     "status": "practice",
-    "max_from": "asset:indoor_mocp"
+    "max_from": "asset:indoor.mocp"
    }
   },
   {
@@ -1513,7 +2220,7 @@
    "modes": [
     "comprehensive"
    ],
-   "asset_link": "transformer_va",
+   "asset_link": "indoor.transformer_va",
    "target": {
     "kind": "info",
     "text": "A single NEC/UL Class 2 source at 24 V is limited to 100 VA.",
@@ -1681,7 +2388,7 @@
    "type": "number",
    "unit": "in. w.c.",
    "decimals": 2,
-   "asset_link": "rated_tesp",
+   "asset_link": "indoor.rated_tesp",
    "target": {
     "kind": "info",
     "text": "Typical residential rating 0.5 in. w.c.; RTUs/AHUs use the nameplate or fan-table external static.",
@@ -2069,7 +2776,7 @@
       "P2-O2-O2-017"
      ],
      "when": {
-      "field": "asset:system_type",
+      "field": "asset:outdoor.type",
       "op": "eq",
       "value": "heat_pump"
      }
@@ -2248,6 +2955,118 @@
      "B13"
     ]
    }
+  },
+  {
+   "id": "ls_length",
+   "label": "Line set length between units",
+   "type": "number",
+   "unit": "ft",
+   "decimals": 0,
+   "help": "Measured or estimated one-way length. Long-line limits and added-charge rules are in the outdoor unit's installation instructions."
+  },
+  {
+   "id": "ls_indoor_pos",
+   "label": "Indoor unit position",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "same",
+     "label": "About the same level"
+    },
+    {
+     "value": "above",
+     "label": "Above the outdoor unit"
+    },
+    {
+     "value": "below",
+     "label": "Below the outdoor unit"
+    }
+   ]
+  },
+  {
+   "id": "ls_lift",
+   "label": "Vertical separation between units",
+   "type": "number",
+   "unit": "ft",
+   "decimals": 0,
+   "show_if": {
+    "field": "ls_indoor_pos",
+    "op": "in",
+    "value": [
+     "above",
+     "below"
+    ]
+   }
+  },
+  {
+   "id": "ls_liquid_od",
+   "label": "Liquid line size (OD)",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ls_suction_od",
+   "label": "Suction / vapor line size (OD)",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ls_insulation_ok",
+   "label": "Suction / vapor line insulation intact",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ts_model",
+   "label": "Thermostat / system control model",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "asset_link": "thermostat_model"
+  },
+  {
+   "id": "ts_type",
+   "label": "Thermostat type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "conventional",
+     "label": "Conventional 24 V"
+    },
+    {
+     "value": "communicating",
+     "label": "Communicating (brand system control)"
+    },
+    {
+     "value": "bas",
+     "label": "BAS / DDC"
+    },
+    {
+     "value": "other",
+     "label": "Other"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "ts_calls_ok",
+   "label": "Each call (fan, cooling, heating stages, reversing valve) reaches the right unit",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
   },
   {
    "id": "cd_metering",
@@ -2996,7 +3815,7 @@
    "modes": [
     "comprehensive"
    ],
-   "asset_link": "compressor_model"
+   "asset_link": "outdoor.compressor_model"
   },
   {
    "id": "cp_rla",
@@ -3008,7 +3827,7 @@
     "comprehensive",
     "operational"
    ],
-   "asset_link": "compressor_rla",
+   "asset_link": "outdoor.compressor_rla",
    "target": {
     "kind": "info",
     "text": "Rated load amps: a rating, not the expected running current.",
@@ -3030,7 +3849,7 @@
    "unit": "A",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    }
@@ -3042,7 +3861,7 @@
    "unit": "A",
    "decimals": 1,
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    }
@@ -3079,7 +3898,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -3135,7 +3954,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "1"
    },
@@ -3152,7 +3971,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "1"
    }
@@ -3168,7 +3987,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "1"
    }
@@ -3184,7 +4003,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "1"
    },
@@ -3215,7 +4034,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -3232,7 +4051,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    }
@@ -3248,7 +4067,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    }
@@ -3264,7 +4083,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "3"
    },
@@ -3392,7 +4211,7 @@
    "compute": {
     "fn": "expected_amps_resistive",
     "args": [
-     "asset:crankcase_heater_w",
+     "asset:outdoor.crankcase_heater_w",
      "pw_v_l1_l2",
      1,
      "W"
@@ -3445,7 +4264,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "1"
    }
@@ -3461,7 +4280,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "1"
    },
@@ -3485,7 +4304,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "1"
    },
@@ -3502,7 +4321,7 @@
     "comprehensive"
    ],
    "show_if": {
-    "field": "asset:phase",
+    "field": "asset:outdoor.phase",
     "op": "eq",
     "value": "1"
    },
@@ -3581,7 +4400,7 @@
    "label": "Outdoor fan FLA (nameplate)",
    "type": "number",
    "unit": "A",
-   "asset_link": "cfm_fla"
+   "asset_link": "outdoor.cfm_fla"
   },
   {
    "id": "cfm_a_l1",
@@ -3727,6 +4546,25 @@
    ]
   },
   {
+   "id": "blw_phase",
+   "label": "Indoor blower: motor phase",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "1",
+     "label": "Single phase"
+    },
+    {
+     "value": "3",
+     "label": "Three phase"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
    "id": "blw_type",
    "label": "Indoor blower: motor type",
    "type": "choice",
@@ -3762,7 +4600,7 @@
    "label": "Indoor blower FLA (nameplate)",
    "type": "number",
    "unit": "A",
-   "asset_link": "blw_fla"
+   "asset_link": "indoor.blw_fla"
   },
   {
    "id": "blw_a_l1",
@@ -3771,6 +4609,38 @@
    "unit": "A",
    "short_label": "Indoor blower A",
    "decimals": 1
+  },
+  {
+   "id": "blw_a_l2",
+   "label": "Indoor blower amps L2",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "blw_phase",
+    "op": "eq",
+    "value": "3"
+   }
+  },
+  {
+   "id": "blw_a_l3",
+   "label": "Indoor blower amps L3",
+   "type": "number",
+   "unit": "A",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "blw_phase",
+    "op": "eq",
+    "value": "3"
+   }
   },
   {
    "id": "blw_a_pct",
@@ -3891,6 +4761,104 @@
    ]
   },
   {
+   "id": "blw_drive",
+   "label": "Indoor blower: drive",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "direct",
+     "label": "Direct"
+    },
+    {
+     "value": "belt",
+     "label": "Belt"
+    }
+   ],
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "blw_belt_span",
+   "label": "Indoor blower: belt span length",
+   "type": "number",
+   "unit": "in",
+   "decimals": 1,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "blw_drive",
+    "op": "eq",
+    "value": "belt"
+   }
+  },
+  {
+   "id": "blw_belt_defl_target",
+   "label": "Indoor blower: target deflection (span / 64)",
+   "type": "computed",
+   "unit": "in",
+   "decimals": 2,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "blw_drive",
+    "op": "eq",
+    "value": "belt"
+   },
+   "compute": {
+    "fn": "scale",
+    "args": [
+     "blw_belt_span",
+     0.015625
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "Gates: 1/64 in. deflection per inch of span, at the belt maker's deflection force for that belt (new belts need more tension).",
+    "status": "verified",
+    "refs": [
+     "B12a"
+    ]
+   }
+  },
+  {
+   "id": "blw_belt_ok",
+   "label": "Indoor blower: belt condition, tension and sheave alignment",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "blw_drive",
+    "op": "eq",
+    "value": "belt"
+   },
+   "target": {
+    "kind": "info",
+    "text": "Gates alignment limit 0.5 degree for V-belts (about 8.7 thousandths per inch), 0.25 degree for synchronous belts.",
+    "status": "verified",
+    "refs": [
+     "B12a"
+    ]
+   }
+  },
+  {
+   "id": "blw_belt_size",
+   "label": "Indoor blower: belt size / quantity",
+   "type": "text",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "blw_drive",
+    "op": "eq",
+    "value": "belt"
+   }
+  },
+  {
    "id": "blw_bearings_ok",
    "label": "Indoor blower: bearings quiet, no play; rotation correct",
    "type": "passfail",
@@ -3906,6 +4874,1266 @@
    "modes": [
     "comprehensive"
    ]
+  },
+  {
+   "id": "gh_fuel",
+   "label": "Fuel",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "ng",
+     "label": "Natural gas"
+    },
+    {
+     "value": "lp",
+     "label": "LP / propane"
+    }
+   ],
+   "asset_link": "indoor.fuel"
+  },
+  {
+   "id": "gh_inlet_static",
+   "label": "Gas inlet pressure, static (no burners)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the rating-plate minimum/maximum inlet pressure.",
+     "status": "practice",
+     "min_from": "asset:indoor.gas_inlet_min_inwc",
+     "max_from": "asset:indoor.gas_inlet_max_inwc",
+     "when": {
+      "all": [
+       {
+        "field": "asset:indoor.gas_inlet_min_inwc",
+        "op": "not_empty"
+       },
+       {
+        "field": "asset:indoor.gas_inlet_max_inwc",
+        "op": "not_empty"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Natural gas: rating plate governs. Examples below.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C13"
+     ],
+     "when": {
+      "field": "asset:indoor.fuel",
+      "op": "eq",
+      "value": "ng"
+     },
+     "examples": [
+      {
+       "text": "Goodman 80% furnaces (*M(H,S)8 etc.): NG 5.0-10.0 in. w.c.",
+       "min": 5.0,
+       "max": 10.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Lennox EL180UHE: NG 4.5 minimum, 13.0 maximum",
+       "min": 4.5,
+       "max": 13.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged-gas RTU: NG 4.5-14.0",
+       "min": 4.5,
+       "max": 14.0,
+       "ref": "C13"
+      },
+      {
+       "text": "Modine PDP/BDP unit heaters: NG 6-7, 14 max",
+       "min": 6,
+       "max": 14,
+       "ref": "C13"
+      }
+     ]
+    },
+    {
+     "kind": "manufacturer",
+     "text": "LP: rating plate governs. Examples below.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C13"
+     ],
+     "examples": [
+      {
+       "text": "Goodman 80% furnaces: LP 11.0-13.0",
+       "min": 11.0,
+       "max": 13.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged-gas RTU: LP 11.0-14.0 (running min 10)",
+       "min": 11.0,
+       "max": 14.0,
+       "ref": "C13"
+      }
+     ]
+    }
+   ],
+   "safety": "Isolate the gas valve from test pressures at or above 1/2 psig (Lennox); above 13 in. w.c. can damage the valve (Goodman)."
+  },
+  {
+   "id": "gh_inlet_run",
+   "label": "Gas inlet pressure, firing (all appliances on the line running)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "short_label": "Inlet",
+   "decimals": 1,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within the rating-plate minimum/maximum inlet pressure.",
+     "status": "practice",
+     "min_from": "asset:indoor.gas_inlet_min_inwc",
+     "max_from": "asset:indoor.gas_inlet_max_inwc",
+     "when": {
+      "all": [
+       {
+        "field": "asset:indoor.gas_inlet_min_inwc",
+        "op": "not_empty"
+       },
+       {
+        "field": "asset:indoor.gas_inlet_max_inwc",
+        "op": "not_empty"
+       }
+      ]
+     }
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Natural gas: rating plate governs. Examples below.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C13"
+     ],
+     "when": {
+      "field": "asset:indoor.fuel",
+      "op": "eq",
+      "value": "ng"
+     },
+     "examples": [
+      {
+       "text": "Goodman 80% furnaces (*M(H,S)8 etc.): NG 5.0-10.0 in. w.c.",
+       "min": 5.0,
+       "max": 10.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Lennox EL180UHE: NG 4.5 minimum, 13.0 maximum",
+       "min": 4.5,
+       "max": 13.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged-gas RTU: NG 4.5-14.0",
+       "min": 4.5,
+       "max": 14.0,
+       "ref": "C13"
+      },
+      {
+       "text": "Modine PDP/BDP unit heaters: NG 6-7, 14 max",
+       "min": 6,
+       "max": 14,
+       "ref": "C13"
+      }
+     ]
+    },
+    {
+     "kind": "manufacturer",
+     "text": "LP: rating plate governs. Examples below.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C13"
+     ],
+     "examples": [
+      {
+       "text": "Goodman 80% furnaces: LP 11.0-13.0",
+       "min": 11.0,
+       "max": 13.0,
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged-gas RTU: LP 11.0-14.0 (running min 10)",
+       "min": 11.0,
+       "max": 14.0,
+       "ref": "C13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gh_manifold_high",
+   "label": "Manifold pressure, high fire / single stage",
+   "type": "number",
+   "unit": "in. w.c.",
+   "short_label": "Manifold",
+   "decimals": 1,
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within 0.3 in. w.c. of the specified manifold pressure for this altitude (Goodman tolerance; other makers may differ).",
+     "status": "verified",
+     "refs": [
+      "C1"
+     ],
+     "relative_to": "asset:indoor.manifold_high_inwc",
+     "min_offset": -0.3,
+     "max_offset": 0.3,
+     "when": {
+      "field": "asset:indoor.manifold_high_inwc",
+      "op": "not_empty"
+     }
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Set to the rating plate / altitude table. Examples at 0-2,000 ft: NG 3.5, LP 10.0 (Goodman, Lennox). Lennox EL180UHE NG 2.7-3.0 at 4,501-7,500 ft with pressure switch kit. Goodman warns against raising manifold pressure.",
+     "status": "verified",
+     "refs": [
+      "C1",
+      "C2"
+     ],
+     "examples": [
+      {
+       "text": "Goodman / Lennox NG single-stage at 0-2,000 ft: 3.5",
+       "ref": "C1"
+      },
+      {
+       "text": "Goodman / Lennox LP: 10.0",
+       "ref": "C1"
+      },
+      {
+       "text": "Trane staged RTU NG: single 3.3; two-stage high 3.5 / low 1.8 (not field adjustable)",
+       "ref": "C13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gh_manifold_low",
+   "label": "Manifold pressure, low fire",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": [
+    {
+     "kind": "relative",
+     "text": "Within 0.3 in. w.c. of the specified low-fire pressure (Goodman tolerance).",
+     "status": "verified",
+     "refs": [
+      "C1"
+     ],
+     "relative_to": "asset:indoor.manifold_low_inwc",
+     "min_offset": -0.3,
+     "max_offset": 0.3,
+     "when": {
+      "field": "asset:indoor.manifold_low_inwc",
+      "op": "not_empty"
+     }
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Rating plate / altitude table. Example: Goodman two-stage NG low 1.9, LP low 6.0.",
+     "status": "verified",
+     "refs": [
+      "C1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gh_altitude_ok",
+   "label": "Altitude conversion / derate per manufacturer (orifices, pressure switch kit)",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Practice varies: Goodman 80% furnaces naturally derate (no kit for NG to 7,000 ft); Lennox EL180UHE lowers manifold pressure and needs a pressure switch kit above 4,500 ft; Rheem R97V/R98V 2% per 1,000 ft above 2,000 ft.",
+    "status": "secondary",
+    "refs": [
+     "C2"
+    ]
+   },
+   "help": "Code rule as quoted by manufacturers: above 2,000 ft reduce input 4% per 1,000 ft above sea level (about 20% at 5,000 ft) unless the manufacturer says otherwise."
+  },
+  {
+   "id": "gh_ra_temp",
+   "label": "Return air temperature (heating)",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ]
+  },
+  {
+   "id": "gh_sa_temp",
+   "label": "Supply air temperature (heating)",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive",
+    "operational"
+   ],
+   "help": "After 10-15 minutes of operation; probe shielded from the heat exchanger's radiant heat."
+  },
+  {
+   "id": "gh_rise",
+   "label": "Temperature rise",
+   "type": "computed",
+   "unit": "F",
+   "short_label": "Rise",
+   "decimals": 0,
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "gh_sa_temp",
+     "gh_ra_temp"
+    ]
+   },
+   "target": {
+    "kind": "relative",
+    "text": "Inside the rating-plate temperature rise range.",
+    "status": "verified",
+    "refs": [
+     "C3"
+    ],
+    "min_from": "asset:indoor.temp_rise_min",
+    "max_from": "asset:indoor.temp_rise_max",
+    "examples": [
+     {
+      "text": "Lennox EL180UHE 070: 40-70 F",
+      "min": 40,
+      "max": 70,
+      "ref": "C3"
+     },
+     {
+      "text": "Modine BDP unit heaters: 40-70 F",
+      "min": 40,
+      "max": 70,
+      "ref": "C3"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gh_flame_control",
+   "label": "Ignition / flame control",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "wr_50e47",
+     "label": "White-Rodgers 50E47 universal HSI"
+    },
+    {
+     "value": "hon_s8610u",
+     "label": "Honeywell/Resideo S8610U (intermittent pilot)"
+    },
+    {
+     "value": "lennox_surelight",
+     "label": "Lennox SureLight"
+    },
+    {
+     "value": "other",
+     "label": "Other (enter spec)"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "asset_link": "indoor.flame_control"
+  },
+  {
+   "id": "gh_flame_ua",
+   "label": "Flame signal",
+   "type": "number",
+   "unit": "uA DC",
+   "short_label": "Flame uA",
+   "decimals": 1,
+   "target": [
+    {
+     "kind": "min",
+     "text": "White-Rodgers 50E47: 2 uA DC minimum to ensure detection.",
+     "status": "verified",
+     "refs": [
+      "C4"
+     ],
+     "min": 2.0,
+     "when": {
+      "field": "asset:indoor.flame_control",
+      "op": "eq",
+      "value": "wr_50e47"
+     }
+    },
+    {
+     "kind": "min",
+     "text": "Resideo S8610U: 1 uA DC steady minimum; 2 uA or more for reliable operation.",
+     "status": "verified",
+     "refs": [
+      "C4"
+     ],
+     "min": 1.0,
+     "when": {
+      "field": "asset:indoor.flame_control",
+      "op": "eq",
+      "value": "hon_s8610u"
+     },
+     "bands": [
+      {
+       "severity": "critical",
+       "text": "Below 1 uA minimum",
+       "max": 1.0
+      },
+      {
+       "severity": "watch",
+       "text": "1-2 uA: below reliable level",
+       "min": 1.0,
+       "max": 2.0
+      },
+      {
+       "severity": "ok",
+       "text": "2 uA or more",
+       "min": 2.0
+      }
+     ]
+    },
+    {
+     "kind": "min",
+     "text": "Lennox SureLight: normal 1.5 uA; low 0.5-1.4; drop-out 0.4.",
+     "status": "verified",
+     "refs": [
+      "C4"
+     ],
+     "min": 1.5,
+     "when": {
+      "field": "asset:indoor.flame_control",
+      "op": "eq",
+      "value": "lennox_surelight"
+     },
+     "bands": [
+      {
+       "severity": "critical",
+       "text": "At or below 0.4 uA: drop-out",
+       "max": 0.4
+      },
+      {
+       "severity": "watch",
+       "text": "Low (0.5-1.4 uA)",
+       "min": 0.4,
+       "max": 1.5
+      },
+      {
+       "severity": "ok",
+       "text": "Normal (1.5 uA)",
+       "min": 1.5
+      }
+     ]
+    },
+    {
+     "kind": "manufacturer",
+     "text": "Control-specific; thresholds differ about 5x between controls. Use the board's spec.",
+     "status": "verified",
+     "refs": [
+      "C4"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gh_igniter_type",
+   "label": "Igniter type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "sic",
+     "label": "Hot surface, silicon carbide"
+    },
+    {
+     "value": "sin",
+     "label": "Hot surface, silicon nitride"
+    },
+    {
+     "value": "spark",
+     "label": "Spark / DSI"
+    },
+    {
+     "value": "pilot",
+     "label": "Intermittent pilot"
+    }
+   ],
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "gh_igniter_ohms",
+   "label": "Igniter cold resistance",
+   "type": "number",
+   "unit": "ohm",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "manufacturer",
+    "text": "Part-number specific: use the value printed for this furnace or igniter part. Material does not predict it (Lennox nitride igniters read 39-70 ohm on current furnaces and 10.9-19.7 ohm on the 2004 G61MP; Goodman calls one part both carbide and nitride). The generic 'nitride 11-17 / carbide 40-90 ohm' charts are not manufacturer values.",
+    "status": "verified",
+    "refs": [
+     "C5"
+    ],
+    "examples": [
+     {
+      "text": "Lennox EL296UHE, EL296DF*, SL280UHNV, ML180*, EL180UHE: 39-70 ohm",
+      "min": 39,
+      "max": 70,
+      "ref": "C5"
+     },
+     {
+      "text": "Goodman p/n 0130F00008 (GM9S/GC9S/GR9S/GD9S and 80% models): 37-68 ohm",
+      "min": 37,
+      "max": 68,
+      "ref": "P2-DKGD-GDM-004"
+     },
+     {
+      "text": "Goodman carbide mini p/n 20165703: 30-300 ohm",
+      "min": 30,
+      "max": 300,
+      "ref": "P2-DKGD-GDM-009"
+     },
+     {
+      "text": "Lennox G61MP (2004 literature): 10.9-19.7 ohm",
+      "min": 10.9,
+      "max": 19.7,
+      "ref": "P2-LENN-LNX-023"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gh_ps_close_s",
+   "label": "Pressure switch closes after inducer start",
+   "type": "number",
+   "unit": "s",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Board-specific. Ecoer FG7SA: within 10 s; Lennox EL180UHE: within 2.5 min or 5-min Watchguard. If it does not close, do the manometer check below.",
+    "status": "verified",
+    "refs": [
+     "C7b"
+    ]
+   }
+  },
+  {
+   "id": "gh_ps_rating_inwc",
+   "label": "Pressure switch closing point (switch label or trip-point chart)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting"
+   ],
+   "help": "Enter as a positive number, from the switch label or the furnace's pressure switch trip-point chart for this model and altitude."
+  },
+  {
+   "id": "gh_ps_inwc",
+   "label": "Inducer pressure at the switch (manometer)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Goodman: if the switch stays open, compare this reading with the switch's closing point. Short of the rating = not enough draft to close the switch (venting, inducer, hose, drain); at or beyond it = switch defective.",
+    "status": "verified",
+    "refs": [
+     "C7b"
+    ],
+    "abs": true,
+    "min_from": "gh_ps_rating_inwc"
+   },
+   "help": "Goodman method: power off, remove the switch wires, connect the manometer in place of the switch hose; call for heat with the inducer running and check across the switch with an ohmmeter. Enter the reading (sign ignored)."
+  },
+  {
+   "id": "gh_sequence_ok",
+   "label": "Sequence of operation correct",
+   "type": "passfail",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Sequence verified in Ecoer and Lennox IOMs; timings are board-specific.",
+    "status": "verified",
+    "refs": [
+     "C11"
+    ]
+   },
+   "help": "Call > inducer > pressure switch proves > prepurge > igniter warm-up > gas valve trial > flame proven > blower on delay; end of call > post-purge and blower off delay. Timings vary by board."
+  },
+  {
+   "id": "gh_sequence_fail_step",
+   "label": "Sequence stops at",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "inducer",
+     "label": "Inducer"
+    },
+    {
+     "value": "ps",
+     "label": "Pressure switch"
+    },
+    {
+     "value": "igniter",
+     "label": "Igniter"
+    },
+    {
+     "value": "valve",
+     "label": "Gas valve"
+    },
+    {
+     "value": "flame",
+     "label": "Flame proving"
+    },
+    {
+     "value": "blower",
+     "label": "Blower"
+    },
+    {
+     "value": "limit",
+     "label": "Limit / rollout trip"
+    }
+   ],
+   "modes": [
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "gh_flash_code",
+   "label": "Control board flash / fault code",
+   "type": "text",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "gh_limits_ok",
+   "label": "High limit and rollout switches closed / tested",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cb_type",
+   "label": "Burner / venting type",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "atmospheric",
+     "label": "Atmospheric (natural draft)"
+    },
+    {
+     "value": "induced",
+     "label": "Induced draft, non-condensing (80%)"
+    },
+    {
+     "value": "condensing",
+     "label": "Condensing / sealed combustion (90%+)"
+    },
+    {
+     "value": "power",
+     "label": "Power burner"
+    }
+   ],
+   "modes": [
+    "comprehensive"
+   ],
+   "asset_link": "indoor.heat_type"
+  },
+  {
+   "id": "cb_o2",
+   "label": "O2",
+   "type": "number",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": [
+    {
+     "kind": "range",
+     "text": "Testo typical, atmospheric: 7-9% (manufacturer specs take precedence).",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 7,
+     "max": 9,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, induced draft 80%: 7.0-9.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 7,
+     "max": 9,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "induced"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, sealed combustion 90+: 5.0-7.0%. Lochinvar Knight boiler (NG): 3.0-6.5%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 5,
+     "max": 7,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "condensing"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, gas power burner: 3.0-6.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 3,
+     "max": 6,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "power"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "info",
+     "text": "Set burner / venting type for a typical range.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cb_co2",
+   "label": "CO2",
+   "type": "number",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": [
+    {
+     "kind": "range",
+     "text": "Testo typical, atmospheric: 6.5-8.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 6.5,
+     "max": 8.0,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, induced draft 80%: 6.5-8.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 6.5,
+     "max": 8.0,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "induced"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, sealed combustion 90+: 7.0-8.5%. Lochinvar Knight boiler NG 8.0-10%, LP 9.0-11%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 7.0,
+     "max": 8.5,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "condensing"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, gas power burner: 8.5-11.0%.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 8.5,
+     "max": 11.0,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "power"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "info",
+     "text": "Set burner / venting type for a typical range.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cb_co_asmeasured",
+   "label": "CO in flue, as measured (undiluted, steady state)",
+   "type": "number",
+   "unit": "ppm",
+   "short_label": "Flue CO",
+   "decimals": 0,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "max",
+    "text": "Lennox EL180UHE: should not exceed 100 ppm; Testo typical under 100 ppm. BPI 2012 (as measured): 0-25 proceed; 26-100 recommend repair; above 100 requires clean and tune; 100-400 with draft failure = stop work; above 400 = stop work. ANSI Z21.47's 400 ppm air-free is a lab certification limit, not a field OK value.",
+    "status": "secondary",
+    "refs": [
+     "C6b",
+     "C6a",
+     "C8"
+    ],
+    "max": 100,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "0-25 ppm (BPI: proceed)",
+      "max": 25
+     },
+     {
+      "severity": "watch",
+      "text": "26-100 ppm (BPI: recommend fixing)",
+      "min": 25,
+      "max": 100
+     },
+     {
+      "severity": "alert",
+      "text": "Above 100 ppm: clean and tune required (BPI); Lennox maximum exceeded",
+      "min": 100,
+      "max": 400
+     },
+     {
+      "severity": "critical",
+      "text": "Above 400 ppm: BPI stop work",
+      "min": 400
+     }
+    ]
+   }
+  },
+  {
+   "id": "cb_co_airfree",
+   "label": "CO in flue, air-free",
+   "type": "number",
+   "unit": "ppm",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "manufacturer",
+    "text": "Use the appliance maker's air-free limit. Example: Lochinvar Knight boiler under 150 ppm at full fire.",
+    "status": "verified",
+    "refs": [
+     "C8",
+     "C6a"
+    ],
+    "examples": [
+     {
+      "text": "Lochinvar Knight 81-286: under 150 ppm",
+      "max": 150,
+      "ref": "C8"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cb_stack",
+   "label": "Stack / flue gas temperature",
+   "type": "number",
+   "unit": "F",
+   "decimals": 0,
+   "modes": [
+    "comprehensive"
+   ],
+   "target": [
+    {
+     "kind": "range",
+     "text": "Testo typical, atmospheric: 325-500 F.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 325,
+     "max": 500,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, induced draft 80%: 325-400 F.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 325,
+     "max": 400,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "induced"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "max",
+     "text": "Testo typical, sealed combustion 90+: below 125 F.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "max": 125,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "condensing"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical, gas power burner: 320-570 F.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "min": 320,
+     "max": 570,
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "power"
+     },
+     "severity_when_out": "watch"
+    },
+    {
+     "kind": "info",
+     "text": "Set burner / venting type.",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cb_draft_min",
+   "label": "Minimum draft for outdoor temp (BPI)",
+   "type": "computed",
+   "unit": "Pa",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "show_if": {
+    "field": "asset:indoor.heat_type",
+    "op": "eq",
+    "value": "atmospheric"
+   },
+   "compute": {
+    "fn": "bpi_min_draft_pa",
+    "args": [
+     "outdoor_db"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "text": "BPI 2012: below 10 F: -2.5 Pa; 10-90 F: (T/40) - 2.75 Pa; above 90 F: -0.5 Pa.",
+    "status": "verified",
+    "refs": [
+     "C7a"
+    ]
+   }
+  },
+  {
+   "id": "cb_draft_pa",
+   "label": "Draft (Category I natural draft), steady state",
+   "type": "number",
+   "unit": "Pa",
+   "decimals": 1,
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "show_if": {
+    "field": "asset:indoor.heat_type",
+    "op": "eq",
+    "value": "atmospheric"
+   },
+   "target": {
+    "kind": "relative",
+    "text": "At least as negative as the BPI minimum for the outdoor temperature.",
+    "status": "verified",
+    "refs": [
+     "C7a"
+    ],
+    "max_from": "cb_draft_min"
+   },
+   "help": "1-2 ft downstream of the draft diverter."
+  },
+  {
+   "id": "cb_draft_inwc",
+   "label": "Draft",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 3,
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "induced"
+     }
+    ]
+   },
+   "target": {
+    "kind": "range",
+    "text": "Testo typical for atmospheric and induced-draft furnaces: -0.02 to -0.04 in. w.c.",
+    "status": "verified",
+    "refs": [
+     "C7a"
+    ],
+    "min": -0.04,
+    "max": -0.02,
+    "severity_when_out": "watch"
+   }
+  },
+  {
+   "id": "cb_spillage_ok",
+   "label": "Spillage test passed",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "show_if": {
+    "field": "asset:indoor.heat_type",
+    "op": "eq",
+    "value": "atmospheric"
+   },
+   "target": {
+    "kind": "info",
+    "text": "BPI 2016 (ANSI/BPI-1200): assess at 5 min of main burner operation for cold vents, 2 min for warm vents, after setting worst-case CAZ depressurization. BPI 2012 used 60 s.",
+    "status": "verified",
+    "refs": [
+     "C7a"
+    ]
+   }
+  },
+  {
+   "id": "cb_ambient_co",
+   "label": "Ambient CO (living space / mechanical room)",
+   "type": "number",
+   "unit": "ppm",
+   "short_label": "Ambient CO",
+   "decimals": 0,
+   "target": {
+    "kind": "max",
+    "text": "BPI (ANSI/BPI-1200): 9-35 ppm advise occupant, check sources, ventilate; 36-69 ppm elevated, ventilate; 70+ terminate, evacuate, call emergency services from outside. OSHA PEL 50 ppm 8-h; NIOSH REL 35 ppm.",
+    "status": "verified",
+    "refs": [
+     "C6c"
+    ],
+    "max": 9,
+    "bands": [
+     {
+      "severity": "ok",
+      "text": "Below 9 ppm",
+      "max": 9
+     },
+     {
+      "severity": "watch",
+      "text": "9-35 ppm: advise occupant, check sources, open windows/doors",
+      "min": 9,
+      "max": 36
+     },
+     {
+      "severity": "alert",
+      "text": "36-69 ppm: elevated CO, ventilate",
+      "min": 36,
+      "max": 70
+     },
+     {
+      "severity": "critical",
+      "text": "70 ppm or more: terminate, evacuate, call emergency services from outside",
+      "min": 70
+     }
+    ]
+   }
+  },
+  {
+   "id": "cb_hx_ok",
+   "label": "Heat exchanger inspection (flame observation, visual, O2 with blower start)",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Testo three-part method; no method is foolproof. Lennox requires the AHRI heat exchanger inspection procedure.",
+    "status": "secondary",
+    "refs": [
+     "C12a"
+    ]
+   }
+  },
+  {
+   "id": "cb_o2_shift_on_blower",
+   "label": "O2 changed when the blower started",
+   "type": "boolean",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ]
+  },
+  {
+   "id": "cb_vent_ok",
+   "label": "Vent, combustion air and flue connections sound",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ]
+  },
+  {
+   "id": "gh_leak_ok",
+   "label": "Gas leak check on the appliance piping",
+   "type": "passfail",
+   "modes": [
+    "comprehensive",
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "Leak-test method and NFPA 54 test pressures were not verified in this pass.",
+    "status": "unverified",
+    "refs": [
+     "C12b"
+    ]
+   }
+  },
+  {
+   "id": "gh_condensate_ok",
+   "label": "Condensate trap, drain and neutralizer (condensing)",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "show_if": {
+    "field": "asset:indoor.heat_type",
+    "op": "eq",
+    "value": "condensing"
+   }
   },
   {
    "id": "hp_rv_ok",
@@ -3990,7 +6218,7 @@
    "label": "Electric heat rating",
    "type": "number",
    "unit": "kW",
-   "asset_link": "aux_heat_kw"
+   "asset_link": "indoor.aux_heat_kw"
   },
   {
    "id": "eh_v",
@@ -4008,7 +6236,7 @@
   },
   {
    "id": "eh_a_expected",
-   "label": "Expected amps (kW x 1000 / V, single phase)",
+   "label": "Expected amps (kW x 1000 / V; three-phase: / (V x 1.732))",
    "type": "computed",
    "unit": "A",
    "decimals": 1,
@@ -4017,7 +6245,7 @@
     "args": [
      "eh_kw",
      "eh_v",
-     "asset:phase",
+     "asset:indoor.phase",
      "kW"
     ]
    },
@@ -4884,6 +7112,214 @@
     "Low voltage",
     "Mechanical wear"
    ]
+  },
+  {
+   "id": "gh_r_inlet_low",
+   "title": "Gas inlet pressure low",
+   "when": {
+    "field": "gh_inlet_run",
+    "op": "below_target"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Compare static vs firing inlet pressure (a big drop points to undersized piping or a restriction)",
+    "Check other appliances on the line running",
+    "Check the meter / service regulator with the gas supplier"
+   ],
+   "possible_causes": [
+    "Undersized or restricted gas piping",
+    "Service regulator",
+    "Supply pressure"
+   ]
+  },
+  {
+   "id": "gh_r_flame_low",
+   "title": "Flame signal below the control's minimum",
+   "when": {
+    "field": "gh_flame_ua",
+    "op": "below_target"
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Clean the flame rod / sensor",
+    "Check burner ground and wiring",
+    "Check flame quality and that the flame envelops the sensor"
+   ],
+   "possible_causes": [
+    "Dirty / oxidized flame sensor",
+    "Poor ground",
+    "Weak or lifting flame"
+   ],
+   "refs": [
+    "C4"
+   ]
+  },
+  {
+   "id": "cb_r_ambient_co",
+   "title": "Ambient CO detected",
+   "when": {
+    "field": "cb_ambient_co",
+    "op": "gte",
+    "value": 9
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Follow the BPI action level shown",
+    "Find the source before continuing work"
+   ],
+   "refs": [
+    "C6c"
+   ]
+  },
+  {
+   "id": "cb_r_flue_co",
+   "title": "Flue CO above 100 ppm as measured",
+   "when": {
+    "field": "cb_co_asmeasured",
+    "op": "gt",
+    "value": 100
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Clean and tune per BPI; check manifold pressure, orifices, burner condition, combustion air and venting"
+   ],
+   "possible_causes": [
+    "Overfiring",
+    "Dirty / misaligned burners",
+    "Insufficient combustion air",
+    "Flue blockage"
+   ],
+   "refs": [
+    "C6b",
+    "C8"
+   ]
+  },
+  {
+   "id": "cb_r_hx",
+   "title": "O2 changed when the blower started",
+   "when": {
+    "field": "cb_o2_shift_on_blower",
+    "op": "eq",
+    "value": true
+   },
+   "status": "secondary",
+   "suggest_checks": [
+    "Inspect the heat exchanger per the manufacturer / AHRI procedure",
+    "Repeat the test to rule out draft changes"
+   ],
+   "possible_causes": [
+    "Heat exchanger breach"
+   ],
+   "refs": [
+    "C12a"
+   ]
+  },
+  {
+   "id": "gh_r_ps_draft_low",
+   "title": "Pressure switch open: draft short of its closing point",
+   "when": {
+    "all": [
+     {
+      "field": "gh_sequence_fail_step",
+      "op": "eq",
+      "value": "ps"
+     },
+     {
+      "field": "gh_ps_inwc",
+      "op": "below_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Check the vent and combustion air pipes for blockage or wrong size for the altitude",
+    "Check the inducer wheel, motor speed and housing",
+    "Check the switch hose and port for water, cracks or blockage",
+    "Check the condensate drain and trap (condensing furnaces)"
+   ],
+   "possible_causes": [
+    "Restricted vent or intake",
+    "Weak inducer",
+    "Blocked or split hose / port",
+    "Plugged drain or trap"
+   ],
+   "refs": [
+    "C7b"
+   ],
+   "notes": "Goodman: a reading short of the switch rating means the negative pressure is not enough to close the switch. The checks are general practice."
+  },
+  {
+   "id": "gh_r_ps_defective",
+   "title": "Pressure switch open with draft at or beyond its closing point",
+   "when": {
+    "all": [
+     {
+      "field": "gh_sequence_fail_step",
+      "op": "eq",
+      "value": "ps"
+     },
+     {
+      "field": "gh_ps_inwc",
+      "op": "in_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Confirm the ohmmeter reading across the switch with the inducer running",
+    "Confirm the rating used matches this model and altitude kit",
+    "Replace the switch with the specified part"
+   ],
+   "possible_causes": [
+    "Defective pressure switch",
+    "Wrong switch for the model / altitude"
+   ],
+   "refs": [
+    "C7b"
+   ],
+   "notes": "Goodman: reading at or beyond the switch rating with the switch open = switch defective."
+  },
+  {
+   "id": "gh_r_rise_high",
+   "title": "Temperature rise above the rating plate",
+   "when": {
+    "field": "gh_rise",
+    "op": "above_target"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check filter and static pressure",
+    "Check blower speed and wheel",
+    "Check manifold pressure for overfiring"
+   ],
+   "possible_causes": [
+    "Low airflow",
+    "Overfiring"
+   ],
+   "refs": [
+    "C3"
+   ]
+  },
+  {
+   "id": "gh_r_rise_low",
+   "title": "Temperature rise below the rating plate",
+   "when": {
+    "field": "gh_rise",
+    "op": "below_target"
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check manifold and inlet pressure (underfiring)",
+    "Check blower speed for excess airflow",
+    "Confirm all burners lit / correct stage"
+   ],
+   "possible_causes": [
+    "Underfiring",
+    "Excess airflow"
+   ],
+   "refs": [
+    "C3"
+   ]
   }
  ],
  "pattern_tables": [
@@ -5048,13 +7484,25 @@
  ],
  "known_issues": [
   {
+   "id": "gh_ki_altitude",
+   "title": "Altitude derate at 5,000 ft",
+   "text": "Above 2,000 ft the code rule quoted by manufacturers reduces input 4% per 1,000 ft of elevation above sea level (about 20% at 5,000 ft). Goodman 80% furnaces naturally derate without a kit for NG up to 7,000 ft; Lennox EL180UHE needs a pressure switch kit above 4,500 ft and lower manifold pressure; Goodman GR9S96 needs a 3-inch vent at or above 5,000 ft.",
+   "status": "secondary",
+   "refs": [
+    "C2"
+   ]
+  },
+  {
    "id": "ki_vacuum",
    "title": "Never megger or start a compressor under vacuum",
    "text": "Copeland: never hipot / megger or start a compressor while the system is under vacuum.",
    "status": "secondary",
    "refs": [
     "A7-compressor"
-   ]
+   ],
+   "applies_to": {
+    "component": "outdoor"
+   }
   },
   {
    "id": "ki_crankcase",
@@ -5063,7 +7511,10 @@
    "status": "verified",
    "refs": [
     "A10"
-   ]
+   ],
+   "applies_to": {
+    "component": "outdoor"
+   }
   },
   {
    "id": "ki_zp_windings",
@@ -5080,11 +7531,15 @@
      "ZP26K5*",
      "ZP29K5*",
      "ZP31K5*"
-    ]
+    ],
+    "component": "outdoor"
    },
    "refs": [
     "A8",
     "A4"
+   ],
+   "scope_keys": [
+    "outdoor.compressor_model"
    ]
   },
   {
@@ -5105,6 +7560,40 @@
      ]
     }
    }
+  },
+  {
+   "id": "ki_lennox_igniter",
+   "title": "Lennox nitride igniter resistance depends on the furnace",
+   "text": "Lennox current furnaces (EL296UHE, EL296DF*, SL280UHNV, ML180*, EL180UHE): 39-70 ohm cold. Lennox G61MP (2004 literature, voltage-ramping SureLight): 10.9-19.7 ohm. Both are nitride, so the generic '11-17 ohm for nitride' rule fits only the older part. Use the value for the furnace on site; the Lennox furnace overlay has the model list.",
+   "status": "verified",
+   "applies_to": {
+    "make": "Lennox",
+    "component": "indoor",
+    "condition": {
+     "any": [
+      {
+       "field": "asset:indoor.type",
+       "op": "empty"
+      },
+      {
+       "field": "asset:indoor.type",
+       "op": "eq",
+       "value": "furnace_gas"
+      }
+     ]
+    }
+   },
+   "refs": [
+    "C5",
+    "P2-LENN-LNX-016",
+    "P2-LENN-LNX-017",
+    "P2-LENN-LNX-018",
+    "P2-LENN-LNX-019",
+    "P2-LENN-LNX-020",
+    "P2-LENN-LNX-021",
+    "P2-LENN-LNX-022",
+    "P2-LENN-LNX-023"
+   ]
   }
  ],
  "manufacturer_notes": [],
@@ -5124,6 +7613,7 @@
   "A8",
   "A9",
   "B1",
+  "B12a",
   "B12c",
   "B13",
   "B1b",
@@ -5135,9 +7625,34 @@
   "B7",
   "B8",
   "B9",
+  "C1",
+  "C11",
+  "C12a",
+  "C12b",
+  "C13",
+  "C2",
+  "C3",
+  "C4",
+  "C5",
+  "C6a",
+  "C6b",
+  "C6c",
+  "C7a",
+  "C7b",
+  "C8",
   "D10",
   "D14",
   "D9",
+  "P2-DKGD-GDM-004",
+  "P2-DKGD-GDM-009",
+  "P2-LENN-LNX-016",
+  "P2-LENN-LNX-017",
+  "P2-LENN-LNX-018",
+  "P2-LENN-LNX-019",
+  "P2-LENN-LNX-020",
+  "P2-LENN-LNX-021",
+  "P2-LENN-LNX-022",
+  "P2-LENN-LNX-023",
   "P2-O1-O1-202",
   "P2-O1-O1-203",
   "P2-O1-O1-204",
@@ -5664,5 +8179,5 @@
    "notes": "Read three times from the CEC 2008 Reference Appendices (CEC-400-2008-004-CMF); superseded edition, no altitude correction stated."
   }
  ],
- "status_note": "Normal values by status: verified 31, secondary 18, training_sheet 1, practice 16, unverified 8. Hints by status: verified 6, secondary 11, training_sheet 1, practice 4. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+ "status_note": "Normal values by status: verified 71, secondary 21, training_sheet 1, practice 18, unverified 9. Hints by status: verified 10, secondary 13, training_sheet 1, practice 7. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

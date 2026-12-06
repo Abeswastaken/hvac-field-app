@@ -1,0 +1,98 @@
+[
+ {
+  "id": "split-ac-hp",
+  "version": "2.0.0",
+  "title": "Split system: AC or heat pump with furnace, air handler or fan coil",
+  "equipment_types": [
+   "split_ac",
+   "split_heat_pump"
+  ],
+  "file": "split-ac-hp.json",
+  "readable": "split-ac-hp.md",
+  "fields": 240,
+  "sections": 25,
+  "rules": 31,
+  "target_status_counts": {
+   "verified": 71,
+   "secondary": 21,
+   "training_sheet": 1,
+   "practice": 18,
+   "unverified": 9,
+   "conflicting": 0
+  },
+  "components": [
+   "outdoor",
+   "indoor"
+  ],
+  "changed_from": {
+   "version": "1.1.0",
+   "fields": 186,
+   "sections": 23,
+   "rules": 22
+  }
+ },
+ {
+  "id": "refrigeration-walkin-reachin",
+  "version": "2.0.0",
+  "title": "Commercial refrigeration: walk-in / reach-in (condensing unit + evaporators)",
+  "equipment_types": [
+   "walk_in",
+   "reach_in"
+  ],
+  "file": "refrigeration-walkin-reachin.json",
+  "readable": "refrigeration-walkin-reachin.md",
+  "fields": 180,
+  "sections": 21,
+  "rules": 14,
+  "target_status_counts": {
+   "verified": 27,
+   "secondary": 14,
+   "training_sheet": 1,
+   "practice": 15,
+   "unverified": 9,
+   "conflicting": 0
+  },
+  "components": [
+   "condensing_unit",
+   "evaporator"
+  ],
+  "changed_from": {
+   "version": "1.1.0",
+   "fields": 167,
+   "sections": 19,
+   "rules": 12
+  }
+ },
+ {
+  "id": "crac-crah",
+  "version": "2.0.0",
+  "title": "Computer room air conditioner / air handler (CRAC / CRAH) with remote condenser",
+  "equipment_types": [
+   "crac",
+   "crah"
+  ],
+  "file": "crac-crah.json",
+  "readable": "crac-crah.md",
+  "fields": 191,
+  "sections": 24,
+  "rules": 16,
+  "target_status_counts": {
+   "verified": 32,
+   "secondary": 13,
+   "training_sheet": 1,
+   "practice": 18,
+   "unverified": 10,
+   "conflicting": 0
+  },
+  "components": [
+   "indoor",
+   "condenser"
+  ],
+  "changed_from": {
+   "version": "1.1.0",
+   "fields": 165,
+   "sections": 22,
+   "rules": 14
+  }
+ }
+]

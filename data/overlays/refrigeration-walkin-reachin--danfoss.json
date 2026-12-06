@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "refrigeration-walkin-reachin--danfoss",
- "version": "1.0.0",
+ "version": "2.0.0",
  "title": "Danfoss add-on: Commercial refrigeration: walk-in / reach-in",
- "extends": "refrigeration-walkin-reachin@1.1.0",
+ "extends": "refrigeration-walkin-reachin@2.0.0",
  "equipment_types": [
   "walk_in",
   "reach_in"
@@ -23,7 +23,19 @@
    "ERC 11x / ETC",
    "EET"
   ],
-  "scope_note": "Families the research looked at for Danfoss: MP 54 / MP 55 / MP 55A oil differential pressure switches; NTC sensors for ETC/ERC controllers (NTC 5K); NTC 10K sensor for EET controllers. Each entry carries its own model scope; an entry applies only to the models its source covers."
+  "scope_note": "Families the research looked at for Danfoss: MP 54 / MP 55 / MP 55A oil differential pressure switches; NTC sensors for ETC/ERC controllers (NTC 5K); NTC 10K sensor for EET controllers. Each entry carries its own model scope; an entry applies only to the models its source covers.",
+  "component": "condensing_unit",
+  "match_asset": {
+   "make": [
+    "condensing_unit.make"
+   ],
+   "model": [
+    "condensing_unit.model"
+   ],
+   "controller": [
+    "controller"
+   ]
+  }
  },
  "asset_fields": [
   {
@@ -160,7 +172,8 @@
    "refs": [
     "P2-REFR-DF-002"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "condensing_unit"
   },
   {
    "make": "Danfoss",
@@ -177,15 +190,16 @@
    "refs": [
     "P2-REFR-DF-003"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "condensing_unit"
   }
  ],
  "references": [
   "P2-REFR-DF-001",
-  "P2-REFR-DF-002",
-  "P2-REFR-DF-003",
   "P2-REFR-DF-004",
-  "P2-REFR-DF-005"
+  "P2-REFR-DF-005",
+  "P2-REFR-DF-002",
+  "P2-REFR-DF-003"
  ],
  "coverage": {
   "items_by_status": {
@@ -246,6 +260,6 @@
    "All Danfoss research (refrigeration-walkin-reachin): https://www.danfoss.com/en/products/dcs/sensors-and-transmitters/temperature-sensors/ (client_error)."
   ]
  },
- "description": "Danfoss add-on for Commercial refrigeration: walk-in / reach-in: 5 entries read in Danfoss documents (5 verified). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 5. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Danfoss add-on for Commercial refrigeration: walk-in / reach-in: 5 entries read in Danfoss documents (5 verified). Known issues apply only to the models named in their scope. Phase 3: matched on the condensing unit's make.",
+ "status_note": "Entry statuses: verified 5. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the condensing unit only; make, model and controller are read from that unit's data tag (condensing_unit.make / condensing_unit.model)."
 }

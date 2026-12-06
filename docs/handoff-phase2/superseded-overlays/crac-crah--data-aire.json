@@ -1,0 +1,130 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "crac-crah--data-aire",
+ "version": "1.0.0",
+ "title": "Data Aire add-on: Computer room air conditioner / air handler (CRAC / CRAH)",
+ "extends": "crac-crah@1.1.0",
+ "equipment_types": [
+  "crac",
+  "crah"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Data Aire",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "DataAire",
+   "Data Aire Inc."
+  ],
+  "controllers": [
+   "Mini dap4"
+  ],
+  "scope_note": "Families the research looked at for Data Aire: Mini dap4 controller units; gForce (DX/CW/GT/Ultra). Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "data_tables": [
+  {
+   "id": "data-aire-da-001",
+   "title": "Mini dap4 factory setpoints (Menu B)",
+   "kind": "setpoints",
+   "controller": "Mini dap4",
+   "applies_to_text": "Data Aire (Mini dap4 controller). models as printed: Units with Mini dap4 controller. Source scope: Document covers the Mini dap4 controller only; full dap4 / dap4 touch (gForce, larger units) defaults not checked.",
+   "columns": [
+    "Setting",
+    "Factory",
+    "Range"
+   ],
+   "rows": [
+    [
+     "Temperature setpoint",
+     "72.0 F",
+     "65-85 F"
+    ],
+    [
+     "Temperature deadband",
+     "2.0 F",
+     "1-5 F"
+    ],
+    [
+     "Stage-to-stage",
+     "0.3 F",
+     "0.3-3.0 F"
+    ],
+    [
+     "Humidity setpoint",
+     "50%",
+     "25-70%"
+    ],
+    [
+     "Humidity deadband",
+     "3%",
+     "1-15%"
+    ],
+    [
+     "Energy Saver setpoint",
+     "50.0 F",
+     "40.0-60.0 F"
+    ],
+    [
+     "Energy Saver deadband",
+     "1.0 F",
+     "1.0-5.0 F"
+    ],
+    [
+     "Energy Saver changeover",
+     "2.0 F",
+     "2.0-5.0 F"
+    ]
+   ],
+   "page": "p. 11, Menu B",
+   "refs": [
+    "P2-CRAC-DA-001"
+   ],
+   "status": "secondary",
+   "notes": "Two reads agree on all values, but the fetch tool would not give a verbatim quote and the hosted copy has no revision/date, so marked secondary. Ranges from the second read only (first read gave the temperature range 65-85 F only). Value as printed: Temp 72.0 F, humidity 50% (factory)."
+  }
+ ],
+ "references": [
+  "P2-CRAC-DA-001"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "secondary": 1
+  },
+  "documents_read": [
+   {
+    "title": "Data Aire Mini dap4 Installation, Operation & Maintenance Manual",
+    "doc_number": "not shown",
+    "date": "not shown",
+    "publisher": "Data Aire, Inc.",
+    "url": "https://manualmachine.com/dataaire/minidap4/21610579-installation",
+    "hosted_by": "manualmachine.com (manufacturer manual reproduced as text)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 1 items from 1 document(s): 1 tables.",
+   "All Data Aire research (crac-crah): Mini dap4 factory setpoints (secondary)."
+  ],
+  "missing": [
+   "All Data Aire research (crac-crah): dap4 / dap4 touch alarm list with meanings and checks; gForce maintenance intervals; pressure switch settings; sensor tables; service bulletins."
+  ],
+  "blocked": [
+   "All Data Aire research (crac-crah): dap4 IOM and gForce DX IOM found only on scribd (scribd.com/document/606406256/DAP4-IOM, /606406631/G-Force-DX-IOM; not manufacturer-hosted, not opened). manualshive (bot check), manualslib (IP blocked). manuals.online and manualmachine copies of dap4 touch / gForce GT show only TOC or navigation pages. Expanded dap4 Conversion Kit instructions (manualmachine) have no alarm/setpoint content."
+  ]
+ },
+ "description": "Data Aire add-on for Computer room air conditioner / air handler (CRAC / CRAH): 1 entries read in Data Aire documents (1 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: secondary 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

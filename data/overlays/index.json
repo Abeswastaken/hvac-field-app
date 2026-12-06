@@ -1,140 +1,8 @@
 {
  "format": "fieldapp.overlay_index",
- "schema_version": "1.1.0",
- "note": "Manufacturer overlays. An overlay applies automatically when the asset make (or an alias) matches and its base id and major version match; it is offered when only the controller matches; the tech can add any compatible overlay by hand. See APP-SPEC-phase2.md.",
+ "schema_version": "1.2.0",
+ "note": "Complete overlay list after phase 3. shipped_in says which folder holds the file (paths are relative to this index). Phase 3 files replace the phase 2 file of the same id. An overlay with a component reads make, model and controller from that unit's keys; applies_when, if present, must also hold. See APP-SPEC-phase3.md.",
  "overlays": [
-  {
-   "id": "crac-crah--vertiv",
-   "version": "1.0.0",
-   "base": "crac-crah",
-   "extends": "crac-crah@1.1.0",
-   "make": "Vertiv",
-   "aliases": [
-    "Liebert",
-    "Emerson Network Power",
-    "Vertiv Liebert"
-   ],
-   "file": "crac-crah--vertiv.json",
-   "readable": "crac-crah--vertiv.md",
-   "items": 31,
-   "counts": {
-    "fault_codes": 12,
-    "data_tables": 3,
-    "known_issues": 0,
-    "manufacturer_notes": 8,
-    "fields": 8,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 29,
-    "secondary": 2
-   },
-   "stub": false
-  },
-  {
-   "id": "crac-crah--stulz",
-   "version": "1.0.0",
-   "base": "crac-crah",
-   "extends": "crac-crah@1.1.0",
-   "make": "Stulz",
-   "aliases": [
-    "STULZ Air Technology Systems"
-   ],
-   "file": "crac-crah--stulz.json",
-   "readable": "crac-crah--stulz.md",
-   "items": 4,
-   "counts": {
-    "fault_codes": 0,
-    "data_tables": 0,
-    "known_issues": 0,
-    "manufacturer_notes": 4,
-    "fields": 0,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 4
-   },
-   "stub": false
-  },
-  {
-   "id": "crac-crah--data-aire",
-   "version": "1.0.0",
-   "base": "crac-crah",
-   "extends": "crac-crah@1.1.0",
-   "make": "Data Aire",
-   "aliases": [
-    "DataAire",
-    "Data Aire Inc."
-   ],
-   "file": "crac-crah--data-aire.json",
-   "readable": "crac-crah--data-aire.md",
-   "items": 1,
-   "counts": {
-    "fault_codes": 0,
-    "data_tables": 1,
-    "known_issues": 0,
-    "manufacturer_notes": 0,
-    "fields": 0,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "secondary": 1
-   },
-   "stub": false
-  },
-  {
-   "id": "crac-crah--schneider-electric",
-   "version": "1.0.0",
-   "base": "crac-crah",
-   "extends": "crac-crah@1.1.0",
-   "make": "Schneider Electric",
-   "aliases": [
-    "APC",
-    "APC by Schneider Electric"
-   ],
-   "file": "crac-crah--schneider-electric.json",
-   "readable": "crac-crah--schneider-electric.md",
-   "items": 22,
-   "counts": {
-    "fault_codes": 15,
-    "data_tables": 0,
-    "known_issues": 0,
-    "manufacturer_notes": 4,
-    "fields": 3,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 11,
-    "secondary": 10,
-    "conflicting": 1
-   },
-   "stub": false
-  },
-  {
-   "id": "split-ac-hp--carrier",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "Carrier",
-   "aliases": [
-    "Carrier Commercial"
-   ],
-   "file": "split-ac-hp--carrier.json",
-   "readable": "split-ac-hp--carrier.md",
-   "items": 39,
-   "counts": {
-    "fault_codes": 18,
-    "data_tables": 1,
-    "known_issues": 0,
-    "manufacturer_notes": 15,
-    "fields": 5,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 39
-   },
-   "stub": false
-  },
   {
    "id": "rtu-gas-electric--carrier",
    "version": "1.0.0",
@@ -145,7 +13,6 @@
     "Carrier Commercial"
    ],
    "file": "rtu-gas-electric--carrier.json",
-   "readable": "rtu-gas-electric--carrier.md",
    "items": 47,
    "counts": {
     "fault_codes": 30,
@@ -160,7 +27,8 @@
     "secondary": 2,
     "conflicting": 3
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--carrier",
@@ -172,7 +40,6 @@
     "Carrier Commercial"
    ],
    "file": "rtu-heat-pump--carrier.json",
-   "readable": "rtu-heat-pump--carrier.md",
    "items": 9,
    "counts": {
     "fault_codes": 0,
@@ -185,7 +52,8 @@
    "items_by_status": {
     "verified": 9
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--carrier",
@@ -197,7 +65,6 @@
     "Carrier Commercial"
    ],
    "file": "furnace-gas--carrier.json",
-   "readable": "furnace-gas--carrier.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -208,7 +75,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "chiller-water-cooled--carrier",
@@ -220,7 +88,6 @@
     "Carrier Commercial"
    ],
    "file": "chiller-water-cooled--carrier.json",
-   "readable": "chiller-water-cooled--carrier.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -231,7 +98,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "chiller-air-cooled--carrier",
@@ -243,7 +111,6 @@
     "Carrier Commercial"
    ],
    "file": "chiller-air-cooled--carrier.json",
-   "readable": "chiller-air-cooled--carrier.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -254,30 +121,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
-  },
-  {
-   "id": "split-ac-hp--bryant",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "Bryant",
-   "aliases": [],
-   "file": "split-ac-hp--bryant.json",
-   "readable": "split-ac-hp--bryant.md",
-   "items": 3,
-   "counts": {
-    "fault_codes": 0,
-    "data_tables": 0,
-    "known_issues": 0,
-    "manufacturer_notes": 3,
-    "fields": 0,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 3
-   },
-   "stub": false
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-gas-electric--bryant",
@@ -287,7 +132,6 @@
    "make": "Bryant",
    "aliases": [],
    "file": "rtu-gas-electric--bryant.json",
-   "readable": "rtu-gas-electric--bryant.md",
    "items": 6,
    "counts": {
     "fault_codes": 1,
@@ -300,7 +144,8 @@
    "items_by_status": {
     "verified": 6
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--bryant",
@@ -310,7 +155,6 @@
    "make": "Bryant",
    "aliases": [],
    "file": "rtu-heat-pump--bryant.json",
-   "readable": "rtu-heat-pump--bryant.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -321,7 +165,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--bryant",
@@ -331,7 +176,6 @@
    "make": "Bryant",
    "aliases": [],
    "file": "furnace-gas--bryant.json",
-   "readable": "furnace-gas--bryant.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -342,33 +186,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
-  },
-  {
-   "id": "split-ac-hp--trane",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "Trane",
-   "aliases": [
-    "Trane Technologies",
-    "Trane Commercial"
-   ],
-   "file": "split-ac-hp--trane.json",
-   "readable": "split-ac-hp--trane.md",
-   "items": 8,
-   "counts": {
-    "fault_codes": 2,
-    "data_tables": 3,
-    "known_issues": 1,
-    "manufacturer_notes": 1,
-    "fields": 1,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 8
-   },
-   "stub": false
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-gas-electric--trane",
@@ -381,7 +200,6 @@
     "Trane Commercial"
    ],
    "file": "rtu-gas-electric--trane.json",
-   "readable": "rtu-gas-electric--trane.md",
    "items": 35,
    "counts": {
     "fault_codes": 16,
@@ -396,7 +214,8 @@
     "secondary": 1,
     "conflicting": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--trane",
@@ -409,7 +228,6 @@
     "Trane Commercial"
    ],
    "file": "rtu-heat-pump--trane.json",
-   "readable": "rtu-heat-pump--trane.md",
    "items": 3,
    "counts": {
     "fault_codes": 1,
@@ -422,7 +240,8 @@
    "items_by_status": {
     "verified": 3
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--trane",
@@ -435,7 +254,6 @@
     "Trane Commercial"
    ],
    "file": "furnace-gas--trane.json",
-   "readable": "furnace-gas--trane.md",
    "items": 6,
    "counts": {
     "fault_codes": 1,
@@ -450,7 +268,8 @@
     "secondary": 2,
     "conflicting": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "chiller-water-cooled--trane",
@@ -463,7 +282,6 @@
     "Trane Commercial"
    ],
    "file": "chiller-water-cooled--trane.json",
-   "readable": "chiller-water-cooled--trane.md",
    "items": 20,
    "counts": {
     "fault_codes": 14,
@@ -477,7 +295,8 @@
     "verified": 14,
     "secondary": 6
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "chiller-air-cooled--trane",
@@ -490,7 +309,6 @@
     "Trane Commercial"
    ],
    "file": "chiller-air-cooled--trane.json",
-   "readable": "chiller-air-cooled--trane.md",
    "items": 4,
    "counts": {
     "fault_codes": 4,
@@ -503,33 +321,8 @@
    "items_by_status": {
     "secondary": 4
    },
-   "stub": false
-  },
-  {
-   "id": "split-ac-hp--american-standard",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "American Standard",
-   "aliases": [
-    "American Standard Heating & Air Conditioning",
-    "American Standard Heating and Air Conditioning"
-   ],
-   "file": "split-ac-hp--american-standard.json",
-   "readable": "split-ac-hp--american-standard.md",
-   "items": 1,
-   "counts": {
-    "fault_codes": 0,
-    "data_tables": 0,
-    "known_issues": 1,
-    "manufacturer_notes": 0,
-    "fields": 0,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 1
-   },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-gas-electric--american-standard",
@@ -542,7 +335,6 @@
     "American Standard Heating and Air Conditioning"
    ],
    "file": "rtu-gas-electric--american-standard.json",
-   "readable": "rtu-gas-electric--american-standard.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -553,7 +345,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--american-standard",
@@ -566,7 +359,6 @@
     "American Standard Heating and Air Conditioning"
    ],
    "file": "rtu-heat-pump--american-standard.json",
-   "readable": "rtu-heat-pump--american-standard.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -577,7 +369,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--american-standard",
@@ -590,7 +383,6 @@
     "American Standard Heating and Air Conditioning"
    ],
    "file": "furnace-gas--american-standard.json",
-   "readable": "furnace-gas--american-standard.md",
    "items": 3,
    "counts": {
     "fault_codes": 1,
@@ -604,34 +396,8 @@
     "verified": 2,
     "secondary": 1
    },
-   "stub": false
-  },
-  {
-   "id": "split-ac-hp--lennox",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "Lennox",
-   "aliases": [
-    "Lennox International",
-    "Lennox Commercial"
-   ],
-   "file": "split-ac-hp--lennox.json",
-   "readable": "split-ac-hp--lennox.md",
-   "items": 28,
-   "counts": {
-    "fault_codes": 17,
-    "data_tables": 1,
-    "known_issues": 0,
-    "manufacturer_notes": 9,
-    "fields": 1,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 25,
-    "secondary": 3
-   },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-gas-electric--lennox",
@@ -644,7 +410,6 @@
     "Lennox Commercial"
    ],
    "file": "rtu-gas-electric--lennox.json",
-   "readable": "rtu-gas-electric--lennox.md",
    "items": 29,
    "counts": {
     "fault_codes": 7,
@@ -658,7 +423,8 @@
     "verified": 26,
     "secondary": 3
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--lennox",
@@ -671,7 +437,6 @@
     "Lennox Commercial"
    ],
    "file": "rtu-heat-pump--lennox.json",
-   "readable": "rtu-heat-pump--lennox.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -682,7 +447,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--lennox",
@@ -695,7 +461,6 @@
     "Lennox Commercial"
    ],
    "file": "furnace-gas--lennox.json",
-   "readable": "furnace-gas--lennox.md",
    "items": 67,
    "counts": {
     "fault_codes": 49,
@@ -710,37 +475,8 @@
     "secondary": 9,
     "conflicting": 2
    },
-   "stub": false
-  },
-  {
-   "id": "split-ac-hp--york",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "York",
-   "aliases": [
-    "YORK",
-    "Johnson Controls",
-    "JCI",
-    "Johnson Controls Ducted Systems",
-    "York International"
-   ],
-   "file": "split-ac-hp--york.json",
-   "readable": "split-ac-hp--york.md",
-   "items": 8,
-   "counts": {
-    "fault_codes": 1,
-    "data_tables": 0,
-    "known_issues": 0,
-    "manufacturer_notes": 5,
-    "fields": 2,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 4,
-    "secondary": 4
-   },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-gas-electric--york",
@@ -756,7 +492,6 @@
     "York International"
    ],
    "file": "rtu-gas-electric--york.json",
-   "readable": "rtu-gas-electric--york.md",
    "items": 38,
    "counts": {
     "fault_codes": 17,
@@ -771,7 +506,8 @@
     "secondary": 9,
     "conflicting": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--york",
@@ -787,7 +523,6 @@
     "York International"
    ],
    "file": "rtu-heat-pump--york.json",
-   "readable": "rtu-heat-pump--york.md",
    "items": 3,
    "counts": {
     "fault_codes": 1,
@@ -801,7 +536,8 @@
     "verified": 1,
     "secondary": 2
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--york",
@@ -817,7 +553,6 @@
     "York International"
    ],
    "file": "furnace-gas--york.json",
-   "readable": "furnace-gas--york.md",
    "items": 11,
    "counts": {
     "fault_codes": 2,
@@ -831,7 +566,8 @@
     "verified": 6,
     "secondary": 5
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "chiller-water-cooled--york",
@@ -847,7 +583,6 @@
     "York International"
    ],
    "file": "chiller-water-cooled--york.json",
-   "readable": "chiller-water-cooled--york.md",
    "items": 48,
    "counts": {
     "fault_codes": 0,
@@ -861,7 +596,8 @@
     "verified": 43,
     "secondary": 5
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "chiller-air-cooled--york",
@@ -877,7 +613,6 @@
     "York International"
    ],
    "file": "chiller-air-cooled--york.json",
-   "readable": "chiller-air-cooled--york.md",
    "items": 10,
    "counts": {
     "fault_codes": 10,
@@ -890,37 +625,8 @@
    "items_by_status": {
     "verified": 10
    },
-   "stub": false
-  },
-  {
-   "id": "split-ac-hp--daikin",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "Daikin",
-   "aliases": [
-    "Daikin Comfort",
-    "Daikin Comfort Technologies",
-    "Daikin Applied",
-    "McQuay",
-    "Daikin McQuay"
-   ],
-   "file": "split-ac-hp--daikin.json",
-   "readable": "split-ac-hp--daikin.md",
-   "items": 9,
-   "counts": {
-    "fault_codes": 0,
-    "data_tables": 4,
-    "known_issues": 0,
-    "manufacturer_notes": 4,
-    "fields": 1,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 6,
-    "secondary": 3
-   },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-gas-electric--daikin",
@@ -936,7 +642,6 @@
     "Daikin McQuay"
    ],
    "file": "rtu-gas-electric--daikin.json",
-   "readable": "rtu-gas-electric--daikin.md",
    "items": 2,
    "counts": {
     "fault_codes": 0,
@@ -949,7 +654,8 @@
    "items_by_status": {
     "verified": 2
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--daikin",
@@ -965,7 +671,6 @@
     "Daikin McQuay"
    ],
    "file": "rtu-heat-pump--daikin.json",
-   "readable": "rtu-heat-pump--daikin.md",
    "items": 4,
    "counts": {
     "fault_codes": 0,
@@ -979,7 +684,8 @@
     "verified": 2,
     "secondary": 2
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--daikin",
@@ -995,7 +701,6 @@
     "Daikin McQuay"
    ],
    "file": "furnace-gas--daikin.json",
-   "readable": "furnace-gas--daikin.md",
    "items": 2,
    "counts": {
     "fault_codes": 1,
@@ -1009,7 +714,8 @@
     "secondary": 1,
     "conflicting": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "chiller-water-cooled--daikin",
@@ -1025,7 +731,6 @@
     "Daikin McQuay"
    ],
    "file": "chiller-water-cooled--daikin.json",
-   "readable": "chiller-water-cooled--daikin.md",
    "items": 3,
    "counts": {
     "fault_codes": 0,
@@ -1038,7 +743,8 @@
    "items_by_status": {
     "verified": 3
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "chiller-air-cooled--daikin",
@@ -1054,7 +760,6 @@
     "Daikin McQuay"
    ],
    "file": "chiller-air-cooled--daikin.json",
-   "readable": "chiller-air-cooled--daikin.md",
    "items": 2,
    "counts": {
     "fault_codes": 0,
@@ -1067,35 +772,8 @@
    "items_by_status": {
     "verified": 2
    },
-   "stub": false
-  },
-  {
-   "id": "split-ac-hp--goodman",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "Goodman",
-   "aliases": [
-    "Amana",
-    "Janitrol",
-    "Goodman Manufacturing"
-   ],
-   "file": "split-ac-hp--goodman.json",
-   "readable": "split-ac-hp--goodman.md",
-   "items": 4,
-   "counts": {
-    "fault_codes": 0,
-    "data_tables": 1,
-    "known_issues": 0,
-    "manufacturer_notes": 3,
-    "fields": 0,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 3,
-    "secondary": 1
-   },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-gas-electric--goodman",
@@ -1109,7 +787,6 @@
     "Goodman Manufacturing"
    ],
    "file": "rtu-gas-electric--goodman.json",
-   "readable": "rtu-gas-electric--goodman.md",
    "items": 5,
    "counts": {
     "fault_codes": 0,
@@ -1122,7 +799,8 @@
    "items_by_status": {
     "verified": 5
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--goodman",
@@ -1136,7 +814,6 @@
     "Goodman Manufacturing"
    ],
    "file": "rtu-heat-pump--goodman.json",
-   "readable": "rtu-heat-pump--goodman.md",
    "items": 9,
    "counts": {
     "fault_codes": 0,
@@ -1150,7 +827,8 @@
     "verified": 8,
     "conflicting": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--goodman",
@@ -1164,7 +842,6 @@
     "Goodman Manufacturing"
    ],
    "file": "furnace-gas--goodman.json",
-   "readable": "furnace-gas--goodman.md",
    "items": 11,
    "counts": {
     "fault_codes": 0,
@@ -1178,34 +855,8 @@
     "verified": 10,
     "secondary": 1
    },
-   "stub": false
-  },
-  {
-   "id": "split-ac-hp--rheem",
-   "version": "1.0.0",
-   "base": "split-ac-hp",
-   "extends": "split-ac-hp@1.1.0",
-   "make": "Rheem",
-   "aliases": [
-    "Ruud",
-    "Rheem Manufacturing"
-   ],
-   "file": "split-ac-hp--rheem.json",
-   "readable": "split-ac-hp--rheem.md",
-   "items": 10,
-   "counts": {
-    "fault_codes": 7,
-    "data_tables": 1,
-    "known_issues": 0,
-    "manufacturer_notes": 1,
-    "fields": 1,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 3,
-    "secondary": 7
-   },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-gas-electric--rheem",
@@ -1218,7 +869,6 @@
     "Rheem Manufacturing"
    ],
    "file": "rtu-gas-electric--rheem.json",
-   "readable": "rtu-gas-electric--rheem.md",
    "items": 27,
    "counts": {
     "fault_codes": 7,
@@ -1232,7 +882,8 @@
     "verified": 23,
     "secondary": 4
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "rtu-heat-pump--rheem",
@@ -1245,7 +896,6 @@
     "Rheem Manufacturing"
    ],
    "file": "rtu-heat-pump--rheem.json",
-   "readable": "rtu-heat-pump--rheem.md",
    "items": 8,
    "counts": {
     "fault_codes": 1,
@@ -1259,7 +909,8 @@
     "verified": 7,
     "secondary": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "furnace-gas--rheem",
@@ -1272,7 +923,6 @@
     "Rheem Manufacturing"
    ],
    "file": "furnace-gas--rheem.json",
-   "readable": "furnace-gas--rheem.md",
    "items": 11,
    "counts": {
     "fault_codes": 4,
@@ -1286,7 +936,8 @@
     "verified": 8,
     "secondary": 3
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-hot-water--lochinvar",
@@ -1298,7 +949,6 @@
     "Lochinvar LLC"
    ],
    "file": "boiler-hot-water--lochinvar.json",
-   "readable": "boiler-hot-water--lochinvar.md",
    "items": 60,
    "counts": {
     "fault_codes": 44,
@@ -1312,7 +962,8 @@
     "verified": 42,
     "secondary": 18
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-hot-water--weil-mclain",
@@ -1322,7 +973,6 @@
    "make": "Weil-McLain",
    "aliases": [],
    "file": "boiler-hot-water--weil-mclain.json",
-   "readable": "boiler-hot-water--weil-mclain.md",
    "items": 6,
    "counts": {
     "fault_codes": 0,
@@ -1336,7 +986,8 @@
     "verified": 4,
     "secondary": 2
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-steam-low-pressure--weil-mclain",
@@ -1346,7 +997,6 @@
    "make": "Weil-McLain",
    "aliases": [],
    "file": "boiler-steam-low-pressure--weil-mclain.json",
-   "readable": "boiler-steam-low-pressure--weil-mclain.md",
    "items": 6,
    "counts": {
     "fault_codes": 0,
@@ -1360,7 +1010,8 @@
     "verified": 4,
     "secondary": 2
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-hot-water--burnham",
@@ -1375,7 +1026,6 @@
     "Burnham Hydronics"
    ],
    "file": "boiler-hot-water--burnham.json",
-   "readable": "boiler-hot-water--burnham.md",
    "items": 4,
    "counts": {
     "fault_codes": 0,
@@ -1389,7 +1039,8 @@
     "verified": 2,
     "secondary": 2
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-steam-low-pressure--burnham",
@@ -1404,7 +1055,6 @@
     "Burnham Hydronics"
    ],
    "file": "boiler-steam-low-pressure--burnham.json",
-   "readable": "boiler-steam-low-pressure--burnham.md",
    "items": 12,
    "counts": {
     "fault_codes": 0,
@@ -1418,7 +1068,8 @@
     "verified": 3,
     "secondary": 9
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-hot-water--navien",
@@ -1431,7 +1082,6 @@
     "Navien Inc."
    ],
    "file": "boiler-hot-water--navien.json",
-   "readable": "boiler-hot-water--navien.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -1442,7 +1092,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-hot-water--viessmann",
@@ -1454,7 +1105,6 @@
     "Viessmann Manufacturing Company"
    ],
    "file": "boiler-hot-water--viessmann.json",
-   "readable": "boiler-hot-water--viessmann.md",
    "items": 6,
    "counts": {
     "fault_codes": 1,
@@ -1467,7 +1117,8 @@
    "items_by_status": {
     "verified": 6
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-hot-water--cleaver-brooks",
@@ -1477,7 +1128,6 @@
    "make": "Cleaver-Brooks",
    "aliases": [],
    "file": "boiler-hot-water--cleaver-brooks.json",
-   "readable": "boiler-hot-water--cleaver-brooks.md",
    "items": 1,
    "counts": {
     "fault_codes": 0,
@@ -1490,7 +1140,8 @@
    "items_by_status": {
     "verified": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "boiler-steam-low-pressure--cleaver-brooks",
@@ -1500,7 +1151,6 @@
    "make": "Cleaver-Brooks",
    "aliases": [],
    "file": "boiler-steam-low-pressure--cleaver-brooks.json",
-   "readable": "boiler-steam-low-pressure--cleaver-brooks.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -1511,91 +1161,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
-  },
-  {
-   "id": "refrigeration-walkin-reachin--heatcraft",
-   "version": "1.0.0",
-   "base": "refrigeration-walkin-reachin",
-   "extends": "refrigeration-walkin-reachin@1.1.0",
-   "make": "Heatcraft",
-   "aliases": [
-    "Bohn",
-    "Larkin",
-    "Climate Control",
-    "Chandler",
-    "Heatcraft Refrigeration Products",
-    "Heatcraft Worldwide Refrigeration"
-   ],
-   "file": "refrigeration-walkin-reachin--heatcraft.json",
-   "readable": "refrigeration-walkin-reachin--heatcraft.md",
-   "items": 79,
-   "counts": {
-    "fault_codes": 54,
-    "data_tables": 4,
-    "known_issues": 0,
-    "manufacturer_notes": 17,
-    "fields": 4,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 70,
-    "secondary": 8,
-    "conflicting": 1
-   },
-   "stub": false
-  },
-  {
-   "id": "refrigeration-walkin-reachin--copeland",
-   "version": "1.0.0",
-   "base": "refrigeration-walkin-reachin",
-   "extends": "refrigeration-walkin-reachin@1.1.0",
-   "make": "Copeland",
-   "aliases": [
-    "Emerson Climate Technologies",
-    "Copeland Scroll"
-   ],
-   "file": "refrigeration-walkin-reachin--copeland.json",
-   "readable": "refrigeration-walkin-reachin--copeland.md",
-   "items": 67,
-   "counts": {
-    "fault_codes": 50,
-    "data_tables": 5,
-    "known_issues": 2,
-    "manufacturer_notes": 9,
-    "fields": 1,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 44,
-    "secondary": 23
-   },
-   "stub": false
-  },
-  {
-   "id": "refrigeration-walkin-reachin--danfoss",
-   "version": "1.0.0",
-   "base": "refrigeration-walkin-reachin",
-   "extends": "refrigeration-walkin-reachin@1.1.0",
-   "make": "Danfoss",
-   "aliases": [
-    "Danfoss Climate Solutions"
-   ],
-   "file": "refrigeration-walkin-reachin--danfoss.json",
-   "readable": "refrigeration-walkin-reachin--danfoss.md",
-   "items": 5,
-   "counts": {
-    "fault_codes": 0,
-    "data_tables": 3,
-    "known_issues": 0,
-    "manufacturer_notes": 2,
-    "fields": 0,
-    "target_overrides": 0
-   },
-   "items_by_status": {
-    "verified": 5
-   },
-   "stub": false
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "vfd--abb",
@@ -1607,7 +1174,6 @@
     "ABB Drives"
    ],
    "file": "vfd--abb.json",
-   "readable": "vfd--abb.md",
    "items": 102,
    "counts": {
     "fault_codes": 57,
@@ -1623,7 +1189,8 @@
     "unverified": 2,
     "conflicting": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "vfd--danfoss",
@@ -1637,7 +1204,6 @@
     "Danfoss VLT"
    ],
    "file": "vfd--danfoss.json",
-   "readable": "vfd--danfoss.md",
    "items": 36,
    "counts": {
     "fault_codes": 19,
@@ -1651,7 +1217,8 @@
     "verified": 35,
     "unverified": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
   },
   {
    "id": "vfd--yaskawa",
@@ -1663,7 +1230,6 @@
     "Yaskawa America"
    ],
    "file": "vfd--yaskawa.json",
-   "readable": "vfd--yaskawa.md",
    "items": 0,
    "counts": {
     "fault_codes": 0,
@@ -1674,7 +1240,8 @@
     "target_overrides": 0
    },
    "items_by_status": {},
-   "stub": true
+   "stub": true,
+   "shipped_in": "phase2"
   },
   {
    "id": "vfd--schneider-electric",
@@ -1688,7 +1255,6 @@
     "Altivar"
    ],
    "file": "vfd--schneider-electric.json",
-   "readable": "vfd--schneider-electric.md",
    "items": 13,
    "counts": {
     "fault_codes": 0,
@@ -1702,7 +1268,948 @@
     "verified": 12,
     "secondary": 1
    },
-   "stub": false
+   "stub": false,
+   "shipped_in": "phase2"
+  },
+  {
+   "id": "split-ac-hp--american-standard",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "American Standard",
+   "aliases": [
+    "American Standard Heating & Air Conditioning",
+    "American Standard Heating and Air Conditioning"
+   ],
+   "component": "outdoor",
+   "file": "split-ac-hp--american-standard.json",
+   "items": 1,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 1,
+    "manufacturer_notes": 0,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--american-standard@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--bryant",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Bryant",
+   "aliases": [],
+   "component": "outdoor",
+   "file": "split-ac-hp--bryant.json",
+   "items": 3,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 3,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 3
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--bryant@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--carrier",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Carrier",
+   "aliases": [
+    "Carrier Commercial"
+   ],
+   "component": "outdoor",
+   "file": "split-ac-hp--carrier.json",
+   "items": 37,
+   "counts": {
+    "fault_codes": 18,
+    "data_tables": 1,
+    "known_issues": 0,
+    "manufacturer_notes": 13,
+    "fields": 5,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 37
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--carrier@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--carrier-indoor",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Carrier",
+   "aliases": [
+    "Carrier Commercial"
+   ],
+   "component": "indoor",
+   "file": "split-ac-hp--carrier-indoor.json",
+   "items": 2,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 2,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 2
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "split-ac-hp--carrier"
+  },
+  {
+   "id": "split-ac-hp--daikin",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Daikin",
+   "aliases": [
+    "Daikin Comfort",
+    "Daikin Comfort Technologies",
+    "Daikin Applied",
+    "McQuay",
+    "Daikin McQuay"
+   ],
+   "component": "outdoor",
+   "file": "split-ac-hp--daikin.json",
+   "items": 9,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 4,
+    "known_issues": 0,
+    "manufacturer_notes": 4,
+    "fields": 1,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 6,
+    "secondary": 3
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--daikin@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--goodman",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Goodman",
+   "aliases": [
+    "Amana",
+    "Janitrol",
+    "Goodman Manufacturing"
+   ],
+   "component": "outdoor",
+   "file": "split-ac-hp--goodman.json",
+   "items": 3,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 1,
+    "known_issues": 0,
+    "manufacturer_notes": 2,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 3
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--goodman@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--goodman-indoor",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Goodman",
+   "aliases": [
+    "Amana",
+    "Janitrol",
+    "Goodman Manufacturing"
+   ],
+   "component": "indoor",
+   "file": "split-ac-hp--goodman-indoor.json",
+   "items": 1,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 1,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "secondary": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "split-ac-hp--goodman"
+  },
+  {
+   "id": "split-ac-hp--lennox",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Lennox",
+   "aliases": [
+    "Lennox International",
+    "Lennox Commercial"
+   ],
+   "component": "outdoor",
+   "file": "split-ac-hp--lennox.json",
+   "items": 26,
+   "counts": {
+    "fault_codes": 17,
+    "data_tables": 1,
+    "known_issues": 0,
+    "manufacturer_notes": 7,
+    "fields": 1,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 23,
+    "secondary": 3
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--lennox@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--lennox-indoor",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Lennox",
+   "aliases": [
+    "Lennox International",
+    "Lennox Commercial"
+   ],
+   "component": "indoor",
+   "file": "split-ac-hp--lennox-indoor.json",
+   "items": 2,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 2,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 2
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "split-ac-hp--lennox"
+  },
+  {
+   "id": "split-ac-hp--rheem",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Rheem",
+   "aliases": [
+    "Ruud",
+    "Rheem Manufacturing"
+   ],
+   "component": "outdoor",
+   "file": "split-ac-hp--rheem.json",
+   "items": 10,
+   "counts": {
+    "fault_codes": 7,
+    "data_tables": 1,
+    "known_issues": 0,
+    "manufacturer_notes": 1,
+    "fields": 1,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 3,
+    "secondary": 7
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--rheem@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--trane",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Trane",
+   "aliases": [
+    "Trane Technologies",
+    "Trane Commercial"
+   ],
+   "component": "outdoor",
+   "file": "split-ac-hp--trane.json",
+   "items": 7,
+   "counts": {
+    "fault_codes": 2,
+    "data_tables": 3,
+    "known_issues": 1,
+    "manufacturer_notes": 0,
+    "fields": 1,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 7
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--trane@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--trane-indoor",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Trane",
+   "aliases": [
+    "Trane Technologies",
+    "Trane Commercial"
+   ],
+   "component": "indoor",
+   "file": "split-ac-hp--trane-indoor.json",
+   "items": 1,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 1,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "split-ac-hp--trane"
+  },
+  {
+   "id": "split-ac-hp--york",
+   "version": "2.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "York",
+   "aliases": [
+    "YORK",
+    "Johnson Controls",
+    "JCI",
+    "Johnson Controls Ducted Systems",
+    "York International"
+   ],
+   "component": "outdoor",
+   "file": "split-ac-hp--york.json",
+   "items": 8,
+   "counts": {
+    "fault_codes": 1,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 5,
+    "fields": 2,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 4,
+    "secondary": 4
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "split-ac-hp--york@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "split-ac-hp--american-standard-furnace",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "American Standard",
+   "aliases": [
+    "American Standard Heating & Air Conditioning",
+    "American Standard Heating and Air Conditioning"
+   ],
+   "component": "indoor",
+   "applies_when": {
+    "any": [
+     {
+      "field": "asset:indoor.type",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.type",
+      "op": "eq",
+      "value": "furnace_gas"
+     }
+    ]
+   },
+   "file": "split-ac-hp--american-standard-furnace.json",
+   "items": 3,
+   "counts": {
+    "fault_codes": 1,
+    "data_tables": 2,
+    "known_issues": 0,
+    "manufacturer_notes": 0,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 2,
+    "secondary": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "furnace-gas--american-standard"
+  },
+  {
+   "id": "split-ac-hp--daikin-furnace",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Daikin",
+   "aliases": [
+    "Daikin Comfort",
+    "Daikin Comfort Technologies",
+    "Daikin Applied",
+    "McQuay",
+    "Daikin McQuay"
+   ],
+   "component": "indoor",
+   "applies_when": {
+    "any": [
+     {
+      "field": "asset:indoor.type",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.type",
+      "op": "eq",
+      "value": "furnace_gas"
+     }
+    ]
+   },
+   "file": "split-ac-hp--daikin-furnace.json",
+   "items": 2,
+   "counts": {
+    "fault_codes": 1,
+    "data_tables": 1,
+    "known_issues": 0,
+    "manufacturer_notes": 0,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "secondary": 1,
+    "conflicting": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "furnace-gas--daikin"
+  },
+  {
+   "id": "split-ac-hp--goodman-furnace",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Goodman",
+   "aliases": [
+    "Amana",
+    "Janitrol",
+    "Goodman Manufacturing"
+   ],
+   "component": "indoor",
+   "applies_when": {
+    "any": [
+     {
+      "field": "asset:indoor.type",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.type",
+      "op": "eq",
+      "value": "furnace_gas"
+     }
+    ]
+   },
+   "file": "split-ac-hp--goodman-furnace.json",
+   "items": 11,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 3,
+    "known_issues": 0,
+    "manufacturer_notes": 5,
+    "fields": 3,
+    "target_overrides": 1
+   },
+   "items_by_status": {
+    "verified": 10,
+    "secondary": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "furnace-gas--goodman"
+  },
+  {
+   "id": "split-ac-hp--lennox-furnace",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Lennox",
+   "aliases": [
+    "Lennox International",
+    "Lennox Commercial"
+   ],
+   "component": "indoor",
+   "applies_when": {
+    "any": [
+     {
+      "field": "asset:indoor.type",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.type",
+      "op": "eq",
+      "value": "furnace_gas"
+     }
+    ]
+   },
+   "file": "split-ac-hp--lennox-furnace.json",
+   "items": 67,
+   "counts": {
+    "fault_codes": 49,
+    "data_tables": 7,
+    "known_issues": 0,
+    "manufacturer_notes": 8,
+    "fields": 3,
+    "target_overrides": 1
+   },
+   "items_by_status": {
+    "verified": 56,
+    "secondary": 9,
+    "conflicting": 2
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "furnace-gas--lennox"
+  },
+  {
+   "id": "split-ac-hp--rheem-furnace",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Rheem",
+   "aliases": [
+    "Ruud",
+    "Rheem Manufacturing"
+   ],
+   "component": "indoor",
+   "applies_when": {
+    "any": [
+     {
+      "field": "asset:indoor.type",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.type",
+      "op": "eq",
+      "value": "furnace_gas"
+     }
+    ]
+   },
+   "file": "split-ac-hp--rheem-furnace.json",
+   "items": 11,
+   "counts": {
+    "fault_codes": 4,
+    "data_tables": 1,
+    "known_issues": 2,
+    "manufacturer_notes": 3,
+    "fields": 1,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 8,
+    "secondary": 3
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "furnace-gas--rheem"
+  },
+  {
+   "id": "split-ac-hp--trane-furnace",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "Trane",
+   "aliases": [
+    "Trane Technologies",
+    "Trane Commercial"
+   ],
+   "component": "indoor",
+   "applies_when": {
+    "any": [
+     {
+      "field": "asset:indoor.type",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.type",
+      "op": "eq",
+      "value": "furnace_gas"
+     }
+    ]
+   },
+   "file": "split-ac-hp--trane-furnace.json",
+   "items": 6,
+   "counts": {
+    "fault_codes": 1,
+    "data_tables": 4,
+    "known_issues": 0,
+    "manufacturer_notes": 1,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 3,
+    "secondary": 2,
+    "conflicting": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "furnace-gas--trane"
+  },
+  {
+   "id": "split-ac-hp--york-furnace",
+   "version": "1.0.0",
+   "base": "split-ac-hp",
+   "extends": "split-ac-hp@2.0.0",
+   "make": "York",
+   "aliases": [
+    "YORK",
+    "Johnson Controls",
+    "JCI",
+    "Johnson Controls Ducted Systems",
+    "York International"
+   ],
+   "component": "indoor",
+   "applies_when": {
+    "any": [
+     {
+      "field": "asset:indoor.type",
+      "op": "empty"
+     },
+     {
+      "field": "asset:indoor.type",
+      "op": "eq",
+      "value": "furnace_gas"
+     }
+    ]
+   },
+   "file": "split-ac-hp--york-furnace.json",
+   "items": 11,
+   "counts": {
+    "fault_codes": 2,
+    "data_tables": 3,
+    "known_issues": 0,
+    "manufacturer_notes": 4,
+    "fields": 2,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 6,
+    "secondary": 5
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "furnace-gas--york"
+  },
+  {
+   "id": "refrigeration-walkin-reachin--copeland",
+   "version": "2.0.0",
+   "base": "refrigeration-walkin-reachin",
+   "extends": "refrigeration-walkin-reachin@2.0.0",
+   "make": "Copeland",
+   "aliases": [
+    "Emerson Climate Technologies",
+    "Copeland Scroll"
+   ],
+   "component": "condensing_unit",
+   "file": "refrigeration-walkin-reachin--copeland.json",
+   "items": 67,
+   "counts": {
+    "fault_codes": 50,
+    "data_tables": 5,
+    "known_issues": 2,
+    "manufacturer_notes": 9,
+    "fields": 1,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 44,
+    "secondary": 23
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "refrigeration-walkin-reachin--copeland@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "refrigeration-walkin-reachin--danfoss",
+   "version": "2.0.0",
+   "base": "refrigeration-walkin-reachin",
+   "extends": "refrigeration-walkin-reachin@2.0.0",
+   "make": "Danfoss",
+   "aliases": [
+    "Danfoss Climate Solutions"
+   ],
+   "component": "condensing_unit",
+   "file": "refrigeration-walkin-reachin--danfoss.json",
+   "items": 5,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 3,
+    "known_issues": 0,
+    "manufacturer_notes": 2,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 5
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "refrigeration-walkin-reachin--danfoss@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "refrigeration-walkin-reachin--heatcraft",
+   "version": "2.0.0",
+   "base": "refrigeration-walkin-reachin",
+   "extends": "refrigeration-walkin-reachin@2.0.0",
+   "make": "Heatcraft",
+   "aliases": [
+    "Bohn",
+    "Larkin",
+    "Climate Control",
+    "Chandler",
+    "Heatcraft Refrigeration Products",
+    "Heatcraft Worldwide Refrigeration"
+   ],
+   "component": "condensing_unit",
+   "file": "refrigeration-walkin-reachin--heatcraft.json",
+   "items": 67,
+   "counts": {
+    "fault_codes": 54,
+    "data_tables": 3,
+    "known_issues": 0,
+    "manufacturer_notes": 8,
+    "fields": 2,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 60,
+    "secondary": 7
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "refrigeration-walkin-reachin--heatcraft@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "refrigeration-walkin-reachin--heatcraft-evaporator",
+   "version": "1.0.0",
+   "base": "refrigeration-walkin-reachin",
+   "extends": "refrigeration-walkin-reachin@2.0.0",
+   "make": "Heatcraft",
+   "aliases": [
+    "Bohn",
+    "Larkin",
+    "Climate Control",
+    "Chandler",
+    "Heatcraft Refrigeration Products",
+    "Heatcraft Worldwide Refrigeration"
+   ],
+   "component": "evaporator",
+   "file": "refrigeration-walkin-reachin--heatcraft-evaporator.json",
+   "items": 71,
+   "counts": {
+    "fault_codes": 54,
+    "data_tables": 3,
+    "known_issues": 0,
+    "manufacturer_notes": 12,
+    "fields": 2,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 64,
+    "secondary": 6,
+    "conflicting": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": null,
+   "derived_from": "refrigeration-walkin-reachin--heatcraft"
+  },
+  {
+   "id": "crac-crah--vertiv",
+   "version": "2.0.0",
+   "base": "crac-crah",
+   "extends": "crac-crah@2.0.0",
+   "make": "Vertiv",
+   "aliases": [
+    "Liebert",
+    "Emerson Network Power",
+    "Vertiv Liebert"
+   ],
+   "component": "indoor",
+   "file": "crac-crah--vertiv.json",
+   "items": 31,
+   "counts": {
+    "fault_codes": 12,
+    "data_tables": 3,
+    "known_issues": 0,
+    "manufacturer_notes": 8,
+    "fields": 8,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 29,
+    "secondary": 2
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "crac-crah--vertiv@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "crac-crah--stulz",
+   "version": "2.0.0",
+   "base": "crac-crah",
+   "extends": "crac-crah@2.0.0",
+   "make": "Stulz",
+   "aliases": [
+    "STULZ Air Technology Systems"
+   ],
+   "component": "indoor",
+   "file": "crac-crah--stulz.json",
+   "items": 4,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 4,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 4
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "crac-crah--stulz@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "crac-crah--data-aire",
+   "version": "2.0.0",
+   "base": "crac-crah",
+   "extends": "crac-crah@2.0.0",
+   "make": "Data Aire",
+   "aliases": [
+    "DataAire",
+    "Data Aire Inc."
+   ],
+   "component": "indoor",
+   "file": "crac-crah--data-aire.json",
+   "items": 1,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 1,
+    "known_issues": 0,
+    "manufacturer_notes": 0,
+    "fields": 0,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "secondary": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "crac-crah--data-aire@1.0.0",
+   "derived_from": null
+  },
+  {
+   "id": "crac-crah--schneider-electric",
+   "version": "2.0.0",
+   "base": "crac-crah",
+   "extends": "crac-crah@2.0.0",
+   "make": "Schneider Electric",
+   "aliases": [
+    "APC",
+    "APC by Schneider Electric"
+   ],
+   "component": "indoor",
+   "file": "crac-crah--schneider-electric.json",
+   "items": 22,
+   "counts": {
+    "fault_codes": 15,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 4,
+    "fields": 3,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 11,
+    "secondary": 10,
+    "conflicting": 1
+   },
+   "stub": false,
+   "shipped_in": "phase3",
+   "replaces": "crac-crah--schneider-electric@1.0.0",
+   "derived_from": null
   }
  ]
 }

@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://fieldapp.local/schema/template.schema.json",
- "title": "Field app checklist / document template (schema 1.1)",
- "description": "An importable equipment checklist. Fields are defined once per template and keyed by id; sections and modes only reference them. One check stores one value per field id (per repeat instance), so a reading entered in Troubleshooting appears in Comprehensive and Operational automatically. Templates are data: importing a new or updated file must not need an app rebuild. Schema 1.1 adds manufacturer overlays (template_kind 'overlay'): a small template that extends a base by id and adds fault codes, data tables, known issues, notes, target overrides and extra check sections for one make. All 1.1 additions are optional, so every 1.0 file is still valid.",
+ "title": "Field app checklist / document template (schema 1.2)",
+ "description": "An importable equipment checklist. Fields are defined once per template and keyed by id; sections and modes only reference them. One check stores one value per field id (per repeat instance), so a reading entered in Troubleshooting appears in Comprehensive and Operational automatically. Templates are data: importing a new or updated file must not need an app rebuild. Schema 1.1 adds manufacturer overlays (template_kind 'overlay'): a small template that extends a base by id and adds fault codes, data tables, known issues, notes, target overrides and extra check sections for one make. All 1.1 additions are optional, so every 1.0 file is still valid. Schema 1.2 adds components: one asset can hold several physical units (a split system's indoor and outdoor units, a walk-in's condensing unit and evaporators), each with its own data tag, asset keys and sections. All 1.2 additions are optional, so every 1.0 and 1.1 file is still valid.",
  "type": "object",
  "required": [
   "format",
@@ -23,7 +23,7 @@
   "schema_version": {
    "type": "string",
    "pattern": "^1\\.[0-9]+\\.[0-9]+$",
-   "description": "Version of this schema the file conforms to (1.0.x or 1.1.x). The app accepts any 1.x it knows and ignores unknown x_ properties."
+   "description": "Version of this schema the file conforms to (1.0.x, 1.1.x or 1.2.x). The app accepts any 1.x it knows and ignores unknown x_ properties."
   },
   "id": {
    "$ref": "#/$defs/id",
@@ -93,23 +93,40 @@
     "match_asset": {
      "type": "object",
      "additionalProperties": false,
-     "description": "Which asset keys hold this overlay's make and model, in order; the first filled key is used. Default make ['make'], model ['model']. Example: a drive overlay reads drive_make / drive_model before the host unit's make / model, so an ABB drive on a Trane air handler still matches ABB (1.1).",
+     "description": "Which asset keys hold this overlay's make and model, in order; the first filled key is used. Default make ['make'], model ['model']. Example: a drive overlay reads drive_make / drive_model before the host unit's make / model, so an ABB drive on a Trane air handler still matches ABB (1.1). 1.2: keys may be component keys ('outdoor.make'). When a key holds an array (a repeating component, or a per-instance key such as compressor_model), the overlay matches when any instance matches.",
      "properties": {
       "make": {
        "type": "array",
        "minItems": 1,
        "items": {
-        "$ref": "#/$defs/id"
+        "$ref": "#/$defs/asset_key"
        }
       },
       "model": {
        "type": "array",
        "minItems": 1,
        "items": {
-        "$ref": "#/$defs/id"
+        "$ref": "#/$defs/asset_key"
        }
+      },
+      "controller": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/asset_key"
+       },
+       "description": "Asset keys holding the controller name for 'offer' matching (1.2). Default ['controller']."
       }
      }
+    },
+    "component": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$",
+     "description": "Overlay only (1.2): the base component this overlay is about. Its sections are drawn under that unit; with match_asset left out, make / model / controller are read from '<role>.make' / '<role>.model' / '<role>.controller'."
+    },
+    "applies_when": {
+     "$ref": "#/$defs/condition",
+     "description": "Overlay only (1.2): a condition over asset keys only. When it is false the overlay is neither applied nor offered (e.g. a furnace add-on only when the indoor unit type is a gas furnace). A tech can still add it by hand."
     }
    }
   },
@@ -213,6 +230,69 @@
   },
   "coverage": {
    "$ref": "#/$defs/coverage"
+  },
+  "components": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/component"
+   },
+   "description": "Physical units of one asset (1.2). Missing = the asset is one unit (every 1.0 / 1.1 template)."
+  },
+  "asset_key_migrations": {
+   "type": "array",
+   "description": "How an asset saved under an older major version of this template maps onto this version's keys (1.2). The app applies the matching entry once, as a new asset revision with reason 'migrated to <id> <version>'; earlier revisions and earlier checks are untouched.",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "from_major",
+     "map"
+    ],
+    "properties": {
+     "from_major": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "note": {
+      "type": "string"
+     },
+     "map": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "from",
+        "to"
+       ],
+       "properties": {
+        "from": {
+         "$ref": "#/$defs/asset_key"
+        },
+        "to": {
+         "$ref": "#/$defs/asset_key"
+        },
+        "values": {
+         "type": "object",
+         "additionalProperties": {
+          "type": [
+           "string",
+           "number",
+           "boolean"
+          ]
+         },
+         "description": "Value translation for choice keys (old value -> new value). Values not listed are copied."
+        },
+        "inferred": {
+         "type": "boolean",
+         "default": false,
+         "description": "True when the mapping is a best guess (e.g. which unit an old 'model' belonged to). The app shows it for the tech to confirm."
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "patternProperties": {
@@ -334,6 +414,11 @@
     "after": {
      "$ref": "#/$defs/id",
      "description": "Overlay sections only: show this section right after the base section with this id (else before the last base section)."
+    },
+    "component": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$",
+     "description": "Role of the unit this section checks (1.2). Missing = system-level. For a repeating component the section must carry repeat with the component's group."
     }
    }
   },
@@ -454,6 +539,15 @@
      "type": "boolean",
      "default": true,
      "description": "Include in the report 'readings' block when filled."
+    },
+    "fail_note": {
+     "type": "boolean",
+     "default": true,
+     "description": "passfail only (1.2): when the value is 'fail', show a text box for what failed. Stored as '<field_id>__note' (or '<field_id>[n]__note'). Blank = handled as before. Reports print 'label: FAIL (note)'. False turns the box off."
+    },
+    "fail_note_hint": {
+     "type": "string",
+     "description": "passfail only (1.2): placeholder text for the fail note, e.g. 'which leg, what reading'."
     }
    },
    "allOf": [
@@ -951,6 +1045,11 @@
       "scope_note": {
        "type": "string",
        "description": "Plain statement of which models the issue is known on and that it is not known on others."
+      },
+      "component": {
+       "type": "string",
+       "pattern": "^[a-z][a-z0-9_]*$",
+       "description": "Unit the issue is about (1.2): make and models are compared with '<role>.make' / '<role>.model'. Missing = the asset's core make / model."
       }
      }
     },
@@ -974,6 +1073,14 @@
     },
     "page": {
      "type": "string"
+    },
+    "scope_keys": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/asset_key"
+     },
+     "description": "Asset keys this item's 'models' list is compared with, first filled wins (1.2). Missing = the overlay's model keys. Used when an item is scoped by a controller or thermostat model rather than the unit model."
     }
    }
   },
@@ -1041,6 +1148,19 @@
     },
     "page": {
      "type": "string"
+    },
+    "scope_keys": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/asset_key"
+     },
+     "description": "Asset keys this item's 'models' list is compared with, first filled wins (1.2). Missing = the overlay's model keys. Used when an item is scoped by a controller or thermostat model rather than the unit model."
+    },
+    "component": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$",
+     "description": "Unit the note is about (1.2); its make / model are read from that component."
     }
    }
   },
@@ -1054,7 +1174,7 @@
    "additionalProperties": false,
    "properties": {
     "key": {
-     "$ref": "#/$defs/id"
+     "$ref": "#/$defs/asset_key"
     },
     "label": {
      "type": "string"
@@ -1093,7 +1213,7 @@
     },
     "per_instance_of": {
      "$ref": "#/$defs/id",
-     "description": "Repeat group this attribute belongs to, e.g. 'compressor' for per-compressor RLA."
+     "description": "Repeat group this attribute belongs to, e.g. 'compressor' for per-compressor RLA. For a key of a repeating component this is the component's repeat group (1.2)."
     },
     "ocr_keys": {
      "type": "array",
@@ -1101,6 +1221,11 @@
       "type": "string"
      },
      "description": "Data-tag labels that map to this key for OCR, e.g. ['RLA', 'R.L.A.']."
+    },
+    "component": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$",
+     "description": "Role of the component whose data tag carries this key (1.2). Missing = system-level."
     }
    }
   },
@@ -1172,6 +1297,14 @@
     },
     "notes": {
      "type": "string"
+    },
+    "scope_keys": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/asset_key"
+     },
+     "description": "Asset keys this item's 'models' list is compared with, first filled wins (1.2). Missing = the overlay's model keys. Used when an item is scoped by a controller or thermostat model rather than the unit model."
     }
    }
   },
@@ -1334,6 +1467,14 @@
     },
     "notes": {
      "type": "string"
+    },
+    "scope_keys": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/asset_key"
+     },
+     "description": "Asset keys this item's 'models' list is compared with, first filled wins (1.2). Missing = the overlay's model keys. Used when an item is scoped by a controller or thermostat model rather than the unit model."
     }
    },
    "anyOf": [
@@ -1435,6 +1576,71 @@
      "type": "array",
      "items": {
       "type": "string"
+     }
+    }
+   }
+  },
+  "asset_key": {
+   "type": "string",
+   "pattern": "^[a-z0-9][a-z0-9_\\-]*(\\.[a-z0-9][a-z0-9_\\-]*)?$",
+   "description": "Asset key. Plain ('refrigerant', 'nominal_tons') for system-level data, or '<component role>.<key>' ('outdoor.model', 'indoor.phase', 'evaporator.nameplate_volts_min') for data printed on one unit's tag (1.2)."
+  },
+  "component": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "role",
+    "label"
+   ],
+   "description": "One physical unit of the asset (1.2). Identity keys '<role>.tag', '<role>.make', '<role>.model', '<role>.serial' and, when the unit can be of several kinds, '<role>.type' are listed in asset_fields with component = role. A data-tag photo is attached to one component; OCR offers only that component's keys (APP-SPEC-phase3 C4).",
+   "properties": {
+    "role": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_]*$",
+     "description": "Role id, used as the asset key prefix and in section.component."
+    },
+    "label": {
+     "type": "string",
+     "description": "Shown on the asset screen, section headers and reports, e.g. 'Outdoor unit'."
+    },
+    "description": {
+     "type": "string"
+    },
+    "primary": {
+     "type": "boolean",
+     "default": false,
+     "description": "At most one per template. Its make / model / serial are mirrored into the asset's core make / model / serial so site lists, search and older code keep working."
+    },
+    "optional": {
+     "type": "boolean",
+     "default": false,
+     "description": "The unit may not exist on every system (e.g. a CRAC with no remote condenser). Blank identity is normal."
+    },
+    "repeat": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "group"
+     ],
+     "description": "Several units of this role (e.g. evaporators). Their asset keys are stored as arrays (per_instance_of = group); sections of this component must repeat with the same group so instance n of a section is unit n.",
+     "properties": {
+      "label": {
+       "type": "string"
+      },
+      "group": {
+       "$ref": "#/$defs/id"
+      },
+      "min": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "max": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "count_from_asset": {
+       "$ref": "#/$defs/asset_key"
+      }
      }
     }
    }

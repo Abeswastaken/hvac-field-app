@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "split-ac-hp--trane",
- "version": "1.0.0",
- "title": "Trane add-on: Split system air conditioner / heat pump",
- "extends": "split-ac-hp@1.1.0",
+ "version": "2.0.0",
+ "title": "Trane add-on (outdoor unit): Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@2.0.0",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
@@ -28,13 +28,26 @@
    "Integrated Variable Speed Control (IVSC) board",
    "Defrost coil sensor (CBS)"
   ],
-  "scope_note": "Families the research looked at for Trane: Precedent (3-10 T; large 12.5-25 T); Voyager II / Voyager 3 (12.5-25 T); Odyssey split (6-25 T); Foundation (3-25 T); Residential split heat pumps 4TWR4 / 4TWR5 / 4TWA4 (3 ph); Trane Link / ComfortLink II variable speed; Residential gas furnaces. Each entry carries its own model scope; an entry applies only to the models its source covers. American Standard is a separate overlay; shared Trane / American Standard documents are listed in both where the research read them for both."
+  "scope_note": "Families the research looked at for Trane: Precedent (3-10 T; large 12.5-25 T); Voyager II / Voyager 3 (12.5-25 T); Odyssey split (6-25 T); Foundation (3-25 T); Residential split heat pumps 4TWR4 / 4TWR5 / 4TWA4 (3 ph); Trane Link / ComfortLink II variable speed; Residential gas furnaces. Each entry carries its own model scope; an entry applies only to the models its source covers. American Standard is a separate overlay; shared Trane / American Standard documents are listed in both where the research read them for both. Phase 3: this file holds the outdoor unit (condenser / heat pump) entries; indoor unit entries are in split-ac-hp--trane-indoor and gas furnace entries (from furnace-gas--trane) are in split-ac-hp--trane-furnace.",
+  "component": "outdoor",
+  "match_asset": {
+   "make": [
+    "outdoor.make"
+   ],
+   "model": [
+    "outdoor.model"
+   ],
+   "controller": [
+    "outdoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "outdoor.controller",
+   "label": "Outdoor unit control / defrost board",
+   "type": "text",
+   "component": "outdoor"
   }
  ],
  "modes": [],
@@ -49,7 +62,24 @@
    ],
    "fields": [
     "trane_trn_032"
-   ]
+   ],
+   "component": "outdoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "outdoor"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -141,7 +171,7 @@
     "P2-TRAN-TRN-030"
    ],
    "status": "verified",
-   "notes": "Codes and names read twice, consistent. Source conflicts inside itself: 9-flash description says 'OFF at -12\u00b0F/ON at 3\u00b0F' while quick specs/Note 4 say lockout -12 F, resume -3 F. LPCO trip schedule: trips 1-3 = 15/30/45 min soft lockouts (5 and 6 flash); 4th = 18 h soft lockout (one table says 5+6 flash, the other 4 flash); 9th = hard lockout (4 flash). Table extraction partly garbled. Spot values (termination 47/70 F, lockout -12/-3 F, LED names, thermistor -15/0/30/50/70/100/135 F) matched in 4TWR4 (TRN-S28) and 4TWA4 (TRN-S29) guides."
+   "notes": "Codes and names read twice, consistent. Source conflicts inside itself: 9-flash description says 'OFF at -12°F/ON at 3°F' while quick specs/Note 4 say lockout -12 F, resume -3 F. LPCO trip schedule: trips 1-3 = 15/30/45 min soft lockouts (5 and 6 flash); 4th = 18 h soft lockout (one table says 5+6 flash, the other 4 flash); 9th = hard lockout (4 flash). Table extraction partly garbled. Spot values (termination 47/70 F, lockout -12/-3 F, LED names, thermistor -15/0/30/50/70/100/135 F) matched in 4TWR4 (TRN-S28) and 4TWA4 (TRN-S29) guides."
   },
   {
    "id": "trane-trn-044",
@@ -539,7 +569,8 @@
     "scope_note": "18-HH40D1-1A-EN Defrost Coil Sensor Kit KIT19795, 'used on all HP models except Side Discharge models'. Known on the models listed in the source; not documented for other Trane models in the documents read.",
     "controllers": [
      "Defrost coil sensor (CBS)"
-    ]
+    ],
+    "component": "outdoor"
    },
    "text": "Normal variation in feeding of outdoor refrigerant circuits can show as frost banding / short defrost Read twice. Models as printed: Trane, American Standard and RunTru/Tyler (Ameristar) heat pumps - all except side-discharge models.",
    "refs": [
@@ -555,38 +586,18 @@
    "page": "whole document"
   }
  ],
- "manufacturer_notes": [
-  {
-   "make": "Trane",
-   "id": "trane-o2-017",
-   "kind": "note",
-   "title": "5TEM4: heat pump heating uses the same high-stage speed tap as cooling; first-stage airflow ~75% of full stage; check airflow and temperature drop across the coil at setup",
-   "value": "First-stage approx. 75% of full-stage",
-   "models": [
-    "5TEM4*"
-   ],
-   "applies_to_text": "5TEM4 convertible air handler. Source scope: Trane 5TEM4 air handlers (AHR-SVX003B-EN). No CFM/ton given.",
-   "page": "pp. 16-17, 24",
-   "text": "First-stage approx. 75% of full-stage The 'same as cooling' reading is the fetch tool's interpretation of the p. 17 heat pump sequence (it reuses the high-stage airflow text).",
-   "refs": [
-    "P2-O2-O2-017"
-   ],
-   "status": "verified"
-  }
- ],
  "references": [
-  "P2-TRAN-TRN-029",
   "P2-TRAN-TRN-030",
-  "P2-TRAN-TRN-031",
-  "P2-TRAN-TRN-032",
   "P2-TRAN-TRN-044",
+  "P2-TRAN-TRN-029",
+  "P2-TRAN-TRN-031",
   "P2-TRAN-TRN-048",
   "P2-TRAN-TRN-050",
-  "P2-O2-O2-017"
+  "P2-TRAN-TRN-032"
  ],
  "coverage": {
   "items_by_status": {
-   "verified": 8
+   "verified": 7
   },
   "documents_read": [
    {
@@ -647,6 +658,6 @@
    "All Trane research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Fetch tool truncates large Trane PDFs at roughly 90-100k characters (about pp. 23-45 depending on tables): RT-SVD03N-EN (https://support.trane.com/hc/en-us/article_attachments/28249817280525 and .../27650142151437) readable only to p. 43; RT-SVX23R-EN to p. 38; S9V2-SVX001-1B to p. 23; FNR-SVX001A to p. 32; FNR-SVX002A (S9X1/S9X2/S9B1, Feb 2026) to p. 32 (no gas/codes). Support articles 43569569498509 (Staged Gas Heat Troubleshooting, Precedent/Foundation electromechanical) and 12588925977101 (Precedent Symbio 700 IGN diagnostics) returned client_error. Foundation Medium Main Board error code article (40468312560397) loaded without its table. Web search budget for the session ran out late in the run, so no further documents could be located."
   ]
  },
- "description": "Trane add-on for Split system air conditioner / heat pump: 8 entries read in Trane documents (8 verified). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 8. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Trane add-on for Split system air conditioner / heat pump: 8 entries read in Trane documents (8 verified). Known issues apply only to the models named in their scope. Phase 3: applies when the outdoor unit's make is Trane; entries scoped by model are compared with the outdoor unit's model.",
+ "status_note": "Entry statuses: verified 8. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the outdoor unit only; make, model and controller are read from that unit's data tag (outdoor.make / outdoor.model)."
 }

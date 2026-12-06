@@ -27,27 +27,33 @@ object Overlays {
         return true
     }
 
-    private fun firstFilled(asset: Map<String, Any?>, keys: List<String>): String? =
-        keys.firstNotNullOfOrNull { k -> asset[k]?.toString()?.takeIf { it.isNotBlank() } }
-
+    /**
+     * Asset keys an overlay reads for [which] (make | model | controller): match_asset first, else the overlay's
+     * component keys (`<role>.<which>`), else the plain key (phase 3 C6).
+     */
     fun matchKeys(overlay: Template?, which: String): List<String> {
-        val ma = overlay?.manufacturer?.matchAsset
-        val l = if (which == "make") ma?.make else ma?.model
-        return l?.takeIf { it.isNotEmpty() } ?: listOf(which)
+        val m = overlay?.manufacturer
+        val ma = m?.matchAsset
+        val l = when (which) { "make" -> ma?.make; "model" -> ma?.model; else -> ma?.controller }
+        if (!l.isNullOrEmpty()) return l
+        if (m?.component != null) return listOf("${m.component}.$which")
+        return listOf(which)
     }
 
+    /** apply | offer | null (A3 plus phase 3 C6: component keys, list keys match on any instance, applies_when). */
     fun status(overlay: Template, base: Template, asset: Map<String, Any?>): OverlayStatus? {
         if (!versionCompatible(overlay.extends, base.id, base.version)) return null
         val m = overlay.manufacturer ?: return null
-        val make = firstFilled(asset, matchKeys(overlay, "make"))
+        if (m.appliesWhen != null && !Components.assetCond(m.appliesWhen, asset)) return null
         val names = (listOfNotNull(m.make) + m.aliases).map(::normMake).toSet()
-        if (make != null && normMake(make) in names) {
-            val models = m.models?.takeIf { it.isNotEmpty() } ?: listOf("*")
-            val model = firstFilled(asset, matchKeys(overlay, "model"))
-            return if (model == null || modelListMatch(models, model)) OverlayStatus.APPLY else null
+        val makes = Components.valuesOf(asset, matchKeys(overlay, "make"))
+        if (makes.any { normMake(it.toString()) in names }) {
+            val models = Components.valuesOf(asset, matchKeys(overlay, "model"))
+            val list = m.models?.takeIf { it.isNotEmpty() } ?: listOf("*")
+            return if (models.isEmpty() || models.any { modelListMatch(list, it.toString()) }) OverlayStatus.APPLY else null
         }
-        val ctl = asset["controller"]?.toString()
-        if (!ctl.isNullOrBlank() && m.controllers.any { ctlMatch(it, ctl) }) return OverlayStatus.OFFER
+        val ctls = Components.valuesOf(asset, matchKeys(overlay, "controller"))
+        if (m.controllers.any { c -> ctls.any { ctlMatch(c, it.toString()) } }) return OverlayStatus.OFFER
         return null
     }
 
@@ -57,10 +63,12 @@ object Overlays {
         return a == b || a in b || b in a
     }
 
-    fun itemScope(models: List<String>?, overlay: Template?, asset: Map<String, Any?>): ItemScope {
+    /** Item scope (A6 / phase 3 C7): models compared with [scopeKeys], else the overlay's model keys; any instance in. */
+    fun itemScope(models: List<String>?, overlay: Template?, asset: Map<String, Any?>, scopeKeys: List<String>? = null): ItemScope {
         if (models.isNullOrEmpty()) return ItemScope.IN
-        val model = firstFilled(asset, matchKeys(overlay, "model")) ?: return ItemScope.MODEL_NOT_ENTERED
-        return if (modelListMatch(models, model)) ItemScope.IN else ItemScope.OUT
+        val vals = Components.valuesOf(asset, scopeKeys?.takeIf { it.isNotEmpty() } ?: matchKeys(overlay, "model"))
+        if (vals.isEmpty()) return ItemScope.MODEL_NOT_ENTERED
+        return if (vals.any { modelListMatch(models, it.toString()) }) ItemScope.IN else ItemScope.OUT
     }
 
     /** Apply overlays in order onto a copy of the base (A5). */
@@ -154,25 +162,25 @@ object Overlays {
         return bi
     }
 
-    fun faultLookup(t: Template, query: String, scope: (List<String>?, String) -> ItemScope): List<FaultHit> {
+    fun faultLookup(t: Template, query: String, scope: (List<String>?, String, List<String>?) -> ItemScope): List<FaultHit> {
         val q = normCode(query)
         if (q.isEmpty()) return emptyList()
         val out = mutableListOf<FaultHit>()
         for (e in t.faultCodes) {
             val keys = setOf(normCode(e.code)) + e.match.map(::normCode)
-            if (q in keys) out += FaultHit("code", e.id, e.code, scope(e.models, e.id), e, null)
+            if (q in keys) out += FaultHit("code", e.id, e.code, scope(e.models, e.id, e.scopeKeys), e, null)
         }
         if (out.isNotEmpty()) return out
         for (d in t.dataTables) {
             if (d.kind != "fault_list") continue
             for (row in d.rows) {
                 val first = row.firstOrNull()?.let { CheckEngine.jsonToAny(it) }?.toString() ?: continue
-                if (normCode(first) == q) out += FaultHit("table_row", d.id, first, scope(d.models, d.id), null, d)
+                if (normCode(first) == q) out += FaultHit("table_row", d.id, first, scope(d.models, d.id, d.scopeKeys), null, d)
             }
         }
         if (out.isNotEmpty() || q.length < 2) return out
         for (e in t.faultCodes) {
-            if (q in normCode(e.code) || q in normCode(e.title)) out += FaultHit("text", e.id, e.code, scope(e.models, e.id), e, null)
+            if (q in normCode(e.code) || q in normCode(e.title)) out += FaultHit("text", e.id, e.code, scope(e.models, e.id, e.scopeKeys), e, null)
         }
         return out
     }

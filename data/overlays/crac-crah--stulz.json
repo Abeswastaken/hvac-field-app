@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "crac-crah--stulz",
- "version": "1.0.0",
+ "version": "2.0.0",
  "title": "Stulz add-on: Computer room air conditioner / air handler (CRAC / CRAH)",
- "extends": "crac-crah@1.1.0",
+ "extends": "crac-crah@2.0.0",
  "equipment_types": [
   "crac",
   "crah"
@@ -22,13 +22,26 @@
   "controllers": [
    "E2"
   ],
-  "scope_note": "Families the research looked at for Stulz: CyberRow CW; CyberAir 3 / CyberAir 3PRO. Each entry carries its own model scope; an entry applies only to the models its source covers."
+  "scope_note": "Families the research looked at for Stulz: CyberRow CW; CyberAir 3 / CyberAir 3PRO. Each entry carries its own model scope; an entry applies only to the models its source covers.",
+  "component": "indoor",
+  "match_asset": {
+   "make": [
+    "indoor.make"
+   ],
+   "model": [
+    "indoor.model"
+   ],
+   "controller": [
+    "indoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "indoor.controller",
+   "label": "Unit controller",
+   "type": "text",
+   "component": "indoor"
   }
  ],
  "modes": [],
@@ -52,7 +65,8 @@
    "refs": [
     "P2-CRAC-STZ-001"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Stulz",
@@ -71,7 +85,8 @@
    "refs": [
     "P2-CRAC-STZ-002"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Stulz",
@@ -90,7 +105,8 @@
    "refs": [
     "P2-CRAC-STZ-003"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   },
   {
    "make": "Stulz",
@@ -108,7 +124,8 @@
    "refs": [
     "P2-CRAC-STZ-004"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "indoor"
   }
  ],
  "references": [
@@ -142,6 +159,6 @@
    "All Stulz research (crac-crah): stulz.com document links go to dam.stulz.com (robots_disallowed): E2 Series Microprocessor Controller IOM (pinCode=9YXGQsrXxdvR), CyberAir DX IOM (pinCode=jmVeaWZMAmiF), CyberAir CW IOM, CyberRow DX IOM. manualslib (IP blocked), manualshive (bot check), scribd copies not tried (not manufacturer-hosted, usually gated). manuals.online shows only single excerpt pages (TOC / sec. 1-2), no alarm or maintenance text. globalpwr.com CyberRow CW IOM truncated at p. 4-13 by the fetch tool."
   ]
  },
- "description": "Stulz add-on for Computer room air conditioner / air handler (CRAC / CRAH): 4 entries read in Stulz documents (4 verified). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 4. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Stulz add-on for Computer room air conditioner / air handler (CRAC / CRAH): 4 entries read in Stulz documents (4 verified). Known issues apply only to the models named in their scope. Phase 3: matched on the room unit's make and model (indoor.make / indoor.model).",
+ "status_note": "Entry statuses: verified 4. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the crac / crah unit only; make, model and controller are read from that unit's data tag (indoor.make / indoor.model)."
 }

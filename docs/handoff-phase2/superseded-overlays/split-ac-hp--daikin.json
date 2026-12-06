@@ -1,0 +1,422 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "split-ac-hp--daikin",
+ "version": "1.0.0",
+ "title": "Daikin add-on: Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@1.1.0",
+ "equipment_types": [
+  "split_ac",
+  "split_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Daikin",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Daikin Comfort",
+   "Daikin Comfort Technologies",
+   "Daikin Applied",
+   "McQuay",
+   "Daikin McQuay"
+  ],
+  "controllers": [
+   "defrost control",
+   "RDS (R-32 refrigerant detection system) control, red LED",
+   "Copeland CoreSense (yellow ALERT / red LOCK LEDs)"
+  ],
+  "scope_note": "Families the research looked at for Daikin: DC3SEA condensing units / DH4SEA heat pumps (R-32); Light commercial package gas/electric 3-6 ton DFG / DSG; Light commercial DCC (cooling) / DCH (heat pump) package units, 2014 Daikin Applied IMs; DR96TN / DD96TN two-stage 96% furnaces; Daikin split heat pumps covered by IOD-4002G (hosted in DZ14 folder; document names no model numbers); DP14HM 14 SEER package heat pump. Each entry carries its own model scope; an entry applies only to the models its source covers. Goodman and Amana are a separate overlay."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "daikin_mfg_checks",
+   "title": "Daikin: manufacturer checks",
+   "description": "Checks from Daikin documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "daikin_dkn_004"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "daikin_dkn_004",
+   "label": "Charge by subcooling with TXV indoor coils (non-adjustable TXV: subcooling only)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-DKGD-DKN-004"
+   ],
+   "tags": [
+    "manufacturer",
+    "daikin"
+   ],
+   "help": "Applies to: DC3SEA / DH4SEA (R-32). Source scope: DC3SEA / DH4SEA; target subcooling value not captured (see unit label / manual p. 37). Source: pp. 36-37.",
+   "target": {
+    "kind": "info",
+    "text": "Charge by subcooling with TXV indoor coils (non-adjustable TXV: subcooling only)",
+    "status": "verified",
+    "refs": [
+     "P2-DKGD-DKN-004"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "DC3SEA*",
+       "DH4SEA*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "daikin-dkn-003",
+   "title": "Defrost thermostat close/open by part number; defrost timing 30/60/90 min, terminates when sensor opens",
+   "kind": "setpoints",
+   "controller": "defrost control",
+   "models": [
+    "DH4SEA*"
+   ],
+   "applies_to_text": "DC3SEA / DH4SEA (R-32). Source scope: Document covers DH4SEA heat pumps (and DC3SEA document); other models not checked.",
+   "columns": [
+    "Part #",
+    "Applies to",
+    "Closes (F)",
+    "Opens (F)"
+   ],
+   "rows": [
+    [
+     "0130M00009P",
+     "2 and 2.5 ton units",
+     "34 \u00b1 5",
+     "60 \u00b1 5"
+    ],
+    [
+     "0130M00001P or B1370803",
+     "3 thru 5 ton units",
+     "31 \u00b1 3",
+     "75 \u00b1 6"
+    ],
+    [
+     "0130M00085",
+     "units with 5 mm coils",
+     "30 \u00b1 5",
+     "60 \u00b1 5"
+    ]
+   ],
+   "page": "p. 12 (operation); pp. 31-32 (defrost thermostat check)",
+   "refs": [
+    "P2-DKGD-DKN-003"
+   ],
+   "status": "verified",
+   "notes": "Bimetal defrost thermostat (open/close), not a thermistor. Two reads agreed on the 3-5 ton part; 2-2.5 ton and 5 mm rows from the verification read only (consistent with first read's mention of different setpoints). Value as printed: Defrost timing periods of 30, 60, or 90 minutes selectable; defrost terminates when the sensor opens (approximately 75\u00b0F)."
+  },
+  {
+   "id": "daikin-dkn-005",
+   "title": "R-32 RDS control red LED flash codes",
+   "kind": "fault_list",
+   "controller": "RDS (R-32 refrigerant detection system) control, red LED",
+   "models": [
+    "DC3SEA*",
+    "DH4SEA*"
+   ],
+   "applies_to_text": "DC3SEA / DH4SEA (R-32). Source scope: Document covers DC3SEA / DH4SEA R-32 systems with RDS; other Daikin/Goodman R-32 lines likely use an RDS control but were not checked.",
+   "columns": [
+    "Red LED pattern",
+    "Mode",
+    "Document action (paraphrased)"
+   ],
+   "rows": [
+    [
+     "Slow flash (2 s on / 2 s off)",
+     "Normal Operation",
+     "No action needed"
+    ],
+    [
+     "Fast flashing",
+     "R32 Leak Alarm",
+     "Control and sensor working; find and fix the leak"
+    ],
+    [
+     "On continuously",
+     "Delay Mode",
+     "Stays in mitigation delay 5 min after alarm/fault clears, then normal"
+    ],
+    [
+     "2 flashes, 5 s off",
+     "Control Board Internal Fault",
+     "Reseat sensor, cycle power, wait 2 min; if 2-flash persists replace control board"
+    ],
+    [
+     "3 flashes, 5 s off",
+     "R32 Sensor Communication Fault",
+     "Reseat sensor, cycle power, wait 2 min; if persists replace sensor; if sensor already replaced, replace control board"
+    ],
+    [
+     "4 flashes, 5 s off",
+     "R32 Sensor Fault",
+     "Reseat sensor, cycle power, wait 2 min; if persists replace sensor"
+    ]
+   ],
+   "page": "p. 25",
+   "refs": [
+    "P2-DKGD-DKN-005"
+   ],
+   "status": "verified",
+   "notes": "Two reads agreed on patterns and modes. First read also said not to open or switch off the unit during a leak alarm."
+  },
+  {
+   "id": "daikin-dkn-006",
+   "title": "CoreSense ALERT / LOCK flash codes 1-5",
+   "kind": "fault_list",
+   "controller": "Copeland CoreSense (yellow ALERT / red LOCK LEDs)",
+   "models": [
+    "DC4SEA*",
+    "DC5SEA*",
+    "DH4SEA*",
+    "DH5SEA*"
+   ],
+   "applies_to_text": "Copeland CoreSense 3-wire module (in Daikin service manual). Source scope: 3-wire module section says \"Applies to DC4SEA, DC5SEA, DH4SEA and DH5SEA\"; 2-wire module applicability list did not extract. Other models not checked.",
+   "columns": [
+    "Code",
+    "LED",
+    "Condition",
+    "Causes listed (abbrev.)",
+    "Lockout"
+   ],
+   "rows": [
+    [
+     "1",
+     "Yellow ALERT",
+     "Long Run Time",
+     "Low charge; evaporator blower off; frozen coil; metering device; liquid line restriction; thermostat",
+     "none (disabled in heat pump mode per Table 1)"
+    ],
+    [
+     "2",
+     "Yellow ALERT / Red LOCK",
+     "Compressor (Pressure) Trip",
+     "Condenser fan off; high head pressure; poor condenser airflow",
+     "4 consecutive or 10 total"
+    ],
+    [
+     "3",
+     "Yellow ALERT / Red LOCK",
+     "Short Cycling",
+     "Intermittent thermostat demand; time delay relay/control board; cycling LP or HP switch",
+     "10 consecutive (Diagnostics Table) - Table 1 says 4 consecutive or 10 total"
+    ],
+    [
+     "4",
+     "Yellow ALERT / Red LOCK",
+     "Locked Rotor",
+     "Run capacitor; low line voltage; liquid in compressor; seized bearings",
+     "10 consecutive"
+    ],
+    [
+     "5",
+     "Yellow ALERT / Red LOCK",
+     "Compressor (Moderate Run) Trip",
+     "Evaporator blower off; metering device; poor condenser airflow; low charge",
+     "4 consecutive or 10 total"
+    ],
+    [
+     "Solid red TRIP",
+     "Red",
+     "Demand Y present, compressor not running",
+     "Compressor protector open; disconnect/breaker/fuse open; broken wire; HP switch open; contactor failed open",
+     ""
+    ]
+   ],
+   "page": "pp. 19-22",
+   "refs": [
+    "P2-DKGD-DKN-006"
+   ],
+   "status": "verified",
+   "notes": "Condition names and codes agreed on two reads. Lockout count for code 3 is inconsistent inside the document (Diagnostics Table vs. Table 1) - both given. Code 9 (red, PROT terminal current) appears only in Table 1; not tabulated here."
+  },
+  {
+   "id": "daikin-dkn-014",
+   "title": "Charge targets: TXV subcooling 8 \u00b11\u00b0F; two-stage 6 \u00b11\u00b0F charged at low stage; outdoor 60\u00b0F or higher; heat mode charge by weight (TXV outdoor: superheat 5 \u00b11\u00b0F at 4-6 in. from compressor)",
+   "kind": "setpoints",
+   "models": [
+    "DZ14*"
+   ],
+   "applies_to_text": "Daikin heat pump condensing units, IOD-4002G. models as printed: DZ14* (inferred from hosting folder). Source scope: IOD-4002G names no model numbers (hosted under daikincomfort.com 'dz14' folder; residential/light commercial 1.5-5 ton). Unit charge label overrides. Other Daikin lines not checked.",
+   "columns": [
+    "Condition",
+    "Target"
+   ],
+   "rows": [
+    [
+     "Single-stage, TXV, cooling (outdoor 60 F or higher)",
+     "Subcooling 8 \u00b1 1 F"
+    ],
+    [
+     "Two-stage compressor, charge at low stage",
+     "Subcooling 6 \u00b1 1 F"
+    ],
+    [
+     "Fixed orifice",
+     "Superheat per superheat table"
+    ],
+    [
+     "Heat mode",
+     "Charge by weight; outdoor units with TXV: superheat 5 \u00b1 1 F at 4-6 in. from compressor"
+    ]
+   ],
+   "page": "pp. 9-10 (Final Charge Adjustment)",
+   "refs": [
+    "P2-DKGD-DKN-014"
+   ],
+   "status": "secondary",
+   "notes": "Two reads agreed. Model scope was inferred from where the document was hosted, not printed in it: status capped at secondary."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Daikin",
+   "id": "daikin-dkn-001",
+   "kind": "setpoint",
+   "title": "High pressure switch: opens 660 \u00b110 psig, closes 420 \u00b125 psig",
+   "value": "open at 660 PSIG +/- 10 PSIG and close at 420 PSIG +/- 25 PSIG",
+   "models": [
+    "DC3SEA*",
+    "DH4SEA*"
+   ],
+   "applies_to_text": "DC3SEA / DH4SEA (R-32). Source scope: Document covers DC3SEA / DH4SEA R-32 units; other Daikin/Goodman models not checked (R-410A units differ).",
+   "page": "p. 18 (one read said p. 17)",
+   "text": "open at 660 PSIG +/- 10 PSIG and close at 420 PSIG +/- 25 PSIG value_num is the open point; close point 420 \u00b125 psig. Two reads agreed.",
+   "refs": [
+    "P2-DKGD-DKN-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Daikin",
+   "id": "daikin-dkn-002",
+   "kind": "setpoint",
+   "title": "Low pressure switch: opens 21 psig, auto-resets about 50 psig",
+   "value": "open at 21 PSIG, and auto reset (close) at approximately 50 PSIG",
+   "models": [
+    "DC3SEA*",
+    "DH4SEA*"
+   ],
+   "applies_to_text": "DC3SEA / DH4SEA (R-32). Source scope: DC3SEA / DH4SEA R-32; other models not checked.",
+   "page": "p. 18",
+   "text": "open at 21 PSIG, and auto reset (close) at approximately 50 PSIG Two reads agreed.",
+   "refs": [
+    "P2-DKGD-DKN-002"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Daikin",
+   "id": "daikin-dkn-015",
+   "kind": "setpoint",
+   "title": "Defrost interval 30/60/90 min (field selectable); DLY jumper delays compressor at defrost start/end - move to NORM to disable",
+   "value": "30, 60, or 90 minutes",
+   "models": [
+    "DZ14*"
+   ],
+   "controller": "defrost control",
+   "applies_to_text": "Daikin heat pump condensing units, IOD-4002G. models as printed: DZ14* (inferred from hosting folder). Source scope: IOD-4002G only; initiate/terminate temperatures not given.",
+   "page": "p. 8",
+   "text": "30, 60, or 90 minutes Single read of this section; plain text, no table. Model scope was inferred from where the document was hosted, not printed in it: status capped at secondary.",
+   "refs": [
+    "P2-DKGD-DKN-015"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Daikin",
+   "id": "daikin-dkn-016",
+   "kind": "spec",
+   "title": "Cooling operation approved above 55\u00b0F outdoor (LAKT01 low ambient kit below); crankcase heater powered 24 h before start-up",
+   "models": [
+    "DZ14*"
+   ],
+   "applies_to_text": "Daikin heat pump condensing units, IOD-4002G. models as printed: DZ14* (inferred from hosting folder). Source scope: IOD-4002G only.",
+   "page": "p. 2, p. 8",
+   "text": "Cooling operation approved above 55\u00b0F outdoor (LAKT01 low ambient kit below); crankcase heater powered 24 h before start-up Two reads agreed on the 55 F sentence. Model scope was inferred from where the document was hosted, not printed in it: status capped at secondary.",
+   "refs": [
+    "P2-DKGD-DKN-016"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "references": [
+  "P2-DKGD-DKN-001",
+  "P2-DKGD-DKN-002",
+  "P2-DKGD-DKN-003",
+  "P2-DKGD-DKN-004",
+  "P2-DKGD-DKN-005",
+  "P2-DKGD-DKN-006",
+  "P2-DKGD-DKN-014",
+  "P2-DKGD-DKN-015",
+  "P2-DKGD-DKN-016"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 6,
+   "secondary": 3
+  },
+  "documents_read": [
+   {
+    "title": "Service and Troubleshooting, DC3SEA Condensing Unit and DH4SEAXX3X/DH4SEAXX4X Heat Pumps with Refrigerant Blowers, Coils, & Accessories",
+    "doc_number": "RSD6200302",
+    "revision": "initial release",
+    "date": "August 2026",
+    "publisher": "Daikin Comfort Technologies Manufacturing, Inc.",
+    "url": "https://daikincomfort.com/docs/default-source/dc3sea-r-32/rsd6200302.pdf",
+    "hosted_by": "daikincomfort.com"
+   },
+   {
+    "title": "Condensing Unit Heat Pump Installation Instructions",
+    "doc_number": "IOD-4002G",
+    "revision": "G",
+    "date": "October 2023",
+    "publisher": "Daikin Comfort Technologies",
+    "url": "https://daikincomfort.com/docs/default-source/dz14/im-iod-4002g.pdf",
+    "hosted_by": "daikincomfort.com (product folder 'dz14')"
+   }
+  ],
+  "sourced": [
+   "This overlay: 9 items from 2 document(s): 4 tables, 1 manufacturer checks, 4 setpoints, specs, parameters and notes.",
+   "All Daikin research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Split HP/AC: DC3SEA/DH4SEA R-32 HP 660/LP 21 psig switches, defrost thermostat close/open by part number, subcooling charge rule, RDS R-32 LED codes, CoreSense codes (DC4SEA/DC5SEA/DH4SEA/DH5SEA); IOD-4002G charge targets (8/6 F subcooling), defrost 30/60/90 + DLY jumper, 55 F cooling limit. Package: DFG inlet gas pressures, high-altitude note (DFG/DSG); DCH (2014 IM 1214/1215) defrost 30/60/90, ~31/~75 F, 10-min override. Furnace: DR96TN/DD96TN 8 fault codes (secondary). Shared Goodman documents also cover Daikin DSXC/DSZC (10k sensor table, 610 psig HP) and VM9S96/VC9S96, VR9S80/VD9S80 furnaces (pressure-switch procedure, trip points) - see Goodman entry.",
+   "Heat pump airflow research: 400 CFM/ton rule of thumb, 350-425 range, never below 350 CFM/ton; heating cycle needs enough indoor air to prevent excessive discharge pressure (no number)."
+  ],
+  "missing": [
+   "All Daikin research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Daikin Rebel (DPS) MicroTech III/4 alarm lists; current DCC/DCG/DCH/DSG/DFG unit control board flash codes, sensor tables and factory switch settings; DM96VC/DM80 furnace fault codes and pressure-switch charts; DZ communicating (ComfortNet) 7-segment codes; manufacturer known-issue bulletins.",
+   "Heat pump airflow research: No separate HP heating CFM/ton."
+  ],
+  "blocked": [
+   "All Daikin research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Text extraction truncated: IOD-1062B (DSG, ends p. 12), IOD-1052A (DFG, ends p. 16), OM 1288-1 Rebel Applied (ends p. 43, alarms pp. 128-139), RSD6200302 (troubleshooting p. 46+), RSD6612304 fault chart scrambled. robots.txt unreadable: https://backend.daikincomfort.com/docs/default-source/product-documents/light-commercial/manual/installation-manual/iod-1031c.pdf. manualslib Rebel DPS manual (https://www.manualslib.com/manual/1413948/Daikin-Dps.html) IP-blocked. OM 1164, OM 1355, OM 1407 read but contain no alarm list."
+  ]
+ },
+ "description": "Daikin add-on for Split system air conditioner / heat pump: 9 entries read in Daikin documents (6 verified, 3 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 6, secondary 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "split-ac-hp--carrier",
- "version": "1.0.0",
- "title": "Carrier add-on: Split system air conditioner / heat pump",
- "extends": "split-ac-hp@1.1.0",
+ "version": "2.0.0",
+ "title": "Carrier add-on (outdoor unit): Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@2.0.0",
  "equipment_types": [
   "split_ac",
   "split_heat_pump"
@@ -26,16 +26,28 @@
    "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
    "Outdoor control board / Infinity UI",
    "Defrost board (time/temperature, quick-connect interval selection)",
-   "Defrost board speed-up",
-   "Infinity UI"
+   "Defrost board speed-up"
   ],
-  "scope_note": "Families the research looked at for Carrier: WeatherMaker 48TC (gas/electric RTU); WeatherExpert 48LC (gas/electric RTU); 48/50PD (older ComfortLink RTU); WeatherMaker 50TCQ / WeatherExpert 50HCQ (packaged heat pump); Residential split Series 24 AC / 25 HP (2012+); Infinity 2-stage heat pump; Single-stage heat pump; Infinity System Control; FE4 communicating fan coil; 25HBC5 / 25HCE4 single-stage heat pumps. Each entry carries its own model scope; an entry applies only to the models its source covers. Bryant and Payne share many Carrier platforms but are separate overlays; items here keep Carrier's model scope."
+  "scope_note": "Families the research looked at for Carrier: WeatherMaker 48TC (gas/electric RTU); WeatherExpert 48LC (gas/electric RTU); 48/50PD (older ComfortLink RTU); WeatherMaker 50TCQ / WeatherExpert 50HCQ (packaged heat pump); Residential split Series 24 AC / 25 HP (2012+); Infinity 2-stage heat pump; Single-stage heat pump; Infinity System Control; FE4 communicating fan coil; 25HBC5 / 25HCE4 single-stage heat pumps. Each entry carries its own model scope; an entry applies only to the models its source covers. Bryant and Payne share many Carrier platforms but are separate overlays; items here keep Carrier's model scope. Phase 3: this file holds the outdoor unit (condenser / heat pump) entries; indoor unit entries are in split-ac-hp--carrier-indoor.",
+  "component": "outdoor",
+  "match_asset": {
+   "make": [
+    "outdoor.make"
+   ],
+   "model": [
+    "outdoor.model"
+   ],
+   "controller": [
+    "outdoor.controller"
+   ]
+  }
  },
  "asset_fields": [
   {
-   "key": "controller",
-   "label": "Controller / control board",
-   "type": "text"
+   "key": "outdoor.controller",
+   "label": "Outdoor unit control / defrost board",
+   "type": "text",
+   "component": "outdoor"
   }
  ],
  "modes": [],
@@ -54,7 +66,24 @@
     "carrier_car_141",
     "carrier_car_152",
     "carrier_o2_012"
-   ]
+   ],
+   "component": "outdoor",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "outdoor"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -123,11 +152,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "glob",
       "value": [
        "25HNB624*",
@@ -166,11 +195,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "glob",
       "value": [
        "25HBC5*",
@@ -203,11 +232,11 @@
    "show_if": {
     "any": [
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "empty"
      },
      {
-      "field": "asset:model",
+      "field": "asset:outdoor.model",
       "op": "glob",
       "value": [
        "25HBC5*",
@@ -779,7 +808,8 @@
    "refs": [
     "P2-CARR-CAR-100"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -797,7 +827,8 @@
    "refs": [
     "P2-CARR-CAR-101"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -811,7 +842,8 @@
    "refs": [
     "P2-CARR-CAR-102"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -825,7 +857,8 @@
    "refs": [
     "P2-CARR-CAR-103"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -840,7 +873,8 @@
    "refs": [
     "P2-CARR-CAR-104"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -858,7 +892,8 @@
    "refs": [
     "P2-CARR-CAR-107"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -876,7 +911,8 @@
    "refs": [
     "P2-CARR-CAR-108"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -894,7 +930,8 @@
    "refs": [
     "P2-CARR-CAR-109"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -908,7 +945,8 @@
    "refs": [
     "P2-CARR-CAR-110"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -933,7 +971,8 @@
    "refs": [
     "P2-CARR-CAR-140"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -956,7 +995,8 @@
    "refs": [
     "P2-CARR-CAR-142"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -979,7 +1019,8 @@
    "refs": [
     "P2-CARR-CAR-143"
    ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   },
   {
    "make": "Carrier",
@@ -998,56 +1039,11 @@
    "refs": [
     "P2-CARR-CAR-150"
    ],
-   "status": "verified"
-  },
-  {
-   "make": "Carrier",
-   "id": "carrier-o2-010",
-   "kind": "spec",
-   "title": "Infinity HP heating airflow selections: Comfort (default, varies), EFF325 = nominal 325 CFM/ton, EFF350 = nominal 350 CFM/ton, Max = fixed 400 CFM/ton",
-   "value": "HP Heat: Comfort (default), EFF325, EFF350, Max; Cool also offers Quiet (typically 300 CFM/ton)",
-   "models": [
-    "SYSTXCCITC01*"
-   ],
-   "controller": "Infinity UI",
-   "applies_to_text": "Infinity System Control. Source scope: Carrier Infinity communicating systems with SYSTXCCITC01 control; geothermal units label EFF1/EFF2 and nominal airflows differ; 2-stage outdoor units vary. Other Carrier lines not checked.",
-   "page": "Section 6.3.3.2, pp. 42-43",
-   "text": "HP Heat: Comfort (default), EFF325, EFF350, Max; Cool also offers Quiet (typically 300 CFM/ton) Cooling options identical plus Quiet: \"the minimum cooling airflow that the system can safely run (typically 300 CFM/ton)\". Comfort airflow \"is varied depending on humidity and temperature demand settings.\" Single read (not a fault table).",
-   "refs": [
-    "P2-O2-O2-010"
-   ],
-   "status": "verified"
-  },
-  {
-   "make": "Carrier",
-   "id": "carrier-o2-011",
-   "kind": "spec",
-   "title": "FE4 fan coil nominal airflow 350 CFM/ton of nominal cooling capacity (adjusted by the User Interface)",
-   "value": "350 CFM/ton nominal",
-   "models": [
-    "FE4*"
-   ],
-   "applies_to_text": "FE4 communicating fan coil. Source scope: Carrier FE4 sizes 24-60; no separate HP heating figure in this document.",
-   "page": "p. 2 Introduction; p. 15 Sequence of Operation",
-   "text": "350 CFM/ton nominal",
-   "refs": [
-    "P2-O2-O2-011"
-   ],
-   "status": "verified"
+   "status": "verified",
+   "component": "outdoor"
   }
  ],
  "references": [
-  "P2-CARR-CAR-100",
-  "P2-CARR-CAR-101",
-  "P2-CARR-CAR-102",
-  "P2-CARR-CAR-103",
-  "P2-CARR-CAR-104",
-  "P2-CARR-CAR-105",
-  "P2-CARR-CAR-106",
-  "P2-CARR-CAR-107",
-  "P2-CARR-CAR-108",
-  "P2-CARR-CAR-109",
-  "P2-CARR-CAR-110",
   "P2-CARR-CAR-120",
   "P2-CARR-CAR-121",
   "P2-CARR-CAR-122",
@@ -1066,20 +1062,29 @@
   "P2-CARR-CAR-135",
   "P2-CARR-CAR-136",
   "P2-CARR-CAR-137",
+  "P2-CARR-CAR-151",
+  "P2-CARR-CAR-100",
+  "P2-CARR-CAR-101",
+  "P2-CARR-CAR-102",
+  "P2-CARR-CAR-103",
+  "P2-CARR-CAR-104",
+  "P2-CARR-CAR-107",
+  "P2-CARR-CAR-108",
+  "P2-CARR-CAR-109",
+  "P2-CARR-CAR-110",
   "P2-CARR-CAR-140",
-  "P2-CARR-CAR-141",
   "P2-CARR-CAR-142",
   "P2-CARR-CAR-143",
   "P2-CARR-CAR-150",
-  "P2-CARR-CAR-151",
+  "P2-CARR-CAR-105",
+  "P2-CARR-CAR-106",
+  "P2-CARR-CAR-141",
   "P2-CARR-CAR-152",
-  "P2-O2-O2-010",
-  "P2-O2-O2-011",
   "P2-O2-O2-012"
  ],
  "coverage": {
   "items_by_status": {
-   "verified": 39
+   "verified": 37
   },
   "documents_read": [
    {
@@ -1149,6 +1154,6 @@
    "All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Text truncation (~94-100k chars) on: https://www.shareddocs.com/hvac/docs/1009/Public/0D/48-50LC-C01T.pdf, https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf, https://www.shareddocs.com/hvac/docs/1009/Public/0F/48TC-4-16-01SM.pdf (protective devices p. 44 not reached), https://manuals.plus/m/6982d77062bc584ed2ad0ba18545ab8d15a7fefbf9079e6199b89f9fc24fc6d3 (SystemVu 48/50LC 04-26, S-VU-LC-4-26-03T), https://manualmachine.com/carrier/50hc0428/23137983-controls (48/50HC-05T). Bot check: manualshive.com. Robots refusal: https://brandportal.carrier.com/asset/69ab0dda-27f8-4936-8306-b38e1e5da4da/11-808-423-01.pdf (Carrier Sensors Installation Guide). manualslib.com not tried (blocked in phase 1)."
   ]
  },
- "description": "Carrier add-on for Split system air conditioner / heat pump: 39 entries read in Carrier documents (39 verified). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 39. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Carrier add-on for Split system air conditioner / heat pump: 39 entries read in Carrier documents (39 verified). Known issues apply only to the models named in their scope. Phase 3: applies when the outdoor unit's make is Carrier; entries scoped by model are compared with the outdoor unit's model.",
+ "status_note": "Entry statuses: verified 39. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the outdoor unit only; make, model and controller are read from that unit's data tag (outdoor.make / outdoor.model)."
 }

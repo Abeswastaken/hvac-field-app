@@ -1,11 +1,11 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.1.0",
+ "schema_version": "1.2.0",
  "template_kind": "overlay",
  "id": "refrigeration-walkin-reachin--copeland",
- "version": "1.0.0",
+ "version": "2.0.0",
  "title": "Copeland add-on: Commercial refrigeration: walk-in / reach-in",
- "extends": "refrigeration-walkin-reachin@1.1.0",
+ "extends": "refrigeration-walkin-reachin@2.0.0",
  "equipment_types": [
   "walk_in",
   "reach_in"
@@ -22,12 +22,15 @@
   ],
   "match_asset": {
    "make": [
-    "compressor_make",
-    "make"
+    "condensing_unit.compressor_make",
+    "condensing_unit.make"
    ],
    "model": [
-    "compressor_model",
-    "model"
+    "condensing_unit.compressor_model",
+    "condensing_unit.model"
+   ],
+   "controller": [
+    "controller"
    ]
   },
   "controllers": [
@@ -42,13 +45,15 @@
    "Dixell XR06CX",
    "Dixell XR70CX"
   ],
-  "scope_note": "Families the research looked at for Copeland: Copeland Discus semi-hermetic (2D/3D/4D/6D) with CoreSense Protection; Copeland semi-hermetic (European D-series) oil pressure safety; Copeland Scroll refrigeration ZB/ZS/ZF with CoreSense Diagnostics; Copeland Scroll ZS**KAE refrigeration 1.3-4.5 HP; Comfort Alert (single-phase scroll module); Dixell XR06CX / XR70CX controllers. Each entry carries its own model scope; an entry applies only to the models its source covers. Matched on the compressor make first (asset compressor_make), then the unit make; offered when the controller is a CoreSense, Comfort Alert or Dixell module."
+  "scope_note": "Families the research looked at for Copeland: Copeland Discus semi-hermetic (2D/3D/4D/6D) with CoreSense Protection; Copeland semi-hermetic (European D-series) oil pressure safety; Copeland Scroll refrigeration ZB/ZS/ZF with CoreSense Diagnostics; Copeland Scroll ZS**KAE refrigeration 1.3-4.5 HP; Comfort Alert (single-phase scroll module); Dixell XR06CX / XR70CX controllers. Each entry carries its own model scope; an entry applies only to the models its source covers. Matched on the compressor make first (asset compressor_make), then the unit make; offered when the controller is a CoreSense, Comfort Alert or Dixell module. Phase 3: Dixell XR06CX / XR70CX entries compare their model list with the asset 'controller' value.",
+  "component": "condensing_unit"
  },
  "asset_fields": [
   {
-   "key": "compressor_make",
+   "key": "condensing_unit.compressor_make",
    "label": "Compressor make",
-   "type": "text"
+   "type": "text",
+   "component": "condensing_unit"
   },
   {
    "key": "controller",
@@ -68,7 +73,24 @@
    ],
    "fields": [
     "copeland_cp_003"
-   ]
+   ],
+   "component": "condensing_unit",
+   "show_if": {
+    "any": [
+     {
+      "field": "jb_scope",
+      "op": "empty"
+     },
+     {
+      "field": "jb_scope",
+      "op": "in",
+      "value": [
+       "all",
+       "condensing_unit"
+      ]
+     }
+    ]
+   }
   }
  ],
  "fields": [
@@ -97,17 +119,17 @@
      {
       "all": [
        {
-        "field": "asset:compressor_model",
+        "field": "asset:condensing_unit.compressor_model",
         "op": "empty"
        },
        {
-        "field": "asset:model",
+        "field": "asset:condensing_unit.model",
         "op": "empty"
        }
       ]
      },
      {
-      "field": "asset:compressor_model",
+      "field": "asset:condensing_unit.compressor_model",
       "op": "glob",
       "value": [
        "DLH*",
@@ -122,7 +144,7 @@
       ]
      },
      {
-      "field": "asset:model",
+      "field": "asset:condensing_unit.model",
       "op": "glob",
       "value": [
        "DLH*",
@@ -925,7 +947,10 @@
     "P2-REFR-CP-046"
    ],
    "status": "verified",
-   "notes": "Read once (table quoted verbatim by fetch tool)."
+   "notes": "Read once (table quoted verbatim by fetch tool).",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-047",
@@ -948,7 +973,10 @@
     "P2-REFR-CP-047"
    ],
    "status": "verified",
-   "notes": "Read once (table quoted verbatim by fetch tool)."
+   "notes": "Read once (table quoted verbatim by fetch tool).",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-048",
@@ -968,7 +996,10 @@
     "P2-REFR-CP-048"
    ],
    "status": "verified",
-   "notes": "Read once (table quoted verbatim by fetch tool)."
+   "notes": "Read once (table quoted verbatim by fetch tool).",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-049",
@@ -988,7 +1019,10 @@
     "P2-REFR-CP-049"
    ],
    "status": "verified",
-   "notes": "Read once (table quoted verbatim by fetch tool)."
+   "notes": "Read once (table quoted verbatim by fetch tool).",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-050",
@@ -1008,7 +1042,10 @@
     "P2-REFR-CP-050"
    ],
    "status": "verified",
-   "notes": "Read once (table quoted verbatim by fetch tool)."
+   "notes": "Read once (table quoted verbatim by fetch tool).",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-051",
@@ -1028,7 +1065,10 @@
     "P2-REFR-CP-051"
    ],
    "status": "verified",
-   "notes": "Read once (table quoted verbatim by fetch tool)."
+   "notes": "Read once (table quoted verbatim by fetch tool).",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-052",
@@ -1048,7 +1088,10 @@
     "P2-REFR-CP-052"
    ],
    "status": "verified",
-   "notes": "Read once (table quoted verbatim by fetch tool)."
+   "notes": "Read once (table quoted verbatim by fetch tool).",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-053",
@@ -1071,7 +1114,10 @@
     "P2-REFR-CP-053"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-054",
@@ -1094,7 +1140,10 @@
     "P2-REFR-CP-054"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-055",
@@ -1117,7 +1166,10 @@
     "P2-REFR-CP-055"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-056",
@@ -1140,7 +1192,10 @@
     "P2-REFR-CP-056"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-057",
@@ -1160,7 +1215,10 @@
     "P2-REFR-CP-057"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-058",
@@ -1180,7 +1238,10 @@
     "P2-REFR-CP-058"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-059",
@@ -1200,7 +1261,10 @@
     "P2-REFR-CP-059"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-060",
@@ -1220,7 +1284,10 @@
     "P2-REFR-CP-060"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-061",
@@ -1240,7 +1307,10 @@
     "P2-REFR-CP-061"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-062",
@@ -1260,7 +1330,10 @@
     "P2-REFR-CP-062"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-063",
@@ -1280,7 +1353,10 @@
     "P2-REFR-CP-063"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-064",
@@ -1300,7 +1376,10 @@
     "P2-REFR-CP-064"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-065",
@@ -1320,7 +1399,10 @@
     "P2-REFR-CP-065"
    ],
    "status": "verified",
-   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read."
+   "notes": "Codes and causes read twice, consistent; outputs paraphrased on first read.",
+   "scope_keys": [
+    "controller"
+   ]
   }
  ],
  "data_tables": [
@@ -1630,7 +1712,10 @@
     "P2-REFR-CP-066"
    ],
    "status": "verified",
-   "notes": "Read twice, consistent. CF default is C, so dtE 8 = 46 F (converted), FSt 2 = 36 F (converted). Probe: NTC -40 to 110 C or PTC -100 to 150 C."
+   "notes": "Read twice, consistent. CF default is C, so dtE 8 = 46 F (converted), FSt 2 = 36 F (converted). Probe: NTC -40 to 110 C or PTC -100 to 150 C.",
+   "scope_keys": [
+    "controller"
+   ]
   },
   {
    "id": "copeland-cp-067",
@@ -1732,7 +1817,10 @@
     "P2-REFR-CP-067"
    ],
    "status": "secondary",
-   "notes": "Read once; manual itself is inconsistent on id units (minutes in section 7, hours in table)."
+   "notes": "Read once; manual itself is inconsistent on id units (minutes in section 7, hours in table).",
+   "scope_keys": [
+    "controller"
+   ]
   }
  ],
  "known_issues": [
@@ -1989,10 +2077,6 @@
   }
  ],
  "references": [
-  "P2-REFR-CP-001",
-  "P2-REFR-CP-002",
-  "P2-REFR-CP-003",
-  "P2-REFR-CP-004",
   "P2-REFR-CP-005",
   "P2-REFR-CP-006",
   "P2-REFR-CP-007",
@@ -2011,8 +2095,6 @@
   "P2-REFR-CP-020",
   "P2-REFR-CP-021",
   "P2-REFR-CP-022",
-  "P2-REFR-CP-023",
-  "P2-REFR-CP-024",
   "P2-REFR-CP-025",
   "P2-REFR-CP-026",
   "P2-REFR-CP-027",
@@ -2025,15 +2107,6 @@
   "P2-REFR-CP-034",
   "P2-REFR-CP-035",
   "P2-REFR-CP-036",
-  "P2-REFR-CP-037",
-  "P2-REFR-CP-038",
-  "P2-REFR-CP-039",
-  "P2-REFR-CP-040",
-  "P2-REFR-CP-041",
-  "P2-REFR-CP-042",
-  "P2-REFR-CP-043",
-  "P2-REFR-CP-044",
-  "P2-REFR-CP-045",
   "P2-REFR-CP-046",
   "P2-REFR-CP-047",
   "P2-REFR-CP-048",
@@ -2054,8 +2127,23 @@
   "P2-REFR-CP-063",
   "P2-REFR-CP-064",
   "P2-REFR-CP-065",
+  "P2-REFR-CP-002",
+  "P2-REFR-CP-038",
+  "P2-REFR-CP-041",
   "P2-REFR-CP-066",
-  "P2-REFR-CP-067"
+  "P2-REFR-CP-067",
+  "P2-REFR-CP-001",
+  "P2-REFR-CP-004",
+  "P2-REFR-CP-023",
+  "P2-REFR-CP-024",
+  "P2-REFR-CP-037",
+  "P2-REFR-CP-039",
+  "P2-REFR-CP-040",
+  "P2-REFR-CP-044",
+  "P2-REFR-CP-045",
+  "P2-REFR-CP-042",
+  "P2-REFR-CP-043",
+  "P2-REFR-CP-003"
  ],
  "coverage": {
   "items_by_status": {
@@ -2145,6 +2233,6 @@
    "All Copeland research (refrigeration-walkin-reachin): Copeland AE8-1424 Table 2 not present in text extraction of the copeland.com PDF (read from manuals.plus copy instead); AE4-1287 on manualmachine.com truncated (+12 hidden pages); XR60CX GB on scribd.com not read."
   ]
  },
- "description": "Copeland add-on for Commercial refrigeration: walk-in / reach-in: 67 entries read in Copeland documents (44 verified, 23 secondary). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 44, secondary 23. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "description": "Copeland add-on for Commercial refrigeration: walk-in / reach-in: 67 entries read in Copeland documents (44 verified, 23 secondary). Known issues apply only to the models named in their scope. Phase 3: compressor keys are the condensing unit's; Dixell controller entries are scoped by the controller model (scope_keys), not the compressor model.",
+ "status_note": "Entry statuses: verified 44, secondary 23. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the condensing unit only; make, model and controller are read from that unit's data tag (condensing_unit.compressor_make, condensing_unit.make / condensing_unit.compressor_model, condensing_unit.model)."
 }
