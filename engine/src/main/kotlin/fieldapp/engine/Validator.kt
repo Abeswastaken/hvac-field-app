@@ -156,6 +156,12 @@ object Validator {
             if (r.pDew[i] <= r.pDew[i - 1]) errs += "saturation.rows[$i]: dew pressure not increasing"
         }
         if (r.pBubble.any { it.isNaN() || it <= 0 } || r.pDew.any { it.isNaN() || it <= 0 }) errs += "saturation: missing or non-positive pressure"
+        // Superheated grid shape (review H14): one row per pressure, one cell per temperature, pressures increasing.
+        if (r.shH.isNotEmpty()) {
+            if (r.shH.size != r.shPressures.size) errs += "superheated_vapor: ${r.shH.size} h rows for ${r.shPressures.size} pressures"
+            r.shH.forEachIndexed { i, row -> if (row.size != r.shTemps.size) errs += "superheated_vapor.h_btu_lb[$i]: ${row.size} cells for ${r.shTemps.size} temperatures" }
+            for (i in 1 until r.shPressures.size) if (!(r.shPressures[i] > r.shPressures[i - 1])) errs += "superheated_vapor.pressures_psia[$i]: not increasing"
+        }
         return if (errs.isEmpty()) Result.success(r) else Result.failure(ImportException(errs.take(50)))
     }
 }

@@ -3,6 +3,13 @@ package fieldapp.app.data
 import android.content.Context
 import android.content.SharedPreferences
 import fieldapp.engine.CheckEngine
+import fieldapp.engine.Components
+import fieldapp.engine.Refrigerant
+import fieldapp.engine.RefrigerantProvider
+import fieldapp.engine.ReportBuilder
+import fieldapp.engine.ReportHeader
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import fieldapp.engine.Computer
 import fieldapp.engine.FieldAppJson
 import fieldapp.engine.ImportException
@@ -72,11 +79,13 @@ class Settings(ctx: Context) {
         get() = ReportToggles(
             nameDate = p.getBoolean("t_name", true), site = p.getBoolean("t_site", true), asset = p.getBoolean("t_asset", true),
             readings = p.getBoolean("t_read", true), steps = p.getBoolean("t_steps", true), fault = p.getBoolean("t_fault", true),
-            causes = p.getBoolean("t_causes", false), flags = p.getBoolean("t_flags", true),
+            causes = p.getBoolean("t_causes", false), flags = p.getBoolean("t_flags2", false),
+            nameplate = p.getBoolean("t_nameplate", false), passed = p.getBoolean("t_passed", false),
         )
         set(t) = p.edit().putBoolean("t_name", t.nameDate).putBoolean("t_site", t.site).putBoolean("t_asset", t.asset)
             .putBoolean("t_read", t.readings).putBoolean("t_steps", t.steps).putBoolean("t_fault", t.fault)
-            .putBoolean("t_causes", t.causes).putBoolean("t_flags", t.flags).apply()
+            .putBoolean("t_causes", t.causes).putBoolean("t_flags2", t.flags).putBoolean("t_nameplate", t.nameplate)
+            .putBoolean("t_passed", t.passed).apply()
 }
 
 /** Asset as the engine sees it: columns + attrs. */
@@ -89,10 +98,20 @@ fun AssetEntity.engineMap(): Map<String, Any?> {
 
 val CORE_ASSET_KEYS = setOf("tag", "make", "model", "serial", "refrigerant", "equipment_type")
 
-data class OpenCheck(val entity: CheckEntity, val engine: CheckEngine, val base: Template, val overlays: List<Template>)
+/** An open check. [assetMap] is the asset revision the check was done against (review C2); [asset] is the asset now. */
+data class OpenCheck(
+    val entity: CheckEntity,
+    val engine: CheckEngine,
+    val base: Template,
+    val overlays: List<Template>,
+    val asset: AssetEntity,
+    val assetMap: Map<String, Any?>,
+)
 
 class Repo(private val ctx: Context, val db: FieldDb, val library: Library, val settings: Settings) {
     val dao = db.dao()
+    /** Outlives screens, so a save started on back or on stop always finishes (review H4). */
+    val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     suspend fun reloadLibrary() = withContext(Dispatchers.IO) { library.load(dao.libraryNow()) }
 
@@ -112,7 +131,8 @@ class Repo(private val ctx: Context, val db: FieldDb, val library: Library, val 
             .plus(if (old != null && old.location != new.location) listOf("location") else emptyList())
         if (old != null && changed.isEmpty()) return@withContext old
         val rev = (old?.currentRevision ?: 0) + 1
-        val saved = new.copy(currentRevision = rev, updatedAt = now(), createdAt = old?.createdAt ?: now())
+        val tv = library.template(new.templateId)?.version ?: new.templateVersion
+        val saved = new.copy(currentRevision = rev, updatedAt = now(), createdAt = old?.createdAt ?: now(), templateVersion = tv)
         dao.upsertAsset(saved)
         dao.insertRevision(AssetRevisionEntity(assetId = saved.id, revision = rev, snapshotJson = Values.encode(saved.engineMap() + mapOf("location" to saved.location, "notes" to saved.notes)),
             changedKeys = changed.joinToString(", "), changedAt = now(), reason = if (old == null) "created" else reason))
@@ -135,6 +155,28 @@ class Repo(private val ctx: Context, val db: FieldDb, val library: Library, val 
         return saveAsset(n.copy(attrsJson = Values.encode(attrs)), reason)
     }
 
+    /** Major version the asset's keys were saved under ("" = before database v2: 1). */
+    fun savedMajor(a: AssetEntity): Int = a.templateVersion.substringBefore('.').toIntOrNull() ?: 1
+
+    /**
+     * An asset saved under an older major version of a template with units is mapped onto the new keys once,
+     * as a new revision (phase 3 C3). Keys moved by inference are listed in `_inferred` for the tech to confirm.
+     */
+    suspend fun migrateIfNeeded(a: AssetEntity): AssetEntity = withContext(Dispatchers.IO) {
+        val t = library.template(a.templateId) ?: return@withContext a
+        if (!Components.needsMigration(t, savedMajor(a))) return@withContext a
+        val m = Components.migrate(t, a.engineMap(), savedMajor(a))
+        val attrs = m.asset.filterKeys { it !in CORE_ASSET_KEYS }.toMutableMap()
+        if (m.inferred.isNotEmpty()) attrs["_inferred"] = m.inferred
+        val n = a.copy(make = m.asset["make"]?.toString() ?: a.make, model = m.asset["model"]?.toString() ?: a.model,
+            serial = m.asset["serial"]?.toString() ?: a.serial, attrsJson = Values.encode(attrs), templateVersion = t.version)
+        saveAsset(n, "migrated to ${t.id} ${t.version}")
+    }
+
+    /** Asset map of a saved revision (without location / notes), or null if the revision row is missing. */
+    suspend fun assetAtRevision(assetId: String, rev: Int): Map<String, Any?>? =
+        dao.revision(assetId, rev)?.let { Values.decode(it.snapshotJson).apply { remove("location"); remove("notes") } }
+
     // ---------------------------------------------------------------- checks
     /** Overlays that apply automatically / are offered for an asset (APP-SPEC-phase2 A3). */
     fun overlayChoices(base: Template, asset: AssetEntity): Pair<List<Template>, List<Template>> {
@@ -145,24 +187,21 @@ class Repo(private val ctx: Context, val db: FieldDb, val library: Library, val 
         return apply to offer
     }
 
-    suspend fun createCheck(asset: AssetEntity, mode: String): String = withContext(Dispatchers.IO) {
+    suspend fun createCheck(asset0: AssetEntity, mode: String): String = withContext(Dispatchers.IO) {
+        val asset = migrateIfNeeded(asset0)
         val base = library.template(asset.templateId) ?: error("Template ${asset.templateId} not found")
         val (apply, _) = overlayChoices(base, asset)
         val site = dao.siteNow(asset.siteId)
         val elev = site?.elevationFt ?: settings.defaultElevationFt
-        // Pre-fill fields linked to asset keys.
-        val am = asset.engineMap()
+        // Linked fields are not copied: they read the asset revision until the tech types a value (review WF2).
         val values = mutableMapOf<String, Any?>()
-        base.fields.filter { it.assetLink != null }.forEach { f ->
-            val key = f.assetLink!!.removePrefix("asset:")
-            val v = am[key]
-            if (v != null && v !is List<*>) values[f.id] = v
-        }
+        val refJson = asset.refrigerant.takeIf { it.isNotBlank() }?.let { library.refrigerantJson(it) } ?: ""
         val c = CheckEntity(
             id = newId(), assetId = asset.id, assetRevision = asset.currentRevision, templateId = base.id, templateVersion = base.version,
             templateJson = library.jsonOf(base), overlaysJson = JsonArray(apply.map { FieldAppJson.parseToJsonElement(library.jsonOf(it)) }).toString(),
             mergeLog = Overlays.merge(base, apply).log.joinToString("\n"),
             mode = mode, startedAt = now(), elevationFt = elev, valuesJson = Values.encode(values),
+            gaugeReadsLocal = settings.gaugeReadsLocal, refrigerantJson = refJson,
         )
         dao.upsertCheck(c)
         c.id
@@ -174,16 +213,43 @@ class Repo(private val ctx: Context, val db: FieldDb, val library: Library, val 
         val base = Template.parse(c.templateJson)
         val ovs = runCatching { (FieldAppJson.parseToJsonElement(c.overlaysJson) as JsonArray).map { Template.parse(it.toString()) } }.getOrElse { emptyList() }
         val merged = Overlays.merge(base, ovs)
-        val engine = CheckEngine(merged.template, asset.engineMap(), mapOf("site_elevation_ft" to c.elevationFt),
-            Values.decode(c.valuesJson), Values.decodeCounts(c.repeatCountsJson), computer(), merged.applied)
-        OpenCheck(c, engine, base, merged.applied)
+        // The nameplate, refrigerant table and gauge setting as they were when the check was done (review C2).
+        val am = assetAtRevision(asset.id, c.assetRevision) ?: asset.engineMap()
+        val snap = c.refrigerantJson.takeIf { it.isNotBlank() }?.let { j -> runCatching { Refrigerant.parse(j) }.getOrNull() }
+        val provider = RefrigerantProvider { id -> if (snap != null && snap.id.equals(id, true)) snap else library.refrigerants.get(id) }
+        val comp = Computer(provider, c.gaugeReadsLocal ?: settings.gaugeReadsLocal)
+        val engine = CheckEngine(merged.template, am, mapOf("site_elevation_ft" to c.elevationFt),
+            Values.decode(c.valuesJson), Values.decodeCounts(c.repeatCountsJson), comp, merged.applied)
+        OpenCheck(c, engine, base, merged.applied, asset, am)
+    }
+
+    /** Point an old check at the asset as it is now (explicit action on the check screen). */
+    suspend fun useCurrentAsset(c: CheckEntity) = withContext(Dispatchers.IO) {
+        val a = dao.assetNow(c.assetId) ?: return@withContext
+        dao.updateCheckRevision(c.id, a.currentRevision)
     }
 
     suspend fun setCheckOverlays(c: CheckEntity, overlays: List<Template>): CheckEntity {
         val base = Template.parse(c.templateJson)
         val n = c.copy(overlaysJson = JsonArray(overlays.map { FieldAppJson.parseToJsonElement(library.jsonOf(it)) }).toString(),
             mergeLog = Overlays.merge(base, overlays).log.joinToString("\n"))
-        dao.upsertCheck(n); return n
+        dao.updateCheckOverlays(n.id, n.overlaysJson, n.mergeLog); return n
+    }
+
+    /** Report header from the asset revision the check was done against. */
+    suspend fun reportHeader(o: OpenCheck): ReportHeader = withContext(Dispatchers.IO) {
+        val s = dao.siteNow(o.asset.siteId)
+        val m = o.assetMap
+        fun str(k: String) = m[k]?.let { ReportValue.plain(it) }
+        ReportHeader(settings.techName, fieldappDate(o.entity.startedAt), modeWord(o.entity.mode), s?.name, s?.address,
+            str("tag"), o.base.title, str("make"), str("model"), str("serial"),
+            str("refrigerant")?.takeIf { o.engine.template.assetFields.any { f -> f.key == "refrigerant" } }, o.entity.elevationFt,
+            Components.unitLines(o.engine.template, m))
+    }
+
+    suspend fun setCompleted(o: OpenCheck, done: Boolean) = withContext(Dispatchers.IO) {
+        val text = if (done) ReportBuilder.build(o.engine, reportHeader(o), settings.toggles) else ""
+        dao.updateCheckCompleted(o.entity.id, if (done) now() else null, text)
     }
 
     suspend fun saveCheck(c: CheckEntity, engine: CheckEngine, overrides: Set<String>) {
@@ -192,8 +258,8 @@ class Repo(private val ctx: Context, val db: FieldDb, val library: Library, val 
             (engine.template.fieldById[f.fieldId]?.shortLabel ?: engine.template.fieldById[f.fieldId]?.label ?: f.fieldId) + " " + (f.eval.severity?.word ?: "")
         }
         val summary = engine.get("fd_most_likely")?.toString() ?: (engine.get("complaint")?.toString() ?: "")
-        dao.upsertCheck(c.copy(valuesJson = Values.encode(engine.entered), overridesJson = Values.encodeList(overrides),
-            repeatCountsJson = Values.encode(engine.repeatCounts), summary = summary.take(120), topFlags = top))
+        dao.updateCheckValues(c.id, Values.encode(engine.entered), Values.encodeList(overrides), Values.encode(engine.repeatCounts),
+            summary.take(120), top)
     }
 
     // ---------------------------------------------------------------- import (APP-SPEC §12)
@@ -249,6 +315,12 @@ class Repo(private val ctx: Context, val db: FieldDb, val library: Library, val 
             ok += "Sheet ${t.title} v${t.version}"
         }
     }
+}
+
+fun fieldappDate(ms: Long): String = java.text.SimpleDateFormat("yyyy-MM-dd HH:mm", java.util.Locale.US).format(java.util.Date(ms))
+fun modeWord(mode: String) = when (mode) {
+    "troubleshooting" -> "Troubleshooting"; "comprehensive" -> "Comprehensive"; "operational" -> "Operational"
+    else -> mode.replaceFirstChar { it.uppercase() }
 }
 
 object ReportValue {

@@ -1,6 +1,15 @@
 package fieldapp.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material.icons.filled.DocumentScanner
+import androidx.compose.material3.AssistChip
+import androidx.compose.runtime.saveable.mapSaver
+import androidx.compose.runtime.saveable.rememberSaveable
+import fieldapp.engine.Components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -105,100 +114,181 @@ fun ModePicker(onPick: (String) -> Unit, onDismiss: () -> Unit) {
         confirmButton = {}, dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } })
 }
 
-/** Create or edit an asset. For a new asset the first step is choosing its sheet (document). */
+private val AssetSaver = mapSaver(
+    save = { a: AssetEntity? -> if (a == null) emptyMap() else mapOf("id" to a.id, "siteId" to a.siteId, "tag" to a.tag, "templateId" to a.templateId,
+        "equipmentType" to a.equipmentType, "make" to a.make, "model" to a.model, "serial" to a.serial, "refrigerant" to a.refrigerant,
+        "location" to a.location, "notes" to a.notes, "attrsJson" to a.attrsJson, "rev" to a.currentRevision, "createdAt" to a.createdAt,
+        "tv" to a.templateVersion) },
+    restore = { m -> if (m.isEmpty()) null else AssetEntity(id = m["id"] as String, siteId = m["siteId"] as String, tag = m["tag"] as String,
+        templateId = m["templateId"] as String, equipmentType = m["equipmentType"] as String, make = m["make"] as String, model = m["model"] as String,
+        serial = m["serial"] as String, refrigerant = m["refrigerant"] as String, location = m["location"] as String, notes = m["notes"] as String,
+        attrsJson = m["attrsJson"] as String, currentRevision = m["rev"] as Int, createdAt = m["createdAt"] as Long, updatedAt = now(),
+        templateVersion = m["tv"] as String) },
+)
+
+/** Create or edit an asset. For a new asset the first step is choosing its sheet (document). Form state survives rotation (review H3). */
 @Composable
 fun AssetEditScreen(siteId: String, assetId: String?, onBack: () -> Unit, onSaved: (assetId: String, checkId: String?) -> Unit) {
     val r = repo()
     val scope = rememberCoroutineScope()
     val ctx = LocalContext.current
     val templates = remember { r.library.baseTemplates() }
-    var asset by remember { mutableStateOf<AssetEntity?>(null) }
-    val attrs = remember { mutableStateMapOf<String, String>() }
-    var template by remember { mutableStateOf<Template?>(null) }
+    val tempOwner = rememberSaveable { assetId ?: newId() }
+    var asset by rememberSaveable(stateSaver = AssetSaver) { mutableStateOf<AssetEntity?>(null) }
+    val attrs = rememberSaveable(saver = mapSaver(save = { it.toMap() }, restore = { m -> mutableStateMapOf<String, String>().apply { m.forEach { (k, v) -> put(k, v as String) } } })) {
+        mutableStateMapOf<String, String>()
+    }
+    var templateId by rememberSaveable { mutableStateOf<String?>(null) }
+    val template = templateId?.let { id -> remember(id) { r.library.template(id) } }
     var askMode by remember { mutableStateOf(false) }
     var ocrProposals by remember { mutableStateOf<List<OcrProposal>>(emptyList()) }
+    var ocrRole by remember { mutableStateOf<String?>(null) }
     var ocrBusy by remember { mutableStateOf(false) }
-    val tempOwner = remember { assetId ?: newId() }
+    var pickFor by remember { mutableStateOf<Pair<String, String?>?>(null) } // asset key, unit role
+    var dirty by rememberSaveable { mutableStateOf(false) }
+    var confirmLeave by remember { mutableStateOf(false) }
+    val collapsed = rememberCollapsed("asset_$tempOwner")
+    val photos by r.dao.photos(tempOwner).collectAsState(initial = emptyList())
 
     LaunchedEffect(assetId) {
-        val a = assetId?.let { r.dao.assetNow(it) }
-        if (a != null) {
+        if (asset != null) return@LaunchedEffect   // restored after rotation
+        val a0 = assetId?.let { r.dao.assetNow(it) }
+        if (a0 != null) {
+            val a = r.migrateIfNeeded(a0)
             asset = a
             Values.decode(a.attrsJson).forEach { (k, v) -> if (v != null) attrs[k] = ReportValue.plain(v) }
-            template = r.library.template(a.templateId)
+            templateId = a.templateId
         } else {
             asset = AssetEntity(id = tempOwner, siteId = siteId, templateId = "", createdAt = now(), updatedAt = now())
         }
     }
     val a = asset ?: return
+    fun setA(n: AssetEntity) { asset = n; dirty = true }
+    fun setAttr(k: String, v: String) { attrs[k] = v; dirty = true }
 
     fun buildEntity(): AssetEntity {
         val t = template!!
         val m = mutableMapOf<String, Any?>()
         val defs = (t.assetFields + EXTRA_ASSET_FIELDS).associateBy { it.key }
         for ((k, s) in attrs) {
-            if (s.isBlank() || k in CORE_ASSET_KEYS) continue
+            if (s.isBlank() || k in CORE_ASSET_KEYS || k == "_inferred") continue
             val d = defs[k]
             m[k] = when {
-                d?.perInstanceOf != null && s.contains(',') -> s.split(',').map { it.trim().toDoubleOrNull() ?: it.trim() }
+                d?.perInstanceOf != null && s.contains(',') -> s.split(',').map { x -> x.trim().let { y -> if (d.type == "number" || d.type == "integer") y.toDoubleOrNull() ?: y else y } }
                 d?.type == "number" || d?.type == "integer" -> s.trim().toDoubleOrNull() ?: s.trim()
                 else -> s.trim()
             }
         }
-        return a.copy(templateId = t.id, equipmentType = a.equipmentType.ifBlank { t.equipmentTypes.first() }, attrsJson = Values.encode(m))
+        Values.decode(a.attrsJson)["_inferred"]?.let { if (attrs.containsKey("_inferred")) m["_inferred"] = it }
+        var n = a.copy(templateId = t.id, equipmentType = a.equipmentType.ifBlank { t.equipmentTypes.first() }, attrsJson = Values.encode(m))
+        if (t.components.isNotEmpty()) {
+            // Core make / model / serial mirror the primary unit (phase 3 C2), so lists and search keep working.
+            val mm = Components.mirrorPrimary(t, (m + mapOf("make" to n.make, "model" to n.model, "serial" to n.serial)).toMutableMap())
+            n = n.copy(make = mm["make"]?.toString() ?: "", model = mm["model"]?.toString() ?: "", serial = mm["serial"]?.toString() ?: "")
+        }
+        return n
     }
 
     fun save(start: Boolean, mode: String? = null) = scope.launch {
         val saved = r.saveAsset(buildEntity(), "edited on asset screen")
+        dirty = false
         val checkId = if (start && mode != null) r.createCheck(saved, mode) else null
         onSaved(saved.id, checkId)
     }
+    BackHandler(enabled = dirty) { confirmLeave = true }
 
-    Scaffold(topBar = { BackBar(if (assetId == null) "New asset" else "Edit asset", onBack, subtitle = template?.title) }) { pad ->
+    /** OCR a unit's tag photo and propose values for that unit's keys. */
+    fun ocrPhoto(t: Template, role: String?, p: PhotoEntity, f: java.io.File) {
+        ocrBusy = true
+        scope.launch {
+            val text = PhotoFiles.ocr(ctx, f)
+            r.dao.upsertPhoto(p.copy(ocrText = text))
+            val unitFields = if (role == null) t.assetFields.filter { it.component == null } + EXTRA_ASSET_FIELDS
+                else t.assetFields.filter { it.component == role }.map { it.copy(key = it.key.removePrefix("$role.")) }
+            val props = OcrMatcher.match(text, unitFields, r.library.refrigerantIds())
+            ocrRole = role
+            ocrProposals = if (role == null) props else props.map { pr -> if (pr.key == "refrigerant") pr else pr.copy(key = "$role.${pr.key}") }
+            ocrBusy = false
+            if (text.isBlank()) android.widget.Toast.makeText(ctx, "No text found on the photo. Try closer, square on, without glare.", android.widget.Toast.LENGTH_LONG).show()
+        }
+    }
+
+    Scaffold(topBar = { BackBar(if (assetId == null) "New asset" else "Edit asset", { if (dirty) confirmLeave = true else onBack() }, subtitle = template?.title) }) { pad ->
         Column(Modifier.padding(pad).padding(horizontal = 12.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Dropdown("Sheet / equipment type", templates, template, { it.title }, { t ->
-                template = t
-                asset = a.copy(templateId = t.id, equipmentType = t.equipmentTypes.first())
+                templateId = t.id
+                setA(a.copy(templateId = t.id, equipmentType = t.equipmentTypes.first(), templateVersion = t.version))
             })
             val t = template
             if (t == null) {
                 Text("Choose the sheet first. It decides which nameplate fields and checks this asset has.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 return@Column
             }
-            if (t.equipmentTypes.size > 1) Dropdown("Type", t.equipmentTypes, a.equipmentType.ifBlank { t.equipmentTypes.first() }, ::equipmentLabel, { asset = a.copy(equipmentType = it) })
+            if (t.equipmentTypes.size > 1) Dropdown("Type", t.equipmentTypes, a.equipmentType.ifBlank { t.equipmentTypes.first() }, ::equipmentLabel, { setA(a.copy(equipmentType = it)) })
 
-            SectionHeader("Data tag")
-            Text("Photograph the data tag. The app reads it on the phone and asks before filling anything in.", fontSize = 13.sp)
-            PhotoStrip("asset", tempOwner, caption = "Data tag") { p: PhotoEntity, f ->
-                ocrBusy = true
-                scope.launch {
-                    val text = PhotoFiles.ocr(ctx, f)
-                    r.dao.upsertPhoto(p.copy(ocrText = text))
-                    ocrProposals = OcrMatcher.match(text, t.assetFields + EXTRA_ASSET_FIELDS, r.library.refrigerantIds())
-                    ocrBusy = false
+            attrs["_inferred"]?.takeIf { it.isNotBlank() }?.let { inf ->
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(10.dp)) {
+                        Text("Check these against the tags", fontWeight = FontWeight.Bold)
+                        Text("This asset was moved to the per-unit layout. These values were assigned to a unit by inference: " +
+                            inf.split(',').joinToString { k -> t.assetFieldByKey[k.trim()]?.label ?: k.trim() }, fontSize = 13.sp)
+                        TextButton(onClick = { attrs.remove("_inferred"); dirty = true }) { Text("They're right") }
+                    }
                 }
+            }
+
+            fun picker(key: String, role: String?): (() -> Unit)? {
+                val lines = photos.filter { p -> if (role == null) p.fieldId == null || p.fieldId == "tag" else p.fieldId == "unit:$role" }.flatMap { it.ocrText.lines() }.map { it.trim() }.filter { it.isNotEmpty() }
+                return if (lines.isEmpty()) null else ({ pickFor = key to role })
+            }
+
+            val open = "identity" !in collapsed
+            CollapsibleHeader("Identity", open, { if (open) collapsed.add("identity") else collapsed.remove("identity") })
+            if (open) {
+                OutlinedTextField(a.tag, { setA(a.copy(tag = it)) }, label = { Text("Customer tag (e.g. RTU-1, AC-2)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
+                if (t.components.isEmpty()) {
+                    Text("Photograph the data tag. Tap the tag icon next to a field to fill it from a line of the tag, or review all values read.", fontSize = 13.sp)
+                    PhotoStrip("asset", tempOwner, fieldId = null, caption = "Data tag") { p, f -> ocrPhoto(t, null, p, f) }
+                    TagField("Make", a.make, picker("make", null)) { setA(a.copy(make = it)) }
+                    TagField("Model", a.model, picker("model", null)) { setA(a.copy(model = it)) }
+                    TagField("Serial", a.serial, picker("serial", null)) { setA(a.copy(serial = it)) }
+                }
+                if (t.assetFields.any { it.key == "refrigerant" }) {
+                    Dropdown("Refrigerant", listOf("") + r.library.refrigerantIds(), a.refrigerant, { it.ifBlank { "(none)" } }, { setA(a.copy(refrigerant = it)) })
+                }
+                OutlinedTextField(a.location, { setA(a.copy(location = it)) }, label = { Text("Location (roof, mech room...)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
             }
             if (ocrBusy) Text("Reading tag...")
 
-            SectionHeader("Identity")
-            OutlinedTextField(a.tag, { asset = a.copy(tag = it) }, label = { Text("Customer tag (e.g. RTU-1)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            OutlinedTextField(a.make, { asset = a.copy(make = it) }, label = { Text("Make") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            OutlinedTextField(a.model, { asset = a.copy(model = it) }, label = { Text("Model") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            OutlinedTextField(a.serial, { asset = a.copy(serial = it) }, label = { Text("Serial") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
-            if (t.assetFields.any { it.key == "refrigerant" }) {
-                Dropdown("Refrigerant", listOf("") + r.library.refrigerantIds(), a.refrigerant, { it.ifBlank { "(none)" } }, { asset = a.copy(refrigerant = it) })
+            // One card per unit, each with its own data tag (phase 3 C2, Jake's two data tags).
+            for (c in t.components) {
+                val key = "unit_${c.role}"
+                val uo = key !in collapsed
+                CollapsibleHeader(c.label + if (c.repeat != null) " (one value per unit, comma separated)" else "", uo, { if (uo) collapsed.add(key) else collapsed.remove(key) })
+                if (!uo) continue
+                c.description?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                PhotoStrip("asset", tempOwner, fieldId = "unit:${c.role}", caption = "${c.label} data tag") { p, f -> ocrPhoto(t, c.role, p, f) }
+                val volts = t.assetFields.any { it.key == "${c.role}.nameplate_volts_min" }
+                if (volts && c.repeat == null) VoltsPrefill { lo, hi -> setAttr("${c.role}.nameplate_volts_min", fmtNum(lo)); setAttr("${c.role}.nameplate_volts_max", fmtNum(hi)) }
+                for (f in t.assetFields.filter { it.component == c.role }) AssetFieldInput(f, attrs[f.key] ?: "", picker(f.key, c.role)) { setAttr(f.key, it) }
             }
-            OutlinedTextField(a.location, { asset = a.copy(location = it) }, label = { Text("Location (roof, mech room...)") }, modifier = Modifier.fillMaxWidth(), singleLine = true)
 
-            SectionHeader("Nameplate and setup")
-            val volts = t.assetFields.any { it.key == "nameplate_volts_min" }
-            if (volts) VoltsPrefill { lo, hi -> attrs["nameplate_volts_min"] = fmtNum(lo); attrs["nameplate_volts_max"] = fmtNum(hi); attrs["volts_range_prefilled"] = "rated -10% / +10% (NEMA MG 1); edit if the tag says otherwise" }
-            for (f in t.assetFields.filter { it.key !in CORE_ASSET_KEYS }) AssetFieldInput(f, attrs[f.key] ?: "") { attrs[f.key] = it }
-            attrs["volts_range_prefilled"]?.let { Text("Voltage range pre-filled: $it", fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary) }
+            val sys = t.assetFields.filter { it.key !in CORE_ASSET_KEYS && it.component == null }
+            val so = "system" !in collapsed
+            CollapsibleHeader(if (t.components.isEmpty()) "Nameplate and setup" else "System (both units)", so, { if (so) collapsed.add("system") else collapsed.remove("system") })
+            if (so) {
+                val volts = t.assetFields.any { it.key == "nameplate_volts_min" }
+                if (volts) VoltsPrefill { lo, hi -> setAttr("nameplate_volts_min", fmtNum(lo)); setAttr("nameplate_volts_max", fmtNum(hi)); setAttr("volts_range_prefilled", "rated -10% / +10% (NEMA MG 1); edit if the tag says otherwise") }
+                for (f in sys) AssetFieldInput(f, attrs[f.key] ?: "", picker(f.key, null)) { setAttr(f.key, it) }
+                attrs["volts_range_prefilled"]?.let { Text("Est. voltage range: $it", fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary) }
+            }
 
-            SectionHeader("Drive and controls")
-            for (f in EXTRA_ASSET_FIELDS) AssetFieldInput(f, attrs[f.key] ?: "") { attrs[f.key] = it }
-            OutlinedTextField(a.notes, { asset = a.copy(notes = it) }, label = { Text("Asset notes") }, modifier = Modifier.fillMaxWidth())
+            val dO = "drive" !in collapsed
+            CollapsibleHeader("Drive and controls", dO, { if (dO) collapsed.add("drive") else collapsed.remove("drive") })
+            if (dO) {
+                for (f in EXTRA_ASSET_FIELDS) AssetFieldInput(f, attrs[f.key] ?: "", picker(f.key, null)) { setAttr(f.key, it) }
+                OutlinedTextField(a.notes, { setA(a.copy(notes = it)) }, label = { Text("Asset notes") }, modifier = Modifier.fillMaxWidth())
+            }
 
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 12.dp)) {
                 OutlinedButton(onClick = { save(false) }, modifier = Modifier.weight(1f)) { Text("Save asset") }
@@ -208,6 +298,24 @@ fun AssetEditScreen(siteId: String, assetId: String?, onBack: () -> Unit, onSave
         }
     }
     if (askMode) ModePicker({ m -> askMode = false; save(true, m) }, { askMode = false })
+    if (confirmLeave) AlertDialog(onDismissRequest = { confirmLeave = false }, title = { Text("Leave without saving?") },
+        text = { Text("Changes to this asset are not saved yet.") },
+        confirmButton = { TextButton(onClick = { confirmLeave = false; save(false) }) { Text("Save") } },
+        dismissButton = {
+            Row {
+                TextButton(onClick = { confirmLeave = false; dirty = false; onBack() }) { Text("Discard") }
+                TextButton(onClick = { confirmLeave = false }) { Text("Keep editing") }
+            }
+        })
+    pickFor?.let { (key, role) ->
+        val lines = photos.filter { p -> if (role == null) p.fieldId == null || p.fieldId == "tag" else p.fieldId == "unit:$role" }
+            .flatMap { it.ocrText.lines() }.map { it.trim() }.filter { it.isNotEmpty() }.distinct()
+        val f = template?.assetFieldByKey?.get(key)
+        TagTextPicker(f?.label ?: key.replaceFirstChar { it.uppercase() }, lines, numeric = f?.type == "number" || f?.type == "integer", onPick = { v ->
+            when (key) { "make" -> setA(a.copy(make = v)); "model" -> setA(a.copy(model = v)); "serial" -> setA(a.copy(serial = v)); else -> setAttr(key, v) }
+            pickFor = null
+        }, onDismiss = { pickFor = null })
+    }
     if (ocrProposals.isNotEmpty()) OcrReview(ocrProposals, currentOf = { k ->
         when (k) { "model" -> a.model; "serial" -> a.serial; "refrigerant" -> a.refrigerant; "make" -> a.make; else -> attrs[k] ?: "" }
     }, onApply = { picked ->
@@ -215,9 +323,49 @@ fun AssetEditScreen(siteId: String, assetId: String?, onBack: () -> Unit, onSave
         picked.forEach { (k, v) ->
             when (k) { "model" -> n = n.copy(model = v); "serial" -> n = n.copy(serial = v); "refrigerant" -> n = n.copy(refrigerant = v); "make" -> n = n.copy(make = v); else -> attrs[k] = v }
         }
-        asset = n
+        setA(n)
         ocrProposals = emptyList()
     }, onDismiss = { ocrProposals = emptyList() })
+}
+
+/** Text field with a tag icon that fills it from a line of the data tag (Jake's R3). */
+@Composable
+fun TagField(label: String, value: String, onFromTag: (() -> Unit)?, onChange: (String) -> Unit) {
+    OutlinedTextField(value, onChange, label = { Text(label) }, modifier = Modifier.fillMaxWidth(), singleLine = true,
+        trailingIcon = onFromTag?.let { fn -> { IconButton(onClick = fn) { Icon(Icons.Default.DocumentScanner, "Fill from data tag") } } })
+}
+
+/**
+ * The lines read from the data tag photos. Tap a word to fill the field with it, or the line to take the whole line.
+ * For number fields the first number of what was tapped is used.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun TagTextPicker(label: String, lines: List<String>, numeric: Boolean, onPick: (String) -> Unit, onDismiss: () -> Unit) {
+    var picked by remember { mutableStateOf("") }
+    fun clean(s: String): String = if (numeric) Regex("""-?\d+(?:[.,]\d+)?""").find(s)?.value?.replace(",", ".") ?: s else s.trim(' ', ':', ',', ';', '#')
+    AlertDialog(onDismissRequest = onDismiss, title = { Text("Fill \"$label\" from the tag") },
+        text = {
+            Column {
+                OutlinedTextField(picked, { picked = it }, label = { Text("Value") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                Text("Tap a word to use it, tap the line text to use the whole line. Check it against the photo.", fontSize = 12.sp,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+                LazyColumn(Modifier.heightIn(max = 380.dp)) {
+                    items(lines) { line ->
+                        Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                            Text(line, fontSize = 13.sp, fontWeight = FontWeight.Medium, modifier = Modifier.clickable { picked = clean(line) })
+                            FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                line.split(Regex("""\s+""")).filter { it.isNotBlank() }.forEach { w ->
+                                    AssistChip(onClick = { picked = if (picked.isNotBlank() && !numeric && picked != clean(w)) picked + " " + clean(w) else clean(w) }, label = { Text(w, fontSize = 12.sp) })
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(enabled = picked.isNotBlank(), onClick = { onPick(picked.trim()) }) { Text("Fill") } },
+        dismissButton = { Row { TextButton(onClick = { picked = "" }) { Text("Clear") }; TextButton(onClick = onDismiss) { Text("Cancel") } } })
 }
 
 @Composable
@@ -235,23 +383,24 @@ private fun VoltsPrefill(onFill: (Double, Double) -> Unit) {
 }
 
 @Composable
-fun AssetFieldInput(f: AssetField, value: String, onChange: (String) -> Unit) {
+fun AssetFieldInput(f: AssetField, value: String, onFromTag: (() -> Unit)? = null, onChange: (String) -> Unit) {
     val label = f.label + (f.unit?.let { " ($it)" } ?: "") + (f.perInstanceOf?.let { " — one per $it, comma separated" } ?: "")
     when {
         f.choices.isNotEmpty() -> Dropdown(label, listOf("") + f.choices.map { it.value }, value, { v -> f.choices.firstOrNull { it.value == v }?.label ?: "(not set)" }, onChange)
         else -> OutlinedTextField(value, onChange, label = { Text(label) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+            trailingIcon = onFromTag?.let { fn -> { IconButton(onClick = fn) { Icon(Icons.Default.DocumentScanner, "Fill from data tag") } } },
             keyboardOptions = KeyboardOptions(keyboardType = if ((f.type == "number" || f.type == "integer") && f.perInstanceOf == null) KeyboardType.Decimal else KeyboardType.Text))
     }
 }
 
 @Composable
 fun OcrReview(proposals: List<OcrProposal>, currentOf: (String) -> String, onApply: (Map<String, String>) -> Unit, onDismiss: () -> Unit) {
-    val accept = remember { mutableStateMapOf<String, Boolean>().apply { proposals.forEach { put(it.key, currentOf(it.key).isBlank()) } } }
+    val accept = remember { mutableStateMapOf<String, Boolean>().apply { proposals.forEach { put(it.key, false) } } }
     val vals = remember { mutableStateMapOf<String, String>().apply { proposals.forEach { put(it.key, it.value) } } }
     AlertDialog(onDismissRequest = onDismiss, title = { Text("Read from data tag") },
         text = {
             LazyColumn {
-                item { Text("Check each value against the tag before accepting. Nothing is saved until you do.", fontSize = 13.sp) }
+                item { Text("Tick each value only after checking it against the tag. Nothing is filled until you do.", fontSize = 13.sp) }
                 items(proposals, key = { it.key }) { p ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(accept[p.key] == true, { accept[p.key] = it })
@@ -295,7 +444,8 @@ fun AssetScreen(assetId: String, onBack: () -> Unit, onEdit: () -> Unit, onCheck
                         attrs.forEach { (k, v) ->
                             val d = defs[k] ?: return@forEach
                             val shown = d.choices.firstOrNull { it.value == v?.toString() }?.label ?: v?.let { ReportValue.plain(it) }
-                            LabelValue(d.label.substringBefore(" (").take(28), shown?.let { it + (d.unit?.let { u -> " $u" } ?: "") })
+                            val unit = d.component?.let { c -> t?.componentByRole?.get(c)?.label?.substringBefore(" unit")?.plus(" ") } ?: ""
+                            LabelValue((unit + d.label.substringBefore(" (")).take(32), shown?.let { it + (d.unit?.let { u -> " $u" } ?: "") })
                         }
                         LabelValue("Notes", a.notes)
                         Text("Revision ${a.currentRevision} · ${revisions.size} saved", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary,

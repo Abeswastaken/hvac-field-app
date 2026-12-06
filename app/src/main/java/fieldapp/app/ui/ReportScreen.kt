@@ -52,10 +52,7 @@ fun ReportScreen(checkId: String, onBack: () -> Unit) {
     var tg by remember { mutableStateOf(r.settings.toggles) }
     LaunchedEffect(checkId) {
         val o = r.openCheck(checkId) ?: return@LaunchedEffect
-        val a = r.dao.assetNow(o.entity.assetId)
-        val s = a?.let { r.dao.siteNow(it.siteId) }
-        header = ReportHeader(r.settings.techName, fmtDate(o.entity.startedAt), modeTitle(o.entity.mode), s?.name, s?.address,
-            a?.tag, o.base.title, a?.make, a?.model, a?.serial, a?.refrigerant?.takeIf { o.engine.template.assetFields.any { f -> f.key == "refrigerant" } }, o.entity.elevationFt)
+        header = r.reportHeader(o)
         oc = o
     }
     val o = oc; val h = header
@@ -72,6 +69,8 @@ fun ReportScreen(checkId: String, onBack: () -> Unit) {
                 FilterChip(tg.flags, { upd(tg.copy(flags = !tg.flags)) }, { Text("Flags") })
                 FilterChip(tg.fault, { upd(tg.copy(fault = !tg.fault)) }, { Text("Most likely fault") })
                 FilterChip(tg.causes, { upd(tg.copy(causes = !tg.causes)) }, { Text("Possible causes") })
+                FilterChip(tg.nameplate, { upd(tg.copy(nameplate = !tg.nameplate)) }, { Text("Nameplate values") })
+                FilterChip(tg.passed, { upd(tg.copy(passed = !tg.passed)) }, { Text("Passed items") })
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(vertical = 8.dp)) {
                 Button(onClick = { copy(ctx, text) }, modifier = Modifier.weight(1f)) { Text("Copy") }

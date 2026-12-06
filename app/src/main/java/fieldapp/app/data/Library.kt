@@ -103,6 +103,9 @@ class Library(private val ctx: Context) {
 
     private fun refSortKey(id: String): Int = id.removePrefix("R-").takeWhile { it.isDigit() }.toIntOrNull() ?: 9999
 
+    /** Raw JSON of the active refrigerant file for [id] (snapshotted into each check, review C2). */
+    fun refrigerantJson(id: String): String? = all("refrigerant").filter { it.id.equals(id, true) }.lastOrNull()?.json
+
     val refrigerants = RefrigerantProvider { id ->
         synchronized(refCache) {
             refCache.getOrPut(id) {

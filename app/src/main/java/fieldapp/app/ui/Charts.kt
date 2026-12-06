@@ -49,7 +49,8 @@ import kotlin.math.ln
 private fun DrawScope.label(text: String, x: Float, y: Float, color: Color, size: Float = 24f, alignRight: Boolean = false, bold: Boolean = false) {
     drawIntoCanvas { c ->
         val p = Paint().apply {
-            this.color = color.toArgb(); textSize = size; isAntiAlias = true
+            // Sizes were written as raw pixels; scale to sp with an 11 sp floor so labels follow density and font scale (review H18).
+            this.color = color.toArgb(); textSize = maxOf(11f, size / 2f) * density * fontScale; isAntiAlias = true
             textAlign = if (alignRight) Paint.Align.RIGHT else Paint.Align.LEFT
             isFakeBoldText = bold
         }
@@ -60,25 +61,37 @@ private fun DrawScope.label(text: String, x: Float, y: Float, color: Color, size
 // ------------------------------------------------------------------------------------------- P-H
 
 data class CyclePoint(val name: String, val h: Double, val pAbs: Double)
-data class Cycle(val points: List<CyclePoint>, val nre: Double?, val hoc: Double?, val notes: List<String>)
+/** [slots] holds points 1-4 in order, null where a reading is missing. */
+data class Cycle(val slots: List<CyclePoint?>, val nre: Double?, val hoc: Double?, val notes: List<String>) {
+    val points: List<CyclePoint> get() = slots.filterNotNull()
+}
 
 fun cycleFrom(eng: CheckEngine, inst: Int?, ref: Refrigerant, pAtm: Double): Cycle {
-    fun n(id: String) = CheckEngine.numberOf(eng.get(id, inst))
+    // Field ids by role: packaged/split sheets, then chiller sheets (review H16).
+    fun n(vararg ids: String) = ids.firstNotNullOfOrNull { CheckEngine.numberOf(eng.get(it, inst)) }
     val notes = mutableListOf<String>()
-    val sp = n("cs_psig"); val st = n("cs_temp")
-    val dp = n("cx_disch_psig") ?: n("cl_psig"); val dt = n("cx_dlt")
-    val lp = n("cl_psig"); val lt = n("cl_temp")
-    val pts = mutableListOf<CyclePoint>()
+    val sp = n("cs_psig", "chc_suct_psig"); var st = n("cs_temp", "chc_suct_temp")
+    val dpRaw = n("cx_disch_psig", "chc_disch_psig")
+    val lpRaw = n("cl_psig")
+    val dp = dpRaw ?: lpRaw; val dt = n("cx_dlt", "chc_disch_temp")
+    val lp = lpRaw ?: dpRaw; val lt = n("cl_temp", "chc_liq_temp")
+    if (st == null && sp != null && eng.template.fieldById.containsKey("chc_suct_psig")) {
+        // Flooded evaporator: suction taken as saturated vapor (labelled as an assumption).
+        st = ref.satTempF(sp + pAtm, fieldapp.engine.Side.DEW)?.let { it + 0.01 }
+        if (st != null) notes += "Point 1 assumed saturated vapor at the suction pressure (no suction line temperature on this sheet)."
+    }
     val h1 = if (sp != null && st != null) ref.hVaporAt(sp + pAtm, st) else null
     val h2 = if (dp != null && dt != null) ref.hVaporAt(dp + pAtm, dt) else null
     val h3 = lt?.let { ref.hLiquidAt(it) }
-    if (h1 != null) pts += CyclePoint("1 suction", h1, sp!! + pAtm) else notes += "Point 1 needs suction pressure and suction line temperature."
-    if (h2 != null) pts += CyclePoint("2 discharge", h2, dp!! + pAtm) else notes += "Point 2 needs discharge (or liquid) pressure and discharge line temperature."
-    if (h3 != null && lp != null) pts += CyclePoint("3 liquid", h3, lp + pAtm) else notes += "Point 3 needs liquid pressure and liquid line temperature."
-    if (h3 != null && sp != null) pts += CyclePoint("4 evaporator in", h3, sp + pAtm)
-    if (cx(dp, n("cx_disch_psig"))) notes += "Discharge pressure not entered; liquid pressure used for point 2."
+    // Fixed slots 1..4; the chart joins only neighbours that both exist, so a missing reading never draws a false line (review H15).
+    val p1 = if (h1 != null) CyclePoint("1 suction", h1, sp!! + pAtm) else null.also { notes += "Point 1 needs suction pressure and suction line temperature." }
+    val p2 = if (h2 != null) CyclePoint("2 discharge", h2, dp!! + pAtm) else null.also { notes += "Point 2 needs discharge pressure and discharge line temperature." }
+    val p3 = if (h3 != null && lp != null) CyclePoint("3 liquid", h3, lp + pAtm) else null.also { notes += "Point 3 needs liquid line temperature and a pressure." }
+    val p4 = if (h3 != null && sp != null) CyclePoint("4 evaporator in", h3, sp + pAtm) else null
+    if (dpRaw == null && lpRaw != null) notes += "Discharge pressure not entered; liquid pressure used for point 2."
+    if (lpRaw == null && dpRaw != null && p3 != null) notes += "Liquid pressure not entered; discharge pressure used for point 3."
     notes += "Liquid enthalpy uses saturated liquid at the liquid line temperature (standard approximation)."
-    return Cycle(pts, if (h1 != null && h3 != null) h1 - h3 else null, if (h1 != null && h2 != null) h2 - h1 else null, notes)
+    return Cycle(listOf(p1, p2, p3, p4), if (h1 != null && h3 != null) h1 - h3 else null, if (h1 != null && h2 != null) h2 - h1 else null, notes)
 }
 
 private fun cx(a: Double?, b: Double?) = a != null && b == null
@@ -98,12 +111,14 @@ fun PhScreen(checkId: String?, onBack: (() -> Unit)?) {
     val eng = oc?.engine
     val group = eng?.template?.repeatOf?.get("cs_psig")
     val insts = group?.let { eng.instances(it) } ?: listOf(1)
-    val cycle = if (eng != null && ref != null) cycleFrom(eng, if (group != null) inst else null, ref, pAtm) else null
+    val cycle = if (eng != null && ref != null) runCatching { cycleFrom(eng, if (group != null) inst else null, ref, pAtm) }.getOrNull() else null
+    val hasEnthalpy = ref != null && ref.hVapor.count { !it.isNaN() } >= 2 && ref.hLiquid.count { !it.isNaN() } >= 2
     Scaffold(topBar = { BackBar("P-H chart", onBack, subtitle = ref?.let { "${it.name} · enthalpy ASHRAE reference (h=0 sat. liquid −40 °F)" }) }) { pad ->
         Column(Modifier.padding(pad).padding(8.dp).fillMaxSize().verticalScroll(rememberScrollState())) {
             Dropdown("Refrigerant", r.library.refrigerantIds(), refId, { it }, { refId = it })
             if (insts.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) { insts.forEach { i -> FilterChip(inst == i, { inst = i }, { Text("Circuit $i") }) } }
             if (ref == null) { Text("Refrigerant not loaded."); return@Column }
+            if (!hasEnthalpy) { Text("The P-H chart needs enthalpy columns for this refrigerant; this file has pressures only."); return@Column }
             PhCanvas(ref, cycle)
             if (cycle != null) Card(Modifier.fillMaxWidth().padding(top = 6.dp)) {
                 Column(Modifier.padding(10.dp)) {
@@ -127,7 +142,8 @@ private fun PhCanvas(ref: Refrigerant, cycle: Cycle?) {
         val pMin = maxOf(ref.pBubble.first(), 5.0); val pMax = (ref.criticalPsia ?: ref.pBubble.last()) * 1.05
         val hMin = (ref.hLiquid.filter { !it.isNaN() }.minOrNull() ?: 0.0) - 5
         val hMaxGrid = ref.shH.flatMap { row -> row.filter { !it.isNaN() }.toList() }.maxOrNull()
-        val hMax = minOf(hMaxGrid ?: (ref.hVapor.max() + 60), ref.hVapor.filter { !it.isNaN() }.max() + 70)
+        val hvMax = ref.hVapor.filter { !it.isNaN() }.maxOrNull() ?: return@Canvas
+        val hMax = minOf(hMaxGrid ?: (hvMax + 60), hvMax + 70)
         fun x(h: Double) = (left + (h - hMin) / (hMax - hMin) * (right - left)).toFloat()
         fun y(p: Double) = (bottom - (ln(p) - ln(pMin)) / (ln(pMax) - ln(pMin)) * (bottom - top)).toFloat()
         // Pressure grid (log)
@@ -141,8 +157,9 @@ private fun PhCanvas(ref: Refrigerant, cycle: Cycle?) {
         label("Enthalpy, Btu/lb", right - 190, bottom + 46, onSurf, 22f)
         // Dome
         val dome = Path()
-        ref.temps.indices.forEach { i -> val px = x(ref.hLiquid[i]); val py = y(ref.pBubble[i]); if (i == 0) dome.moveTo(px, py) else dome.lineTo(px, py) }
-        ref.temps.indices.reversed().forEach { i -> dome.lineTo(x(ref.hVapor[i]), y(ref.pDew[i])) }
+        val liq = ref.temps.indices.filter { !ref.hLiquid[it].isNaN() }
+        liq.forEachIndexed { k, i -> val px = x(ref.hLiquid[i]); val py = y(ref.pBubble[i]); if (k == 0) dome.moveTo(px, py) else dome.lineTo(px, py) }
+        ref.temps.indices.reversed().filter { !ref.hVapor[it].isNaN() }.forEach { i -> dome.lineTo(x(ref.hVapor[i]), y(ref.pDew[i])) }
         drawPath(dome, onSurf, style = Stroke(3f))
         // Isotherms (superheated region), every 40 F
         ref.shTemps.forEachIndexed { j, tF ->
@@ -158,11 +175,12 @@ private fun PhCanvas(ref: Refrigerant, cycle: Cycle?) {
             }
         }
         // Cycle
-        cycle?.points?.takeIf { it.size >= 2 }?.let { pts ->
-            val c = Path()
-            pts.forEachIndexed { i, p -> if (i == 0) c.moveTo(x(p.h), y(p.pAbs)) else c.lineTo(x(p.h), y(p.pAbs)) }
-            if (pts.size == 4) c.close()
-            drawPath(c, Color(0xFFEF6C00), style = Stroke(4f))
+        cycle?.takeIf { it.points.isNotEmpty() }?.let { cy ->
+            val pts = cy.points
+            for (i in 0 until 4) {
+                val a = cy.slots[i]; val b = cy.slots[(i + 1) % 4]
+                if (a != null && b != null) drawLine(Color(0xFFEF6C00), Offset(x(a.h), y(a.pAbs)), Offset(x(b.h), y(b.pAbs)), 4f)
+            }
             pts.forEach { p -> drawCircle(Color(0xFFEF6C00), 8f, Offset(x(p.h), y(p.pAbs))); label(p.name.substringBefore(' '), x(p.h) + 8, y(p.pAbs) - 8, onSurf, 26f, bold = true) }
             // NRE and heat-of-compression bars under the dome
             val p4 = pts.firstOrNull { it.name.startsWith("4") }; val p1 = pts.firstOrNull { it.name.startsWith("1") }; val p2 = pts.firstOrNull { it.name.startsWith("2") }

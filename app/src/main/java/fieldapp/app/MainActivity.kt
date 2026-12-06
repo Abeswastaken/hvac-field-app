@@ -111,7 +111,8 @@ private fun AppNav() {
             }
             composable("check/{id}") { b ->
                 val id = b.arguments!!.getString("id")!!
-                CheckScreen(id, onBack = { nav.popBackStack() }, onReport = { nav.navigate("report/$id") }, onPh = { nav.navigate("phCheck/$id") }, onPsych = { nav.navigate("psychCheck/$id") })
+                CheckScreen(id, onBack = { nav.popBackStack() }, onReport = { nav.navigate("report/$id") }, onPh = { nav.navigate("phCheck/$id") }, onPsych = { nav.navigate("psychCheck/$id") },
+                    onEditAsset = { siteId, assetId -> nav.navigate("assetEdit/$siteId/$assetId") })
             }
             composable("report/{id}") { b -> ReportScreen(b.arguments!!.getString("id")!!, onBack = { nav.popBackStack() }) }
             composable("pt") { PtScreen() }

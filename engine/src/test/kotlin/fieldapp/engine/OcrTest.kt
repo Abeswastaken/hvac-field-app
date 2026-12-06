@@ -25,4 +25,15 @@ class OcrTest {
         assertEquals("30", m["mocp"]?.value)
         assertEquals("R-410A", m["refrigerant"]?.value)
     }
+
+    /** Review WF5: "MIN/MAX VOLTS 187/253" sets min 187 and max 253, not max 187. */
+    @Test fun pairedMinMax() {
+        val fields = listOf(
+            AssetField("nameplate_volts_min", "Min volts", "number", ocrKeys = listOf("MIN VOLTS", "VOLTAGE RANGE MIN")),
+            AssetField("nameplate_volts_max", "Max volts", "number", ocrKeys = listOf("MAX VOLTS", "VOLTAGE RANGE MAX")),
+        )
+        val m = OcrMatcher.match("VOLTS 208/230 PH 1\nMIN/MAX VOLTS 187/253", fields).associateBy { it.key }
+        assertEquals("187", m["nameplate_volts_min"]?.value)
+        assertEquals("253", m["nameplate_volts_max"]?.value)
+    }
 }

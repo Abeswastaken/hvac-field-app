@@ -1,6 +1,10 @@
 package fieldapp.app.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -65,9 +69,46 @@ import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonPrimitive
 
 private val SAT_FNS = setOf("sat_temp", "superheat", "subcooling")
+private fun t(eng: CheckEngine) = eng.template
+
+/** "Indoor unit · Gas furnace · Carrier 59SC5A060 · s/n X" from the unit's keys. */
+fun unitHeaderText(t: Template, role: String, asset: Map<String, Any?>): String {
+    val c = t.componentByRole[role] ?: return role
+    fun v(k: String) = asset["$role.$k"]?.let { if (it is List<*>) it.filterNotNull().joinToString(", ") else it.toString() }?.takeIf { it.isNotBlank() }
+    return listOfNotNull(c.label, v("tag"), v("type")?.let { fieldapp.engine.Components.typeLabel(t, role, it) },
+        listOfNotNull(v("make"), v("model")).joinToString(" ").ifBlank { null }, v("serial")?.let { "s/n $it" }).joinToString(" · ")
+}
+
+/** Asset summary at the top of a check, with Edit, and a note when the asset changed since the check was done (review C2, H9). */
+@Composable
+private fun AssetCard(oc: OpenCheck, collapsed: MutableList<String>, onEdit: () -> Unit, onUseCurrent: () -> Unit) {
+    val m = oc.assetMap
+    val t = oc.engine.template
+    val open = "asset_card" !in collapsed
+    CollapsibleHeader("Asset", open, { if (open) collapsed.add("asset_card") else collapsed.remove("asset_card") }) {
+        TextButton(onClick = onEdit) { Text("Edit asset", fontSize = 12.sp) }
+    }
+    if (!open) return
+    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
+        fun s(k: String) = m[k]?.let { fieldapp.app.data.ReportValue.plain(it) }
+        LabelValue("Tag", s("tag"))
+        if (t.components.isEmpty()) {
+            LabelValue("Make / model", listOfNotNull(s("make"), s("model")).joinToString(" ").ifBlank { null })
+            LabelValue("Serial", s("serial"))
+        } else t.components.forEach { c -> Text(unitHeaderText(t, c.role, m), fontSize = 13.sp) }
+        LabelValue("Refrigerant", s("refrigerant"))
+        LabelValue("Location", oc.asset.location)
+        if (oc.entity.assetRevision != oc.asset.currentRevision) {
+            Text("This check uses the asset as it was at revision ${oc.entity.assetRevision}; the asset is now revision ${oc.asset.currentRevision}.",
+                fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary)
+            TextButton(onClick = onUseCurrent) { Text("Use the current nameplate for this check", fontSize = 12.sp) }
+        }
+    }
+}
 
 @Composable
-fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh: () -> Unit, onPsych: () -> Unit) {
+fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh: () -> Unit, onPsych: () -> Unit,
+                onEditAsset: (siteId: String, assetId: String) -> Unit) {
     val r = repo()
     val scope = rememberCoroutineScope()
     var open by remember { mutableStateOf<OpenCheck?>(null) }
@@ -80,12 +121,17 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
     var showFaults by remember { mutableStateOf(false) }
     var showOverlays by remember { mutableStateOf(false) }
     var confirmComplete by remember { mutableStateOf(false) }
-    var hiddenNote by remember { mutableStateOf(true) }
+    var hiddenNote by rememberSaveable { mutableStateOf(true) }
+    var reload by remember { mutableIntStateOf(0) }
+    var editingAsset by rememberSaveable { mutableStateOf(false) }
+    LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (editingAsset) { editingAsset = false; reload++ } }
+    val collapsed = rememberCollapsed(checkId)
 
-    LaunchedEffect(checkId) {
+    LaunchedEffect(checkId, reload) {
         val o = r.openCheck(checkId)
         open = o; entity = o?.entity
         overrides = o?.entity?.overridesJson?.let { fieldapp.app.data.Values.decodeList(it).toSet() } ?: emptySet()
+        tick++
     }
     val oc = open ?: run { Scaffold(topBar = { BackBar("Loading...", onBack) }) { Text("", Modifier.padding(it)) }; return }
     val eng = oc.engine
@@ -97,6 +143,10 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
         saveJob?.cancel()
         saveJob = scope.launch { delay(500); r.saveCheck(e, eng, overrides) }
     }
+    /** Save now on a scope that outlives the screen (back gesture, app to background: review H4). */
+    fun flush() { saveJob?.cancel(); val ov = overrides; r.appScope.launch { r.saveCheck(e, eng, ov) } }
+    BackHandler { flush(); onBack() }
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { flush() }
     fun set(fid: String, inst: Int?, v: Any?) {
         eng.setEntered(fid, inst, v)
         if (t.fieldById[fid]?.autoFrom != null) {
@@ -107,7 +157,7 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
     }
     fun setMode(m: String) {
         val n = e.copy(mode = m); entity = n
-        scope.launch { r.dao.upsertCheck(n); r.saveCheck(n, eng, overrides) }
+        scope.launch { r.dao.updateCheckMode(n.id, m) }
     }
 
     @Suppress("UNUSED_VARIABLE") val recomposeOn = tick
@@ -116,8 +166,10 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
 
     Scaffold(topBar = {
         Column {
-            BackBar(t.title, { saveJob?.cancel(); scope.launch { r.saveCheck(e, eng, overrides); onBack() } },
-                subtitle = "${fmtDate(e.startedAt)} · ${fmtNum(e.elevationFt)} ft" + (if (oc.overlays.isNotEmpty()) " · " + oc.overlays.joinToString { it.manufacturer?.make ?: it.id } else "")) {
+            // Title is the unit's tag, so RTU-2's readings don't go into RTU-3's check (review H9).
+            BackBar((oc.assetMap["tag"]?.toString()?.takeIf { it.isNotBlank() } ?: "(no tag)"), { flush(); onBack() },
+                subtitle = "${t.title.substringBefore(" (").substringBefore(",")} · ${fmtDay(e.startedAt)} · ${fmtNum(e.elevationFt)} ft" +
+                    (if (oc.overlays.isNotEmpty()) " · " + oc.overlays.joinToString { it.manufacturer?.make ?: it.id } else "")) {
                 IconButton(onClick = { scope.launch { r.saveCheck(e, eng, overrides); onReport() } }) { Icon(Icons.Default.Description, "Report") }
                 IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, "More") }
                 DropdownMenu(menu, { menu = false }) {
@@ -125,25 +177,40 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                     DropdownMenuItem(text = { Text("Manufacturer add-ons") }, onClick = { menu = false; showOverlays = true })
                     DropdownMenuItem(text = { Text("Plot on P-H chart") }, onClick = { menu = false; scope.launch { r.saveCheck(e, eng, overrides); onPh() } })
                     DropdownMenuItem(text = { Text("Plot on psych chart") }, onClick = { menu = false; scope.launch { r.saveCheck(e, eng, overrides); onPsych() } })
+                    DropdownMenuItem(text = { Text("Edit asset") }, onClick = { menu = false; flush(); editingAsset = true; onEditAsset(oc.asset.siteId, oc.asset.id) })
                     DropdownMenuItem(text = { Text(if (e.completedAt == null) "Mark complete" else "Reopen") }, onClick = { menu = false; confirmComplete = true })
                 }
             }
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                 MODE_ORDER.forEach { m -> FilterChip(selected = mode == m, onClick = { setMode(m) }, label = { Text(modeTitle(m), fontSize = 12.sp) }) }
                 Spacer(Modifier.weight(1f))
-                listOf(Severity.CRITICAL, Severity.ALERT, Severity.WATCH).forEach { s -> counts[s]?.let { n -> SeverityChip(s); Text(" $n ", fontSize = 12.sp) } }
+                listOf(Severity.CRITICAL, Severity.ALERT, Severity.WATCH).forEach { s -> counts[s]?.let { n -> SeverityChip(s); Text("$n ", fontSize = 12.sp) } }
             }
         }
     }) { pad ->
         LazyColumn(Modifier.padding(pad).fillMaxSize()) {
+            item(key = "asset_card") { AssetCard(oc, collapsed, onEdit = { flush(); editingAsset = true; onEditAsset(oc.asset.siteId, oc.asset.id) },
+                onUseCurrent = { scope.launch { flush(); r.useCurrentAsset(e); reload++ } }) }
             if (hiddenNote) item {
-                Text("Readings are shared across the three modes. Values hidden in this mode are kept and can still go in the report.",
+                Text("Readings are shared across the three modes. Values hidden in this mode are kept and can still go in the report. Tap to hide.",
                     fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.fillMaxWidth().clickable { hiddenNote = false }.padding(8.dp))
             }
             val visible = t.sections.filter { mode in it.modes }
             val shownGroups = mutableSetOf<String>()
+            var lastUnit: String? = "\u0000"
             for (s in visible) {
+                // Unit header before the first section of each unit (phase 3 C4); collapsing it hides that unit's sections.
+                if (t.components.isNotEmpty() && s.component != lastUnit && eng.sectionVisible(s, mode)) {
+                    lastUnit = s.component
+                    val unitKey = "unit_" + (s.component ?: "system")
+                    val label = s.component?.let { role -> unitHeaderText(t, role, oc.assetMap) } ?: "System (both units)"
+                    item(key = "u_${unitKey}_${s.id}") {
+                        CollapsibleHeader(label, unitKey !in collapsed, { if (unitKey in collapsed) collapsed.remove(unitKey) else collapsed.add(unitKey) },
+                            modifier = Modifier.padding(top = 6.dp))
+                    }
+                }
+                if (t.components.isNotEmpty() && ("unit_" + (s.component ?: "system")) in collapsed) continue
                 val g = s.repeatGroup
                 val insts: List<Int?> = g?.let { eng.instances(it) } ?: listOf(null)
                 for (inst in insts) {
@@ -152,29 +219,42 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                     if (!eng.sectionVisible(s, mode, inst)) continue
                     val fields = s.fields.mapNotNull { t.fieldById[it] }.filter { eng.fieldVisible(it, s, mode, inst) }
                     if (fields.isEmpty()) continue
+                    val secKey = "s_${s.id}_$inst"
+                    val isOpen = secKey !in collapsed
                     item(key = "h_${s.id}_$inst") {
                         val title = if (inst != null) "${s.repeat?.label ?: "Unit"} $inst · ${s.title}" else s.title
-                        SectionHeader(title) {
+                        val filled = fields.count { !CheckEngine.isEmptyValue(eng.get(it.id, inst)) }
+                        val worst = fields.filter { eng.isShown(it.id, inst) }.mapNotNull { eng.evaluate(it.id, inst).severity }.maxByOrNull { it.ordinal }
+                        CollapsibleHeader(title, isOpen, { if (isOpen) collapsed.add(secKey) else collapsed.remove(secKey) }) {
+                            if (worst != null && worst != Severity.OK) SeverityChip(worst)
+                            Text(" $filled/${fields.size}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (showCtl && g != null) {
                                 val rep = eng.groupRepeat(g)
                                 IconButton(onClick = { if (insts.size > (rep?.min ?: 1)) { eng.repeatCounts[g] = insts.size - 1; eng.recompute(); tick++; persist() } }) { Icon(Icons.Default.Remove, "Remove ${s.repeat?.label}") }
                                 IconButton(onClick = { if (insts.size < (rep?.max ?: 8)) { eng.repeatCounts[g] = insts.size + 1; eng.recompute(); tick++; persist() } }) { Icon(Icons.Default.Add, "Add ${s.repeat?.label}") }
                             }
                         }
-                        s.description?.let { Hint(it) }
+                        if (isOpen) s.description?.let { Hint(it) }
                     }
+                    if (!isOpen) continue
                     if (s.fields.containsAll(listOf("sp_unit_in", "sp_unit_out"))) item(key = "sp_${s.id}_$inst") { StaticPressureStrip(eng, inst, tick) }
                     items(fields, key = { "f_${it.id}_$inst" }) { f ->
-                        FieldRow(f, inst, eng, tick, oc, onSet = { v -> set(f.id, inst, v) }, onInfo = { info = f to inst }, onUpdateAsset = { v ->
-                            scope.launch {
-                                val key = f.assetLink!!.removePrefix("asset:")
-                                r.updateAssetKeys(e.assetId, mapOf(key to v), "changed during check ${fmtDate(e.startedAt)}")?.let { a ->
-                                    eng.asset[key] = v
-                                    val n = e.copy(assetRevision = a.currentRevision); entity = n; r.dao.upsertCheck(n)
-                                    eng.recompute(); tick++
+                        FieldRow(f, inst, eng, tick, oc, onSet = { v -> set(f.id, inst, v) }, onInfo = { info = f to inst },
+                            onNote = { txt ->
+                                val k = eng.noteKey(f.id, inst)
+                                if (txt.isBlank()) eng.entered.remove(k) else eng.entered[k] = txt
+                                persist()
+                            },
+                            onUpdateAsset = { v ->
+                                scope.launch {
+                                    val key = f.assetLink!!.removePrefix("asset:")
+                                    r.updateAssetKeys(e.assetId, mapOf(key to v), "changed during check ${fmtDate(e.startedAt)}")?.let { a ->
+                                        eng.asset[key] = v
+                                        r.dao.updateCheckRevision(e.id, a.currentRevision); entity = e.copy(assetRevision = a.currentRevision)
+                                        eng.recompute(); tick++
+                                    }
                                 }
-                            }
-                        })
+                            })
                     }
                 }
             }
@@ -200,8 +280,9 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
             title = { Text(if (e.completedAt == null) "Mark complete?" else "Reopen check?") },
             text = { Text(if (missing.isEmpty()) "All required fields for ${modeTitle(mode)} are filled." else "Still empty: " + missing.joinToString { (f, i) -> f.label + (i?.let { " ($it)" } ?: "") }) },
             confirmButton = { TextButton(onClick = {
-                val n = e.copy(completedAt = if (e.completedAt == null) now() else null); entity = n
-                scope.launch { r.dao.upsertCheck(n); r.saveCheck(n, eng, overrides) }; confirmComplete = false
+                val done = e.completedAt == null
+                val n = e.copy(completedAt = if (done) now() else null); entity = n
+                scope.launch { r.saveCheck(n, eng, overrides); r.setCompleted(oc.copy(entity = n), done) }; confirmComplete = false
             }) { Text(if (e.completedAt == null) (if (missing.isEmpty()) "Complete" else "Complete anyway") else "Reopen") } },
             dismissButton = { TextButton(onClick = { confirmComplete = false }) { Text("Cancel") } })
     }
@@ -223,14 +304,16 @@ fun seaLevelText(f: Field, inst: Int?, eng: CheckEngine, computer: fieldapp.engi
 }
 
 @Composable
-private fun FieldRow(f: Field, inst: Int?, eng: CheckEngine, tick: Int, oc: OpenCheck, onSet: (Any?) -> Unit, onInfo: () -> Unit, onUpdateAsset: (Any?) -> Unit) {
+private fun FieldRow(f: Field, inst: Int?, eng: CheckEngine, tick: Int, oc: OpenCheck, onSet: (Any?) -> Unit, onInfo: () -> Unit,
+                     onNote: (String) -> Unit, onUpdateAsset: (Any?) -> Unit) {
     val r = repo()
     val v = eng.get(f.id, inst)
     val ev = remember(tick, f.id, inst) { eng.evaluate(f.id, inst) }
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(f.label, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-            SeverityChip(ev.severity?.takeIf { it != Severity.OK } ?: ev.severity, ev.capped)
+            // Only out-of-range values carry a chip; a green "ok" on every row hid the ones that matter (review WF11).
+            ev.severity?.takeIf { it != Severity.OK }?.let { SeverityChip(it, ev.capped) }
             if (ev.target?.status == "unverified" || ev.target?.status == "conflicting") Text(" ⚠", color = Color(0xFFEF6C00))
             SmallInfoButton(onInfo)
         }
@@ -256,7 +339,16 @@ private fun FieldRow(f: Field, inst: Int?, eng: CheckEngine, tick: Int, oc: Open
                 @Suppress("UNCHECKED_CAST") val sel = (v as? List<*>)?.map { it.toString() } ?: emptyList()
                 MultiChoice(f.choices.map { it.value to it.label }, sel) { onSet(it.ifEmpty { null }) }
             }
-            "passfail" -> ChipChoice(listOf("pass" to "Pass", "fail" to "Fail", "na" to "N/A"), v?.toString()) { onSet(it) }
+            "passfail" -> {
+                ChipChoice(listOf("pass" to "Pass", "fail" to "Fail", "na" to "N/A"), v?.toString()) { onSet(it) }
+                // Optional note when Fail is picked (Jake's R6); blank is handled as before, kept if the value changes back.
+                if (v?.toString() == "fail" && f.failNote) {
+                    val k = eng.noteKey(f.id, inst)
+                    var note by remember(k) { mutableStateOf(eng.entered[k]?.toString() ?: "") }
+                    OutlinedTextField(note, { note = it; onNote(it) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                        placeholder = { Text(f.failNoteHint ?: "What failed? (optional)") })
+                }
+            }
             "boolean" -> Row(verticalAlignment = Alignment.CenterVertically) {
                 Switch(checked = v == true, onCheckedChange = { onSet(if (it) true else null) }); Text(if (v == true) "  Yes" else "  No")
             }
@@ -267,17 +359,20 @@ private fun FieldRow(f: Field, inst: Int?, eng: CheckEngine, tick: Int, oc: Open
         }
         f.help?.let { Hint(it) }
         ev.target?.let { tg -> if (ev.severity != null && ev.severity != Severity.OK) Hint(ev.bandText ?: tg.text) }
-        // Asset-linked field changed in the check: offer to update the asset (creates a revision).
+        // Linked field: shows the asset value until the tech types one (review WF2). A typed value is for this check only;
+        // "Also fix the asset" writes it to the asset as a new revision.
         f.assetLink?.let { link ->
-            val av = eng.asset[link.removePrefix("asset:")]
-            val differs = when {
-                CheckEngine.isEmptyValue(v) -> false
+            if (eng.isFromAsset(f.id, inst)) Hint("From the asset nameplate (r${oc.entity.assetRevision}). Type a value to use a different one in this check.")
+            val key = link.removePrefix("asset:")
+            val av = eng.assetValue(key, inst)
+            val typed = eng.entered.containsKey(eng.key(f.id, inst))
+            val differs = typed && when {
                 av == null -> true
                 CheckEngine.numberOf(av) != null && CheckEngine.numberOf(v) != null -> CheckEngine.numberOf(av) != CheckEngine.numberOf(v)
                 else -> av.toString() != v.toString()
             }
-            if (differs)
-                TextButton(onClick = { onUpdateAsset(v) }) { Text("Update asset (now ${av?.let { fieldapp.app.data.ReportValue.plain(it) } ?: "empty"})", fontSize = 12.sp) }
+            if (differs && t(eng).repeatOf[f.id] == null)
+                TextButton(onClick = { onUpdateAsset(v) }) { Text("This check only. Also fix the asset (now ${av?.let { fieldapp.app.data.ReportValue.plain(it) } ?: "empty"})", fontSize = 12.sp) }
         }
     }
     HorizontalDivider(Modifier.padding(horizontal = 12.dp))
@@ -305,7 +400,7 @@ private fun HintsPanel(eng: CheckEngine, tick: Int, mode: String) {
     val t = eng.template
     Column(Modifier.fillMaxWidth().padding(top = 12.dp)) {
         SectionHeader("What to check next")
-        if (rules.isEmpty()) Text("No rule matched the readings so far. Rules fire as readings go out of their normal range.",
+        if (rules.isEmpty()) Text("No rule matched. Rules only cover out-of-range readings so far, not failed pass/fail items or the complaint: a clear panel is not an all-clear.",
             fontSize = 13.sp, modifier = Modifier.padding(12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
         rules.forEach { m ->
             Card(Modifier.fillMaxWidth().padding(8.dp)) {
@@ -352,18 +447,18 @@ private fun HintsPanel(eng: CheckEngine, tick: Int, mode: String) {
         val notes = eng.applicableManufacturerNotes()
         if (issues.isNotEmpty() || notes.isNotEmpty()) SectionHeader("Known issues and manufacturer notes")
         issues.forEach { k ->
-            val sc = eng.itemScope(k.appliesTo?.models, k.id)
+            val sc = when (eng.knownIssueStatus(k)) { CheckEngine.SHOW -> ItemScope.IN; CheckEngine.NOT_ENTERED -> ItemScope.MODEL_NOT_ENTERED; else -> ItemScope.OUT }
             if (sc == ItemScope.OUT) return@forEach
             Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
                 Row { Text(k.title, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f)); StatusWord(k.status) }
                 Text(k.text, fontSize = 13.sp)
                 k.checks.forEach { Text("• $it", fontSize = 12.sp) }
-                if (sc == ItemScope.MODEL_NOT_ENTERED) Text("Model not entered: may not apply to this unit.", fontSize = 11.sp, color = MaterialTheme.colorScheme.secondary)
+                if (sc == ItemScope.MODEL_NOT_ENTERED) Text("Make or model not entered: may not apply to this unit.", fontSize = 11.sp, color = MaterialTheme.colorScheme.secondary)
                 if (k.refs.isNotEmpty()) Row { k.refs.forEach { id -> Text(id + "  ", fontSize = 12.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.clickable { refShown = id }) } }
             }
         }
         notes.forEach { n ->
-            val sc = eng.itemScope(n.models, n.id)
+            val sc = when (eng.manufacturerNoteStatus(n)) { CheckEngine.SHOW -> ItemScope.IN; CheckEngine.NOT_ENTERED -> ItemScope.MODEL_NOT_ENTERED; else -> ItemScope.OUT }
             if (sc == ItemScope.OUT) return@forEach
             Column(Modifier.padding(horizontal = 12.dp, vertical = 6.dp)) {
                 Row { Text(n.title ?: n.make, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f)); StatusWord(n.status) }
@@ -371,7 +466,7 @@ private fun HintsPanel(eng: CheckEngine, tick: Int, mode: String) {
                 Text(n.text, fontSize = 13.sp)
                 n.checks.forEach { Text("• $it", fontSize = 12.sp) }
                 n.appliesToText?.let { Text(it, fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-                if (sc == ItemScope.MODEL_NOT_ENTERED) Text("Model not entered: may not apply to this unit.", fontSize = 11.sp, color = MaterialTheme.colorScheme.secondary)
+                if (sc == ItemScope.MODEL_NOT_ENTERED) Text("Make or model not entered: may not apply to this unit.", fontSize = 11.sp, color = MaterialTheme.colorScheme.secondary)
             }
         }
     }

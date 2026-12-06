@@ -27,7 +27,8 @@ object OcrMatcher {
             val hits = mutableListOf<Pair<String, String>>()
             for ((i, raw) in lines.withIndex()) {
                 val l = norm(raw)
-                val k = keys.firstOrNull { key -> Regex("""(^|[^A-Z])${Regex.escape(key)}([^A-Z]|$)""").containsMatchIn(l) } ?: continue
+                // A slash is not a boundary: "MIN/MAX VOLTS" must not read as "MAX VOLTS" (review WF5).
+                val k = keys.firstOrNull { key -> Regex("""(^|[^A-Z/])${Regex.escape(key)}([^A-Z/]|$)""").containsMatchIn(l) } ?: continue
                 val after = l.substring(l.indexOf(k) + k.length).trimStart(' ', '.', ':', '#', '-', '=')
                 val v = valueFor(f, after) ?: lines.getOrNull(i + 1)?.let { valueFor(f, norm(it)) }
                 if (v != null) hits += v to raw
@@ -38,6 +39,33 @@ object OcrMatcher {
             }
             val distinct = hits.map { it.first }.distinct()
             if (distinct.isNotEmpty()) out += OcrProposal(f.key, f.label, distinct.first(), hits.first().second, distinct.drop(1))
+        }
+        out += pairedMinMax(lines, all, out.map { it.key }.toSet())
+        return out
+    }
+
+    /**
+     * "MIN/MAX VOLTS 187/253": a min key "MIN <x>" and a max key "MAX <x>" printed together give the first number to
+     * the min field and the second to the max field (review WF5).
+     */
+    private fun pairedMinMax(lines: List<String>, fields: List<AssetField>, taken: Set<String>): List<OcrProposal> {
+        val out = mutableListOf<OcrProposal>()
+        for (fMin in fields) {
+            val minKey = fMin.ocrKeys.map(::norm).firstOrNull { it.startsWith("MIN ") } ?: continue
+            val rest = minKey.removePrefix("MIN ")
+            val fMax = fields.firstOrNull { g -> g !== fMin && g.ocrKeys.map(::norm).any { it == "MAX $rest" } } ?: continue
+            if (fMin.key in taken || fMax.key in taken) continue
+            val rx = Regex("""MIN\s*[/\-]\s*MAX\.?\s*${Regex.escape(rest)}""")
+            for (raw in lines) {
+                val l = norm(raw)
+                val m = rx.find(l) ?: continue
+                val nums = NUM.findAll(l.substring(m.range.last + 1)).map { it.value.replace(',', '.') }.take(2).toList()
+                if (nums.size == 2) {
+                    out += OcrProposal(fMin.key, fMin.label, nums[0], raw)
+                    out += OcrProposal(fMax.key, fMax.label, nums[1], raw)
+                    break
+                }
+            }
         }
         return out
     }
