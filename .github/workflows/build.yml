@@ -1,0 +1,45 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Engine tests (golden cases, bundled data)
+        run: ./gradlew :engine:test --console=plain
+      - name: Decode signing key
+        env:
+          KEYSTORE_B64: ${{ secrets.FIELDAPP_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/fieldapp.jks"
+            echo "FIELDAPP_KEYSTORE=$RUNNER_TEMP/fieldapp.jks" >> "$GITHUB_ENV"
+          fi
+      - name: Build release APK
+        env:
+          FIELDAPP_KEYSTORE_PASSWORD: ${{ secrets.FIELDAPP_KEYSTORE_PASSWORD }}
+          FIELDAPP_KEY_ALIAS: ${{ secrets.FIELDAPP_KEY_ALIAS }}
+          FIELDAPP_KEY_PASSWORD: ${{ secrets.FIELDAPP_KEY_PASSWORD }}
+        run: ./gradlew :app:assembleRelease --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: field-checks-apk
+          path: app/build/outputs/apk/release/*.apk
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: reports
+          path: |
+            engine/build/reports
+            app/build/reports
