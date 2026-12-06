@@ -1583,6 +1583,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1598,6 +1599,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1612,6 +1614,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -1646,6 +1649,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1669,6 +1673,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1893,6 +1898,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1908,6 +1914,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1922,6 +1929,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -1956,6 +1964,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1979,6 +1988,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1996,6 +2006,7 @@
    "type": "number",
    "unit": "VA",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "indoor.transformer_va",
@@ -2014,6 +2025,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2389,6 +2401,7 @@
    "unit": "in. w.c.",
    "decimals": 3,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2402,6 +2415,7 @@
    "label": "Water detection / leak sensor tested",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2489,6 +2503,7 @@
    "unit": "in. w.c.",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2703,6 +2718,7 @@
    "label": "Refrigerant confirmed on tag / label",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2937,6 +2953,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "help": "The app uses the liquid line pressure unless only discharge was taken."
@@ -3411,6 +3428,7 @@
    "label": "Compressor model",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "compressor_model"
@@ -4145,6 +4163,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -4161,6 +4180,7 @@
    "label": "Crankcase heater working",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -4179,6 +4199,7 @@
    "unit": "A",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -4189,6 +4210,7 @@
    "unit": "A",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "compute": {
@@ -4471,6 +4493,7 @@
    "label": "Start components (start cap / relay / kit)",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -4543,6 +4566,7 @@
    "unit": "%",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -4817,6 +4841,7 @@
    "unit": "in",
    "decimals": 1,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -4832,6 +4857,7 @@
    "unit": "in",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -4860,6 +4886,7 @@
    "label": "Evaporator fan: belt condition, tension and sheave alignment",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -4881,6 +4908,7 @@
    "label": "Evaporator fan: belt size / quantity",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -4903,6 +4931,7 @@
    "label": "Evaporator fan: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -5135,6 +5164,7 @@
    "label": "Remote condenser / drycooler fan: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -5216,6 +5246,7 @@
    "label": "Filter size / type / MERV / quantity",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },

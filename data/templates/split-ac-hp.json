@@ -1801,6 +1801,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1816,6 +1817,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1830,6 +1832,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -1864,6 +1867,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1887,6 +1891,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2111,6 +2116,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2126,6 +2132,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2140,6 +2147,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -2174,6 +2182,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2197,6 +2206,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2214,6 +2224,7 @@
    "type": "number",
    "unit": "VA",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "indoor.transformer_va",
@@ -2232,6 +2243,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2829,6 +2841,7 @@
    "unit": "F",
    "decimals": 1,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2933,6 +2946,7 @@
    "unit": "%",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "compute": {
@@ -2999,6 +3013,7 @@
    "label": "Liquid line size (OD)",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -3007,6 +3022,7 @@
    "label": "Suction / vapor line size (OD)",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -3015,6 +3031,7 @@
    "label": "Suction / vapor line insulation intact",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -3101,6 +3118,7 @@
    "label": "Refrigerant confirmed on tag / label",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -3335,6 +3353,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "help": "The app uses the liquid line pressure unless only discharge was taken."
@@ -3809,6 +3828,7 @@
    "label": "Compressor model",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "outdoor.compressor_model"
@@ -4158,6 +4178,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -4174,6 +4195,7 @@
    "label": "Crankcase heater working",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -4192,6 +4214,7 @@
    "unit": "A",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -4202,6 +4225,7 @@
    "unit": "A",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "compute": {
@@ -4344,6 +4368,7 @@
    "label": "Start components (start cap / relay / kit)",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -4538,6 +4563,7 @@
    "label": "Outdoor fan: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -4782,6 +4808,7 @@
    "unit": "in",
    "decimals": 1,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -4797,6 +4824,7 @@
    "unit": "in",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -4825,6 +4853,7 @@
    "label": "Indoor blower: belt condition, tension and sheave alignment",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -4846,6 +4875,7 @@
    "label": "Indoor blower: belt size / quantity",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -4868,6 +4898,7 @@
    "label": "Indoor blower: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -5164,6 +5195,7 @@
    "label": "Altitude conversion / derate per manufacturer (orifices, pressure switch kit)",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -5587,6 +5619,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "indoor.heat_type"
@@ -5815,6 +5848,7 @@
    "unit": "ppm",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -5841,6 +5875,7 @@
    "unit": "F",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": [
@@ -5980,6 +6015,7 @@
    "unit": "in. w.c.",
    "decimals": 3,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -6144,6 +6180,7 @@
    "label": "Vent, combustion air and flue connections sound",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -6169,6 +6206,7 @@
    "label": "Condensate trap, drain and neutralizer (condensing)",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -6307,6 +6345,7 @@
    "label": "Filter size / type / MERV / quantity",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -6355,6 +6394,7 @@
    "unit": "in. w.c.",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -6365,6 +6405,7 @@
    "unit": "in",
    "decimals": 1,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "compute": {
@@ -6390,6 +6431,7 @@
    "unit": "in",
    "decimals": 1,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "compute": {

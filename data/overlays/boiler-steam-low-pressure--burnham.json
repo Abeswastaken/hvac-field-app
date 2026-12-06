@@ -46,6 +46,7 @@
    "title": "Burnham: manufacturer maintenance",
    "description": "Maintenance items from Burnham documents.",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "fields": [

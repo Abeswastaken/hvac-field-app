@@ -51,6 +51,7 @@
    "title": "Lochinvar: manufacturer maintenance",
    "description": "Maintenance items from Lochinvar documents.",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "fields": [

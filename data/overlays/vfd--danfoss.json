@@ -54,6 +54,7 @@
    "title": "Danfoss: manufacturer maintenance",
    "description": "Maintenance items from Danfoss documents.",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "fields": [

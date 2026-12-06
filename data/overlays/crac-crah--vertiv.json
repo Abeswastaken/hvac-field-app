@@ -86,6 +86,7 @@
    "title": "Vertiv: manufacturer maintenance",
    "description": "Maintenance items from Vertiv documents.",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "fields": [

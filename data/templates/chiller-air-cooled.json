@@ -743,6 +743,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -758,6 +759,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -772,6 +774,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -806,6 +809,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -829,6 +833,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -846,6 +851,7 @@
    "type": "number",
    "unit": "VA",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "transformer_va",
@@ -864,6 +870,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1116,6 +1123,7 @@
    "label": "Chilled water flow switch / proving tested",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1126,6 +1134,7 @@
    "unit": "%",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1489,6 +1498,7 @@
    "unit": "h",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1498,6 +1508,7 @@
    "type": "number",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1527,6 +1538,7 @@
    "label": "Starter / contactor / VFD condition and terminations",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1776,6 +1788,7 @@
    "label": "Condenser fan: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1801,6 +1814,7 @@
    "label": "Coils cleaned this visit",
    "type": "boolean",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2033,6 +2047,7 @@
    "label": "Chilled water pump: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2043,6 +2058,7 @@
    "unit": "lb",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2051,6 +2067,7 @@
    "label": "Last leak inspection",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2087,6 +2104,7 @@
    "label": "Last oil analysis",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2103,6 +2121,7 @@
    "label": "Last vibration analysis",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2111,6 +2130,7 @@
    "label": "Safeties and controls checked (per manufacturer)",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {

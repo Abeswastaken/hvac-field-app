@@ -231,6 +231,7 @@
    "id": "drive_maint",
    "title": "Drive maintenance and installation",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "fields": [
@@ -528,6 +529,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -543,6 +545,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -557,6 +560,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -591,6 +595,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -614,6 +619,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -671,6 +677,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -679,6 +686,7 @@
    "label": "Drive model",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "drive_model"
@@ -730,6 +738,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -991,6 +1000,7 @@
    "label": "Switching (carrier) frequency",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1076,6 +1086,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1084,6 +1095,7 @@
    "label": "Bypass transfer tested",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -1106,6 +1118,7 @@
    "type": "number",
    "unit": "hp",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "motor_hp"
@@ -1123,6 +1136,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "motor_volts"
@@ -1133,6 +1147,7 @@
    "type": "number",
    "unit": "rpm",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "motor_rpm"
@@ -1177,6 +1192,7 @@
    "label": "Driven load (fan / pump / compressor) and coupling or belt",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1237,6 +1253,7 @@
    "label": "Drive or spare not powered for 1 year or more",
    "type": "boolean",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1245,6 +1262,7 @@
    "label": "DC capacitors reformed before use",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -1288,6 +1306,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1304,6 +1323,7 @@
    "label": "Motor cable symmetrical shielded, 360-degree shield termination both ends, HF bonding",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1342,6 +1362,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1360,6 +1381,7 @@
    "unit": "%",
    "decimals": 1,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {

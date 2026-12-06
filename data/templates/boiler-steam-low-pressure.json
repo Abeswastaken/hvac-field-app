@@ -677,6 +677,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -692,6 +693,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -706,6 +708,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -740,6 +743,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -763,6 +767,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -780,6 +785,7 @@
    "type": "number",
    "unit": "VA",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "transformer_va",
@@ -798,6 +804,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1237,6 +1244,7 @@
    "label": "Altitude conversion / derate per manufacturer (orifices, pressure switch kit)",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1564,6 +1572,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "heat_type"
@@ -1792,6 +1801,7 @@
    "unit": "ppm",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1818,6 +1828,7 @@
    "unit": "F",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": [
@@ -1957,6 +1968,7 @@
    "unit": "in. w.c.",
    "decimals": 3,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -2088,6 +2100,7 @@
    "label": "Vent, combustion air and flue connections sound",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2191,6 +2204,7 @@
    "label": "Pressuretrol pigtail / siphon clear",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2199,6 +2213,7 @@
    "label": "Manual-reset high limit present and tested",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2245,6 +2260,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2270,6 +2286,7 @@
    "label": "LWCO last disassembled / inspected",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2278,6 +2295,7 @@
    "label": "Secondary (redundant) LWCO present and tested",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2295,6 +2313,7 @@
    "label": "LWCO blowdown line open, not plugged or valved, piped near the floor drain",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2339,6 +2358,7 @@
    "unit": "in",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2358,6 +2378,7 @@
    "label": "Hartford loop / equalizer piping present",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {

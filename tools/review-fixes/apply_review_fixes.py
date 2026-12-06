@@ -5,6 +5,8 @@ Idempotent. Each change is listed in docs/DATA-CHANGES.md.
   H6  no OCR keys on 'manifold ... spec at this altitude' asset fields (plate value is sea level)
   H11 low-pressure steam safety valve check (16VAC25-50-370 E, quoted by fetch 2026-12-06)
   H12 ambient CO is the first reading of the job section on fuel-fired sheets
+  T1  Troubleshooting holds every line of Comprehensive and Operational (Jake 2026-12-06: "the troubleshooting
+      should be the biggest sheet, so it should in theory cover all the other bases"; original spec T > C > O)
 """
 import json, glob, os, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data")
@@ -80,6 +82,15 @@ def main():
             if o["field"] in EXCL:
                 for tg in o["targets"]:
                     fix_bands(tid, o["field"], tg)
+        # T1
+        for sec in d.get("sections", []):
+            if "troubleshooting" not in sec["modes"]:
+                sec["modes"] = ["troubleshooting"] + sec["modes"]
+                log.append(f"{tid}: section {sec['id']} added to Troubleshooting")
+        for f in d.get("fields", []):
+            if f.get("modes") and "troubleshooting" not in f["modes"]:
+                f["modes"] = ["troubleshooting"] + f["modes"]
+                log.append(f"{tid}: field {f['id']} added to Troubleshooting")
         for a in d.get("asset_fields", []):
             if "manifold" in a["key"] and a.get("ocr_keys"):
                 a.pop("ocr_keys")

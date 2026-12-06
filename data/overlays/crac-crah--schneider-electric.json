@@ -52,6 +52,7 @@
    "title": "Schneider Electric: manufacturer maintenance",
    "description": "Maintenance items from Schneider Electric documents.",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "fields": [

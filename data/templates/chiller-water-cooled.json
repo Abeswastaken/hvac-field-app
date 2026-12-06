@@ -864,6 +864,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -879,6 +880,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -893,6 +895,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -927,6 +930,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -950,6 +954,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -967,6 +972,7 @@
    "type": "number",
    "unit": "VA",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "transformer_va",
@@ -985,6 +991,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1237,6 +1244,7 @@
    "label": "Chilled water flow switch / proving tested",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1247,6 +1255,7 @@
    "unit": "%",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1357,6 +1366,7 @@
    "label": "Condenser water flow switch tested",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1365,6 +1375,7 @@
    "label": "Last eddy current test / tube inspection",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1381,6 +1392,7 @@
    "label": "Condenser tubes last cleaned",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1735,6 +1747,7 @@
    "unit": "h",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1744,6 +1757,7 @@
    "type": "number",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1773,6 +1787,7 @@
    "label": "Starter / contactor / VFD condition and terminations",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1829,6 +1844,7 @@
    "unit": "min",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1936,6 +1952,7 @@
    "label": "Fill, louvers and drift eliminators clean",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1944,6 +1961,7 @@
    "label": "Distribution nozzles / basin even",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -1952,6 +1970,7 @@
    "label": "Sump and strainer clean; makeup valve works",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1968,6 +1987,7 @@
    "label": "Blowdown (bleed) valve / conductivity controller works",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1987,6 +2007,7 @@
    "unit": "uS/cm",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2003,6 +2024,7 @@
    "label": "Water treatment program current",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2243,6 +2265,7 @@
    "label": "Chilled water pump: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2475,6 +2498,7 @@
    "label": "Condenser water pump: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2719,6 +2743,7 @@
    "unit": "in",
    "decimals": 1,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -2734,6 +2759,7 @@
    "unit": "in",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -2762,6 +2788,7 @@
    "label": "Tower fan: belt condition, tension and sheave alignment",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -2783,6 +2810,7 @@
    "label": "Tower fan: belt size / quantity",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -2805,6 +2833,7 @@
    "label": "Tower fan: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2815,6 +2844,7 @@
    "unit": "lb",
    "decimals": 0,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2823,6 +2853,7 @@
    "label": "Last leak inspection",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2859,6 +2890,7 @@
    "label": "Last oil analysis",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2875,6 +2907,7 @@
    "label": "Last vibration analysis",
    "type": "date",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2883,6 +2916,7 @@
    "label": "Safeties and controls checked (per manufacturer)",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {

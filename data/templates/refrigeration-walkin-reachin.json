@@ -1469,6 +1469,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1484,6 +1485,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1498,6 +1500,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -1532,6 +1535,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1555,6 +1559,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1779,6 +1784,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1794,6 +1800,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1808,6 +1815,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {
@@ -1842,6 +1850,7 @@
    "type": "number",
    "unit": "A",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1865,6 +1874,7 @@
    "label": "Equipment ground conductor landed and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -1882,6 +1892,7 @@
    "type": "number",
    "unit": "VA",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "transformer_va",
@@ -1900,6 +1911,7 @@
    "type": "number",
    "unit": "V",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -2138,6 +2150,7 @@
    "label": "Box thermometer agrees with probe",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2271,6 +2284,7 @@
    "label": "Refrigerant confirmed on tag / label",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2317,6 +2331,7 @@
    "label": "Pump down / control set points",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2325,6 +2340,7 @@
    "label": "Oil type",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2540,6 +2556,7 @@
    "label": "Low pressure cut-out set point",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -2578,6 +2595,7 @@
     }
    ],
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "help": "The app uses the liquid line pressure unless only discharge was taken."
@@ -3103,6 +3121,7 @@
    "label": "Compressor model",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "asset_link": "condensing_unit.compressor_model"
@@ -3538,6 +3557,7 @@
    "label": "Crankcase heater working",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "target": {
@@ -3556,6 +3576,7 @@
    "unit": "A",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -3566,6 +3587,7 @@
    "unit": "A",
    "decimals": 2,
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "compute": {
@@ -3708,6 +3730,7 @@
    "label": "Start components (start cap / relay / kit)",
    "type": "text",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -3953,6 +3976,7 @@
    "label": "Condenser fan: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -4185,6 +4209,7 @@
    "label": "Evaporator fan: wheel / blade clean and tight",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ]
   },
@@ -4401,6 +4426,7 @@
    "label": "Winter flooding charge adequate",
    "type": "passfail",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "show_if": {

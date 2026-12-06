@@ -59,6 +59,7 @@
    "title": "York: manufacturer maintenance",
    "description": "Maintenance items from York documents.",
    "modes": [
+    "troubleshooting",
     "comprehensive"
    ],
    "fields": [

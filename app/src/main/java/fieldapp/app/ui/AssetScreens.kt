@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.filled.DocumentScanner
 import androidx.compose.material3.AssistChip
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.mapSaver
 import androidx.compose.runtime.saveable.rememberSaveable
 import fieldapp.engine.Components
@@ -114,7 +115,7 @@ fun ModePicker(onPick: (String) -> Unit, onDismiss: () -> Unit) {
         confirmButton = {}, dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } })
 }
 
-private val AssetSaver = mapSaver(
+private val AssetSaver: Saver<AssetEntity?, Any> = mapSaver<AssetEntity?>(
     save = { a: AssetEntity? -> if (a == null) emptyMap() else mapOf("id" to a.id, "siteId" to a.siteId, "tag" to a.tag, "templateId" to a.templateId,
         "equipmentType" to a.equipmentType, "make" to a.make, "model" to a.model, "serial" to a.serial, "refrigerant" to a.refrigerant,
         "location" to a.location, "notes" to a.notes, "attrsJson" to a.attrsJson, "rev" to a.currentRevision, "createdAt" to a.createdAt,
@@ -134,7 +135,7 @@ fun AssetEditScreen(siteId: String, assetId: String?, onBack: () -> Unit, onSave
     val ctx = LocalContext.current
     val templates = remember { r.library.baseTemplates() }
     val tempOwner = rememberSaveable { assetId ?: newId() }
-    var asset by rememberSaveable(stateSaver = AssetSaver) { mutableStateOf<AssetEntity?>(null) }
+    var asset by rememberSaveable<AssetEntity?>(stateSaver = AssetSaver) { mutableStateOf(null) }
     val attrs = rememberSaveable(saver = mapSaver(save = { it.toMap() }, restore = { m -> mutableStateMapOf<String, String>().apply { m.forEach { (k, v) -> put(k, v as String) } } })) {
         mutableStateMapOf<String, String>()
     }
