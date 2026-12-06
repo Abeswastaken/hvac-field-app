@@ -1,0 +1,1311 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "rtu-gas-electric--carrier",
+ "version": "1.0.0",
+ "title": "Carrier add-on: Packaged rooftop unit, gas heat / electric cooling",
+ "extends": "rtu-gas-electric@1.1.0",
+ "equipment_types": [
+  "rtu"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Carrier",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Carrier Commercial"
+  ],
+  "controllers": [
+   "IGC (Integrated Gas Unit Controller) red LED",
+   "IGC red LED",
+   "IGC",
+   "PremierLink (SPT T-55/T-56, SAT 33ZCSENSAT, OAT on economizer, RAT)",
+   "ComfortLink (MBB, scrolling marquee)",
+   "ISC (Integrated Staging Control) board"
+  ],
+  "scope_note": "Families the research looked at for Carrier: WeatherMaker 48TC (gas/electric RTU); WeatherExpert 48LC (gas/electric RTU); 48/50PD (older ComfortLink RTU); WeatherMaker 50TCQ / WeatherExpert 50HCQ (packaged heat pump); Residential split Series 24 AC / 25 HP (2012+); Infinity 2-stage heat pump; Single-stage heat pump. Each entry carries its own model scope; an entry applies only to the models its source covers. Bryant and Payne share many Carrier platforms but are separate overlays; items here keep Carrier's model scope."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "carrier_mfg_checks",
+   "title": "Carrier: manufacturer checks",
+   "description": "Checks from Carrier documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "carrier_car_009",
+    "carrier_car_050",
+    "carrier_car_070"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "carrier_car_009",
+   "label": "At 5,000 ft verify burner orifices match the altitude compensation table (Table 11 / Table 12 low NOx) for the unit's input",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CARR-CAR-009"
+   ],
+   "tags": [
+    "manufacturer",
+    "carrier"
+   ],
+   "help": "Applies to: WeatherMaker 48TC 3-6 ton. models as printed: 48TCA04-A07. Source scope: Table 11 (small chassis: 50k/72k/115k/150k Btuh) and Table 12 (low NOx) in 48TCA04-A07 SM. 15-25 ton SM has its own table. Source: Gas Heating System, Table 11 Altitude Compensation.",
+   "target": {
+    "kind": "info",
+    "text": "At 5,000 ft verify burner orifices match the altitude compensation table (Table 11 / Table 12 low NOx) for the unit's input",
+    "status": "secondary",
+    "refs": [
+     "P2-CARR-CAR-009"
+    ]
+   }
+  },
+  {
+   "id": "carrier_car_050",
+   "label": "Above 2,000 ft: unit must be field converted with the listed High Altitude Conversion Kit; input derated 4% per 1,000 ft above sea level (factory set for NG up to 2,000 ft)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CARR-CAR-050"
+   ],
+   "tags": [
+    "manufacturer",
+    "carrier"
+   ],
+   "help": "Value: Factory NG to 2,000 ft; derate 4% per 1,000 ft above sea level. Applies to: WeatherMaker 48TC. models as printed: 48TC*07-16. Source scope: Document covers 48TC 07-16 (R-410A, 5-2020 edition). Other sizes/editions not checked. Bryant 580J*04-12 SM states the same 2,000 ft factory limit (see BRY items). Source: p. 26.",
+   "target": {
+    "kind": "info",
+    "text": "Factory NG to 2,000 ft; derate 4% per 1,000 ft above sea level",
+    "status": "verified",
+    "refs": [
+     "P2-CARR-CAR-050"
+    ]
+   }
+  },
+  {
+   "id": "carrier_car_070",
+   "label": "Above 2,000 ft: input derated 4% per 1,000 ft above sea level (factory set for NG up to 2,000 ft); verify high-altitude conversion at 5,000 ft",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CARR-CAR-070"
+   ],
+   "tags": [
+    "manufacturer",
+    "carrier"
+   ],
+   "help": "Value: Factory NG to 2,000 ft; 4% per 1,000 ft. Applies to: WeatherExpert 48LC. Source scope: Document covers 48LC 08, 09, 12 (WeatherExpert, R-410A, 5-2020). Other 48LC sizes not checked. Source: p. 15.",
+   "target": {
+    "kind": "info",
+    "text": "Factory NG to 2,000 ft; 4% per 1,000 ft",
+    "status": "verified",
+    "refs": [
+     "P2-CARR-CAR-070"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "48LC*08*",
+       "48LC*09*",
+       "48LC*12*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "carrier-car-010",
+   "code": "OFF (LED off)",
+   "match": [
+    "OFFLEDOFF"
+   ],
+   "title": "IGC Hardware failure",
+   "meaning": "No gas heating.",
+   "checks": [
+    "Loss of power to the IGC: check 5 amp IGC fuse, unit power, 24 V circuit breaker, transformer and wiring to the IGC."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-010"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-011",
+   "code": "2 flashes",
+   "match": [
+    "2",
+    "2FLASH",
+    "2FLASHES"
+   ],
+   "title": "IGC Limit switch fault",
+   "meaning": "Gas valve and igniter off; indoor fan and inducer on. Resets when limit closes or W call ends.",
+   "checks": [
+    "High-temperature limit switch is open: check indoor fan operation, supply-air temperature rise, filters, manifold pressure."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-011"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-012",
+   "code": "3 flashes",
+   "match": [
+    "3",
+    "3FLASH",
+    "3FLASHES"
+   ],
+   "title": "IGC Flame sense fault",
+   "meaning": "Flame sensed when gas valve should be closed. Indoor fan and inducer on. Power reset.",
+   "checks": [
+    "Check wiring, flame sensor and gas valve operation."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-012"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-013",
+   "code": "4 flashes",
+   "match": [
+    "4",
+    "4FLASH",
+    "4FLASHES"
+   ],
+   "title": "IGC Four consecutive limit switch faults",
+   "meaning": "Four limit faults within a single call for heat. No gas heating; reset by W off / power reset.",
+   "checks": [
+    "Treat as repeated limit trips: airflow, temperature rise, filters, manifold pressure (see 2 flashes)."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-013"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-014",
+   "code": "5 flashes",
+   "match": [
+    "5",
+    "5FLASH",
+    "5FLASHES"
+   ],
+   "title": "IGC Ignition fault (ignition lockout)",
+   "meaning": "Unit unsuccessfully attempted ignition for 15 minutes. No gas heating; power reset.",
+   "checks": [
+    "Check igniter and flame sensor electrode spacing, flame sense and igniter wiring, gas valve operation, gas supply."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-014"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-015",
+   "code": "6 flashes",
+   "match": [
+    "6",
+    "6FLASH",
+    "6FLASHES"
+   ],
+   "title": "IGC Induced-draft motor fault",
+   "meaning": "Inducer sense on when heat is off, or off when heat is on. If heat on: gas valve off, inducer on.",
+   "checks": [
+    "Check wiring, voltage and inducer motor operation, inducer speed sensor wiring, Hall Effect sensor wires rubbing on sheet metal."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-015"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-016",
+   "code": "7 flashes",
+   "match": [
+    "7",
+    "7FLASH",
+    "7FLASHES"
+   ],
+   "title": "IGC Rollout switch lockout",
+   "meaning": "Rollout switch has opened. Gas valve and igniter off; indoor fan and inducer on. Power reset.",
+   "checks": [
+    "Check gas valve operation; check that inducer wheel is secured to motor shaft."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-016"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-017",
+   "code": "8 flashes",
+   "match": [
+    "8",
+    "8FLASH",
+    "8FLASHES"
+   ],
+   "title": "IGC Internal control lockout",
+   "meaning": "IGC internal hardware or software error. No gas heating. Power reset; if fault persists replace IGC.",
+   "checks": [
+    "Verify gas valve connections (BRN on pin 11) and W1, W2, Com wiring; replace IGC if not cleared by power reset."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-017"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-018",
+   "code": "9 flashes",
+   "match": [
+    "9",
+    "9FLASH",
+    "9FLASHES"
+   ],
+   "title": "IGC Temporary software lockout",
+   "meaning": "Electrical interference disrupting IGC software. No gas heating; 1-hour auto reset or power reset.",
+   "checks": [
+    "Look for electrical interference source."
+   ],
+   "controller": "IGC (Integrated Gas Unit Controller) red LED",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*04-07; 48TC*D08-D28. Source scope: IGC Table 14 read in 48TCA04-A07 SM (CAR-S1, p. ~29-30) and 48TC*D 15-25 ton SM (CAR-S2, p. 36); flash meanings agree in both. Other models with IGC (48LC, 48HC, 48FC, Bryant 580J) not checked against their own documents.",
+   "page": "p. 36, Table 14 (CAR-S2); Table 14 (CAR-S1)",
+   "refs": [
+    "P2-CARR-CAR-018"
+   ],
+   "status": "verified",
+   "notes": "Action/reset/probable-cause text is a tight paraphrase from two reads (fetch tool would not reproduce full cells verbatim). Table notes: 3-second pause between codes; multiple codes shown in numerical order; codes lost when unit power is interrupted."
+  },
+  {
+   "id": "carrier-car-019",
+   "code": "1 flash",
+   "match": [
+    "1",
+    "1FLASH",
+    "1FLASHES"
+   ],
+   "title": "IGC 1 flash: evaporator fan on/off delay modified",
+   "meaning": "Evaporator Fan On/Off Delay Modified",
+   "controller": "IGC red LED",
+   "applies_to_text": "WeatherMaker 48TC 3-6 ton. models as printed: 48TCA04-A07. Source scope: Seen only in CAR-S1 Table 8 (LED Error Code Description); not in Table 14 or in the 15-25 ton document's Table 9.",
+   "page": "Table 8, LED Error Code Description (Gas Heating System section)",
+   "refs": [
+    "P2-CARR-CAR-019"
+   ],
+   "status": "verified",
+   "notes": "Read twice in same table listing; not an alarm in Table 14."
+  },
+  {
+   "id": "carrier-car-200",
+   "code": "T051",
+   "match": [
+    "T051"
+   ],
+   "title": "ComfortLink T051: Compressor A1 safety trip / current detected after turnoff / digital compressor control board alarm",
+   "meaning": "Compressor A1 safety trip / current detected after turnoff / digital compressor control board alarm. Reset: Automatic.",
+   "checks": [
+    "Several T051 rows: Digital Compressor Control Board Alarm (check DSC LEDs); Compressor A1 Safety Trip; Compressor A1 Current Detected After Turnoff (each also shown as Service Test variant)."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-200"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-201",
+   "code": "T064",
+   "match": [
+    "T064"
+   ],
+   "title": "ComfortLink T064: Circuit A saturated condensing temp thermistor failure",
+   "meaning": "Circuit A saturated condensing temp thermistor failure. Reset: Automatic.",
+   "checks": [
+    "Faulty, shorted or open thermistor; wiring error or loose connection."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-201"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-202",
+   "code": "T066",
+   "match": [
+    "T066"
+   ],
+   "title": "ComfortLink T066: Circuit A saturated suction temperature thermistor failure",
+   "meaning": "Circuit A saturated suction temperature thermistor failure. Reset: Automatic.",
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-202"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-203",
+   "code": "T073",
+   "match": [
+    "T073"
+   ],
+   "title": "ComfortLink T073: Outdoor air temperature thermistor failure",
+   "meaning": "Outdoor air temperature thermistor failure. Reset: Automatic.",
+   "checks": [
+    "Faulty, shorted or open thermistor; wiring error or loose connection."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-203"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-204",
+   "code": "T074",
+   "match": [
+    "T074"
+   ],
+   "title": "ComfortLink T074: Space temperature thermistor failure",
+   "meaning": "Space temperature thermistor failure. Reset: Automatic.",
+   "checks": [
+    "Faulty, shorted or open thermistor; wiring error or loose connection."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-204"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-205",
+   "code": "T075",
+   "match": [
+    "T075"
+   ],
+   "title": "ComfortLink T075: Supply air temperature thermistor failure",
+   "meaning": "Supply air temperature thermistor failure. Reset: Automatic.",
+   "checks": [
+    "Faulty, shorted or open thermistor; wiring error or loose connection."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-205"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-206",
+   "code": "T076",
+   "match": [
+    "T076"
+   ],
+   "title": "ComfortLink T076: Return air thermistor failure",
+   "meaning": "Return air thermistor failure. Reset: Automatic.",
+   "checks": [
+    "Faulty, shorted or open thermistor; wiring error or loose connection."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-206"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-207",
+   "code": "T077",
+   "match": [
+    "T077"
+   ],
+   "title": "ComfortLink T077: Space relative humidity sensor failure",
+   "meaning": "Space relative humidity sensor failure. Reset: Automatic.",
+   "checks": [
+    "Faulty, shorted or open sensor; wiring error or loose connection."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-207"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-208",
+   "code": "T092",
+   "match": [
+    "T092"
+   ],
+   "title": "ComfortLink T092: Circuit A suction pressure transducer failure",
+   "meaning": "Circuit A suction pressure transducer failure. Reset: Manual.",
+   "checks": [
+    "Faulty transducer, faulty 5 V supply, or loose connection. Circuit A shut down."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-208"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-209",
+   "code": "T102",
+   "match": [
+    "T102"
+   ],
+   "title": "ComfortLink T102: Compressor A1 current sensor failure",
+   "meaning": "Compressor A1 current sensor failure. Reset: Automatic.",
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-209"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-210",
+   "code": "T110",
+   "match": [
+    "T110"
+   ],
+   "title": "ComfortLink T110: Circuit A loss of charge",
+   "meaning": "Circuit A loss of charge. Reset: Manual.",
+   "checks": [
+    "Low refrigerant or faulty suction pressure transducer. Circuit A shut down."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-210"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-211",
+   "code": "T126",
+   "match": [
+    "T126"
+   ],
+   "title": "ComfortLink T126: Circuit A high discharge pressure",
+   "meaning": "Circuit A high discharge pressure. Reset: Automatic.",
+   "checks": [
+    "Overcharge; high outdoor ambient with dirty condenser coil; plugged filter drier; faulty high-pressure switch."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-211"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-212",
+   "code": "T133",
+   "match": [
+    "T133"
+   ],
+   "title": "ComfortLink T133: Circuit A low refrigerant pressure",
+   "meaning": "Circuit A low refrigerant pressure. Reset: Automatic.",
+   "checks": [
+    "Low charge, dirty filters, evaporator fan reversed, loose/broken belt, plugged filter drier, faulty transducer, cold return air, economizer stuck open in low ambient."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-212"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-213",
+   "code": "T143",
+   "match": [
+    "T143"
+   ],
+   "title": "ComfortLink T143: Circuit A failure to pressurize",
+   "meaning": "Circuit A failure to pressurize. Reset: Automatic.",
+   "checks": [
+    "Wiring causing reverse rotation, or faulty compressor."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-213"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-214",
+   "code": "T153",
+   "match": [
+    "T153"
+   ],
+   "title": "ComfortLink T153: Real time clock hardware failure",
+   "meaning": "Real time clock hardware failure. Reset: Automatic.",
+   "checks": [
+    "No time/date configured, software failure or MBB failure."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-214"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-215",
+   "code": "A154",
+   "match": [
+    "A154"
+   ],
+   "title": "ComfortLink A154: Serial EEPROM hardware failure",
+   "meaning": "Serial EEPROM hardware failure. Reset: Automatic.",
+   "checks": [
+    "Software or MBB failure. Unit shutdown."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-215"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-216",
+   "code": "T155",
+   "match": [
+    "T155"
+   ],
+   "title": "ComfortLink T155: Serial EEPROM storage failure error",
+   "meaning": "Serial EEPROM storage failure error. Reset: Automatic.",
+   "checks": [
+    "Software or MBB failure."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-216"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-217",
+   "code": "A156",
+   "match": [
+    "A156"
+   ],
+   "title": "ComfortLink A156: Critical serial EEPROM storage fail error",
+   "meaning": "Critical serial EEPROM storage fail error. Reset: Automatic.",
+   "checks": [
+    "Software or MBB failure. Unit shutdown."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-217"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-218",
+   "code": "A157",
+   "match": [
+    "A157"
+   ],
+   "title": "ComfortLink A157: A/D hardware failure",
+   "meaning": "A/D hardware failure. Reset: Automatic.",
+   "checks": [
+    "Software or MBB failure. Unit shutdown."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-218"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  },
+  {
+   "id": "carrier-car-219",
+   "code": "A163",
+   "match": [
+    "A163"
+   ],
+   "title": "ComfortLink A163: Circuit A down due to failure",
+   "meaning": "Circuit A down due to failure. Reset: Manual.",
+   "checks": [
+    "Circuit has 3 strikes (1 strike in Service Test) or is locked out by another alarm."
+   ],
+   "controller": "ComfortLink (MBB, scrolling marquee)",
+   "models": [
+    "48PD05",
+    "50PD05"
+   ],
+   "applies_to_text": "48/50PD (ComfortLink). Source scope: Document covers 48/50PD05 with ComfortLink (older single-circuit 4-ton platform). Same code numbers may exist on 48/50LC and 48/50HC ComfortLink units but their own manuals' alarm tables could not be read (text truncation); not confirmed for those.",
+   "page": "p. 29, Table 8 ComfortLink Alarm Codes",
+   "refs": [
+    "P2-CARR-CAR-219"
+   ],
+   "status": "verified",
+   "notes": "Code, description and reset read twice and agree. Probable-cause/action text read once (paraphrased by fetch tool); treat checks as guidance. Applies to 50PD (electric cooling) as well as 48PD."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "carrier-car-030",
+   "title": "10k ohm thermistor resistance vs temperature (space, supply air, outdoor air, return air sensors)",
+   "kind": "sensor_resistance",
+   "controller": "PremierLink (SPT T-55/T-56, SAT 33ZCSENSAT, OAT on economizer, RAT)",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TCA04-A07 (PremierLink sensors). Source scope: Table 15 in 48TCA04-A07 SM, for PremierLink sensors (T-55/T-56 space sensor, 33ZCSENSAT supply air, economizer OAT, RAT). Whether ComfortLink/SystemVu thermistors on other units use the same curve was not read.",
+   "columns": [
+    "Temp (F)",
+    "Temp (C)",
+    "Resistance (ohm)"
+   ],
+   "rows": [
+    [
+     -40,
+     -40,
+     335651
+    ],
+    [
+     -31,
+     -35,
+     242195
+    ],
+    [
+     -22,
+     -30,
+     176683
+    ],
+    [
+     -13,
+     -25,
+     130243
+    ],
+    [
+     -4,
+     -20,
+     96974
+    ],
+    [
+     5,
+     -15,
+     72895
+    ],
+    [
+     14,
+     -10,
+     55298
+    ],
+    [
+     23,
+     -5,
+     42315
+    ],
+    [
+     32,
+     0,
+     32651
+    ],
+    [
+     41,
+     5,
+     25395
+    ],
+    [
+     50,
+     10,
+     19903
+    ],
+    [
+     59,
+     15,
+     15714
+    ],
+    [
+     68,
+     20,
+     12494
+    ],
+    [
+     77,
+     25,
+     10000
+    ],
+    [
+     86,
+     30,
+     8056
+    ],
+    [
+     95,
+     35,
+     6530
+    ],
+    [
+     104,
+     40,
+     5325
+    ],
+    [
+     113,
+     45,
+     4367
+    ],
+    [
+     122,
+     50,
+     3601
+    ],
+    [
+     131,
+     55,
+     2985
+    ],
+    [
+     140,
+     60,
+     2487
+    ],
+    [
+     149,
+     65,
+     2082
+    ],
+    [
+     158,
+     70,
+     1752
+    ]
+   ],
+   "page": "PremierLink Control section, Table 15 (~p. 31)",
+   "refs": [
+    "P2-CARR-CAR-030"
+   ],
+   "status": "verified",
+   "notes": "All 23 rows read twice, identical."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Carrier",
+   "id": "carrier-car-001",
+   "kind": "setpoint",
+   "title": "High pressure switch (discharge line) trip / reset",
+   "value": "Trip 630 psig +/- 10 psig when hot; automatic reset at 505 psig",
+   "models": [
+    "48TC*04",
+    "48TC*05",
+    "48TC*06",
+    "48TC*07"
+   ],
+   "applies_to_text": "WeatherMaker 48TC 3-6 ton. Source scope: Document covers 48TCA04-A07 (3-6 ton, R-410A). Same values also read in 48TC*D 15-25 ton SM (CAR-S2, p. 23) and 50TCQD17-D24 heat pump SM (CAR-S3). Other models not checked.",
+   "page": "p. 20, Protective Devices",
+   "text": "Trip 630 psig +/- 10 psig when hot; automatic reset at 505 psig",
+   "refs": [
+    "P2-CARR-CAR-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-002",
+   "kind": "setpoint",
+   "title": "Low pressure switch (suction line, loss of charge / low coil loading) trip / reset",
+   "value": "Trip 54 psig +/- 5 psig; automatic reset at 117 +/- 5 psig",
+   "models": [
+    "48TC*04",
+    "48TC*05",
+    "48TC*06",
+    "48TC*07"
+   ],
+   "applies_to_text": "WeatherMaker 48TC 3-6 ton. Source scope: Document covers 48TCA04-A07. Same values read in 48TC*D 15-25 ton SM (CAR-S2, p. 23). The 50TCQ heat pump uses a different loss-of-charge switch (see CAR-020). Other models not checked.",
+   "page": "p. 20, Protective Devices",
+   "text": "Trip 54 psig +/- 5 psig; automatic reset at 117 +/- 5 psig",
+   "refs": [
+    "P2-CARR-CAR-002"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-003",
+   "kind": "setpoint",
+   "title": "Evaporator freeze protection temperature switch (coil hairpin) trip / reset",
+   "value": "Trip 30 F +/- 5 F; automatic reset at 45 F",
+   "models": [
+    "48TC*04",
+    "48TC*05",
+    "48TC*06",
+    "48TC*07"
+   ],
+   "applies_to_text": "WeatherMaker 48TC 3-6 ton. Source scope: Document covers 48TCA04-A07. Other models not checked.",
+   "page": "p. 20, Protective Devices",
+   "text": "Trip 30 F +/- 5 F; automatic reset at 45 F",
+   "refs": [
+    "P2-CARR-CAR-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-004",
+   "kind": "note",
+   "title": "Compressor protection is internal: linebreak overload and discharge-temperature protector, both auto reset",
+   "models": [
+    "48TC*04",
+    "48TC*05",
+    "48TC*06",
+    "48TC*07"
+   ],
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC*D08-D28. Source scope: Read in 48TCA04-A07 SM (p. 20) and 48TC*D 15-25 ton SM (p. 23). Other models not checked.",
+   "page": "p. 23, Protective Devices",
+   "text": "Compressor protection is internal: linebreak overload and discharge-temperature protector, both auto reset A compressor that is off on internal overload may need time to cool before it resets.",
+   "refs": [
+    "P2-CARR-CAR-004"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-005",
+   "kind": "spec",
+   "title": "Natural gas manifold pressure",
+   "value": "High fire 3.5 in. wg; low fire 1.7 in. wg (2-stage models); adjustment range 2.0-5.0 in. wg (high fire)",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC (all sizes per table). Source scope: CAR-S1 Table 5 lists 48TCD,S / 48TCE,R / 48TCF,T all sizes 3.5 hi / 1.7 lo, and 48TCL/M/N (low NOx) 3.5 hi, low fire NA. CAR-S2 (15-25 ton) Table 6: '48TC All' 3.5 / 1.7 / 2.0-5.0. Altitude adjustment not covered here.",
+   "page": "p. ~22, Table 5 (CAR-S1); p. 25, Table 6 (CAR-S2)",
+   "text": "High fire 3.5 in. wg; low fire 1.7 in. wg (2-stage models); adjustment range 2.0-5.0 in. wg (high fire) Quote is CAR-S2 Table 6. Two documents agree.",
+   "refs": [
+    "P2-CARR-CAR-005"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-006",
+   "kind": "spec",
+   "title": "LP (propane) manifold pressure",
+   "value": "High fire 10.0 in. wg; low fire 5.0 in. wg",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TC (all sizes per table). Source scope: CAR-S1 Table 7: 48TCD,S/E,R/F,T all sizes; 48TCL/M/N listed NA. CAR-S2 Table 8: 48TC All.",
+   "page": "p. 25, Table 8 (CAR-S2); Table 7 (CAR-S1)",
+   "text": "High fire 10.0 in. wg; low fire 5.0 in. wg",
+   "refs": [
+    "P2-CARR-CAR-006"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-007",
+   "kind": "spec",
+   "title": "IGC minimum flame sensing current",
+   "value": "Document text: 'The minimum flame sensing microamps is 0.5 ma.'",
+   "controller": "IGC",
+   "applies_to_text": "WeatherMaker 48TC 15-25 ton. models as printed: 48TC*D08-D28. Source scope: 48TC*D 15-25 ton SM only; other models not checked.",
+   "page": "p. 36, Table 14, 3 flashes probable cause",
+   "text": "Document text: 'The minimum flame sensing microamps is 0.5 ma.' Units conflict inside the same sentence (microamps vs ma). Do not use as a pass/fail number until checked on the printed table or IGC label.",
+   "refs": [
+    "P2-CARR-CAR-007"
+   ],
+   "status": "conflicting"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-008",
+   "kind": "note",
+   "title": "Direct spark ignition, 100% lockout; reset by removing unit power at least 5 s (also clears IGC codes)",
+   "controller": "IGC",
+   "applies_to_text": "WeatherMaker 48TC 15-25 ton. models as printed: 48TC*D08-D28. Source scope: 48TC*D 15-25 ton SM; other models not checked.",
+   "page": "Gas Heating System, Burner Ignition; Table 14 note 3",
+   "text": "Direct spark ignition, 100% lockout; reset by removing unit power at least 5 s (also clears IGC codes) Record the flash code before cycling power: 'Alarm codes on the IGC will be lost if power to the unit is interrupted.'",
+   "refs": [
+    "P2-CARR-CAR-008"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-051",
+   "kind": "spec",
+   "title": "Natural gas supply (inlet) pressure range",
+   "value": "Sizes 07-14: 4.0-13.0 in. wg; size 16: 5.0-13.0 in. wg",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TCD/E/F/S/R/T 07-14; 48TCD/E/F/S/R/T 16. Source scope: Document covers 48TC 07-16 (R-410A, 5-2020 edition). Other sizes/editions not checked.",
+   "page": "p. 27, Table 3",
+   "text": "Sizes 07-14: 4.0-13.0 in. wg; size 16: 5.0-13.0 in. wg Size 16 row: 5.0 in. wg (1250 Pa) min. The narrative text for size 16 reads 'less than 5 in. wg (996 Pa)' (Pa value inconsistent; table value used). LP supply 11.0-13.0 in. wg all sizes (Table 4).",
+   "refs": [
+    "P2-CARR-CAR-051"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-052",
+   "kind": "spec",
+   "title": "Natural gas manifold pressure (5-2020 IOM)",
+   "value": "Sizes 07-14: high fire 3.5 in. wg, low fire 2.0 in. wg (1.7 in. wg low fire only on 48TCD/E/F*08 and 48TCD*09). Size 16: high fire 3.0 in. wg",
+   "applies_to_text": "WeatherMaker 48TC. models as printed: 48TCD/E/F/S/R/T 07-14; 48TCD/E/F/S/R/T 16. Source scope: Document covers 48TC 07-16 (R-410A, 5-2020 edition). Other sizes/editions not checked. Differs from older 48TC service manuals (CAR-005: 3.5/1.7 all sizes). Use the edition that matches the unit.",
+   "page": "p. 27, Table 5 and footnote",
+   "text": "Sizes 07-14: high fire 3.5 in. wg, low fire 2.0 in. wg (1.7 in. wg low fire only on 48TCD/E/F*08 and 48TCD*09). Size 16: high fire 3.0 in. wg Conflict is between document editions (older SM 48TCA04-A07 and 48TC*D 15-25 ton list 1.7 in. wg low fire for all; 2020 IOM for 07-16 lists 2.0 in. wg). LP manifold (Table 6): sizes 07-14 high 10.0, low 5.7 in. wg; size 16 high 6.6 in. wg; footnote: LP low fire 5.0 in. wg (1420 Pa as printed) on 48TCD/E/F*08 and 48TCD*09. Size 16 low-fire values not shown in extracted text.",
+   "refs": [
+    "P2-CARR-CAR-052"
+   ],
+   "status": "conflicting"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-071",
+   "kind": "spec",
+   "title": "Gas pressures: NG supply 4.0-13.0 in. wg; NG manifold 48LCD/E/S/R 3.5 high / 2.0 low; 48LCF/T (high heat, size 12) 3.4 high / 2.3 low; LP manifold 10.0/5.7 (D/E/S/R), 6.2/3.9 (F/T)",
+   "value": "NG supply 4.0-13.0; NG manifold 3.5/2.0 (F/T: 3.4/2.3); LP 10.0/5.7 (F/T: 6.2/3.9) in. wg",
+   "models": [
+    "48LC*08",
+    "48LC*09",
+    "48LC*12"
+   ],
+   "applies_to_text": "WeatherExpert 48LC. Source scope: Document covers 48LC 08, 09, 12 (WeatherExpert, R-410A, 5-2020). Other 48LC sizes not checked.",
+   "page": "p. 15 Table 3; p. 16 Tables 5-6",
+   "text": "NG supply 4.0-13.0; NG manifold 3.5/2.0 (F/T: 3.4/2.3); LP 10.0/5.7 (F/T: 6.2/3.9) in. wg Read twice.",
+   "refs": [
+    "P2-CARR-CAR-071"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-072",
+   "kind": "note",
+   "title": "48LC 08-12 has an ISC board with LED status codes (Table 8, error 1-15: e.g. 2 = high-pressure, low-pressure or condensate overflow switch fault; 7 = heat and cool calls together)",
+   "models": [
+    "48LC*08",
+    "48LC*09",
+    "48LC*12"
+   ],
+   "controller": "ISC (Integrated Staging Control) board",
+   "applies_to_text": "WeatherExpert 48LC. Source scope: Document covers 48LC 08, 09, 12 (WeatherExpert, R-410A, 5-2020). Other 48LC sizes not checked.",
+   "page": "p. 32, Table 8 Status Code Descriptions for ISC Board LEDs",
+   "text": "48LC 08-12 has an ISC board with LED status codes (Table 8, error 1-15: e.g. 2 = high-pressure, low-pressure or condensate overflow switch fault; 7 = heat and cool calls together) Table LED pattern columns were garbled in extraction, so LED patterns are not recorded; only the existence and two error meanings (consistent in one paraphrased read). Read the table on the unit or printed IOM.",
+   "refs": [
+    "P2-CARR-CAR-072"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-053",
+   "kind": "spec",
+   "title": "48TC 17-30 gas: NG supply 5.0-13.0 in. wg; NG manifold 3.0 high / 2.0 low fire; LP supply 11-13 in. wg; factory NG to 2,000 ft, derate 4% per 1,000 ft above 2,000 ft (USA)",
+   "value": "NG supply 5.0-13.0; manifold 3.0/2.0 in. wg; derate 4%/1000 ft above 2000 ft",
+   "models": [
+    "48TC**17",
+    "48TC**20",
+    "48TC**24",
+    "48TC**28",
+    "48TC**30"
+   ],
+   "applies_to_text": "WeatherMaker 48TC 15-27.5 ton. Source scope: Document covers 48TC 17-30 IOM (edition not stated). Conflicts with older 48TC*D 15-25 ton SM (3/10), which lists '48TC All' manifold 3.5 high / 1.7 low (CAR-005).",
+   "page": "p. 18, Tables 2-3",
+   "text": "NG supply 5.0-13.0; manifold 3.0/2.0 in. wg; derate 4%/1000 ft above 2000 ft Read twice; values consistent within this document. Conflict is between editions/documents; use the label/manual matching the unit. Factory limit quote: 'This unit is factory equipped for use with Natural Gas fuel at elevations up to 2000 ft (610 m) above sea level.' Canada derate (10% for 2000-4500 ft) not relevant to Colorado.",
+   "refs": [
+    "P2-CARR-CAR-053"
+   ],
+   "status": "conflicting"
+  }
+ ],
+ "references": [
+  "P2-CARR-CAR-001",
+  "P2-CARR-CAR-002",
+  "P2-CARR-CAR-003",
+  "P2-CARR-CAR-004",
+  "P2-CARR-CAR-005",
+  "P2-CARR-CAR-006",
+  "P2-CARR-CAR-010",
+  "P2-CARR-CAR-011",
+  "P2-CARR-CAR-012",
+  "P2-CARR-CAR-013",
+  "P2-CARR-CAR-014",
+  "P2-CARR-CAR-015",
+  "P2-CARR-CAR-016",
+  "P2-CARR-CAR-017",
+  "P2-CARR-CAR-018",
+  "P2-CARR-CAR-019",
+  "P2-CARR-CAR-007",
+  "P2-CARR-CAR-008",
+  "P2-CARR-CAR-009",
+  "P2-CARR-CAR-030",
+  "P2-CARR-CAR-050",
+  "P2-CARR-CAR-051",
+  "P2-CARR-CAR-052",
+  "P2-CARR-CAR-200",
+  "P2-CARR-CAR-201",
+  "P2-CARR-CAR-202",
+  "P2-CARR-CAR-203",
+  "P2-CARR-CAR-204",
+  "P2-CARR-CAR-205",
+  "P2-CARR-CAR-206",
+  "P2-CARR-CAR-207",
+  "P2-CARR-CAR-208",
+  "P2-CARR-CAR-209",
+  "P2-CARR-CAR-210",
+  "P2-CARR-CAR-211",
+  "P2-CARR-CAR-212",
+  "P2-CARR-CAR-213",
+  "P2-CARR-CAR-214",
+  "P2-CARR-CAR-215",
+  "P2-CARR-CAR-216",
+  "P2-CARR-CAR-217",
+  "P2-CARR-CAR-218",
+  "P2-CARR-CAR-219",
+  "P2-CARR-CAR-070",
+  "P2-CARR-CAR-071",
+  "P2-CARR-CAR-072",
+  "P2-CARR-CAR-053"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 42,
+   "secondary": 2,
+   "conflicting": 3
+  },
+  "documents_read": [
+   {
+    "title": "48TCA04---A07 Nominal 3 to 6 Tons With Puron (R410A) Refrigerant, Service and Maintenance Instructions",
+    "doc_number": "48TC-1SM (file name; no catalog no. shown in text read)",
+    "date": "not shown in text read",
+    "publisher": "Carrier",
+    "url": "https://www.shareddocs.com/hvac/docs/1009/Public/06/48TC-1SM.pdf",
+    "hosted_by": "shareddocs.com (Carrier document host)"
+   },
+   {
+    "title": "48TC*D Nominal 15 to 25 Tons with Puron (R-410A) Refrigerant, Service and Maintenance Instructions",
+    "doc_number": "48TC-04SM",
+    "revision": "replaces NEW",
+    "date": "3/10",
+    "publisher": "Carrier",
+    "url": "https://www.shareddocs.com/hvac/docs/1009/Public/08/48TC-04SM.pdf",
+    "hosted_by": "shareddocs.com (Carrier document host)"
+   },
+   {
+    "title": "WeatherMaker 48TC 07-16 Single Package Rooftop Gas Heat/Electric Cooling, Installation Instructions",
+    "doc_number": "48TC-7-16-02SI, Catalog No. 04-53480257-01 (replaces 48TC-7-16-01SI)",
+    "revision": "02",
+    "date": "5-2020",
+    "publisher": "Carrier",
+    "url": "https://www.partstown.com/modelManual/CRR-48TC07-16-EN-II-English_iom.pdf",
+    "hosted_by": "partstown.com (Carrier document)"
+   },
+   {
+    "title": "48/50PD05 Single Package Rooftop Units with ComfortLink controls (Controls/Operation/Troubleshooting), Table 8 ComfortLink Alarm Codes",
+    "doc_number": "not shown on page read",
+    "date": "not shown",
+    "publisher": "Carrier",
+    "url": "https://www.manualsdir.com/manuals/64873/carrier-48_50pd05.html?page=29",
+    "hosted_by": "manualsdir.com (page-by-page copy of Carrier document)"
+   },
+   {
+    "title": "Installation Instructions, WeatherExpert 48LC 08-12 Single Package Rooftop Gas Heat/Electric Cooling with Puron (R-410A)",
+    "doc_number": "48LC-8-12-07SI, Catalog No. 04-53480301-01 (replaces 48LC-8-12-06SI)",
+    "revision": "07",
+    "date": "5-2020",
+    "publisher": "Carrier",
+    "url": "https://inspectapedia.com/aircond/Carrier-48LC-IO-Manual.pdf",
+    "hosted_by": "inspectapedia.com (copy of Carrier document)"
+   },
+   {
+    "title": "48TC Single Package Rooftop Gas Heating/Electric Cooling Vertical Air Flow Unit with Puron (R-410A), Installation Instructions (sizes 17-30)",
+    "doc_number": "not stated (footer '48TC-17-30-V')",
+    "date": "not stated",
+    "publisher": "Carrier",
+    "url": "https://www.partstown.com/modelManual/CRR-48TC17-30-EN-II-English_iom.pdf",
+    "hosted_by": "partstown.com (Carrier document)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 47 items from 6 document(s): 30 fault / alarm codes, 1 tables, 3 manufacturer checks, 13 setpoints, specs, parameters and notes.",
+   "All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU gas/electric: 48TC HPS/LPS/freeze settings, compressor protection notes, IGC flash codes 1-9 with actions/causes, 48TC and 48LC NG/LP supply and manifold pressures, 2,000 ft factory limit + 4%/1,000 ft derate (48TC 07-16, 17-30, 48LC 08-12), 10k thermistor table (PremierLink sensors), 48/50PD ComfortLink alarm codes (20). RTU heat pump: 50TCQ D17-D24 and 50HCQ 04-12 HPS/LOC/freeze, DFB intervals/defaults, DFT 30/80 F, 10 min max, test jumpers. Split: 24/25 series pressure switches, defrost thermostat and boards, speed-up procedures, 55 F min cooling ambient, cycle protector, 460 V CCH, long line thresholds; 25HNB6/9 status codes (18) + defrost + charging; 25HBC5/25HCE4 defrost and charging method."
+  ],
+  "missing": [
+   "All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Furnace-gas: no Carrier/Bryant furnace document reached (search budget exhausted before any 59SC/58SC/59TP/59MN7/58MV or Bryant 915/925/986/987 document was found); no status codes, igniter specs, pressure switch or altitude kit data. RTU: ComfortLink v1-3 / SystemVu / RTU Open alarm tables for 48/50LC, 48/50HC, 48/50FC; EconoMi$er IV/X checks; 50TCQ/50HCQ defrost board LED codes (none in pages read); 48TC altitude orifice tables (garbled). Split: OAT/OCT numeric thermistor tables (only a graph in 25HNB6/9 IOM); 24ACC/25HCC, 24ANB/25VNA specific docs; known-issue service bulletins (none found)."
+  ],
+  "blocked": [
+   "All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Text truncation (~94-100k chars) on: https://www.shareddocs.com/hvac/docs/1009/Public/0D/48-50LC-C01T.pdf, https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf, https://www.shareddocs.com/hvac/docs/1009/Public/0F/48TC-4-16-01SM.pdf (protective devices p. 44 not reached), https://manuals.plus/m/6982d77062bc584ed2ad0ba18545ab8d15a7fefbf9079e6199b89f9fc24fc6d3 (SystemVu 48/50LC 04-26, S-VU-LC-4-26-03T), https://manualmachine.com/carrier/50hc0428/23137983-controls (48/50HC-05T). Bot check: manualshive.com. Robots refusal: https://brandportal.carrier.com/asset/69ab0dda-27f8-4936-8306-b38e1e5da4da/11-808-423-01.pdf (Carrier Sensors Installation Guide). manualslib.com not tried (blocked in phase 1)."
+  ]
+ },
+ "description": "Carrier add-on for Packaged rooftop unit, gas heat / electric cooling: 47 entries read in Carrier documents (42 verified, 2 secondary, 3 conflicting). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 42, secondary 2, conflicting 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

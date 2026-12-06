@@ -1,0 +1,274 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "rtu-heat-pump--trane",
+ "version": "1.0.0",
+ "title": "Trane add-on: Packaged rooftop heat pump",
+ "extends": "rtu-heat-pump@1.1.0",
+ "equipment_types": [
+  "rtu_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Trane",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Trane Technologies",
+   "Trane Commercial"
+  ],
+  "controllers": [
+   "ReliaTel (remote sensors BAYSENS016*/077*)",
+   "Symbio 700",
+   "ReliaTel RTRM J6-7 + J6-8"
+  ],
+  "scope_note": "Families the research looked at for Trane: Precedent (3-10 T; large 12.5-25 T); Voyager II / Voyager 3 (12.5-25 T); Odyssey split (6-25 T); Foundation (3-25 T); Residential split heat pumps 4TWR4 / 4TWR5 / 4TWA4 (3 ph); Trane Link / ComfortLink II variable speed; Residential gas furnaces. Each entry carries its own model scope; an entry applies only to the models its source covers. American Standard is a separate overlay; shared Trane / American Standard documents are listed in both where the research read them for both."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "fault_codes": [
+  {
+   "id": "trane-trn-043",
+   "code": "Heat + Cool pulsing",
+   "match": [
+    "HEATCOOLPULSING"
+   ],
+   "title": "HEAT FAIL + COOL FAIL together (J6-7 and J6-8 both pulsing): causes",
+   "meaning": "One of the listed conditions",
+   "checks": [
+    "Coil temperature sensor open or shorted (heat pump only)",
+    "Heat pump failed to defrost properly",
+    "Outdoor air sensor open or shorted (RTRM v4.0 or later)",
+    "Dehumidification module (RTOM) disconnected/not communicating",
+    "Emergency stop input open (no 2-flash diagnostic)",
+    "Factory phase monitor reporting a fault (no 2-flash diagnostic)",
+    "Entering evaporator temp sensor failure (modulating reheat)",
+    "RTDM communication failure (modulating reheat)",
+    "Supply air temp invalid on certain SZVAV/MZVAV/CV configs or with supply air tempering",
+    "Heat pump compressors won't run: emergency heat mode; compressor disable or CC1/CC2 lockout in heating shows COOL FAIL (pulsing), not HEAT FAIL",
+    "No diagnostic but compressors won't run: frostat trip (RTRM v8.0+ show it), compressor disable input open, economizing with OA damper below 100%, heat/off mode, BAS demand limit"
+   ],
+   "controller": "ReliaTel RTRM J6-7 + J6-8",
+   "models": [
+    "PRECEDENT",
+    "VOYAGER"
+   ],
+   "applies_to_text": "ReliaTel light commercial RTUs. models as printed: Odyssey with ReliaTel (incl. heat pumps). Source scope: Trane article 'ReliaTel RTRM LED2 Diagnostic Testing'.",
+   "page": "sections 'HEAT FAIL and COOL FAIL at the Same Time', 'Heat Pump - Compressors Will Not Run', 'Compressor Will Not Run - No Diagnostics'",
+   "refs": [
+    "P2-TRAN-TRN-043"
+   ],
+   "status": "verified",
+   "notes": "Lists read twice (second as data extraction); consistent."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "trane-trn-020",
+   "title": "ReliaTel sensor temperature vs nominal resistance (all sensors)",
+   "kind": "sensor_resistance",
+   "controller": "ReliaTel (remote sensors BAYSENS016*/077*)",
+   "applies_to_text": "Precedent heat pump 3-10 ton. models as printed: WHC/DHC036H-120H (Precedent heat pump); WSC036H-WSC120H. Source scope: RT-SVX23R-EN (Precedent heat pump 3-10 T) states the table applies to 'all sensors'; Trane IOMs for other ReliaTel units not checked for this table.",
+   "columns": [
+    "Temp (F)",
+    "Nominal resistance (kohm)"
+   ],
+   "rows": [
+    [
+     -20,
+     170.1
+    ],
+    [
+     -15,
+     143.5
+    ],
+    [
+     -10,
+     121.4
+    ],
+    [
+     -5,
+     103.0
+    ],
+    [
+     0,
+     87.56
+    ],
+    [
+     5,
+     74.65
+    ],
+    [
+     10,
+     63.8
+    ],
+    [
+     15,
+     54.66
+    ],
+    [
+     20,
+     46.94
+    ],
+    [
+     25,
+     40.4
+    ],
+    [
+     30,
+     34.85
+    ],
+    [
+     35,
+     30.18
+    ],
+    [
+     40,
+     26.22
+    ],
+    [
+     45,
+     22.85
+    ],
+    [
+     50,
+     19.96
+    ],
+    [
+     55,
+     17.47
+    ],
+    [
+     60,
+     15.33
+    ],
+    [
+     65,
+     13.49
+    ],
+    [
+     70,
+     11.89
+    ],
+    [
+     75,
+     10.5
+    ],
+    [
+     80,
+     9.297
+    ],
+    [
+     85,
+     8.247
+    ],
+    [
+     90,
+     7.33
+    ],
+    [
+     95,
+     6.528
+    ],
+    [
+     100,
+     5.824
+    ]
+   ],
+   "page": "p. 37, Table 6",
+   "refs": [
+    "P2-TRAN-TRN-020"
+   ],
+   "status": "verified",
+   "notes": "Full table read once; 12 rows re-read with different prompt, all matched. Useful for outdoor air, supply/discharge, coil and space sensors on ReliaTel, -20 to 100 F."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Trane",
+   "id": "trane-trn-025",
+   "kind": "setpoint",
+   "title": "Symbio 700 demand defrost logic (Odyssey)",
+   "value": "Terminate OCT > OAT + 47 F, limited 57-72 F; fallback 5 min every 30 min",
+   "controller": "Symbio 700",
+   "applies_to_text": "Odyssey split heat pump. models as printed: Odyssey heat pump with Symbio 700. Source scope: Trane article 'Odyssey Symbio 700 Demand Defrost'. Independent-circuit Odyssey HPs with two coil sensors defrost each circuit on its own sensor. Not checked for Precedent/Voyager HP.",
+   "checks": [
+    "Verify outdoor air temp sensor and coil temp sensor are accurate and correctly placed (good contact with the copper)",
+    "Fault A: delta-T below minimum >2 h -> defrost, demand defrost disabled",
+    "Fault B: defrost ends on max time instead of termination temp; at 10 (table says more than 10) -> disabled",
+    "Fault C: delta-T above max 12 min after defrost; at 16 (table: more than 16) -> disabled",
+    "Fault D (two manifolded compressors only): delta-T fails to change 2 F in 1 h",
+    "Faults clear only by switching to Emergency Heat or cycling power"
+   ],
+   "page": "whole article",
+   "text": "Terminate OCT > OAT + 47 F, limited 57-72 F; fallback 5 min every 30 min Read twice. Page is inconsistent on Fault B/C counts (text 'reaches', table 'more than'); both noted. Max defrost time not stated.",
+   "refs": [
+    "P2-TRAN-TRN-025"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-TRAN-TRN-020",
+  "P2-TRAN-TRN-025",
+  "P2-TRAN-TRN-043"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 3
+  },
+  "documents_read": [
+   {
+    "title": "Precedent Heat Pump Packaged Rooftop Air Conditioners 3-10 Tons 60 Hz IOM",
+    "doc_number": "RT-SVX23R-EN",
+    "date": "Sept 2022",
+    "publisher": "Trane Technologies",
+    "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/RT-SVX23R-EN_09222022.pdf",
+    "hosted_by": "elibrary.tranetechnologies.com"
+   },
+   {
+    "title": "Odyssey Symbio 700 Demand Defrost",
+    "doc_number": "Trane support KB article 360055393311",
+    "date": "undated",
+    "publisher": "Trane Technologies",
+    "url": "https://support.trane.com/hc/en-us/articles/360055393311-Odyssey-Symbio-700-Demand-Defrost",
+    "hosted_by": "support.trane.com"
+   },
+   {
+    "title": "ReliaTel RTRM LED2 Diagnostic Testing",
+    "doc_number": "Trane support KB article 9048856786061",
+    "date": "undated",
+    "publisher": "Trane Technologies",
+    "url": "https://support.trane.com/hc/en-us/articles/9048856786061-ReliaTel-RTRM-LED2-Diagnostic-Testing",
+    "hosted_by": "support.trane.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 3 items from 3 document(s): 1 fault / alarm codes, 1 tables, 1 setpoints, specs, parameters and notes.",
+   "All Trane research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Commercial RTU (Precedent/Voyager II/Odyssey ReliaTel): IGN flash codes 1-6 with checks, electromechanical board codes, RTRM/RTOM/RTVM/RTAM/RTEM LEDs, RTRM J6 outputs and voltages, HPC/DTL settings and trip/lockout logic, LPC logic, FOS/COF, compressor proving (coil 5-12 ohm, RTRM current switch test), zone sensor temp/setpoint/mode tables, ReliaTel 'all sensors' resistance table -20..100 F, RTEM economizer/DCV checks, PZS comm check. Symbio 700: staged gas IGN 1-10 flash codes, flame current 4.5/1.2 uA, VB1285 modulating gas codes, Odyssey demand defrost, supply fan ERM fault, 3 service alerts (known issues with firmware/serial scope). High-altitude kit FIAHALT001-003 with orifice table (secondary). Residential: 4TWR4/4TWR5/4TWA4 demand defrost board codes, quick specs, thermistor table, HP charging rules; Trane Link VS drive codes; ComfortLink II defrost enable + LEDs; coil sensor relocation kit (ice banding). Furnaces: UD2/DD2 pressures and LED codes (LED colour unclear, secondary), S9X/S9V2 pressures, orifices, altitude kits, 4%/1,000 ft derate (conflicting phrasings).",
+   "Heat pump airflow research: Nothing per-ton. 5TEM4: HP heating uses the same high-stage airflow as cooling (no separate heating airflow); first stage ~75% of full stage."
+  ],
+  "unverified": [
+   "All Trane research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): None included."
+  ],
+  "missing": [
+   "All Trane research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): ReliaTel heat pump demand defrost parameters for Precedent/Voyager HP (in RT-SVD03N p.141 and RT-SVX23R p.42+, beyond readable text); ReliaTel IGN ignition timings and flame current; RTRM 'Failure and Protection Conditions' / error code list (RT-SVD03N pp.79-82); ReliaTel economizer changeover defaults; Voyager 3 and Foundation (small) specifics; Symbio 700 full alarm list; LPC setpoints (Trane says look up by serial); S9V2/S9X2/S8X2 7-segment E-code table (pairing unreadable); RTU igniter resistance; commercial RTU high-altitude derate %; Odyssey air handler items; manifold/flame current for ReliaTel units; split AC (4TTR) known issues; RTU service bulletins with serial ranges beyond the three Symbio alerts.",
+   "Heat pump airflow research: No Trane CFM/ton (cooling or HP heating) in the two current air handler IOMs read."
+  ],
+  "blocked": [
+   "All Trane research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Fetch tool truncates large Trane PDFs at roughly 90-100k characters (about pp. 23-45 depending on tables): RT-SVD03N-EN (https://support.trane.com/hc/en-us/article_attachments/28249817280525 and .../27650142151437) readable only to p. 43; RT-SVX23R-EN to p. 38; S9V2-SVX001-1B to p. 23; FNR-SVX001A to p. 32; FNR-SVX002A (S9X1/S9X2/S9B1, Feb 2026) to p. 32 (no gas/codes). Support articles 43569569498509 (Staged Gas Heat Troubleshooting, Precedent/Foundation electromechanical) and 12588925977101 (Precedent Symbio 700 IGN diagnostics) returned client_error. Foundation Medium Main Board error code article (40468312560397) loaded without its table. Web search budget for the session ran out late in the run, so no further documents could be located."
+  ]
+ },
+ "description": "Trane add-on for Packaged rooftop heat pump: 3 entries read in Trane documents (3 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

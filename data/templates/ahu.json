@@ -1,8 +1,8 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.0.0",
+ "schema_version": "1.1.0",
  "id": "ahu",
- "version": "1.0.0",
+ "version": "1.1.0",
  "title": "Air handling unit (chilled / hot water)",
  "equipment_types": [
   "ahu"
@@ -313,6 +313,7 @@
     "dsp_sp",
     "dsp_actual",
     "fz_setpoint",
+    "fz_element_ok",
     "fz_reset",
     "fz_test_ok",
     "dmp_oa_ok",
@@ -1175,28 +1176,29 @@
    },
    "target": {
     "kind": "max",
-    "text": "NCI: keep at or below 100% of rated. The training sheet's 'rated x 140% = max recommended' conflicts with NCI, so 100-140% is only a watch; above 140% is over both. measureQuick uses 140% as a sign the ducts are the main restriction.",
+    "text": "Limit is 100% of the rated (nameplate / IOM) external static (NCI and measureQuick agree). Above 140% is measureQuick's sign that the ducts are almost certainly the main restriction; it is not a second limit. The training sheet's 'rated x 140% = max recommended' misstates this.",
     "status": "secondary",
     "refs": [
      "B5",
-     "TS-SP-BUDGET"
+     "TS-SP-BUDGET",
+     "P2-O1-O1-310"
     ],
     "max": 100,
     "bands": [
      {
       "severity": "ok",
-      "text": "At or below rated (NCI)",
+      "text": "At or below rated",
       "max": 100
      },
      {
       "severity": "watch",
-      "text": "Above rated (NCI); the training sheet still calls up to 140% the maximum recommended. Sources conflict.",
+      "text": "Above rated: outside the equipment's design static",
       "min": 100,
       "max": 140
      },
      {
       "severity": "alert",
-      "text": "Above 140%: over both NCI and the training sheet's maximum",
+      "text": "Above 140% of rated: ducts almost certainly the main restriction (measureQuick)",
       "min": 140
      }
     ]
@@ -2132,11 +2134,41 @@
     "comprehensive"
    ],
    "target": {
-    "kind": "info",
-    "text": "The commonly quoted 35-38 F setting was not verified; use the controls submittal or the freezestat maker's instructions.",
-    "status": "unverified",
+    "kind": "manufacturer",
+    "text": "Factory settings: Honeywell L482A 35 F (adjustable 35-55 F); Johnson Controls A11 coil-protection controls set and sealed at 35 F. The common 35-38 F band is not a manufacturer value; confirm against the controls submittal.",
+    "status": "verified",
     "refs": [
      "B12b"
+    ],
+    "examples": [
+     {
+      "text": "Honeywell L482A: factory 35 F, range 35-55 F",
+      "min": 35,
+      "max": 55,
+      "ref": "P2-O2-O2-023"
+     },
+     {
+      "text": "JCI A11: cutout range 35-45 F; coil protection set and sealed at 35 F",
+      "min": 35,
+      "max": 45,
+      "ref": "P2-O2-O2-020"
+     }
+    ]
+   }
+  },
+  {
+   "id": "fz_element_ok",
+   "label": "Freeze stat element across the coil face, no kinks, lowest run near the coil bottom",
+   "type": "passfail",
+   "modes": [
+    "comprehensive"
+   ],
+   "target": {
+    "kind": "info",
+    "text": "JCI A11: serpentine across the coil face, sloping gently downhill (max 5 deg), no kinks, last run within 6 in. of the coil bottom; the control trips on the lowest temperature along any 14-16 in. of element.",
+    "status": "verified",
+    "refs": [
+     "P2-O2-O2-021"
     ]
    }
   },
@@ -2734,7 +2766,7 @@
     "op": "gt",
     "value": 100
    },
-   "status": "conflicting",
+   "status": "secondary",
    "suggest_checks": [
     "Check filter condition and drop first (training flowchart: re-measure TESP with the filter out)",
     "Compare return-side and supply-side duct static against their 20% budgets",
@@ -2749,9 +2781,10 @@
    ],
    "refs": [
     "B5",
-    "TS-SP-BUDGET"
+    "TS-SP-BUDGET",
+    "P2-O1-O1-310"
    ],
-   "notes": "NCI limit is 100% of rated; the training sheet tolerates up to 140%."
+   "notes": "Limit is 100% of rated (NCI, measureQuick). The training flowchart's filter-out and .1 in. steps are sourced only to the UA sheet."
   },
   {
    "id": "sp_r_return",
@@ -2834,7 +2867,11 @@
   "B4",
   "B5",
   "B6",
+  "P2-O1-O1-310",
+  "P2-O2-O2-020",
+  "P2-O2-O2-021",
+  "P2-O2-O2-023",
   "TS-SP-BUDGET"
  ],
- "status_note": "Normal values by status: verified 22, secondary 7, practice 13, unverified 3. Hints by status: verified 2, secondary 2, practice 1, conflicting 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+ "status_note": "Normal values by status: verified 24, secondary 7, practice 13, unverified 2. Hints by status: verified 2, secondary 3, practice 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

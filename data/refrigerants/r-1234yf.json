@@ -7359,8 +7359,8 @@
  },
  "safety_class": {
   "value": "A2L",
-  "source": "ASHRAE Standard 34 designation; not re-checked against a primary source in this pass",
-  "status": "unverified"
+  "source": "IMC Table 1103.1 as adopted in the 2021 Seattle Mechanical Code and the 2022 New York City Mechanical Code, which tabulates ASHRAE 34 classes; ASHRAE 34 itself not read (paywalled). See references P2-O1-O1-105 and R-SAFETY-CLASS.",
+  "status": "verified"
  },
  "validation": {
   "method": "Spot-checked against published manufacturer/trade pressure-temperature charts. Arkema's 5,000 ft chart is compared using psia - 12.23 psia, which also validates the altitude correction.",

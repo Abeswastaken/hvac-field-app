@@ -1,0 +1,498 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "boiler-steam-low-pressure--burnham",
+ "version": "1.0.0",
+ "title": "Burnham add-on: Low-pressure steam boiler",
+ "extends": "boiler-steam-low-pressure@1.1.0",
+ "equipment_types": [
+  "boiler_steam"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Burnham",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "U.S. Boiler Company",
+   "US Boiler Company",
+   "Burnham Commercial",
+   "Burnham Hydronics"
+  ],
+  "scope_note": "Families the research looked at for Burnham: Independence; V-9 Series; MPC; V11H. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "modes": [],
+ "sections": [
+  {
+   "id": "burnham_mfg_checks",
+   "title": "Burnham: manufacturer checks",
+   "description": "Checks from Burnham documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "burnham_bur_001",
+    "burnham_bur_004",
+    "burnham_bur_006",
+    "burnham_bur_009",
+    "burnham_bur_010"
+   ]
+  },
+  {
+   "id": "burnham_mfg_maint",
+   "title": "Burnham: manufacturer maintenance",
+   "description": "Maintenance items from Burnham documents.",
+   "modes": [
+    "comprehensive"
+   ],
+   "fields": [
+    "burnham_bur_007"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "burnham_bur_001",
+   "label": "Boil out / skim new steam boiler: 1-1/4 NPT pipe from skimming tapping 'L' to open drain, boil about 5 hours without producing steam, trickle overflow until clear",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-BUR-001"
+   ],
+   "tags": [
+    "manufacturer",
+    "burnham"
+   ],
+   "help": "Steps: 1) Initial cleaning: fill to normal water line, run with steam several days, drain wet return until clean. 2) Turn off gas; pipe 1-1/4 NPT from skimming tapping 'L' to open drain. 3) Fill to top of gauge glass; remove safety valve, add boil-out compound, reinstall valve. 4) Fire about 5 hours without producing steam; open fill valve for steady trickle out skimming pipe until clear. 5) Turn off gas, drain, wash out through drain tapping, refill; repeat if gauge glass water not clear. 6) Remove skimming pipe; plug tapping 'L' (1-1/4 NPT). 7) Add treatment; heat water to 180 F. 8) If water line still unsteady: flush returns using Hartford loop gate valve and return-main drains, repeat. Applies to: Independence (residential steam). models as printed: IN3I-IN12. Source scope: document covers Independence IN3I-IN12 (2022 revision); other Burnham steam lines (Series 2, MegaSteam, commercial) not checked Source: Section 9M Clean Heating System, pp. 39-41.",
+   "target": {
+    "kind": "info",
+    "text": "Boil out / skim new steam boiler: 1-1/4 NPT pipe from skimming tapping 'L' to open drain, boil about 5 hours without producing steam, trickle overflow until clear",
+    "status": "verified",
+    "refs": [
+     "P2-BOIL-BUR-001"
+    ]
+   }
+  },
+  {
+   "id": "burnham_bur_004",
+   "label": "LWCO test: main burners must go off when water level drops below the LWCO; do not drain below gauge glass; probe LWCO needs annual inspection (works with up to 0.2 in. contamination)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-BUR-004"
+   ],
+   "tags": [
+    "manufacturer",
+    "burnham"
+   ],
+   "help": "Applies to: Independence (residential steam). models as printed: IN3I-IN12. Source scope: document covers Independence IN3I-IN12 (2022 revision); other Burnham steam lines (Series 2, MegaSteam, commercial) not checked Source: pp. 3, 38, 42.",
+   "target": {
+    "kind": "info",
+    "text": "LWCO test: main burners must go off when water level drops below the LWCO; do not drain below gauge glass; probe LWCO needs annual inspection (works with up to 0.2 in. contamination)",
+    "status": "secondary",
+    "refs": [
+     "P2-BOIL-BUR-004"
+    ]
+   }
+  },
+  {
+   "id": "burnham_bur_006",
+   "label": "Spillage test at draft hood relief opening after 5 minutes of main burner operation; flames with clearly defined inner cones, no yellow tipping; pilot flame current 2 uA or greater",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-BUR-006"
+   ],
+   "tags": [
+    "manufacturer",
+    "burnham"
+   ],
+   "help": "Value: spill test at 5 min; flame current >= 2 uA. Applies to: Independence (residential steam). models as printed: IN3I-IN12. Source scope: document covers Independence IN3I-IN12 (2022 revision); other Burnham steam lines (Series 2, MegaSteam, commercial) not checked Source: pp. 24, 37.",
+   "target": {
+    "kind": "info",
+    "text": "spill test at 5 min; flame current >= 2 uA",
+    "status": "secondary",
+    "refs": [
+     "P2-BOIL-BUR-006"
+    ]
+   }
+  },
+  {
+   "id": "burnham_bur_009",
+   "label": "V-9 steam boil-out through surface blowoff; check boiler water pH with hydrion paper: above 7 and below 11",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-BUR-009"
+   ],
+   "tags": [
+    "manufacturer",
+    "burnham"
+   ],
+   "help": "Value: pH > 7 and < 11. Steps: 1) Drain until water just visible in gauge glass; temporary pipe from surface blowoff to safe discharge, no valve. 2) Add boil-out compound. 3) Boil slowly, feeding water so it overflows through surface blowoff until clear. 4) Stop burner, drain, refill to normal water line; repeat if glass not clear. 5) Remove temp piping, plug tapping, reinstall safety valve; heat to about 180 F. 6) Test pH with hydrion paper: above 7, below 11. Applies to: V-9 Series (commercial cast iron, power burner). Source scope: document covers V-9 Series V-903 to V-912 (1995 manual, older revision; current V9A/V9H manuals not checked) Source: Section IV, Item 6 (pp. 24-26 per TOC).",
+   "target": {
+    "kind": "info",
+    "text": "pH > 7 and < 11",
+    "status": "secondary",
+    "refs": [
+     "P2-BOIL-BUR-009"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "V-903*",
+       "V-904*",
+       "V-905*",
+       "V-906*",
+       "V-907*",
+       "V-908*",
+       "V-909*",
+       "V-910*",
+       "V-911*",
+       "V-912*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "burnham_bur_010",
+   "label": "V-9 LWCO check: open boiler drain, let level drop to bottom of sight glass until LWCO shuts burner down; float LWCO blowoff valve opened once a month in heating season; probe and float LWCO annual inspection",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-BUR-010"
+   ],
+   "tags": [
+    "manufacturer",
+    "burnham"
+   ],
+   "help": "Applies to: V-9 Series (commercial cast iron, power burner). Source scope: document covers V-9 Series V-903 to V-912 (1995 manual, older revision; current V9A/V9H manuals not checked) Source: Section IV Item 5.C (p. 25); Section V.",
+   "target": {
+    "kind": "info",
+    "text": "V-9 LWCO check: open boiler drain, let level drop to bottom of sight glass until LWCO shuts burner down; float LWCO blowoff valve opened once a month in heating season; probe and float LWCO annual inspection",
+    "status": "secondary",
+    "refs": [
+     "P2-BOIL-BUR-010"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "V-903*",
+       "V-904*",
+       "V-905*",
+       "V-906*",
+       "V-907*",
+       "V-908*",
+       "V-909*",
+       "V-910*",
+       "V-911*",
+       "V-912*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "burnham_bur_007",
+   "label": "If water must be added more than once a month, find and fix the leak (fresh water causes oxygen corrosion)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-BUR-007"
+   ],
+   "tags": [
+    "manufacturer",
+    "burnham"
+   ],
+   "help": "Applies to: Independence (residential steam). models as printed: IN3I-IN12. Source scope: document covers Independence IN3I-IN12 (2022 revision); other Burnham steam lines (Series 2, MegaSteam, commercial) not checked Source: p. 2.",
+   "target": {
+    "kind": "info",
+    "text": "If water must be added more than once a month, find and fix the leak (fresh water causes oxygen corrosion)",
+    "status": "secondary",
+    "refs": [
+     "P2-BOIL-BUR-007"
+    ]
+   }
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "burnham-bur-002",
+   "title": "Steam boiler water quality (Table 11): make-up water chlorides <= 30 mg/L, hardness <= 100 mg/L; boiler water chlorides <= 100 mg/L, hardness <= 200 mg/L; pH 7.0-11.0",
+   "kind": "specs",
+   "applies_to_text": "Independence (residential steam). models as printed: IN3I-IN12. Source scope: document covers Independence IN3I-IN12 (2022 revision); other Burnham steam lines (Series 2, MegaSteam, commercial) not checked",
+   "columns": [
+    "Parameter",
+    "Make-up water",
+    "Boiler water"
+   ],
+   "rows": [
+    [
+     "Chlorides (mg/L)",
+     "<= 30",
+     "<= 100"
+    ],
+    [
+     "Hardness as CaCO3 (mg/L)",
+     "<= 100",
+     "<= 200"
+    ],
+    [
+     "pH",
+     "7.0-11.0",
+     "7.0-11.0"
+    ]
+   ],
+   "page": "p. 41, Table 11",
+   "refs": [
+    "P2-BOIL-BUR-002"
+   ],
+   "status": "verified",
+   "notes": "Read twice, values agree (fetch tool would not quote the table verbatim)."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-003",
+   "kind": "setpoint",
+   "title": "Pressure limit (L404) settings: L404A1354 cut-out (MAIN) 2 psi, differential below 2 psi; L404A1651 or L404F1367 cut-out 1 psi, differential 0.5 psi; may be varied to suit system; max allowable 15 psi",
+   "value": "L404A1354: cut-out 2 psi, diff < 2 psi; L404A1651/L404F1367: cut-out 1 psi, diff 0.5 psi",
+   "applies_to_text": "Independence (residential steam). models as printed: IN3I-IN12. Source scope: document covers Independence IN3I-IN12 (2022 revision); other Burnham steam lines (Series 2, MegaSteam, commercial) not checked",
+   "page": "p. 33 (Start-up); p. 27",
+   "text": "L404A1354: cut-out 2 psi, diff < 2 psi; L404A1651/L404F1367: cut-out 1 psi, diff 0.5 psi Read twice, consistent. A manufacturer source for residential pressuretrol settings (phase 1 had forum consensus only).",
+   "refs": [
+    "P2-BOIL-BUR-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-005",
+   "kind": "note",
+   "title": "High altitude: boilers for above 2,000 ft are specially orificed; input reduced 4% per 1,000 ft above sea level; high-altitude model shown by third digit of model suffix on rating label",
+   "value": "4% per 1,000 ft",
+   "applies_to_text": "Independence (residential steam). models as printed: IN3I-IN12. Source scope: document covers Independence IN3I-IN12 (2022 revision); other Burnham steam lines (Series 2, MegaSteam, commercial) not checked",
+   "page": "p. 21",
+   "text": "4% per 1,000 ft Single read. At 5,000 ft: about 20% derate; check rating label suffix.",
+   "refs": [
+    "P2-BOIL-BUR-005"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-008",
+   "kind": "setpoint",
+   "title": "V-9 steam: set PA404 Pressuretrol cut-in 3 lb, differential 2 lb",
+   "value": "cut-in 3 psi, differential 2 psi",
+   "models": [
+    "V-903",
+    "V-904",
+    "V-905",
+    "V-906",
+    "V-907",
+    "V-908",
+    "V-909",
+    "V-910",
+    "V-911",
+    "V-912"
+   ],
+   "applies_to_text": "V-9 Series (commercial cast iron, power burner). Source scope: document covers V-9 Series V-903 to V-912 (1995 manual, older revision; current V9A/V9H manuals not checked)",
+   "page": "Section IV, Item 3.B (about p. 24)",
+   "text": "cut-in 3 psi, differential 2 psi Single read of a 1995 OCR'd manual; commercial power-burner unit. Compare: Independence residential 1-2 psi cut-out.",
+   "refs": [
+    "P2-BOIL-BUR-008"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-011",
+   "kind": "note",
+   "title": "V-9: particular attention to Hartford loop construction on steam boilers; use reducing elbow or attach equalizer to bottom of header",
+   "models": [
+    "V-903",
+    "V-904",
+    "V-905",
+    "V-906",
+    "V-907",
+    "V-908",
+    "V-909",
+    "V-910",
+    "V-911",
+    "V-912"
+   ],
+   "applies_to_text": "V-9 Series (commercial cast iron, power burner). Source scope: document covers V-9 Series V-903 to V-912 (1995 manual, older revision; current V9A/V9H manuals not checked)",
+   "page": "Section III, Fig. 16",
+   "text": "V-9: particular attention to Hartford loop construction on steam boilers; use reducing elbow or attach equalizer to bottom of header No Hartford loop dimension or purpose stated in text.",
+   "refs": [
+    "P2-BOIL-BUR-011"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-016",
+   "kind": "spec",
+   "title": "V11H: MAWP 15 psi steam / 80 psi water; relief valve steam 15 psi, water 50 psi (optional 30 or 80); hydro test steam not less than 45 psig, water 1-1/2 x relief MAWP",
+   "applies_to_text": "V11H (commercial cast iron). models as printed: V1104H-V1123H. Source scope: document covers V11H Series V1104H-V1123H; other models not checked",
+   "page": "pp. 6, 11, 23",
+   "text": "V11H: MAWP 15 psi steam / 80 psi water; relief valve steam 15 psi, water 50 psi (optional 30 or 80); hydro test steam not less than 45 psig, water 1-1/2 x relief MAWP Single read; relief table partly garbled.",
+   "refs": [
+    "P2-BOIL-BUR-016"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "target_overrides": [
+  {
+   "field": "st_ptrol_main",
+   "targets": [
+    {
+     "when": {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "IN3*",
+       "IN4*",
+       "IN5*",
+       "IN6*",
+       "IN7*",
+       "IN8*",
+       "IN9*",
+       "IN10*",
+       "IN11*",
+       "IN12*"
+      ]
+     },
+     "kind": "manufacturer",
+     "unit": "psi",
+     "text": "Burnham Independence IN3-IN12: the setting depends on the pressure limit fitted. The manual allows varying it to suit the system; maximum allowable 15 psi.",
+     "examples": [
+      {
+       "text": "L404A1354: cut-out (main scale) 2 psi, differential below 2 psi",
+       "ref": "P2-BOIL-BUR-003"
+      },
+      {
+       "text": "L404A1651 or L404F1367: cut-out 1 psi, differential 0.5 psi",
+       "ref": "P2-BOIL-BUR-003"
+      }
+     ],
+     "status": "verified",
+     "refs": [
+      "P2-BOIL-BUR-003",
+      "C10a"
+     ]
+    },
+    {
+     "when": {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "V-903*",
+       "V-904*",
+       "V-905*",
+       "V-906*",
+       "V-907*",
+       "V-908*",
+       "V-909*",
+       "V-910*",
+       "V-911*",
+       "V-912*"
+      ]
+     },
+     "kind": "manufacturer",
+     "unit": "psi",
+     "text": "Burnham V-9 steam (V-903 to V-912, 1995 manual; current V9A / V9H manuals not checked): PA404 Pressuretrol cut-in 3 psi, differential 2 psi.",
+     "examples": [
+      {
+       "text": "PA404: cut-in 3 psi, differential 2 psi",
+       "ref": "P2-BOIL-BUR-008"
+      }
+     ],
+     "status": "secondary",
+     "refs": [
+      "P2-BOIL-BUR-008",
+      "C10a"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  "P2-BOIL-BUR-001",
+  "P2-BOIL-BUR-002",
+  "P2-BOIL-BUR-003",
+  "P2-BOIL-BUR-004",
+  "P2-BOIL-BUR-005",
+  "P2-BOIL-BUR-006",
+  "P2-BOIL-BUR-007",
+  "P2-BOIL-BUR-008",
+  "P2-BOIL-BUR-009",
+  "P2-BOIL-BUR-010",
+  "P2-BOIL-BUR-011",
+  "P2-BOIL-BUR-016",
+  "C10a"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 3,
+   "secondary": 9
+  },
+  "documents_read": [
+   {
+    "title": "Installation, Operating and Service Instructions for INDEPENDENCE Residential (steam) boiler",
+    "doc_number": "9700609 / 103538-10",
+    "date": "2022-03",
+    "publisher": "U.S. Boiler Company (Burnham)",
+    "url": "https://res.cloudinary.com/dzhpkjoqj/US%20Boiler%20-%20Burnham/Independence_IO_Manual_frzo3r.pdf",
+    "hosted_by": "res.cloudinary.com (distributor/CDN copy of manufacturer manual)"
+   },
+   {
+    "title": "Installation and Operating Instructions for V-9 Series Cast Iron Hydronic Heating Unit",
+    "doc_number": "8142927R1",
+    "revision": "R1",
+    "date": "1995-10",
+    "publisher": "Burnham (Burnham Commercial)",
+    "url": "https://www.burnhamcommercial.com/wp-content/uploads/2020/09/V9Series_IOManual_8142927R1-10-95.pdf",
+    "hosted_by": "burnhamcommercial.com"
+   },
+   {
+    "title": "Installation, Operating and Service Instructions for V11H Series Commercial Cast Iron Boiler",
+    "doc_number": "8142621",
+    "revision": "R4",
+    "date": "2021-05",
+    "publisher": "Burnham Commercial",
+    "url": "https://www.burnhamcommercial.com/wp-content/uploads/2019/08/V11H_8142621R4-5-21.pdf",
+    "hosted_by": "burnhamcommercial.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 12 items from 3 document(s): 1 tables, 5 manufacturer checks, 1 maintenance items, 5 setpoints, specs, parameters and notes.",
+   "All Burnham research (boiler-steam-low-pressure, boiler-hot-water): Steam: boil-out/skimming procedures (Independence, V-9), water quality table, pressure limit settings, LWCO test, altitude derate, spillage/flame current. Commercial hot water: MPC min return/max delta T/min supply limits, breech pressure; V11H min return 135 F; altitude derate."
+  ],
+  "missing": [
+   "All Burnham research (boiler-steam-low-pressure, boiler-hot-water): Alpine and K2 condensing (fault codes, combustion), Series 2/3 and V8H steam, current Burnham Commercial manuals; Hartford loop dimension and header height not printed in text of the manuals read (piping figures are images). MPC 'Recommended Periodic Testing' table (Section VI pp. 80-81) not reached by text extraction."
+  ],
+  "blocked": [
+   "All Burnham research (boiler-steam-low-pressure, boiler-hot-water): none hit; not attempted for Alpine/K2 due to budget"
+  ]
+ },
+ "description": "Burnham add-on for Low-pressure steam boiler: 12 entries read in Burnham documents (3 verified, 9 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 3, secondary 9. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

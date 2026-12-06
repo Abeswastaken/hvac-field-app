@@ -1,0 +1,198 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "boiler-hot-water--weil-mclain",
+ "version": "1.0.0",
+ "title": "Weil-McLain add-on: Hot water boiler (closed loop)",
+ "extends": "boiler-hot-water@1.1.0",
+ "equipment_types": [
+  "boiler_hot_water"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Weil-McLain",
+  "models": [
+   "*"
+  ],
+  "scope_note": "Families the research looked at for Weil-McLain: EG/PEG Series 7; EG/PEG/EGH Series 5; Evergreen Series 2. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "modes": [],
+ "sections": [
+  {
+   "id": "weil_mclain_mfg_checks",
+   "title": "Weil-McLain: manufacturer checks",
+   "description": "Checks from Weil-McLain documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "weil_mclain_wm_012"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "weil_mclain_wm_012",
+   "label": "Evergreen S2 force high fire for combustion test: Contractor menu > Diagnostics > Manual Test Mode > FORCE RATE = HIGH > SAVE",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-WM-012"
+   ],
+   "tags": [
+    "manufacturer",
+    "weil-mclain"
+   ],
+   "help": "Applies to: Evergreen Series 2. models as printed: EVG 110; EVG 155; EVG 220; EVG 299; EVG 300; EVG 399. Source scope: document covers Evergreen Series 2 sizes 110-399; Evergreen Series 1/Pro not checked Source: p. 11.",
+   "target": {
+    "kind": "info",
+    "text": "Evergreen S2 force high fire for combustion test: Contractor menu > Diagnostics > Manual Test Mode > FORCE RATE = HIGH > SAVE",
+    "status": "secondary",
+    "refs": [
+     "P2-BOIL-WM-012"
+    ]
+   }
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "weil-mclain-wm-007",
+   "title": "Evergreen S2 minimum water flow (GPM) high fire / low fire: 110: 5.0/2.1; 155: 7.0/2.9; 220: 10/2.4; 299/300: 13/3.2; 399: 18/4.0",
+   "kind": "specs",
+   "applies_to_text": "Evergreen Series 2. models as printed: EVG 110; EVG 155; EVG 220; EVG 299; EVG 300; EVG 399. Source scope: document covers Evergreen Series 2 sizes 110-399; Evergreen Series 1/Pro not checked",
+   "columns": [
+    "Size",
+    "Min flow high fire (GPM)",
+    "Min flow low fire (GPM)"
+   ],
+   "rows": [
+    [
+     "110",
+     5.0,
+     2.1
+    ],
+    [
+     "155",
+     7.0,
+     2.9
+    ],
+    [
+     "220",
+     10,
+     2.4
+    ],
+    [
+     "299/300",
+     13,
+     3.2
+    ],
+    [
+     "399",
+     18,
+     4.0
+    ]
+   ],
+   "page": "p. 12",
+   "refs": [
+    "P2-BOIL-WM-007"
+   ],
+   "status": "verified",
+   "notes": "Read twice, values agree."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Weil-McLain",
+   "id": "weil-mclain-wm-008",
+   "kind": "setpoint",
+   "title": "Evergreen S2 suggested design temperature rise: 20 F (110/155), 25 F (220/299/300), 30 F (399); firing rate reduces at 50 F differential; rises above 35 F not recommended in high temp systems",
+   "value": "design rise 20/25/30 F by size; firing reduction at 50 F; >35 F not recommended (high temp systems)",
+   "applies_to_text": "Evergreen Series 2. models as printed: EVG 110; EVG 155; EVG 220; EVG 299; EVG 300; EVG 399. Source scope: document covers Evergreen Series 2 sizes 110-399; Evergreen Series 1/Pro not checked",
+   "page": "p. 12",
+   "text": "design rise 20/25/30 F by size; firing reduction at 50 F; >35 F not recommended (high temp systems) Read twice, consistent. Supports open item: manufacturer design delta T 20-30 F depending on size (not a universal 20 F).",
+   "refs": [
+    "P2-BOIL-WM-008"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Weil-McLain",
+   "id": "weil-mclain-wm-009",
+   "kind": "note",
+   "title": "Evergreen: never use automotive or standard glycol antifreeze, including glycol made for hydronic systems; use only freeze-protection fluids listed by Weil-McLain",
+   "value": "only Weil-McLain-listed freeze-protection fluids",
+   "applies_to_text": "Evergreen Series 2. models as printed: EVG 110; EVG 155; EVG 220; EVG 299; EVG 300; EVG 399. Source scope: Evergreen Series 2 (Advanced Manual p. 4) and Evergreen 70/110/155 (Boiler Manual p. 7); approved list (p. 92) not reached",
+   "page": "WM-S3 p. 4; WM-S4 p. 7",
+   "text": "only Weil-McLain-listed freeze-protection fluids Approved product list and maximum concentration on p. 92 of boiler manual, not readable (extraction cap). Note: stricter than Lochinvar, which allows inhibited hydronic propylene glycol.",
+   "refs": [
+    "P2-BOIL-WM-009"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Weil-McLain",
+   "id": "weil-mclain-wm-010",
+   "kind": "note",
+   "title": "Evergreen S2: boiler model, altitude and fuel type are critical parameters and must be entered correctly at set-up (altitude option shown 0-2000 FEET)",
+   "applies_to_text": "Evergreen Series 2. models as printed: EVG 110; EVG 155; EVG 220; EVG 299; EVG 300; EVG 399. Source scope: document covers Evergreen Series 2 sizes 110-399; Evergreen Series 1/Pro not checked",
+   "page": "pp. 4, 14",
+   "text": "Evergreen S2: boiler model, altitude and fuel type are critical parameters and must be entered correctly at set-up (altitude option shown 0-2000 FEET) At about 5,000 ft verify the control's altitude setting matches the site; altitude range options beyond 0-2000 ft not listed in the text read.",
+   "refs": [
+    "P2-BOIL-WM-010"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Weil-McLain",
+   "id": "weil-mclain-wm-011",
+   "kind": "note",
+   "title": "Evergreen S2 flame failure: gas valve closes, post-purge, retry; after five failures waits 60 minutes before trying again",
+   "value": "5 failures then 60 min wait",
+   "applies_to_text": "Evergreen Series 2. models as printed: EVG 110; EVG 155; EVG 220; EVG 299; EVG 300; EVG 399. Source scope: document covers Evergreen Series 2 sizes 110-399; Evergreen Series 1/Pro not checked",
+   "page": "p. 9",
+   "text": "5 failures then 60 min wait Single read; fault code list not in this document (in boiler manual 550-100-579, not readable).",
+   "refs": [
+    "P2-BOIL-WM-011"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "references": [
+  "P2-BOIL-WM-007",
+  "P2-BOIL-WM-008",
+  "P2-BOIL-WM-009",
+  "P2-BOIL-WM-010",
+  "P2-BOIL-WM-011",
+  "P2-BOIL-WM-012"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 4,
+   "secondary": 2
+  },
+  "documents_read": [
+   {
+    "title": "Evergreen Series 2 Condensing Gas Boiler Advanced Manual, sizes 110/155/220/299/300/399",
+    "doc_number": "550-100-581",
+    "revision": "0325",
+    "date": "2025-03",
+    "publisher": "Weil-McLain",
+    "url": "https://www.weil-mclain.com/wp-content/uploads/Evergreen-S2-550100581_0325-Advanced-Manual.pdf",
+    "hosted_by": "weil-mclain.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 6 items from 1 document(s): 1 tables, 1 manufacturer checks, 4 setpoints, specs, parameters and notes.",
+   "All Weil-McLain research (boiler-hot-water, boiler-steam-low-pressure): Steam: header height, skimming procedure (resolves open item), gauge glass levels, LWCO blowdown piping, hydro test. Evergreen S2: min flow table, design temperature rise by size and 50 F firing-rate reduction, glycol restriction, altitude parameter."
+  ],
+  "missing": [
+   "All Weil-McLain research (boiler-hot-water, boiler-steam-low-pressure): Combustion CO2/CO targets (Evergreen boiler manual 550-100-579 and Evergreen 70-155 manual pp. 91-92 beyond extraction cap); Evergreen fault/lockout code list; Hartford loop dimension (figure label '2\"' garbled); Ultra, SlimFit, CGa not researched; sensor resistance tables; approved freeze fluid list and max %."
+  ],
+  "blocked": [
+   "All Weil-McLain research (boiler-hot-water, boiler-steam-low-pressure): Evergreen-Series-2-Boiler-Manual-0126.pdf (weil-mclain.com) returned client error; partstown copy WLCM-220-299-300-399_iom.pdf client error; long Weil-McLain PDFs truncated by fetch text cap at about 100k characters."
+  ]
+ },
+ "description": "Weil-McLain add-on for Hot water boiler (closed loop): 6 entries read in Weil-McLain documents (4 verified, 2 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 4, secondary 2. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

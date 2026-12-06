@@ -99,9 +99,14 @@ class GoldenTest {
         assertEquals("low", ck.get("pt_sc", 1)); assertEquals("normal", ck.get("pt_sc", 2))
         assertEquals("high", ck.get("pt_sh", 1)); assertEquals("normal", ck.get("pt_sh", 2))
         assertEquals(listOf("dx_r_sh_hi_sc_lo[1]"), ck.matchedRules().map { it.rule.id + (it.instance?.let { i -> "[$i]" } ?: "") })
-        assertEquals(listOf("Undercharge / leak", "Liquid line restriction (drier)"), ck.rankedCauses().map { it.first })
+        // Phase 2 reworded the second cause (Goodman S-112: a drier restriction keeps condenser subcooling normal or high).
+        val causes = ck.rankedCauses().map { it.first }
+        assertEquals("Undercharge / leak", causes[0])
+        assertTrue(causes[1].startsWith("Liquid line restriction (drier)"))
+        assertEquals(2, causes.size)
         val top = ck.patternScores(t.patternTables[0], 1).take(3).map { Triple(it.row.label, it.hits, it.compared) }
-        assertEquals(listOf(Triple("Undercharged", 2, 2), Triple("Liquid restriction (drier)", 2, 2), Triple("Dirty condenser", 1, 2)), top)
+        // Phase 2 table: liquid restriction subcooling is normal_or_high (Goodman S-112), so it no longer fully matches.
+        assertEquals(listOf(Triple("Undercharged", 2, 2), Triple("Liquid restriction (drier)", 1, 2), Triple("Low outside ambient", 1, 2)), top)
     }
 
     @Test fun staleComputesClear() {

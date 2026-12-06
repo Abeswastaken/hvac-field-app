@@ -48,6 +48,8 @@ class CheckEngine(
     entered: Map<String, Any?>,
     repeatCounts: Map<String, Int> = emptyMap(),
     private val computer: Computer,
+    /** Overlays merged into [template]; used for item scope (their match_asset keys). */
+    val overlays: List<Template> = emptyList(),
 ) {
     val asset: MutableMap<String, Any?> = asset.toMutableMap()
     val settings: MutableMap<String, Any?> = settings.toMutableMap()
@@ -59,7 +61,11 @@ class CheckEngine(
     private val t = template
     private val repeatOf = t.repeatOf
 
-    init { recompute() }
+    init {
+        // A plain key for a repeat field means instance 1.
+        this.entered.keys.filter { !it.contains("[") && it in repeatOf }.toList().forEach { k -> this.entered.remove(k)?.let { v -> this.entered.putIfAbsent("$k[1]", v) } }
+        recompute()
+    }
 
     // ------------------------------------------------------------------ instances
     fun groupRepeat(group: String): Repeat? = t.sections.firstOrNull { it.repeatGroup == group }?.repeat
@@ -89,7 +95,7 @@ class CheckEngine(
             is JsonElement -> return get(jsonToAny(ref), inst)
         }
         val r = ref.toString()
-        if (r in LITERALS) return r
+        if (r in LITERALS || r.startsWith("table:")) return r
         if ('|' in r) {
             for (part in r.split('|')) {
                 val v = get(part, inst)
@@ -136,7 +142,9 @@ class CheckEngine(
                 val c = f.compute ?: continue
                 for (inst in instancesFor(f.id)) {
                     val args = c.args.map { get(it, inst) }
-                    val v = if (args.any { isEmptyValue(it) }) null else computer.call(c.fn, args)
+                    val v = if (args.any { isEmptyValue(it) }) null
+                        else if (c.fn == "table_lookup_2d") tableLookup(args)
+                        else computer.call(c.fn, args)
                     val k = key(f.id, inst)
                     if (v == null) {
                         if (computed.remove(k) != null) changed = true
@@ -148,6 +156,12 @@ class CheckEngine(
             changed = runAutoFrom() || changed
             if (!changed) return
         }
+    }
+
+    private fun tableLookup(args: List<Any?>): Double? {
+        val id = args.getOrNull(0)?.toString()?.removePrefix("table:") ?: return null
+        val grid = t.dataTableById[id]?.grid ?: return null
+        return Overlays.tableLookup2d(grid, numberOf(args.getOrNull(1)), numberOf(args.getOrNull(2)))
     }
 
     private fun instancesFor(fid: String): List<Int?> = repeatOf[fid]?.let { instances(it) } ?: listOf(null)
@@ -270,6 +284,12 @@ class CheckEngine(
             }
         }
         val v = get(ref, inst)
+        if (op == "glob" || op == "not_glob") {
+            val pats = when (value) { is List<*> -> value.map { it.toString() }; null -> emptyList(); else -> listOf(value.toString()) }
+            val txt = if (isEmptyValue(v)) null else v.toString()
+            val hit = globMatchAny(pats, txt)
+            return if (op == "glob") hit else (txt != null && !hit)
+        }
         if (op == "empty") return isEmptyValue(v)
         if (op == "not_empty") return !isEmptyValue(v)
         if (isEmptyValue(v)) return false
@@ -342,7 +362,13 @@ class CheckEngine(
                 val obs = get(col.field, inst)
                 if (cell == "any" || isEmptyValue(obs)) continue
                 n++
-                if (obs.toString() == cell) hits++
+                val o = obs.toString()
+                val hit = when (cell) {
+                    "normal_or_high" -> o == "normal" || o == "high"
+                    "normal_or_low" -> o == "normal" || o == "low"
+                    else -> o == cell
+                }
+                if (hit) hits++
             }
             PatternScore(row, hits, n)
         }.sortedWith(compareBy({ -it.hits }, { it.compared }))
@@ -353,12 +379,29 @@ class CheckEngine(
     // ------------------------------------------------------------------ known issues / manufacturer notes
     fun makeMatches(make: String?, models: List<String>?): Boolean {
         if (make == null) return true
-        val am = (asset["make"] as? String)?.trim() ?: return false
-        if (!am.contains(make.trim(), ignoreCase = true) && !make.trim().contains(am, ignoreCase = true)) return false
+        val am = (asset["make"] as? String)?.takeIf { it.isNotBlank() } ?: return false
+        val names = setOf(normMake(make)) + (t.manufacturer?.aliases ?: emptyList()).map(::normMake)
+        if (normMake(am) !in names && normMake(am) != normMake(t.manufacturer?.make ?: "\u0000")) return false
         if (models.isNullOrEmpty()) return true
-        val model = (asset["model"] as? String) ?: return false
-        return models.any { globMatch(it, model) }
+        val model = (asset["model"] as? String) ?: return true
+        return modelListMatch(models, model)
     }
+
+    /** Scope of an overlay item with a model list (APP-SPEC-phase2 A6). */
+    fun itemScope(models: List<String>?, entryId: String? = null): ItemScope =
+        Overlays.itemScope(models, overlayFor(entryId), asset)
+
+    private fun overlayFor(entryId: String?): Template? {
+        if (entryId == null) return overlays.firstOrNull()
+        return overlays.firstOrNull { o ->
+            o.faultCodes.any { it.id == entryId } || o.dataTables.any { it.id == entryId } ||
+                o.fields.any { it.id == entryId } || o.knownIssues.any { it.id == entryId } ||
+                o.manufacturerNotes.any { it.id == entryId }
+        } ?: overlays.firstOrNull()
+    }
+
+    /** Fault-code search across the merged template (A8). */
+    fun faultLookup(query: String): List<FaultHit> = Overlays.faultLookup(t, query) { models, id -> itemScope(models, id) }
 
     fun applicableKnownIssues(): List<KnownIssue> = t.knownIssues.filter { ki ->
         val a = ki.appliesTo

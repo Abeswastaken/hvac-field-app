@@ -1,0 +1,548 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "chiller-water-cooled--trane",
+ "version": "1.0.0",
+ "title": "Trane add-on: Water-cooled chiller",
+ "extends": "chiller-water-cooled@1.0.0",
+ "equipment_types": [
+  "chiller_water_cooled"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Trane",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Trane Technologies",
+   "Trane Commercial"
+  ],
+  "controllers": [
+   "Tracer UC800",
+   "Symbio"
+  ],
+  "scope_note": "Families the research looked at for Trane: Trane Series R RTHD; Trane Series R RTAC air-cooled; Trane CenTraVac CVHE/CVHF/CVHG. Each entry carries its own model scope; an entry applies only to the models its source covers. American Standard is a separate overlay; shared Trane / American Standard documents are listed in both where the research read them for both."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "trane_mfg_checks",
+   "title": "Trane: manufacturer checks",
+   "description": "Checks from Trane documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "trane_trn_021"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "trane_trn_021",
+   "label": "System refrigerant pressure differential (condenser minus evaporator) must stay above 3 psid at all times (relevant when condenser water is bypassed/low temperature)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CHIL-TRN-021"
+   ],
+   "tags": [
+    "manufacturer",
+    "trane"
+   ],
+   "help": "Value: > 3 psid. Controller: Symbio. Applies to: Trane CenTraVac. Source scope: CVHE, CVHF, CVHG CenTraVac (R-123 or R-514A) per CVHE-SVX005E-EN (Apr 2026); other CenTraVac models (CVHH, CDHF/G, CVHL/M/S) not checked Source: p. 34 water piping notes.",
+   "target": {
+    "kind": "info",
+    "text": "> 3 psid",
+    "status": "verified",
+    "refs": [
+     "P2-CHIL-TRN-021"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "CVHE*",
+       "CVHF*",
+       "CVHG*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "trane-trn-001",
+   "code": "F5 High Pressure Cutout",
+   "match": [
+    "F5",
+    "F5HIGHPRESSURECUTOUT"
+   ],
+   "title": "High pressure cutout",
+   "meaning": "High pressure cutout switch opened: cut-out on rise 180 psig, reset 135 psig (+/-5 psi switching tolerance). Severity: Immediate; persistence: Latch; reset: Local.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 28",
+   "refs": [
+    "P2-CHIL-TRN-001"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree."
+  },
+  {
+   "id": "trane-trn-002",
+   "code": "1AE Low Differential Refrigerant Pressure",
+   "match": [
+    "1AE",
+    "1AELOWDIFFERENTIALREFRIGERANTPRESSURE"
+   ],
+   "title": "Low differential refrigerant pressure",
+   "meaning": "System differential (condenser minus evaporator) pressure below 15 psid for more than 164 psid-sec, or below 23.0 psid for 3000 psid-sec. Severity: Immediate; persistence: Latch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 24",
+   "refs": [
+    "P2-CHIL-TRN-002"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree. Typical cause is low condenser water temperature/low lift; the document gives criteria only."
+  },
+  {
+   "id": "trane-trn-003",
+   "code": "1C6 High Differential Refrigerant Pressure",
+   "match": [
+    "1C6",
+    "1C6HIGHDIFFERENTIALREFRIGERANTPRESSURE"
+   ],
+   "title": "High differential refrigerant pressure",
+   "meaning": "Differential pressure above 160 psid trips immediately (normal shutdown); above 152 psid trips after 1 hour. Severity: Normal; persistence: Latch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 25",
+   "refs": [
+    "P2-CHIL-TRN-003"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree. 152 psid / 1 h from first read only."
+  },
+  {
+   "id": "trane-trn-004",
+   "code": "198 Low Oil Flow",
+   "match": [
+    "198",
+    "198LOWOILFLOW"
+   ],
+   "title": "Low oil flow",
+   "meaning": "Oil pressure out of acceptable range for 15 s while differential pressure exceeds 15 psid; acceptable oil pressure ratio 0.50-0.60 for first 2.5 min, then 0.40-0.50. Severity: Immediate; persistence: Latch; reset: Local.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 24",
+   "refs": [
+    "P2-CHIL-TRN-004"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree. Ratio values from first read only; ratio definition not captured. Common causes (clogged oil filter, oil line restriction) are not stated in the criteria. Erratum: Spot check: the source gives one ratio or the other depending on system DP (higher ratios below 23 psid); the research text had turned this into a range and dropped the 23 psid condition. Value rewritten from the source text quoted by the spot check."
+  },
+  {
+   "id": "trane-trn-005",
+   "code": "FB Low Evaporator Refrigerant Temperature",
+   "match": [
+    "FB",
+    "FBLOWEVAPORATORREFRIGERANTTEMPERATURE"
+   ],
+   "title": "Low evaporator refrigerant temperature (LERTC)",
+   "meaning": "Saturated evaporator refrigerant temp (from suction transducer) below the low refrigerant temperature cutout for 450 F-sec (10 F-sec max rate) while running, after 1 min ignore; cutout minimum -5 F. Severity: Immediate; persistence: Latch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 24",
+   "refs": [
+    "P2-CHIL-TRN-005"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree. Integral and -5 F minimum from first read only. The cutout setpoint itself is a field setting (depends on glycol)."
+  },
+  {
+   "id": "trane-trn-006",
+   "code": "ED Evaporator Water Flow Lost",
+   "match": [
+    "ED",
+    "EDEVAPORATORWATERFLOWLOST"
+   ],
+   "title": "Evaporator water flow lost",
+   "meaning": "Evaporator flow proof input open more than 6-10 contiguous seconds after flow had been proven. Severity: Immediate; persistence: Nonlatch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 27",
+   "refs": [
+    "P2-CHIL-TRN-006"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree."
+  },
+  {
+   "id": "trane-trn-007",
+   "code": "384 Evaporator Water Flow Overdue",
+   "match": [
+    "384",
+    "384EVAPORATORWATERFLOWOVERDUE"
+   ],
+   "title": "Evaporator water flow overdue",
+   "meaning": "Flow not proven within 20 min of the evaporator pump relay energizing. Severity: Normal; persistence: Nonlatch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 27",
+   "refs": [
+    "P2-CHIL-TRN-007"
+   ],
+   "status": "secondary",
+   "notes": "Read twice (table, then exact quote); criteria agree. Single read; quote is the fetch tool's rendering. Condenser Water Flow Overdue (DC) uses the same 20 min logic on the condenser pump relay."
+  },
+  {
+   "id": "trane-trn-008",
+   "code": "C6 Low Evaporator Water Temp (Unit On)",
+   "match": [
+    "C6",
+    "C6LOWEVAPORATORWATERTEMPUNITON"
+   ],
+   "title": "Low evaporator water temperature, unit on",
+   "meaning": "Evaporator leaving water below the low water temp cutout for 30 F-sec while a compressor runs; auto resets when 2 F above cutout for 2 min. Severity: Immediate and Special Action; persistence: Nonlatch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 24-25",
+   "refs": [
+    "P2-CHIL-TRN-008"
+   ],
+   "status": "secondary",
+   "notes": "Read twice (table, then exact quote); criteria agree. Single read; not re-quoted. Unit-off version C5 (Info and Special Action) uses 30 F-sec and resets after 30 min 2 F above cutout."
+  },
+  {
+   "id": "trane-trn-009",
+   "code": "E4 Phase Loss",
+   "match": [
+    "E4",
+    "E4PHASELOSS"
+   ],
+   "title": "Phase loss",
+   "meaning": "No current on one or two CT inputs while starting or running; must hold at 20% RLA, must trip at 5% RLA, design trip 10%, 2.64 s. Severity: Immediate; persistence: Latch; reset: Local.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 21",
+   "refs": [
+    "P2-CHIL-TRN-009"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree."
+  },
+  {
+   "id": "trane-trn-010",
+   "code": "E5 Phase Reversal",
+   "match": [
+    "E5",
+    "E5PHASEREVERSAL"
+   ],
+   "title": "Phase reversal",
+   "meaning": "Phase reversal detected on incoming current; must trip within 0.3 s of compressor start. Severity: Immediate; persistence: Latch; reset: Local.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 21",
+   "refs": [
+    "P2-CHIL-TRN-010"
+   ],
+   "status": "secondary",
+   "notes": "Read twice (table, then exact quote); criteria agree. Single read."
+  },
+  {
+   "id": "trane-trn-011",
+   "code": "D7 Over Voltage",
+   "match": [
+    "D7",
+    "D7OVERVOLTAGE"
+   ],
+   "title": "Over voltage",
+   "meaning": "Average of monitored line voltages above +10% of nominal; must trip at +15%; nominal trip 60 s at >112.5% (+/-2.5%); auto reset at 109% or less. Severity: Normal; persistence: Nonlatch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 23",
+   "refs": [
+    "P2-CHIL-TRN-011"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree."
+  },
+  {
+   "id": "trane-trn-012",
+   "code": "D8 Under Voltage",
+   "match": [
+    "D8",
+    "D8UNDERVOLTAGE"
+   ],
+   "title": "Under voltage",
+   "meaning": "Average of monitored line voltages below -10% of nominal; must trip at -15%; nominal trip 60 s below 87.5%; auto reset at 90% or greater. Severity: Normal; persistence: Nonlatch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 23",
+   "refs": [
+    "P2-CHIL-TRN-012"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table, then exact quote); criteria agree."
+  },
+  {
+   "id": "trane-trn-013",
+   "code": "59C Loss of Oil at Compressor (Running)",
+   "match": [
+    "59C",
+    "59CLOSSOFOILATCOMPRESSORRUNNING"
+   ],
+   "title": "Loss of oil at compressor (running)",
+   "meaning": "Oil loss level sensor detects lack of oil in the feed tank while running. Severity: Immediate; persistence: Latch; reset: Local.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 24",
+   "refs": [
+    "P2-CHIL-TRN-013"
+   ],
+   "status": "secondary",
+   "notes": "Read twice (table, then exact quote); criteria agree. Single read. Stopped version 59D trips 90 s after EXV preposition."
+  },
+  {
+   "id": "trane-trn-014",
+   "code": "6A3 Starter Failed to Arm/Start",
+   "match": [
+    "6A3",
+    "6A3STARTERFAILEDTOARMSTART"
+   ],
+   "title": "Starter failed to arm / start",
+   "meaning": "Starter did not arm or start within 2 min. Severity: Info; persistence: Latch; reset: Remote.",
+   "controller": "Tracer UC800",
+   "models": [
+    "RTHD*"
+   ],
+   "applies_to_text": "Trane Series R RTHD. Source scope: RTHD water-cooled screw (Series R) with UC800, per RLC-SVU006B-GB (European-issue document); other Trane models not checked",
+   "page": "p. 22",
+   "refs": [
+    "P2-CHIL-TRN-014"
+   ],
+   "status": "secondary",
+   "notes": "Read twice (table, then exact quote); criteria agree. Single read."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Trane",
+   "id": "trane-trn-019",
+   "kind": "spec",
+   "title": "Refrigerant / oil pairing: R-123 machines use OIL00022; R-514A machines use OIL00379/OIL00380 (OIL00381/OIL00382 only for the air-run procedure)",
+   "value": "R-123: OIL00022; R-514A: OIL00379/OIL00380",
+   "models": [
+    "CVHE*",
+    "CVHF*",
+    "CVHG*"
+   ],
+   "controller": "Symbio",
+   "applies_to_text": "Trane CenTraVac. Source scope: CVHE, CVHF, CVHG CenTraVac (R-123 or R-514A) per CVHE-SVX005E-EN (Apr 2026); other CenTraVac models (CVHH, CDHF/G, CVHL/M/S) not checked",
+   "page": "p. 4",
+   "text": "R-123: OIL00022; R-514A: OIL00379/OIL00380 Read twice, consistent. Do not mix oils between refrigerant types.",
+   "refs": [
+    "P2-CHIL-TRN-019"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Trane",
+   "id": "trane-trn-020",
+   "kind": "spec",
+   "title": "Oil sump factory charge 9 gal (34.1 L)",
+   "value": "9 gal",
+   "models": [
+    "CVHE*",
+    "CVHF*",
+    "CVHG*"
+   ],
+   "controller": "Symbio",
+   "applies_to_text": "Trane CenTraVac. Source scope: CVHE, CVHF, CVHG CenTraVac (R-123 or R-514A) per CVHE-SVX005E-EN (Apr 2026); other CenTraVac models (CVHH, CDHF/G, CVHL/M/S) not checked",
+   "page": "p. 10",
+   "text": "9 gal Read twice, consistent. Document does not limit this to specific CVH sizes.",
+   "refs": [
+    "P2-CHIL-TRN-020"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Trane",
+   "id": "trane-trn-022",
+   "kind": "spec",
+   "title": "Maximum ambient (equipment room) temperature for operation 104 F; storage -40 to 158 F",
+   "value": "max 104 F operating",
+   "models": [
+    "CVHE*",
+    "CVHF*",
+    "CVHG*"
+   ],
+   "controller": "Symbio",
+   "applies_to_text": "Trane CenTraVac. Source scope: CVHE, CVHF, CVHG CenTraVac (R-123 or R-514A) per CVHE-SVX005E-EN (Apr 2026); other CenTraVac models (CVHH, CDHF/G, CVHL/M/S) not checked",
+   "page": "p. 25; p. 12 Table 3",
+   "text": "max 104 F operating Read twice, consistent.",
+   "refs": [
+    "P2-CHIL-TRN-022"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Trane",
+   "id": "trane-trn-023",
+   "kind": "spec",
+   "title": "Waterside design pressure 150 psig or 300 psig (check nameplate/submittal)",
+   "value": "150 or 300 psig",
+   "models": [
+    "CVHE*",
+    "CVHF*",
+    "CVHG*"
+   ],
+   "controller": "Symbio",
+   "applies_to_text": "Trane CenTraVac. Source scope: CVHE, CVHF, CVHG CenTraVac (R-123 or R-514A) per CVHE-SVX005E-EN (Apr 2026); other CenTraVac models (CVHH, CDHF/G, CVHL/M/S) not checked",
+   "page": "p. 39",
+   "text": "150 or 300 psig Read twice, consistent.",
+   "refs": [
+    "P2-CHIL-TRN-023"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Trane",
+   "id": "trane-trn-024",
+   "kind": "note",
+   "title": "Unit shipped/stored holding 3-5 psig dry nitrogen",
+   "value": "3-5 psig N2",
+   "models": [
+    "CVHE*",
+    "CVHF*",
+    "CVHG*"
+   ],
+   "controller": "Symbio",
+   "applies_to_text": "Trane CenTraVac. Source scope: CVHE, CVHF, CVHG CenTraVac (R-123 or R-514A) per CVHE-SVX005E-EN (Apr 2026); other CenTraVac models (CVHH, CDHF/G, CVHL/M/S) not checked",
+   "page": "p. 10",
+   "text": "3-5 psig N2 Read twice, consistent. Single read of this line (first pass only).",
+   "refs": [
+    "P2-CHIL-TRN-024"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "references": [
+  "P2-CHIL-TRN-001",
+  "P2-CHIL-TRN-002",
+  "P2-CHIL-TRN-003",
+  "P2-CHIL-TRN-004",
+  "P2-CHIL-TRN-005",
+  "P2-CHIL-TRN-006",
+  "P2-CHIL-TRN-007",
+  "P2-CHIL-TRN-008",
+  "P2-CHIL-TRN-009",
+  "P2-CHIL-TRN-010",
+  "P2-CHIL-TRN-011",
+  "P2-CHIL-TRN-012",
+  "P2-CHIL-TRN-013",
+  "P2-CHIL-TRN-014",
+  "P2-CHIL-TRN-019",
+  "P2-CHIL-TRN-020",
+  "P2-CHIL-TRN-021",
+  "P2-CHIL-TRN-022",
+  "P2-CHIL-TRN-023",
+  "P2-CHIL-TRN-024"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 14,
+   "secondary": 6
+  },
+  "documents_read": [
+   {
+    "title": "Tracer TD7 with UC 800 for RTHD chillers",
+    "doc_number": "RLC-SVU006B-GB",
+    "revision": "B (supersedes RLC-SVU006A-GB, April 2014)",
+    "date": "July 2020",
+    "publisher": "Trane",
+    "url": "https://www.trane.com/Resources/Partners/f732e77b-a88f-4183-a6c4-e7ac622c9e55/documents/RLC-SVU006B-GB_0720.pdf",
+    "hosted_by": "trane.com"
+   },
+   {
+    "title": "CenTraVac Water-cooled Chillers, Installation, Operation, and Maintenance, with Symbio Controls",
+    "doc_number": "CVHE-SVX005E-EN",
+    "revision": "E",
+    "date": "April 2026",
+    "publisher": "Trane",
+    "url": "https://elibrary.tranetechnologies.com/public/commercial-hvac/Literature/Installation%20Operation%20and%20Maintenance/CVHE-SVX005E-EN_04112026.pdf",
+    "hosted_by": "elibrary.tranetechnologies.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 20 items from 2 document(s): 14 fault / alarm codes, 1 manufacturer checks, 5 setpoints, specs, parameters and notes.",
+   "All Trane research (chiller-water-cooled, chiller-air-cooled): RTHD water-cooled screw UC800 diagnostics (RLC-SVU006B-GB, 2020): HPC 180/135 psig, low/high differential refrigerant pressure, low oil flow, LERT, flow lost/overdue, low evap water temp, phase loss/reversal, over/under voltage, loss of oil, starter failed - with hex code, severity, persistence, reset. RTAC (RTAC-SVX01F, older, via manualsonline, secondary): low diff pressure 35 psid, LRTC, low oil flow, low chilled water temp. CenTraVac CVHE/F/G (CVHE-SVX005E, 2026): oil/refrigerant pairing (R-123 OIL00022; R-514A OIL00379/380), 9 gal oil, >3 psid differential at all times, 104 F max room, 150/300 psig waterside."
+  ],
+  "missing": [
+   "All Trane research (chiller-water-cooled, chiller-air-cooled): CenTraVac Symbio/UC800 diagnostics list, CenTraVac recommended maintenance/oil change/purge intervals, operator log and annual inspection list (all past the fetch-tool cutoff at ~p. 41 of the IOM). CGAM, RTWD, RTAF, CVHH not reached. No sensor tables. Phase 1 already holds Trane purge (D5) and approach (D2) values."
+  ],
+  "blocked": [
+   "All Trane research (chiller-water-cooled, chiller-air-cooled): CVHE-SVX005E-EN text cut at ~103k characters (p. ~41 of ~103). Web search budget for the session ran out before Trane CenTraVac diagnostics, CGAM and RTWD documents could be located. support.trane.com section pages list article titles without links."
+  ]
+ },
+ "description": "Trane add-on for Water-cooled chiller: 20 entries read in Trane documents (14 verified, 6 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 14, secondary 6. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

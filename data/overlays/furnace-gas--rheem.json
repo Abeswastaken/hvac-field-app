@@ -1,0 +1,404 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "furnace-gas--rheem",
+ "version": "1.0.0",
+ "title": "Rheem add-on: Gas furnace",
+ "extends": "furnace-gas@1.1.0",
+ "equipment_types": [
+  "furnace"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Rheem",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Ruud",
+   "Rheem Manufacturing"
+  ],
+  "controllers": [
+   "EcoNet IFC"
+  ],
+  "scope_note": "Families the research looked at for Rheem: Renaissance RKNL (package gas/electric, 6-12.5 ton); RGEC package gas/electric 3-6 ton; EcoNet communicating gas heat (residential package units; IFC alarm set ending _F); EcoNet inverter outdoor units (drive board + VSODC); RA20 variable-speed AC with EcoNet; RQNL/RQPL package heat pump 2-4 ton; Renaissance RKKN 6 ton package gas/electric; R801T 80% single-stage furnace, Ultra Low NOx version; R802V / 80MDV two-stage communicating 80% furnace; RLNL-C / RLNL-H Commercial Classic 15-25 ton package AC (gas variants RLNL? not confirmed). Each entry carries its own model scope; an entry applies only to the models its source covers. Ruud is matched as an alias. No Ruud-branded document was read; some Rheem documents print a brand-letter placeholder in the model number."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "rheem_mfg_checks",
+   "title": "Rheem: manufacturer checks",
+   "description": "Checks from Rheem documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "rheem_rhm_055"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "rheem_rhm_055",
+   "label": "80+ furnace above 2,000 ft: derate 4% per 1,000 ft via orifice change per Table 8 (NG) / Table 9 (LP); 80+ tables only, never for 90+",
+   "type": "passfail",
+   "source_refs": [
+    "P2-RHEE-RHM-055"
+   ],
+   "tags": [
+    "manufacturer",
+    "rheem"
+   ],
+   "help": "Value: 4% per thousand feet. Applies to: R802V / 80MDV two-stage communicating 80% furnace. Source scope: Document covers (-)802V and (-)(-)80MDV upflow/horizontal two-stage communicating 80% furnaces; other models not checked. Source: pp. 32-34.",
+   "target": {
+    "kind": "info",
+    "text": "4% per thousand feet",
+    "status": "verified",
+    "refs": [
+     "P2-RHEE-RHM-055"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "?802V*",
+       "??80MDV*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "rheem-rhm-021",
+   "code": "T045_F",
+   "match": [
+    "T045F"
+   ],
+   "title": "T045_F inducer low pressure switch won't close",
+   "meaning": "Low pressure switch open when inducer energized at high speed; must close before ignition. 80+: 5-min lockout (T047_F) if not closed within 14 s / after 6 cycles; 90+: up to 3 cycles then 5-min lockout (T045_F + T047_F). Gas heat locked out, cooling still works.",
+   "checks": [
+    "Check vent for blockage and proper termination",
+    "Check spec sheet/II and remove excess vent length/elbows",
+    "Repair/replace inducer, its wiring and connections",
+    "Replace control board (inducer relay)",
+    "Check wiring and connections",
+    "Replace split/blocked/disconnected pressure switch hoses",
+    "Confirm proper termination; determine if a high altitude kit may be necessary",
+    "Replace pressure switch"
+   ],
+   "controller": "EcoNet IFC",
+   "applies_to_text": "EcoNet communicating gas heat. models as printed: EcoNet furnaces / residential package (unnamed); page distinguishes 80+ and 90+ furnaces. Source scope: Rheem portal detail page; names no models, only 80+ and 90+ furnaces with EcoNet IFC.",
+   "page": "detail page T045_F (econet portal)",
+   "refs": [
+    "P2-RHEE-RHM-021"
+   ],
+   "status": "verified",
+   "notes": "Code/name from double-read list; detail page read once (timings 2-3 s, 4 s, 14 s, six/three cycles, 5-minute lockout as paraphrased by fetch tool). High-altitude kit note relevant at 5,000 ft."
+  },
+  {
+   "id": "rheem-rhm-022",
+   "code": "A022_F",
+   "match": [
+    "A022F"
+   ],
+   "title": "A022_F main limit / HALC switch open",
+   "meaning": "Limit (or heat-assisted limit control) tripped 4 times in one heat call, or stayed open > 150 s. Open > 150 s also logs A061_F and leads to 1-hour soft lockout (A111_F) after it recloses. T022_F is the single-trip alert.",
+   "checks": [
+    "Check blower runs in heat and other modes (motor wiring, then motor)",
+    "Check airflow: ducts, filters, static pressure vs published max; jumper R-W/W1 and check temp rise and outlet temp vs nameplate",
+    "Replace limit if faulty",
+    "Check wiring/connections",
+    "Check orifice size and high-fire manifold pressure vs nameplate",
+    "Reduce input if too high"
+   ],
+   "controller": "EcoNet IFC",
+   "applies_to_text": "EcoNet communicating gas heat. models as printed: EcoNet furnaces / residential package (unnamed). Source scope: Rheem portal detail page; names no models.",
+   "page": "detail page A022_F (econet portal)",
+   "refs": [
+    "P2-RHEE-RHM-022"
+   ],
+   "status": "verified",
+   "notes": "Detail page read once; 4 trips / 150 s / 1 h figures as paraphrased by fetch tool. Over-fire check matters at altitude if not derated."
+  },
+  {
+   "id": "rheem-rhm-066",
+   "code": "A033_F",
+   "match": [
+    "A033F"
+   ],
+   "title": "A033_F roll-out switch (MRLC) open - manual reset; gas heat locked out",
+   "meaning": "Manual-reset rollout limit open (flame/heat rolled out of heat exchanger into burner compartment). Control drops igniter/gas valve, runs inducer and blower at high heat; after reset, 10 s inducer postpurge then normal.",
+   "checks": [
+    "Confirm pressure switch(es) not welded closed or bypassed",
+    "Confirm inducer at proper RPM and vent within max length; check vent for obstruction; inducer-to-panel/heat exchanger gaskets sealed",
+    "Check wiring/connections",
+    "Burner assembly correct; burner/blower compartment seals and burner door seals tight",
+    "Inspect heat exchanger for crushed tubes or breached collector box"
+   ],
+   "controller": "EcoNet IFC",
+   "applies_to_text": "EcoNet communicating gas heat. models as printed: EcoNet furnaces / residential package (unnamed). Source scope: Rheem MyRheem portal EcoNet gas-heat detail page; names no models (EcoNet IFC on furnaces/residential package units).",
+   "page": "portal detail page A033_F",
+   "refs": [
+    "P2-RHEE-RHM-066"
+   ],
+   "status": "secondary",
+   "notes": "Code/name verified via double-read index list; detail page read once."
+  },
+  {
+   "id": "rheem-rhm-067",
+   "code": "A013_F",
+   "match": [
+    "A013F"
+   ],
+   "title": "T013_F / A013_F flame lost after established (4 in one heat call -> A013_F or A114_F 1-hour lockout)",
+   "meaning": "Flame signal lost after proving; blower runs 90 s off-delay, inducer stays on, ignition retried; 4 losses in one call = alarm / 1-hour lockout (A114_F).",
+   "checks": [
+    "Clean flame sensor with steel wool or a dollar bill - no sandpaper/emery",
+    "Check flame rod mounting",
+    "Confirm furnace ground",
+    "Check flame pattern",
+    "Verify gas line sizing",
+    "Confirm external regulator works",
+    "Check whether any gas safety check valve has tripped"
+   ],
+   "controller": "EcoNet IFC",
+   "applies_to_text": "EcoNet communicating gas heat. models as printed: EcoNet furnaces / residential package (unnamed). Source scope: Rheem MyRheem portal EcoNet gas-heat detail page; names no models (EcoNet IFC on furnaces/residential package units).",
+   "page": "portal detail page A013_F",
+   "refs": [
+    "P2-RHEE-RHM-067"
+   ],
+   "status": "secondary",
+   "notes": "Page gives no microamp value. Detail page read once."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "rheem-rhm-056",
+   "title": "LP orifice/input per burner by altitude (80+ models, 25,000 Btuh/burner at sea level)",
+   "kind": "specs",
+   "models": [
+    "?802V*",
+    "??80MDV*"
+   ],
+   "applies_to_text": "R802V / 80MDV two-stage communicating 80% furnace. Source scope: Document covers (-)802V and (-)(-)80MDV upflow/horizontal two-stage communicating 80% furnaces; other models not checked. 80+ models only per the table note.",
+   "columns": [
+    "Altitude (ft)",
+    "Input per burner (Btuh)",
+    "LP orifice"
+   ],
+   "rows": [
+    [
+     "0-2,000",
+     25000,
+     "#54"
+    ],
+    [
+     "2,000-3,000",
+     24000,
+     "#54"
+    ],
+    [
+     "3,000-4,000",
+     23000,
+     "#54"
+    ],
+    [
+     "4,000-5,000",
+     22000,
+     "#54"
+    ],
+    [
+     "5,000-6,000",
+     21000,
+     "#54"
+    ],
+    [
+     "6,000-7,000",
+     20000,
+     "#54"
+    ],
+    [
+     "7,000-8,000",
+     19000,
+     "#55"
+    ],
+    [
+     "8,000-9,000",
+     18000,
+     "#55"
+    ],
+    [
+     "9,000-10,000",
+     17000,
+     "#55"
+    ]
+   ],
+   "page": "Table 9, p. 34",
+   "refs": [
+    "P2-RHEE-RHM-056"
+   ],
+   "status": "verified",
+   "notes": "Read twice, rows agree. Doc: sea-level input still reduced 4% per 1,000 ft for LP."
+  }
+ ],
+ "known_issues": [
+  {
+   "id": "rheem-rhm-050",
+   "title": "ULTRA LOW NOx R801T: NOT to be used above 2,000 ft (no high-altitude derate allowed) - does not fit a 5,000 ft site",
+   "applies_to": {
+    "make": "Rheem",
+    "scope_note": "Document covers (-)801T Upflow Series ULTRA LOW NOx (<14 ng/J) furnaces only; standard R801T not checked."
+   },
+   "text": "max elevation 2,000 ft Read twice. Same doc: natural gas only, not certified for LP. Models as printed: (-)801T Ultra Low NOx (e.g. R801TA050317MUA).",
+   "refs": [
+    "P2-RHEE-RHM-050"
+   ],
+   "status": "verified",
+   "page": "p. 23"
+  },
+  {
+   "id": "rheem-rhm-051",
+   "title": "ULTRA LOW NOx R801T: natural gas only, not certified for LP - do not convert",
+   "applies_to": {
+    "make": "Rheem",
+    "scope_note": "Document covers (-)801T Upflow Series ULTRA LOW NOx (<14 ng/J) furnaces only; standard R801T not checked."
+   },
+   "text": "ULTRA LOW NOx R801T: natural gas only, not certified for LP - do not convert Models as printed: (-)801T Ultra Low NOx.",
+   "refs": [
+    "P2-RHEE-RHM-051"
+   ],
+   "status": "verified",
+   "page": "pp. 20-21"
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Rheem",
+   "id": "rheem-rhm-052",
+   "kind": "spec",
+   "title": "NG supply 6-10.5 in. w.c.; manifold 3.5 in. w.c.",
+   "value": "Natural gas supply pressure must be 6\" to 10.5\" w.c.; manifold 3.5\" w.c.",
+   "applies_to_text": "R801T 80% single-stage furnace, Ultra Low NOx version. models as printed: (-)801T Ultra Low NOx. Source scope: Document covers (-)801T Upflow Series ULTRA LOW NOx (<14 ng/J) furnaces only; standard R801T not checked.",
+   "page": "pp. 22-23",
+   "text": "Natural gas supply pressure must be 6\" to 10.5\" w.c.; manifold 3.5\" w.c. Manifold tolerance garbled in extraction ('+/- .39'?) so left out; values otherwise consistent in two reads.",
+   "refs": [
+    "P2-RHEE-RHM-052"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Rheem",
+   "id": "rheem-rhm-053",
+   "kind": "setpoint",
+   "title": "Manifold: NG 3.5 (+/-0.3) high / 1.8 (+/-0.1) low fire; LP 10.0 (+/-0.5) high / 4.9 (+/-0.2) low fire, in. w.c.",
+   "value": "NG 3.5\" (\u00b1 .3) high, 1.8\" (\u00b1 .1) low; LP 10.0\" (\u00b1 .5) high, 4.9\" (\u00b1 .2) low",
+   "models": [
+    "?802V*",
+    "??80MDV*"
+   ],
+   "applies_to_text": "R802V / 80MDV two-stage communicating 80% furnace. Source scope: Document covers (-)802V and (-)(-)80MDV upflow/horizontal two-stage communicating 80% furnaces; other models not checked.",
+   "page": "p. 26",
+   "text": "NG 3.5\" (\u00b1 .3) high, 1.8\" (\u00b1 .1) low; LP 10.0\" (\u00b1 .5) high, 4.9\" (\u00b1 .2) low Read twice, identical. Doc gives sea-level manifold values only; altitude handled by orifice change.",
+   "refs": [
+    "P2-RHEE-RHM-053"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Rheem",
+   "id": "rheem-rhm-054",
+   "kind": "spec",
+   "title": "Gas supply: NG 5-10.5 in. w.c. (6-7 recommended); LP 11-13 in. w.c.",
+   "value": "Natural gas supply pressure must be 5\" to 10.5\" w.c. LP gas supply pressure must be 11\" to 13\" w.c.",
+   "models": [
+    "?802V*",
+    "??80MDV*"
+   ],
+   "applies_to_text": "R802V / 80MDV two-stage communicating 80% furnace. Source scope: Document covers (-)802V and (-)(-)80MDV upflow/horizontal two-stage communicating 80% furnaces; other models not checked.",
+   "page": "p. 25",
+   "text": "Natural gas supply pressure must be 5\" to 10.5\" w.c. LP gas supply pressure must be 11\" to 13\" w.c.",
+   "refs": [
+    "P2-RHEE-RHM-054"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-RHEE-RHM-021",
+  "P2-RHEE-RHM-022",
+  "P2-RHEE-RHM-050",
+  "P2-RHEE-RHM-051",
+  "P2-RHEE-RHM-052",
+  "P2-RHEE-RHM-053",
+  "P2-RHEE-RHM-054",
+  "P2-RHEE-RHM-055",
+  "P2-RHEE-RHM-056",
+  "P2-RHEE-RHM-066",
+  "P2-RHEE-RHM-067"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 8,
+   "secondary": 3
+  },
+  "documents_read": [
+   {
+    "title": "MyRheem Portal - Residential Package Alarms and Alerts (EcoNet, _F = Furnace)",
+    "doc_number": "portal page econet_resipackalarms",
+    "date": "accessed 2026-12-06",
+    "publisher": "Rheem Manufacturing Co. (MyRheem contractor portal)",
+    "url": "https://my.rheem.com/static/private/portal/ea1d949a-14c5-4c2d-86d9-13237b1b3a1e.html",
+    "hosted_by": "my.rheem.com"
+   },
+   {
+    "title": "Installation Instructions for Upflow/Horizontal Single Stage Ultra Low NOx (Less Than 14 ng/J) Gas Furnaces with Constant-Torque Air Circulation Blower, (-)801T Upflow Series",
+    "doc_number": "92-24161-164-01 (ST-A1252-26-00)",
+    "revision": "-01",
+    "publisher": "Rheem Manufacturing Co.",
+    "url": "https://resource.bakerdist.com/is/content/Watscocom/Gemaire/rheem_r801ta050317mua_article_3173828736967392_en_ii.pdf",
+    "hosted_by": "resource.bakerdist.com (Watsco distributor)"
+   },
+   {
+    "title": "Installation Instructions for Upflow/Horizontal Two Stage, Communicating Gas Furnaces with ECM Blower, (-)802V and (-)(-)80MDV Upflow/Horizontal Series",
+    "doc_number": "92-24161-148-04 (ST-A1220-01-X0)",
+    "revision": "-04 (supersedes -03)",
+    "publisher": "Rheem Manufacturing Co.",
+    "url": "https://inspectapedia.com/heat/Rheem-Gas-Furnace-802V-80MDV-Manual.pdf",
+    "hosted_by": "inspectapedia.com (copy of Rheem manual)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 11 items from 3 document(s): 4 fault / alarm codes, 1 tables, 2 known issues, 1 manufacturer checks, 3 setpoints, specs, parameters and notes.",
+   "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU gas/electric: Renaissance RKKN 6 ton and RKNL 7.5-12.5 ton IFC flash codes 1-5 (two docs agree), lockout/reset, sequence timings (model-specific), gas pressures, 4%/1,000 ft derate, HPS 610 psig, subcooling charge method; RGEC 3-6 ton gas pressures and altitude warning; RLNL-C/H RTU-C controller description, HPS 610, ambient limits, freeze sensors; EcoNet residential-package gas-heat alarm list (38 codes). RTU heat pump: RQNL/RQPL and RQRM/RQPM/RQNM demand defrost (LED table, 70 F termination w/ jumper options, 14 min max, 34 min/35 F initiation, 6 h backup), HPS 610/420, LPS 15/40, coil sensor ~30k ohm at 35 F, TEST pin procedure. Split AC/HP: RA20 EcoNet charging (charge mode, subcool per chart, 55 F min, 15 ft factory line, oz/ft table). Furnace: R802V/80MDV manifold high/low fire NG+LP, supply ranges, 4%/1,000 ft derate, LP orifice-by-altitude table; R801T Ultra Low NOx: max 2,000 ft, NG only; EcoNet IFC detail for T045_F, A022_F."
+  ],
+  "unverified": [
+   "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): None included as unverified. Several EcoNet portal detail pages (drive-board A9xx_O codes, A033_F, A013_F, A003_O) and some RKKN timings/charging are marked secondary because they were read once or the text was partly garbled."
+  ],
+  "missing": [
+   "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU-C (ClearControl) alarm list; Renaissance unit control board / Clear Control fault codes; commercial Renaissance heat pump (RLPN/RLQN, RKPN) defrost data; RGEC/RGED alarm code list (M.2); economizer controller checks; EcoNet outdoor (VSODC) status/diagnostic code tables and coil/ambient/discharge thermistor resistance tables for RA14-RA20/RP14-RP20; furnace IFC LED/7-segment code tables for R96V, R95T, R801T, R92P (all in back half of IOMs); igniter specs; furnace pressure switch setpoints and high-altitude pressure switch kits; NG orifice table for R802V (row labels not alignable); Rheem/Ruud service bulletins (none found - rheem.com tech-bulletin pages are water-heater focused); Ruud-branded document copies; WeatherKing / Sure Comfort."
+  ],
+  "blocked": [
+   "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Truncated by fetch length limit (diagnostics not reached): RKNL 92-23577-80-06 (stops p. 20), RGEC 92-106691-01-02 (stops ~p. 38 of 115), RA20 92-104921-12-07 (stops p. 30; codes pp. 40-66), RP17 92-105074-05-08, RP14AZ 92-104921-26-05, RP14 92-105074-04-15, R801T 92-24161-164-01 (codes pp. 30-41), RGFG 92-24161-104-01 and RGFE/RGGE/RGJF 92-24161-75-04 (codes pp. 74-105), RLNL/RLPL 92-23577-76-05. Refused: manualslib.com (IP blocked) e.g. https://www.manualslib.com/manual/836282/Rheem-Rknl-13-Seer-Series.html ; manualshive.com (Anubis bot wall) e.g. https://manualshive.com/en/manual/rheem/rkkl-series/1451284?page=44 ; Gemaire client errors on https://resource.gemaire.com/is/content/Watscocom/Gemaire/rheem_rknl-b151dl15edng_article_4901791418379922_en_ii.pdf , rheem_racczr060ajt000aaaa0 II and rheem_rgedzr090-120_ii.pdf. MyRheem A011_F detail page loaded blank."
+  ]
+ },
+ "description": "Rheem add-on for Gas furnace: 11 entries read in Rheem documents (8 verified, 3 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 8, secondary 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

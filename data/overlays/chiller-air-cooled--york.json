@@ -1,0 +1,285 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "chiller-air-cooled--york",
+ "version": "1.0.0",
+ "title": "York add-on: Air-cooled chiller",
+ "extends": "chiller-air-cooled@1.0.0",
+ "equipment_types": [
+  "chiller_air_cooled"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "York",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "YORK",
+   "Johnson Controls",
+   "JCI",
+   "Johnson Controls Ducted Systems",
+   "York International"
+  ],
+  "controllers": [
+   "OptiView"
+  ],
+  "scope_note": "Families the research looked at for York: YORK YK centrifugal; YORK YVAM air-cooled magnetic-bearing centrifugal; YORK YMC2 magnetic-bearing centrifugal. Each entry carries its own model scope; an entry applies only to the models its source covers. Coleman, Luxaire, Champion and Fraser-Johnston are not matched automatically; one furnace item names Coleman and Luxaire in its own scope."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "fault_codes": [
+  {
+   "id": "york-yrk-039",
+   "code": "DISCHARGE - HIGH PRESSURE",
+   "match": [
+    "DISCHARGEHIGHPRESSURE"
+   ],
+   "title": "Discharge high pressure (transducer)",
+   "meaning": "Discharge pressure from the discharge transducer above 295 psig; restart allowed after it falls to 235 psig and faults are cleared",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-039"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset. 235 psig reset value from first read only."
+  },
+  {
+   "id": "york-yrk-040",
+   "code": "DISCHARGE - HIGH PRESSURE SWITCH OPEN",
+   "match": [
+    "DISCHARGEHIGHPRESSURESWITCHOPEN"
+   ],
+   "title": "High pressure switch open",
+   "meaning": "Electromechanical HP switch opens above 308 +/-7 psig; recloses below 230 +/-10 psig",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-040"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset. Close value from first read only."
+  },
+  {
+   "id": "york-yrk-041",
+   "code": "DISCHARGE - HIGH TEMPERATURE",
+   "match": [
+    "DISCHARGEHIGHTEMPERATURE"
+   ],
+   "title": "Discharge high temperature",
+   "meaning": "Discharge temperature above 220 F (104 C)",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-041"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset."
+  },
+  {
+   "id": "york-yrk-042",
+   "code": "DISCHARGE - LOW TEMPERATURE",
+   "match": [
+    "DISCHARGELOWTEMPERATURE"
+   ],
+   "title": "Discharge low temperature",
+   "meaning": "Discharge temperature below 30 F (-1.1 C)",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-042"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset."
+  },
+  {
+   "id": "york-yrk-043",
+   "code": "EVAPORATOR - LOW PRESSURE",
+   "match": [
+    "EVAPORATORLOWPRESSURE"
+   ],
+   "title": "Evaporator low pressure (safety)",
+   "meaning": "Becomes a safety (manual reset) after the evaporator low-pressure cycling fault occurs 3 times in 90 min",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-043"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset. The cycling-fault pressure threshold is on the cycling messages page (not read)."
+  },
+  {
+   "id": "york-yrk-044",
+   "code": "EVAPORATOR - TRANSDUCER OR TEMPERATURE SENSOR",
+   "match": [
+    "EVAPORATORTRANSDUCERORTEMPERATURESENSOR"
+   ],
+   "title": "Evaporator transducer / refrigerant temp sensor disagree",
+   "meaning": "Saturation temp from evaporator pressure differs from the refrigerant temperature sensor by more than 3.0 F for 1 min after 10 min run; possible defective evaporator transducer or sensor",
+   "checks": [
+    "Compare evaporator transducer reading against a gauge",
+    "Check refrigerant temperature sensor"
+   ],
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-044"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset. 3.0 F / 1 min from first read only; checks are implied by the message text, not a listed procedure."
+  },
+  {
+   "id": "york-yrk-045",
+   "code": "MOTOR - HIGH WINDING TEMPERATURE",
+   "match": [
+    "MOTORHIGHWINDINGTEMPERATURE"
+   ],
+   "title": "Motor high winding temperature",
+   "meaning": "Any enabled winding temperature above 302 F (150 C) for 3 s",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-045"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset."
+  },
+  {
+   "id": "york-yrk-046",
+   "code": "MOTOR - HIGH HOUSING TEMPERATURE",
+   "match": [
+    "MOTORHIGHHOUSINGTEMPERATURE"
+   ],
+   "title": "Motor high housing temperature",
+   "meaning": "Motor housing at or above 185 F (85 C); clears below 158 F (70 C)",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-046"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset. Clear value from first read only."
+  },
+  {
+   "id": "york-yrk-047",
+   "code": "SYSTEM - STARTUP FAILURE",
+   "match": [
+    "SYSTEMSTARTUPFAILURE"
+   ],
+   "title": "Startup failure",
+   "meaning": "Set when the startup cycling fault has occurred 3 times in 90 min",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-047"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset."
+  },
+  {
+   "id": "york-yrk-048",
+   "code": "VSD - GROUND FAULT",
+   "match": [
+    "VSDGROUNDFAULT"
+   ],
+   "title": "VSD ground fault",
+   "meaning": "Sum of the three instantaneous input phase currents exceeds the ground-fault shutdown value for 1 s (80 A on the 0730C drive)",
+   "controller": "OptiView",
+   "models": [
+    "YVAM*"
+   ],
+   "applies_to_text": "YORK YVAM. Source scope: YVAM (air-cooled, magnetic bearing, VSD) with OptiView; 160.88-OM1 (625) EMEA listing; thresholds are YVAM-specific and do NOT apply to YK",
+   "page": "Display messages > Safety shutdown messages",
+   "refs": [
+    "P2-CHIL-YRK-048"
+   ],
+   "status": "verified",
+   "notes": "Read twice (table paraphrase, then exact quote); values agree. Safety shutdown = manual reset. 80 A / 1 s from first read only; value is drive-size specific."
+  }
+ ],
+ "references": [
+  "P2-CHIL-YRK-039",
+  "P2-CHIL-YRK-040",
+  "P2-CHIL-YRK-041",
+  "P2-CHIL-YRK-042",
+  "P2-CHIL-YRK-043",
+  "P2-CHIL-YRK-044",
+  "P2-CHIL-YRK-045",
+  "P2-CHIL-YRK-046",
+  "P2-CHIL-YRK-047",
+  "P2-CHIL-YRK-048"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 10
+  },
+  "documents_read": [
+   {
+    "title": "YVAM with OptiView Control Center - Operation Guide (Safety shutdown messages topic)",
+    "doc_number": "160.88-OM1",
+    "revision": "625",
+    "publisher": "Johnson Controls (YORK)",
+    "url": "https://docs.johnsoncontrols.com/chillers/r/YORK/en-US/YVAM-with-OptiView-Control-Center/625/OptiView-Control-Center-functions-and-navigation/Display-messages/Safety-shutdown-messages",
+    "hosted_by": "docs.johnsoncontrols.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 10 items from 1 document(s): 10 fault / alarm codes.",
+   "All York research (chiller-water-cooled, chiller-air-cooled): YK Style H O&M 160.76-O1 (2025): oil heater control (cond sat + 50 F, 110-160 F, 1HTR 180 F), 12 h heater before start, discharge temp <=220 F, condenser approach rise limits (+4 F inspection, +5-6 F clean), oil filter at 55 Hz oil pump VSD, pre/post-lube 50/150 s, dehydrator semi-annual, monthly leak test, weekly/monthly/annual tasks, 10-row troubleshooting chart, HOT/OP shutdown -> oil filter, PRV 15% min. YORK oil selection (K vs H by evap sat temp) and oil analysis limits (50.40-O1, 2025). YK Style F O&M 160.73-O2 (2005): min ECWT formula, charge check 4 h after shutdown, 8.54 psig vapor charging, oil charge 10/20 gal, heater hysteresis. YK Style G (EU edition): safety vs cycling shutdown name lists and reset behaviour, anti-recycle 30 min, LCHW 38-70 F, part-load min ECWT formula (secondary, garbled). YMC2 Style A (EU EG): LCHW, tube velocity, pressure drop, waterbox pressure. YVAM (air-cooled mag-bearing, OptiView): 10 safety shutdown messages with thresholds."
+  ],
+  "missing": [
+   "All York research (chiller-water-cooled, chiller-air-cooled): MEANINGS and trip values of YK OptiView safety/cycling/warning messages (oil differential pressure limits, high oil temp trip, low evaporator pressure cutout, high condenser pressure cutout) - not in any readable document. Motor megger minimum (only a graph, Fig. 12/14, not extractable). Style H min ECWT (refers to engineering guide). R-1233zd YZ not researched (YK uses R-134a/R-513A/R-1234ze/R-515B per the docs). YCAL, YLAA, YVAA alarm codes and limits not obtained. No sensor resistance/transducer tables found."
+  ],
+  "blocked": [
+   "All York research (chiller-water-cooled, chiller-air-cooled): 160.76-O2 OptiView for YK Style H/J (https://docs.johnsoncontrols.com/chillers/api/khub/documents/GvFJLjaloN8vXFYZUzRZJw/content) failed with client_error 3 times. 160.54-O1 OptiView for YK through Style G (https://docs.johnsoncontrols.com/chillers/api/khub/documents/R24nsM3D2ZRO1BxYAhTXlg/content) readable only to p. 39 of ~190; Display Messages start p. 161. 160.54-M1 and YK service manuals (160.76-M1, 160.49-M1/M3 compressor) need Knowledge Exchange login. manualslib (IP blocked) and manualshive (Anubis bot page) blocked. YCAL 150.67-NM1 (s3 machineryhost copy) and YVAA 201.28-NM1.1 (genemco copy) truncated before controls/maintenance sections."
+  ]
+ },
+ "description": "York add-on for Air-cooled chiller: 10 entries read in York documents (10 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 10. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

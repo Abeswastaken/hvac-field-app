@@ -14,8 +14,11 @@ object Validator {
     val FIELD_TYPES = setOf("number", "integer", "text", "longtext", "choice", "multichoice", "boolean", "passfail", "date", "photo", "computed")
     val TARGET_KINDS = setOf("range", "max", "min", "relative", "manufacturer", "info")
     val STATUSES = setOf("verified", "secondary", "training_sheet", "practice", "unverified", "conflicting")
-    val OPS = setOf("eq", "ne", "gt", "gte", "lt", "lte", "in", "not_in", "empty", "not_empty", "out_of_target", "above_target", "below_target", "in_target")
+    val OPS = setOf("eq", "ne", "gt", "gte", "lt", "lte", "in", "not_in", "empty", "not_empty", "out_of_target", "above_target", "below_target", "in_target", "glob", "not_glob")
     val SEVERITIES = setOf("ok", "watch", "alert", "critical")
+    /** Columns every asset has (Asset table), so templates may read them without declaring them. */
+    val IMPLICIT_ASSET_KEYS = setOf("tag", "make", "model", "serial", "refrigerant", "controller",
+        "drive_make", "drive_model", "compressor_make", "compressor_model", "equipment_type")
 
     /** Parse + check. Returns the template or the list of errors (by path). */
     fun template(text: String, knownRefIds: Set<String>? = null, requireComplete: Boolean = true): Result<Template> {
@@ -28,6 +31,14 @@ object Validator {
         val t = try { FieldAppJson.decodeFromJsonElement(Template.serializer(), obj) } catch (e: Exception) {
             return Result.failure(ImportException(listOf("structure: ${e.message?.lineSequence()?.firstOrNull()}")))
         }
+        if (t.isOverlay) {
+            val oe = mutableListOf<String>()
+            if (t.extends == null || '@' !in t.extends) oe += "extends: an overlay needs extends '<base>@<x.y.z>'"
+            if (t.manufacturer?.make.isNullOrBlank()) oe += "manufacturer.make: required on an overlay"
+            // Full integrity runs on the merged template (overlay + its base) at import time.
+            return if (oe.isEmpty()) Result.success(t) else Result.failure(ImportException(oe))
+        }
+        if (t.targetOverrides.isNotEmpty()) return Result.failure(ImportException(listOf("target_overrides: only overlays may have them")))
         val errs = integrity(t, knownRefIds, requireComplete)
         return if (errs.isEmpty()) Result.success(t) else Result.failure(ImportException(errs))
     }
@@ -45,10 +56,11 @@ object Validator {
         (used.toSet() - fids.toSet()).forEach { e += "sections: unknown field $it" }
         if (requireComplete) (fids.toSet() - used.toSet()).forEach { e += "fields.$it: not in any section" }
         val fidSet = fids.toSet()
-        val assetKeys = t.assetFields.map { it.key }.toSet()
+        val assetKeys = t.assetFields.map { it.key }.toSet() + IMPLICIT_ASSET_KEYS
 
         fun checkRef(path: String, ref: String) {
             if (ref in CheckEngine.LITERALS) return
+            if (ref.startsWith("table:")) { if (ref.substring(6) !in t.dataTableById) e += "$path: unknown data table ${ref.substring(6)}"; return }
             for (alt in ref.split('|')) for (part in alt.split('+')) {
                 when {
                     part.startsWith("asset:") -> if (part.substring(6) !in assetKeys) e += "$path: asset key ${part.substring(6)} not in asset_fields"

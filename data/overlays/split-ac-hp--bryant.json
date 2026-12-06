@@ -1,0 +1,111 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "split-ac-hp--bryant",
+ "version": "1.0.0",
+ "title": "Bryant add-on: Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@1.1.0",
+ "equipment_types": [
+  "split_ac",
+  "split_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Bryant",
+  "models": [
+   "*"
+  ],
+  "controllers": [
+   "HK32EA001, HK32EA003"
+  ],
+  "scope_note": "Families the research looked at for Bryant: Legacy Line 580J (gas/electric RTU, Carrier 48TC equivalent); Bryant residential split AC/HP 2006+ (Carrier 24/25 equivalent). Each entry carries its own model scope; an entry applies only to the models its source covers. Only items read in Bryant-branded documents are here. The Carrier overlay can be added by hand; its items keep Carrier's model scope."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "manufacturer_notes": [
+  {
+   "make": "Bryant",
+   "id": "bryant-bry-020",
+   "kind": "setpoint",
+   "title": "Pressure switches (Puron): LPS (AC) opens ~50 psig; HPS opens ~610 psig (+/-10), closes 420 (+/-25); loss-of-charge (HP) opens 23 (+/-5), closes 55 (+/-5) psig",
+   "value": "LPS 50; HPS 610/420; LOC 23/55 psig (Puron)",
+   "applies_to_text": "Bryant residential split AC/HP. models as printed: Bryant residential AC/HP 2006+ (e.g. 187ANA, 286ANA). Source scope: Document covers Bryant-numbered residential split AC/HP produced 2006 and later (R-22 and Puron). Values match the Carrier 2012+ manual except HPS lists only the 610/420 psig switch.",
+   "page": "pp. 13-14",
+   "text": "LPS 50; HPS 610/420; LOC 23/55 psig (Puron) Read twice. R-22: LPS ~27, HPS 400/298, LOC 7 open.",
+   "refs": [
+    "P2-CARR-BRY-020"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bryant",
+   "id": "bryant-bry-021",
+   "kind": "setpoint",
+   "title": "Defrost: thermostat closes 30 +/- 3 F, opens 65 +/- 5 F; intervals 30/60/90 (EA001) or 30/60/90/120 (EA003); max defrost 10 min",
+   "value": "DFT 30/65 F; max 10 min",
+   "controller": "HK32EA001, HK32EA003",
+   "applies_to_text": "Bryant residential split heat pump. models as printed: Bryant residential HP 2006+ with HK32EA001 / HK32EA003. Source scope: Document covers Bryant-numbered residential split AC/HP produced 2006 and later (R-22 and Puron). Values match the Carrier 2012+ manual except HPS lists only the 610/420 psig switch.",
+   "page": "pp. 16-18",
+   "text": "DFT 30/65 F; max 10 min Read twice.",
+   "refs": [
+    "P2-CARR-BRY-021"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bryant",
+   "id": "bryant-bry-022",
+   "kind": "spec",
+   "title": "Minimum cooling ambient 55 F without accessories; cycle protector 5 +/- 2 min",
+   "value": "55 F; 5 +/- 2 min",
+   "applies_to_text": "Bryant residential split AC/HP. models as printed: Bryant residential AC/HP 2006+. Source scope: Document covers Bryant-numbered residential split AC/HP produced 2006 and later (R-22 and Puron). Values match the Carrier 2012+ manual except HPS lists only the 610/420 psig switch.",
+   "page": "p. 6; p. 12",
+   "text": "55 F; 5 +/- 2 min Read twice.",
+   "refs": [
+    "P2-CARR-BRY-022"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-CARR-BRY-020",
+  "P2-CARR-BRY-021",
+  "P2-CARR-BRY-022"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 3
+  },
+  "documents_read": [
+   {
+    "title": "Application Guideline and Service Manual, Residential Air Conditioners and Heat Pumps Using R-22 and Puron Refrigerant (units produced 2006 and later; Bryant model numbering e.g. 187ANA/286ANA)",
+    "doc_number": "SM01-5 (file name)",
+    "date": "not shown",
+    "publisher": "Bryant (Carrier family; same layout as Carrier 24-25-2SM)",
+    "url": "https://www.shareddocs.com/hvac/docs/1009/Public/07/SM01-5.pdf",
+    "hosted_by": "shareddocs.com (Carrier document host)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 3 items from 1 document(s): 3 setpoints, specs, parameters and notes.",
+   "All Bryant research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): 580J 04-12 HPS/LPS/freeze, NG manifold pressure, 2,000 ft factory limit, IGC Table 8 codes (shared Carrier/Bryant platform; values identical to Carrier 48TC). Bryant residential split 2006+ pressure switches, defrost thermostat/boards, 55 F min ambient, cycle protector."
+  ],
+  "missing": [
+   "All Bryant research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Bryant 581J heat pump, 580J 14-28, Bryant furnaces (915/925/926/986/987), Evolution heat pump status codes; Payne not researched separately (no Payne document reached). Bryant 580J altitude orifice Tables 11/12 not on pages read."
+  ],
+  "blocked": [
+   "All Bryant research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): manualshive.com Bryant 580J/582J copies (bot check). Search budget exhausted before furnace documents were located."
+  ]
+ },
+ "description": "Bryant add-on for Split system air conditioner / heat pump: 3 entries read in Bryant documents (3 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

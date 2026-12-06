@@ -1,0 +1,44 @@
+# Carrier add-on: Packaged rooftop heat pump
+
+Overlay `rtu-heat-pump--carrier` v1.0.0, extends `rtu-heat-pump@1.1.0`. Generated from tools/research by tools/build_overlays.py.
+
+Carrier add-on for Packaged rooftop heat pump: 9 entries read in Carrier documents (9 verified). Known issues apply only to the models named in their scope.
+
+**Matches make:** Carrier (also: Carrier Commercial).
+
+**Controllers with entries:** Commercial Defrost Control Board (DFB).
+
+**Scope:** Families the research looked at for Carrier: WeatherMaker 48TC (gas/electric RTU); WeatherExpert 48LC (gas/electric RTU); 48/50PD (older ComfortLink RTU); WeatherMaker 50TCQ / WeatherExpert 50HCQ (packaged heat pump); Residential split Series 24 AC / 25 HP (2012+); Infinity 2-stage heat pump; Single-stage heat pump; Infinity System Control; FE4 communicating fan coil; 25HBC5 / 25HCE4 single-stage heat pumps. Each entry carries its own model scope; an entry applies only to the models its source covers. Bryant and Payne share many Carrier platforms but are separate overlays; items here keep Carrier's model scope.
+
+## Coverage
+
+- **sourced:** This overlay: 9 items from 2 document(s): 1 manufacturer checks, 8 setpoints, specs, parameters and notes.
+- **sourced:** All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU gas/electric: 48TC HPS/LPS/freeze settings, compressor protection notes, IGC flash codes 1-9 with actions/causes, 48TC and 48LC NG/LP supply and manifold pressures, 2,000 ft factory limit + 4%/1,000 ft derate (48TC 07-16, 17-30, 48LC 08-12), 10k thermistor table (PremierLink sensors), 48/50PD ComfortLink alarm codes (20). RTU heat pump: 50TCQ D17-D24 and 50HCQ 04-12 HPS/LOC/freeze, DFB intervals/defaults, DFT 30/80 F, 10 min max, test jumpers. Split: 24/25 series pressure switches, defrost thermostat and boards, speed-up procedures, 55 F min cooling ambient, cycle protector, 460 V CCH, long line thresholds; 25HNB6/9 status codes (18) + defrost + charging; 25HBC5/25HCE4 defrost and charging method.
+- **sourced:** Heat pump airflow research: Infinity control airflow selections for cooling and HP heating (CFM/ton); FE4 nominal 350 CFM/ton; 25HCE4 piston charging valid within 21% of rated CFM.
+- **missing:** All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Furnace-gas: no Carrier/Bryant furnace document reached (search budget exhausted before any 59SC/58SC/59TP/59MN7/58MV or Bryant 915/925/986/987 document was found); no status codes, igniter specs, pressure switch or altitude kit data. RTU: ComfortLink v1-3 / SystemVu / RTU Open alarm tables for 48/50LC, 48/50HC, 48/50FC; EconoMi$er IV/X checks; 50TCQ/50HCQ defrost board LED codes (none in pages read); 48TC altitude orifice tables (garbled). Split: OAT/OCT numeric thermistor tables (only a graph in 25HNB6/9 IOM); 24ACC/25HCC, 24ANB/25VNA specific docs; known-issue service bulletins (none found).
+- **missing:** Heat pump airflow research: No Carrier document read gives a single required HP heating CFM/ton for non-communicating systems; no Carrier target temperature split table found.
+- **blocked:** All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Text truncation (~94-100k chars) on: https://www.shareddocs.com/hvac/docs/1009/Public/0D/48-50LC-C01T.pdf, https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf, https://www.shareddocs.com/hvac/docs/1009/Public/0F/48TC-4-16-01SM.pdf (protective devices p. 44 not reached), https://manuals.plus/m/6982d77062bc584ed2ad0ba18545ab8d15a7fefbf9079e6199b89f9fc24fc6d3 (SystemVu 48/50LC 04-26, S-VU-LC-4-26-03T), https://manualmachine.com/carrier/50hc0428/23137983-controls (48/50HC-05T). Bot check: manualshive.com. Robots refusal: https://brandportal.carrier.com/asset/69ab0dda-27f8-4936-8306-b38e1e5da4da/11-808-423-01.pdf (Carrier Sensors Installation Guide). manualslib.com not tried (blocked in phase 1).
+
+Documents read:
+- 50TCQD17-D24 Single Package Heat Pump/Electric Heat, Nominal 15 to 20 Tons, With Puron (R-410A) Refrigerant, Service and Maintenance Instructions, 50TCQ-02SM (file name), not shown in text read, shareddocs.com (Carrier document host) <https://www.shareddocs.com/hvac/docs/1009/Public/05/50TCQ-02SM.pdf>
+- 50HCQ*04-12 Single Package Heat Pump/Electric Heat, Nominal 3 to 10 Tons, Puron (R-410A), Service and Maintenance Instructions, 50HCQ-01SM (file name), not shown in text read, shareddocs.com (Carrier document host) <https://www.shareddocs.com/hvac/docs/1009/Public/03/50HCQ-01SM.pdf>
+
+## Setpoints, specs, parameters and notes
+
+| Kind | Item | Value | Scope | Status | Source |
+|---|---|---|---|---|---|
+| setpoint | High pressure switch trip / reset | Trip 630 psig +/- 10 psig when hot; automatic reset at 505 psig | models 50TCQD17, 50TCQD20, 50TCQD24; WeatherMaker 50TCQ heat pump. Source scope: Document covers 50TCQD17-D24 (15-20 ton heat pump). Other models not checked. | verified | P2-CARR-CAR-040, p. 21, Protective Controls |
+| setpoint | Loss of charge switch trip / reset | Trip 27 psig +/- 3 psig; automatic reset at 44 +/- 3 psig | models 50TCQD17, 50TCQD20, 50TCQD24; WeatherMaker 50TCQ heat pump. Source scope: Document covers 50TCQD17-D24 (15-20 ton heat pump). Other models not checked. Differs from the 48TC gas/electric low pressure switch (54/117 psig). | verified | P2-CARR-CAR-041, p. 21, Protective Controls |
+| setpoint | Freeze protection thermostat trip / reset | Trip 30 F +/- 5 F; automatic reset at 45 F +/- 5 F | models 50TCQD17, 50TCQD20, 50TCQD24; WeatherMaker 50TCQ heat pump. Source scope: Document covers 50TCQD17-D24 (15-20 ton heat pump). Other models not checked. | verified | P2-CARR-CAR-042, p. 21, Protective Controls |
+| setpoint | Defrost run period (time between defrosts) set by DIP switches SW1/SW2 | 30, 60, 90 or 120 minutes. Defaults stated: 30 min for sizes 04-07, 90 min for sizes 08-09 | models 50TCQD17, 50TCQD20, 50TCQD24; WeatherMaker 50TCQ heat pump. Source scope: Document covers 50TCQD17-D24 (15-20 ton heat pump). Other models not checked. The text read refers to sizes 04-07 and 08-09 even though the document cover says D17-D24, so the board text appears shared across 50TCQ sizes; confirm default against the unit's label/diagram. | verified | P2-CARR-CAR-043, p. 23 (Table 8 DIP positions p. 24) |
+| setpoint | Defrost thermostat (DFT) close / open and maximum defrost time | DFT closes on temperature drop at 30 F, resets open on rise at 80 F; defrost ends when controlling DFT opens or after 10 minutes, whichever comes first | models 50TCQD17, 50TCQD20, 50TCQD24; WeatherMaker 50TCQ heat pump. Source scope: Document covers 50TCQD17-D24 (15-20 ton heat pump). Other models not checked. Two-circuit units: DFT2 (bottom circuit of outdoor coil) controls start/termination; single-compressor: DFT1. | verified | P2-CARR-CAR-044, p. 23, Commercial Defrost Control |
+| note | DFB gives 30 s indoor fan-off delay when thermostat fan switch is in AUTO |  | models 50TCQD17, 50TCQD20, 50TCQD24; WeatherMaker 50TCQ heat pump. Source scope: Document covers 50TCQD17-D24 (15-20 ton heat pump). Other models not checked. | verified | P2-CARR-CAR-046, p. 22-23 |
+| setpoint | Protective switches: HPS trip 630 +/- 10 psig (reset 505); loss of charge trip 27 +/- 3 psig (reset 44 +/- 3); freeze thermostat 30 +/- 5 F (reset 45 +/- 5 F) | HPS 630/505 psig; LOC 27/44 psig; freeze 30/45 F | models 50HCQ*04, 50HCQ*05, 50HCQ*06, 50HCQ*07, 50HCQ*08, 50HCQ*09, 50HCQ*12; WeatherExpert 50HCQ heat pump. Source scope: Document covers 50HCQ*04-12 (3-10 ton heat pump, R-410A). Other models not checked. Same values as 50TCQ D17-D24 (CAR-040..042). | verified | P2-CARR-CAR-060, p. 24 |
+| setpoint | Default defrost run period by size: 04-06 = 60 min; 07 = 30 min; 08-09 = 90 min; 12 = 60 min (settable 30/60/90/120 via SW1/SW2); defrost ends when DFT opens or 10 min | 04-06: 60; 07: 30; 08-09: 90; 12: 60 min; max defrost 10 min | models 50HCQ*04, 50HCQ*05, 50HCQ*06, 50HCQ*07, 50HCQ*08, 50HCQ*09, 50HCQ*12; WeatherExpert 50HCQ heat pump. Source scope: Document covers 50HCQ*04-12 (3-10 ton heat pump, R-410A). Other models not checked. Note 50TCQ SM text gives different defaults (30 min 04-07). Check SW1/SW2 against the unit's own label. | verified | P2-CARR-CAR-061, p. 26 |
+
+## Checklist items added
+
+### Carrier: manufacturer checks (modes: troubleshooting, comprehensive)
+
+- [ ] **Defrost test: short JMP17-JMP18 1-3 s = timer speed-up (x0.1 s/min, 90 min run period becomes 9 s); 5-20 s = bypass remaining run period / force defrost (30 s if controlling DFT open)** (verified; P2-CARR-CAR-045). Value: 1-3 s short: speed-up; 5-20 s short: forced defrost. Controller: Commercial Defrost Control Board (DFB). Applies to: WeatherMaker 50TCQ heat pump. Source scope: Document covers 50TCQD17-D24 (15-20 ton heat pump). Other models not checked. Source: pp. 22-24, Table 7 and Commercial Defrost Control.
+

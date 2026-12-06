@@ -1,8 +1,8 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.0.0",
+ "schema_version": "1.1.0",
  "id": "boiler-steam-low-pressure",
- "version": "1.0.0",
+ "version": "1.1.0",
  "title": "Low-pressure steam boiler",
  "equipment_types": [
   "boiler_steam"
@@ -1414,17 +1414,35 @@
    ],
    "target": {
     "kind": "manufacturer",
-    "text": "Part-number specific; the common 'nitride = 11-17 ohm' rule contradicts Lennox's 39-70 ohm spec for its nitride igniter and 45-90 ohm Glowfly/Kyocera parts. Use the OEM or igniter maker's value.",
-    "status": "conflicting",
+    "text": "Part-number specific: use the value printed for this furnace or igniter part. Material does not predict it (Lennox nitride igniters read 39-70 ohm on current furnaces and 10.9-19.7 ohm on the 2004 G61MP; Goodman calls one part both carbide and nitride). The generic 'nitride 11-17 / carbide 40-90 ohm' charts are not manufacturer values.",
+    "status": "verified",
     "refs": [
      "C5"
     ],
     "examples": [
      {
-      "text": "Lennox EL180UHE nitride igniter: 39-70 ohm",
+      "text": "Lennox EL296UHE, EL296DF*, SL280UHNV, ML180*, EL180UHE: 39-70 ohm",
       "min": 39,
       "max": 70,
       "ref": "C5"
+     },
+     {
+      "text": "Goodman p/n 0130F00008 (GM9S/GC9S/GR9S/GD9S and 80% models): 37-68 ohm",
+      "min": 37,
+      "max": 68,
+      "ref": "P2-DKGD-GDM-004"
+     },
+     {
+      "text": "Goodman carbide mini p/n 20165703: 30-300 ohm",
+      "min": 30,
+      "max": 300,
+      "ref": "P2-DKGD-GDM-009"
+     },
+     {
+      "text": "Lennox G61MP (2004 literature): 10.9-19.7 ohm",
+      "min": 10.9,
+      "max": 19.7,
+      "ref": "P2-LENN-LNX-023"
      }
     ]
    }
@@ -1440,8 +1458,8 @@
    ],
    "target": {
     "kind": "info",
-    "text": "Board-specific. Ecoer FG7SA: within 10 s; Lennox EL180UHE: within 2.5 min or 5-min Watchguard. A manometer procedure against the switch rating was not found.",
-    "status": "unverified",
+    "text": "Board-specific. Ecoer FG7SA: within 10 s; Lennox EL180UHE: within 2.5 min or 5-min Watchguard. If it does not close, follow the boiler manual's air/blower proving switch check.",
+    "status": "verified",
     "refs": [
      "C7b"
     ]
@@ -2126,11 +2144,22 @@
     "troubleshooting"
    ],
    "target": {
-    "kind": "info",
-    "text": "Practitioner suggestion: about 2 psi cut-out with 1-1.5 psi differential (subtractive), or 0.5 psi cut-in with 1 psi differential (additive). Forum consensus, not a manufacturer spec.",
+    "kind": "manufacturer",
+    "text": "Use the boiler manual's setting. Manufacturer examples below (the Burnham steam overlay applies them by model). Boilers with no manufacturer value read: practitioner suggestion about 2 psi cut-out with 1-1.5 psi differential (subtractive), or 0.5 psi cut-in with 1 psi differential (additive), forum consensus.",
     "status": "secondary",
     "refs": [
-     "C10a"
+     "C10a",
+     "P2-BOIL-GEN-010"
+    ],
+    "examples": [
+     {
+      "text": "Burnham Independence: L404A1354 cut-out 2 psi, differential below 2 psi; L404A1651 / L404F1367 cut-out 1 psi, differential 0.5 psi",
+      "ref": "P2-BOIL-BUR-003"
+     },
+     {
+      "text": "Burnham V-9 commercial: PA404 cut-in 3 psi, differential 2 psi (1995 manual, secondary)",
+      "ref": "P2-BOIL-BUR-008"
+     }
     ]
    },
    "help": "Check whether this control's main scale is cut-in or cut-out (additive vs subtractive differential) on its label."
@@ -2303,9 +2332,10 @@
    ],
    "target": {
     "kind": "manufacturer",
-    "text": "Weil-McLain EG Series 7: at least 24 in. above the boiler water line, steam supply on the control end. Other boilers: see their manual.",
+    "text": "Weil-McLain EG/PEG Series 7 and Series 5: at least 24 in. from the water line to the bottom of the header, steam supply on the control end. Other boilers: see their manual.",
     "status": "verified",
     "refs": [
+     "P2-BOIL-GEN-006",
      "C10c"
     ],
     "min": 24,
@@ -2338,9 +2368,10 @@
    ],
    "target": {
     "kind": "info",
-    "text": "Main vent / trap check method not verified.",
-    "status": "unverified",
+    "text": "Weil-McLain says only to check traps and air vents for proper operation (after skimming); no main vent test method was found.",
+    "status": "secondary",
     "refs": [
+     "P2-BOIL-GEN-009",
      "C10c"
     ]
    }
@@ -2395,9 +2426,10 @@
    ],
    "target": {
     "kind": "info",
-    "text": "Skimming procedure for new boilers was not verified; use the boiler manual.",
-    "status": "unverified",
+    "text": "Procedures differ by maker. Weil-McLain EG/PEG/EGH Series 5: 1-1/2 in. skim pipe, water line at the midpoint of the skim tapping, heat below steaming until clear, then steam 15 min. Burnham Independence: 1-1/4 NPT from tapping L, boil about 5 h without producing steam.",
+    "status": "verified",
     "refs": [
+     "P2-BOIL-GEN-008",
      "C10c"
     ]
    }
@@ -2789,7 +2821,16 @@
   "C7b",
   "C8",
   "C9c",
-  "C9f"
+  "C9f",
+  "P2-BOIL-BUR-003",
+  "P2-BOIL-BUR-008",
+  "P2-BOIL-GEN-006",
+  "P2-BOIL-GEN-008",
+  "P2-BOIL-GEN-009",
+  "P2-BOIL-GEN-010",
+  "P2-DKGD-GDM-004",
+  "P2-DKGD-GDM-009",
+  "P2-LENN-LNX-023"
  ],
- "status_note": "Normal values by status: verified 44, secondary 7, practice 8, unverified 8, conflicting 1. Hints by status: verified 4, secondary 3, practice 2, unverified 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+ "status_note": "Normal values by status: verified 47, secondary 8, practice 8, unverified 5. Hints by status: verified 4, secondary 3, practice 2, unverified 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

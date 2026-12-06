@@ -1,0 +1,48 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "rtu-heat-pump--lennox",
+ "version": "1.0.0",
+ "title": "Lennox add-on: Packaged rooftop heat pump",
+ "extends": "rtu-heat-pump@1.1.0",
+ "equipment_types": [
+  "rtu_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Lennox",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Lennox International",
+   "Lennox Commercial"
+  ],
+  "scope_note": "Families the research looked at for Lennox: Energence / Strategos rooftop (Prodigy 2.0 M3); LGH 3-6 ton rooftop; LGH 7.5-12.5 ton rooftop; EL296 gas furnaces; SL280UHNV communicating furnace; ML180 gas furnaces; G61MP (legacy, 2003-2004 literature); Merit CBK45UHET air handler (R454B); Merit CBK43UHET air handler (R454B). Each entry carries its own model scope; an entry applies only to the models its source covers. Allied, Armstrong Air, Ducane and AirEase are not matched automatically (own model numbers)."
+ },
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "references": [],
+ "coverage": {
+  "sourced": [
+   "All Lennox research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU: Prodigy 2.0 M3 alarm codes 1, 4, 5, 6, 8, 192, 193; M3 RT16/RT6/RT17 and A2 room sensor resistance tables; CO2/static sensor voltage scales; economizer checkout (P262 2/10 VDC, enthalpy 4-20 mA, PT5 limit); M3 parameters 98, 108, 110, 159; LGH 3-6 and 7.5-12.5 ton high altitude manifold tables (2001-4500 ft) and the Lennox rule above 4500 ft (2% per 1000 ft above sea level); LGH 7.5-12.5 ton high pressure switch settings by coil type, burner control and scroll vacuum protector notes. Split: ELXP 6-10 ton and EL16KP1 defrost LED tables, defrost settings, pressure switches; XP16 ambient/coil sensor table (secondary, gaps). Furnace: igniter resistance for 8 Lennox lines (39-70 ohm on current EL296, SL280UHNV, ML180; 10.9-19.7 on 2004 G61MP); flame signal tables by line; SL280UHNV 7-segment codes E200-E295; ML180UHE LED codes for control 107163-01; ML180UHE/ML180UHV altitude manifold tables and pressure switch kits; EL296UHE pressure switch set points at 4501-7500 ft.",
+   "Heat pump airflow research: Air handler cooling speed ~400 CFM per nominal ton (CBK45UHET, CBK43UHET); RDS mitigation minimum 350 CFM/ton (CBK45UHET)."
+  ],
+  "unverified": [
+   "All Lennox research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): None included as unverified."
+  ],
+  "missing": [
+   "No Lennox document covering this equipment type was read in phase 2, so this overlay has no Lennox values. Use the Lennox manual.",
+   "All Lennox research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): M3 alarm codes 9 and up (table truncated); M2 and CORE/M4 (Enlight, Xion, Model L) alarm tables; RTU ignition control flash codes; RTU low pressure/freezestat/low ambient settings and charging tables; Raider, Landmark, Strategos-specific data; heat pump RTU (rtu-heat-pump) defrost data beyond the shared M3 controller items; split-system known issues/service bulletins (none found); SL297, ML296, EL180 (EL180 is in phase 1) codes; SL280/EL296 high altitude kit numbers; igniter part numbers (no Lennox service document read here prints one); Allied/Armstrong/Ducane/AirEase documents.",
+   "Heat pump airflow research: No Lennox HP heating CFM/ton found in four documents. Lennox Delta-T (temperature drop vs DB/WB) table not found in documents read; start-up checklists have only blank 'Temperature drop' fields."
+  ],
+  "blocked": [
+   "All Lennox research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Text truncation (not a site block): https://www.lennox.com/dA/526b549aa6/507242-07f.pdf (stops about p. 38 of 151); https://www.lennox.com/dA/2b19b90e67/1069914%7E507241-07b.pdf (stops in Table 15 at code 8); https://www.lennox.com/dA/938bc0aefe/508676-01e.pdf and https://www.lennox.com/dA/a685dd6f45/508685-01g.pdf (CORE alarm sections not reached); https://lennox-commercial-prod.dotcms.cloud/dA/7ce34e7d10/file/1069939~1008f.pdf (stops p. 35). Site refusals: manualslib.com (IP blocked), manualshive.com (bot check). Web search budget exhausted before heat pump RTU and Raider searches.",
+   "Heat pump airflow research: Lennox XC21 and XP21 manual pages with likely Delta-T tables on manualslib.com (IP blocked) and manualshive.com (bot check): https://www.manualslib.com/manual/1064839/Lennox-Xc21.html?page=26 , https://manualshive.com/en/manual/lennox/xp21-024/1876736?page=28"
+  ]
+ },
+ "description": "Lennox add-on for Packaged rooftop heat pump: no Lennox document for this equipment was read; this overlay only says so.",
+ "status_note": "Entry statuses: none. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

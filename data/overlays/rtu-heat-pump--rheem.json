@@ -1,0 +1,371 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "rtu-heat-pump--rheem",
+ "version": "1.0.0",
+ "title": "Rheem add-on: Packaged rooftop heat pump",
+ "extends": "rtu-heat-pump@1.1.0",
+ "equipment_types": [
+  "rtu_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Rheem",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Ruud",
+   "Rheem Manufacturing"
+  ],
+  "controllers": [
+   "Demand defrost control (LED 1 / LED 2)",
+   "Demand defrost control"
+  ],
+  "scope_note": "Families the research looked at for Rheem: Renaissance RKNL (package gas/electric, 6-12.5 ton); RGEC package gas/electric 3-6 ton; EcoNet communicating gas heat (residential package units; IFC alarm set ending _F); EcoNet inverter outdoor units (drive board + VSODC); RA20 variable-speed AC with EcoNet; RQNL/RQPL package heat pump 2-4 ton; Renaissance RKKN 6 ton package gas/electric; R801T 80% single-stage furnace, Ultra Low NOx version; R802V / 80MDV two-stage communicating 80% furnace; RLNL-C / RLNL-H Commercial Classic 15-25 ton package AC (gas variants RLNL? not confirmed); Single package heat pump (2008). Each entry carries its own model scope; an entry applies only to the models its source covers. Ruud is matched as an alias. No Ruud-branded document was read; some Rheem documents print a brand-letter placeholder in the model number."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "rheem_mfg_checks",
+   "title": "Rheem: manufacturer checks",
+   "description": "Checks from Rheem documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "rheem_rhm_038",
+    "rheem_rhm_060"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "rheem_rhm_038",
+   "label": "Force defrost: with heat call active, short and hold TEST pins (also bypasses 5-min delay and resets pressure lockouts)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-RHEE-RHM-038"
+   ],
+   "tags": [
+    "manufacturer",
+    "rheem"
+   ],
+   "help": "Controller: Demand defrost control. Applies to: RQNL/RQPL package heat pump 2-4 ton. models as printed: RQNL-B024..B048; RQPL-B024..B048. Source scope: Documents cover Rheem RQNL 13 SEER / RQPL 14 SEER 2-4 ton (form 92-20522-42-08) and RQRM 15/16 SEER, RQPM 14 SEER, RQNM 13 SEER 2-5 ton (form 92-20522-47-08); LED table, pressure control values and defrost termination text agree in both forms. Commercial Renaissance package heat pumps (RLPN/RLQN) not checked. Source: Sec. XVIII, p. 19.",
+   "target": {
+    "kind": "info",
+    "text": "Force defrost: with heat call active, short and hold TEST pins (also bypasses 5-min delay and resets pressure lockouts)",
+    "status": "verified",
+    "refs": [
+     "P2-RHEE-RHM-038"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "RQRM*",
+       "RQPM*",
+       "RQNM*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "rheem_rhm_060",
+   "label": "Backup defrost: control forces defrost after 6 h accumulated compressor run without a defrost (coil < 35 F); short TEST pins again to end a forced defrost",
+   "type": "passfail",
+   "source_refs": [
+    "P2-RHEE-RHM-060"
+   ],
+   "tags": [
+    "manufacturer",
+    "rheem"
+   ],
+   "help": "Value: 6 hours accumulated runtime. Controller: Demand defrost control. Applies to: RQNL/RQPL package heat pump 2-4 ton. Source scope: Document covers RQRM/RQPM/RQNM (form 92-20522-47-08) only; RQNL/RQPL form does not mention the 6 h backup in the text read. Source: Sec. XVII p. 14.",
+   "target": {
+    "kind": "info",
+    "text": "6 hours accumulated runtime",
+    "status": "secondary",
+    "refs": [
+     "P2-RHEE-RHM-060"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "RQRM*",
+       "RQPM*",
+       "RQNM*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "rheem-rhm-033",
+   "code": "LED1/LED2",
+   "match": [
+    "LED1LED2"
+   ],
+   "title": "Defrost control LED diagnostic table",
+   "meaning": "See table",
+   "controller": "Demand defrost control (LED 1 / LED 2)",
+   "models": [
+    "RQRM*",
+    "RQPM*",
+    "RQNM*"
+   ],
+   "applies_to_text": "RQNL/RQPL package heat pump 2-4 ton. models as printed: RQNL-B024..B048; RQPL-B024..B048. Source scope: Documents cover Rheem RQNL 13 SEER / RQPL 14 SEER 2-4 ton (form 92-20522-42-08) and RQRM 15/16 SEER, RQPM 14 SEER, RQNM 13 SEER 2-5 ton (form 92-20522-47-08); LED table, pressure control values and defrost termination text agree in both forms. Commercial Renaissance package heat pumps (RLPN/RLQN) not checked.",
+   "table": {
+    "columns": [
+     "LED 1",
+     "LED 2",
+     "Control board status"
+    ],
+    "rows": [
+     [
+      "OFF",
+      "OFF",
+      "No Power"
+     ],
+     [
+      "ON",
+      "ON",
+      "Coil Sensor Failure"
+     ],
+     [
+      "OFF",
+      "ON",
+      "Ambient Sensor Failure"
+     ],
+     [
+      "FLASH",
+      "FLASH",
+      "Normal"
+     ],
+     [
+      "OFF",
+      "FLASH",
+      "Low Pressure Lockout (short test pins to reset)"
+     ],
+     [
+      "FLASH",
+      "OFF",
+      "High Pressure Lockout (short test pins to reset)"
+     ],
+     [
+      "ON",
+      "FLASH",
+      "Low Pressure Control Open"
+     ],
+     [
+      "FLASH",
+      "ON",
+      "High Pressure Control Open"
+     ],
+     [
+      "Alternate Flashing",
+      "",
+      "5 Minute Time Delay"
+     ]
+    ]
+   },
+   "page": "Sec. XVIII, p. 19",
+   "refs": [
+    "P2-RHEE-RHM-033"
+   ],
+   "status": "verified",
+   "notes": "Read twice; first read summarized same states, second gave full table. Quote is condensed from the table rows (fetch tool limits verbatim length)."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Rheem",
+   "id": "rheem-rhm-034",
+   "kind": "setpoint",
+   "title": "High pressure control: auto reset, opens ~610 psig, closes ~420 psig",
+   "value": "opens at approximately 610 psig and closes at approximately 420 psig",
+   "models": [
+    "RQRM*",
+    "RQPM*",
+    "RQNM*"
+   ],
+   "applies_to_text": "RQNL/RQPL package heat pump 2-4 ton. models as printed: RQNL-B024..B048; RQPL-B024..B048. Source scope: Documents cover Rheem RQNL 13 SEER / RQPL 14 SEER 2-4 ton (form 92-20522-42-08) and RQRM 15/16 SEER, RQPM 14 SEER, RQNM 13 SEER 2-5 ton (form 92-20522-47-08); LED table, pressure control values and defrost termination text agree in both forms. Commercial Renaissance package heat pumps (RLPN/RLQN) not checked.",
+   "page": "High/Low Pressure Controls, p. 19",
+   "text": "opens at approximately 610 psig and closes at approximately 420 psig Read twice, same. Defrost control hard-locks after 3 HP opens within one heating/cooling call.",
+   "refs": [
+    "P2-RHEE-RHM-034"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Rheem",
+   "id": "rheem-rhm-035",
+   "kind": "setpoint",
+   "title": "Low pressure control: auto reset, opens ~15 psig, closes ~40 psig",
+   "value": "opens at approximately 15 psig and closes at approximately 40 psig",
+   "models": [
+    "RQRM*",
+    "RQPM*",
+    "RQNM*"
+   ],
+   "applies_to_text": "RQNL/RQPL package heat pump 2-4 ton. models as printed: RQNL-B024..B048; RQPL-B024..B048. Source scope: Documents cover Rheem RQNL 13 SEER / RQPL 14 SEER 2-4 ton (form 92-20522-42-08) and RQRM 15/16 SEER, RQPM 14 SEER, RQNM 13 SEER 2-5 ton (form 92-20522-47-08); LED table, pressure control values and defrost termination text agree in both forms. Commercial Renaissance package heat pumps (RLPN/RLQN) not checked.",
+   "page": "High/Low Pressure Controls, p. 19",
+   "text": "opens at approximately 15 psig and closes at approximately 40 psig Read twice. Lockout after 3 trips in a cooling call, or 3 trips within 120 min in heating.",
+   "refs": [
+    "P2-RHEE-RHM-035"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Rheem",
+   "id": "rheem-rhm-036",
+   "kind": "setpoint",
+   "title": "Defrost: initiates with coil < 35 F after 34 min compressor run + delta-T test; terminates at 70 F (jumper 50/60/70/80 F) or 14 min max",
+   "value": "Initiate: coil < 35\u00b0F, >= 34 min run with coil < 35\u00b0F, ambient-coil delta-T exceeds calculated value. Terminate: 70\u00b0F factory (50/60/80\u00b0F by jumper) or 14 min.",
+   "models": [
+    "RQRM*",
+    "RQPM*",
+    "RQNM*"
+   ],
+   "controller": "Demand defrost control",
+   "applies_to_text": "RQNL/RQPL package heat pump 2-4 ton. models as printed: RQNL-B024..B048; RQPL-B024..B048. Source scope: Documents cover Rheem RQNL 13 SEER / RQPL 14 SEER 2-4 ton (form 92-20522-42-08) and RQRM 15/16 SEER, RQPM 14 SEER, RQNM 13 SEER 2-5 ton (form 92-20522-47-08); LED table, pressure control values and defrost termination text agree in both forms. Commercial Renaissance package heat pumps (RLPN/RLQN) not checked.",
+   "page": "Sec. XVIII, pp. 18-19",
+   "text": "Initiate: coil < 35\u00b0F, >= 34 min run with coil < 35\u00b0F, ambient-coil delta-T exceeds calculated value. Terminate: 70\u00b0F factory (50/60/80\u00b0F by jumper) or 14 min. Read twice. Failed ambient sensor: defrost every 34 min run with coil < 35\u00b0F; failed coil sensor: no defrost.",
+   "refs": [
+    "P2-RHEE-RHM-036"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Rheem",
+   "id": "rheem-rhm-037",
+   "kind": "spec",
+   "title": "Defrost coil sensor approx 30,000 ohm at 35 F",
+   "value": "approximately 30,000 ohms at 35\u00b0F",
+   "models": [
+    "RQRM*",
+    "RQPM*",
+    "RQNM*"
+   ],
+   "controller": "Demand defrost control",
+   "applies_to_text": "RQNL/RQPL package heat pump 2-4 ton. models as printed: RQNL-B024..B048; RQPL-B024..B048. Source scope: Documents cover Rheem RQNL 13 SEER / RQPL 14 SEER 2-4 ton (form 92-20522-42-08) and RQRM 15/16 SEER, RQPM 14 SEER, RQNM 13 SEER 2-5 ton (form 92-20522-47-08); LED table, pressure control values and defrost termination text agree in both forms. Commercial Renaissance package heat pumps (RLPN/RLQN) not checked.",
+   "page": "Sec. XVIII, p. 18-19",
+   "text": "approximately 30,000 ohms at 35\u00b0F Single-point check only; document gives no full table. Read twice.",
+   "refs": [
+    "P2-RHEE-RHM-037"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Rheem",
+   "id": "rheem-o2-016",
+   "kind": "spec",
+   "title": "Ducts sized for max 0.2 in. w.c. pressure drop at 400 scfm per nominal ton of cooling",
+   "value": "400 scfm per nominal ton of cooling",
+   "models": [
+    "R4GA*",
+    "R4BC*",
+    "P4SA*",
+    "P4SC*",
+    "Q4SA*",
+    "Q4SC*",
+    "R4GC*",
+    "R4GM*"
+   ],
+   "applies_to_text": "Single package heat pump (2008). Source scope: Rheem/Ruud residential single package heat pumps 2.5-5 ton (doc 708135C, 2008). Duct design statement, not a measured airflow target; no heating figure.",
+   "page": "p. 7",
+   "text": "400 scfm per nominal ton of cooling",
+   "refs": [
+    "P2-O2-O2-016"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-RHEE-RHM-033",
+  "P2-RHEE-RHM-034",
+  "P2-RHEE-RHM-035",
+  "P2-RHEE-RHM-036",
+  "P2-RHEE-RHM-037",
+  "P2-RHEE-RHM-038",
+  "P2-RHEE-RHM-060",
+  "P2-O2-O2-016"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 7,
+   "secondary": 1
+  },
+  "documents_read": [
+   {
+    "title": "Installation Instructions - Package Heat Pumps Featuring Industry Standard R-410A Refrigerant (RQNL 13 SEER, RQPL 14 SEER, 2-4 ton)",
+    "doc_number": "92-20522-42-08",
+    "revision": "-08 (supersedes -07)",
+    "publisher": "Rheem Manufacturing Co.",
+    "url": "https://resource.gemaire.com/is/content/Watscocom/Gemaire/rheem_rqnl-b024jk000_article_1374511313070_en_ii.pdf?fmt=pdf",
+    "hosted_by": "resource.gemaire.com (Watsco distributor)"
+   },
+   {
+    "title": "Installation Instructions - Package Heat Pumps Featuring Industry Standard R-410A Refrigerant (RQRM 15/16 SEER, RQPM 14 SEER, RQNM 13 SEER)",
+    "doc_number": "92-20522-47-08",
+    "revision": "-08 (supersedes -07)",
+    "publisher": "Rheem Manufacturing Co.",
+    "url": "https://resource.gemaire.com/is/content/Watscocom/Gemaire/rheem_rqpm-a024jk000_article_1369225428406_en_ii.pdf?fmt=pdf",
+    "hosted_by": "resource.gemaire.com (Watsco distributor)"
+   },
+   {
+    "title": "Installation Instructions, Single Package Heat Pump",
+    "doc_number": "708135C",
+    "revision": "C",
+    "date": "08/08",
+    "publisher": "Rheem",
+    "url": "https://files.rheem.com/LiteratureArchive/708135c.pdf",
+    "hosted_by": "files.rheem.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 8 items from 3 document(s): 1 fault / alarm codes, 2 manufacturer checks, 5 setpoints, specs, parameters and notes.",
+   "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU gas/electric: Renaissance RKKN 6 ton and RKNL 7.5-12.5 ton IFC flash codes 1-5 (two docs agree), lockout/reset, sequence timings (model-specific), gas pressures, 4%/1,000 ft derate, HPS 610 psig, subcooling charge method; RGEC 3-6 ton gas pressures and altitude warning; RLNL-C/H RTU-C controller description, HPS 610, ambient limits, freeze sensors; EcoNet residential-package gas-heat alarm list (38 codes). RTU heat pump: RQNL/RQPL and RQRM/RQPM/RQNM demand defrost (LED table, 70 F termination w/ jumper options, 14 min max, 34 min/35 F initiation, 6 h backup), HPS 610/420, LPS 15/40, coil sensor ~30k ohm at 35 F, TEST pin procedure. Split AC/HP: RA20 EcoNet charging (charge mode, subcool per chart, 55 F min, 15 ft factory line, oz/ft table). Furnace: R802V/80MDV manifold high/low fire NG+LP, supply ranges, 4%/1,000 ft derate, LP orifice-by-altitude table; R801T Ultra Low NOx: max 2,000 ft, NG only; EcoNet IFC detail for T045_F, A022_F.",
+   "Heat pump airflow research: Duct design basis 400 scfm per nominal ton of cooling (0.2 in. w.c. max drop)."
+  ],
+  "unverified": [
+   "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): None included as unverified. Several EcoNet portal detail pages (drive-board A9xx_O codes, A033_F, A013_F, A003_O) and some RKKN timings/charging are marked secondary because they were read once or the text was partly garbled."
+  ],
+  "missing": [
+   "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU-C (ClearControl) alarm list; Renaissance unit control board / Clear Control fault codes; commercial Renaissance heat pump (RLPN/RLQN, RKPN) defrost data; RGEC/RGED alarm code list (M.2); economizer controller checks; EcoNet outdoor (VSODC) status/diagnostic code tables and coil/ambient/discharge thermistor resistance tables for RA14-RA20/RP14-RP20; furnace IFC LED/7-segment code tables for R96V, R95T, R801T, R92P (all in back half of IOMs); igniter specs; furnace pressure switch setpoints and high-altitude pressure switch kits; NG orifice table for R802V (row labels not alignable); Rheem/Ruud service bulletins (none found - rheem.com tech-bulletin pages are water-heater focused); Ruud-branded document copies; WeatherKing / Sure Comfort.",
+   "Heat pump airflow research: No Rheem HP heating CFM/ton found."
+  ],
+  "blocked": [
+   "All Rheem research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Truncated by fetch length limit (diagnostics not reached): RKNL 92-23577-80-06 (stops p. 20), RGEC 92-106691-01-02 (stops ~p. 38 of 115), RA20 92-104921-12-07 (stops p. 30; codes pp. 40-66), RP17 92-105074-05-08, RP14AZ 92-104921-26-05, RP14 92-105074-04-15, R801T 92-24161-164-01 (codes pp. 30-41), RGFG 92-24161-104-01 and RGFE/RGGE/RGJF 92-24161-75-04 (codes pp. 74-105), RLNL/RLPL 92-23577-76-05. Refused: manualslib.com (IP blocked) e.g. https://www.manualslib.com/manual/836282/Rheem-Rknl-13-Seer-Series.html ; manualshive.com (Anubis bot wall) e.g. https://manualshive.com/en/manual/rheem/rkkl-series/1451284?page=44 ; Gemaire client errors on https://resource.gemaire.com/is/content/Watscocom/Gemaire/rheem_rknl-b151dl15edng_article_4901791418379922_en_ii.pdf , rheem_racczr060ajt000aaaa0 II and rheem_rgedzr090-120_ii.pdf. MyRheem A011_F detail page loaded blank."
+  ]
+ },
+ "description": "Rheem add-on for Packaged rooftop heat pump: 8 entries read in Rheem documents (7 verified, 1 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 7, secondary 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

@@ -1,0 +1,635 @@
+{
+ "format": "fieldapp.golden-cases-phase2",
+ "note": "Phase 2 engine cases. Run: python3 tools/overlay_impl.py",
+ "cases": [
+  {
+   "id": "glob-1",
+   "kind": "glob",
+   "patterns": [
+    "ACH580-01*"
+   ],
+   "text": "ACH580-01-12A7-4",
+   "why": "hyphens ignored on both sides",
+   "expected": true
+  },
+  {
+   "id": "glob-2",
+   "kind": "glob",
+   "patterns": [
+    "ACH580-01*"
+   ],
+   "text": "ach58001-12a7",
+   "why": "case and hyphens ignored",
+   "expected": true
+  },
+  {
+   "id": "glob-3",
+   "kind": "glob",
+   "patterns": [
+    "ACH580-31*"
+   ],
+   "text": "ACH580-01-12A7-4",
+   "why": "different series must not match",
+   "expected": false
+  },
+  {
+   "id": "glob-4",
+   "kind": "glob",
+   "patterns": [
+    "?801T*"
+   ],
+   "text": "R801TA050317MUA",
+   "why": "'?' is one character",
+   "expected": true
+  },
+  {
+   "id": "glob-5",
+   "kind": "glob",
+   "patterns": [
+    "G61MP-36B-045"
+   ],
+   "text": "G61MP-36B-045-07",
+   "why": "a plain glob is a full match (no implicit '*')",
+   "expected": false
+  },
+  {
+   "id": "model-1",
+   "kind": "model_list",
+   "models": [
+    "G61MP-36B-045"
+   ],
+   "text": "G61MP-36B-045-07",
+   "why": "model lists match as prefixes",
+   "expected": true
+  },
+  {
+   "id": "model-2",
+   "kind": "model_list",
+   "models": [
+    "GM9S92*"
+   ],
+   "text": "GM9S920603BN",
+   "why": "explicit '*'",
+   "expected": true
+  },
+  {
+   "id": "model-3",
+   "kind": "model_list",
+   "models": [
+    "GM9S92*"
+   ],
+   "text": "GM9C800603BN",
+   "why": "other family",
+   "expected": false
+  },
+  {
+   "id": "ver-1",
+   "kind": "version",
+   "extends": "vfd@1.1.0",
+   "base_id": "vfd",
+   "base_version": "1.1.0",
+   "why": "equal",
+   "expected": true
+  },
+  {
+   "id": "ver-2",
+   "kind": "version",
+   "extends": "vfd@1.1.0",
+   "base_id": "vfd",
+   "base_version": "1.0.0",
+   "why": "base older than overlay",
+   "expected": false
+  },
+  {
+   "id": "ver-3",
+   "kind": "version",
+   "extends": "vfd@1.1.0",
+   "base_id": "vfd",
+   "base_version": "1.4.2",
+   "why": "newer minor",
+   "expected": true
+  },
+  {
+   "id": "ver-4",
+   "kind": "version",
+   "extends": "vfd@1.1.0",
+   "base_id": "vfd",
+   "base_version": "2.0.0",
+   "why": "new major",
+   "expected": false
+  },
+  {
+   "id": "ver-5",
+   "kind": "version",
+   "extends": "chiller-water-cooled@1.0.0",
+   "base_id": "chiller-water-cooled",
+   "base_version": "1.0.0",
+   "why": "chillers stay at phase 1 1.0.0",
+   "expected": true
+  },
+  {
+   "id": "sel-1",
+   "kind": "overlay_status",
+   "overlay": "crac-crah--vertiv",
+   "base": "crac-crah",
+   "asset": {
+    "make": "Liebert",
+    "model": "DS070AU"
+   },
+   "why": "alias",
+   "expected": "apply"
+  },
+  {
+   "id": "sel-2",
+   "kind": "overlay_status",
+   "overlay": "crac-crah--vertiv",
+   "base": "crac-crah",
+   "asset": {
+    "make": "Stulz"
+   },
+   "why": "other make",
+   "expected": null
+  },
+  {
+   "id": "sel-3",
+   "kind": "overlay_status",
+   "overlay": "vfd--abb",
+   "base": "vfd",
+   "asset": {
+    "make": "Trane",
+    "model": "CSAA012",
+    "drive_make": "ABB",
+    "drive_model": "ACH580-01-12A7-4"
+   },
+   "why": "drive_make read before the host unit's make",
+   "expected": "apply"
+  },
+  {
+   "id": "sel-4",
+   "kind": "overlay_status",
+   "overlay": "vfd--abb",
+   "base": "vfd",
+   "asset": {
+    "make": "ABB",
+    "model": "ACH580-01-12A7-4"
+   },
+   "why": "falls back to make when drive_make is empty",
+   "expected": "apply"
+  },
+  {
+   "id": "sel-5",
+   "kind": "overlay_status",
+   "overlay": "vfd--abb",
+   "base": "vfd",
+   "asset": {
+    "make": "Trane",
+    "drive_make": "Danfoss"
+   },
+   "why": "drive make is Danfoss",
+   "expected": null
+  },
+  {
+   "id": "sel-6",
+   "kind": "overlay_status",
+   "overlay": "refrigeration-walkin-reachin--copeland",
+   "base": "refrigeration-walkin-reachin",
+   "asset": {
+    "make": "Heatcraft",
+    "controller": "Dixell XR06CX"
+   },
+   "why": "controller match only: offered, not applied",
+   "expected": "offer"
+  },
+  {
+   "id": "sel-7",
+   "kind": "overlay_status",
+   "overlay": "furnace-gas--rheem",
+   "base": "furnace-gas",
+   "asset": {
+    "make": "RUUD"
+   },
+   "why": "Ruud is an alias of the Rheem overlay",
+   "expected": "apply"
+  },
+  {
+   "id": "sel-8",
+   "kind": "overlay_status",
+   "overlay": "furnace-gas--lennox",
+   "base": "furnace-gas",
+   "asset": {
+    "make": "Armstrong Air"
+   },
+   "why": "sister brands are not auto-applied",
+   "expected": null
+  },
+  {
+   "id": "t24-1",
+   "kind": "table_lookup",
+   "template": "split-ac-hp",
+   "table": "t24_target_split",
+   "row": 75,
+   "col": 62,
+   "why": "read from Table RA3.2-3",
+   "expected": 19.3
+  },
+  {
+   "id": "t24-2",
+   "kind": "table_lookup",
+   "template": "split-ac-hp",
+   "table": "t24_target_split",
+   "row": 80,
+   "col": 67,
+   "why": "read from Table RA3.2-3",
+   "expected": 18.3
+  },
+  {
+   "id": "t24-3",
+   "kind": "table_lookup",
+   "template": "split-ac-hp",
+   "table": "t24_target_split",
+   "row": 74.5,
+   "col": 61.5,
+   "why": "halves round up to 75 / 62",
+   "expected": 19.3
+  },
+  {
+   "id": "t24-4",
+   "kind": "table_lookup",
+   "template": "split-ac-hp",
+   "table": "t24_target_split",
+   "row": 75.4,
+   "col": 61.6,
+   "why": "rounds to 75 / 62",
+   "expected": 19.3
+  },
+  {
+   "id": "t24-5",
+   "kind": "table_lookup",
+   "template": "split-ac-hp",
+   "table": "t24_target_split",
+   "row": 84.5,
+   "col": 67,
+   "why": "rounds to 85: outside the grid",
+   "expected": null
+  },
+  {
+   "id": "t24-6",
+   "kind": "table_lookup",
+   "template": "split-ac-hp",
+   "table": "t24_target_split",
+   "row": 69.4,
+   "col": 60,
+   "why": "rounds to 69: outside",
+   "expected": null
+  },
+  {
+   "id": "t24-7",
+   "kind": "table_lookup",
+   "template": "split-ac-hp",
+   "table": "t24_target_split",
+   "row": 70,
+   "col": 70,
+   "why": "blank cell in the source table",
+   "expected": null
+  },
+  {
+   "id": "t24-8",
+   "kind": "table_lookup",
+   "template": "split-ac-hp",
+   "table": "t24_target_split",
+   "row": 84,
+   "col": 76,
+   "why": "last cell",
+   "expected": 10.8
+  },
+  {
+   "id": "t24-dev",
+   "kind": "evaluate",
+   "base": "split-ac-hp",
+   "asset": {
+    "make": "Carrier",
+    "system_type": "ac"
+   },
+   "values": {
+    "ra_db": 75,
+    "ra_wb": 62,
+    "sa_db": 51
+   },
+   "field": "air_split_dev",
+   "report_value": "air_split_dev",
+   "why": "split 24 vs table 19.3: 4.7 F above target, out of +/-3 F",
+   "expected": {
+    "severity": "alert",
+    "position": "above",
+    "target_kind": "range",
+    "target_status": "secondary",
+    "value": 4.7
+   }
+  },
+  {
+   "id": "t24-dev-manual",
+   "kind": "evaluate",
+   "base": "split-ac-hp",
+   "asset": {},
+   "values": {
+    "ra_db": 75,
+    "ra_wb": 62,
+    "sa_db": 55,
+    "air_target_split": 20
+   },
+   "field": "air_split_dev",
+   "report_value": "air_split_dev",
+   "why": "a manual target wins over the table: 20 vs 20",
+   "expected": {
+    "severity": "ok",
+    "position": "in",
+    "target_kind": "range",
+    "target_status": "secondary",
+    "value": 0
+   }
+  },
+  {
+   "id": "ovr-1",
+   "kind": "evaluate",
+   "base": "furnace-gas",
+   "overlays": [
+    "furnace-gas--lennox"
+   ],
+   "asset": {
+    "make": "Lennox",
+    "model": "EL296UH070XE36B"
+   },
+   "values": {
+    "gh_igniter_ohms": 30
+   },
+   "field": "gh_igniter_ohms",
+   "why": "Lennox EL296UHE 39-70 ohm: 30 is below",
+   "expected": {
+    "severity": "alert",
+    "position": "below",
+    "target_kind": "range",
+    "target_status": "verified"
+   }
+  },
+  {
+   "id": "ovr-2",
+   "kind": "evaluate",
+   "base": "furnace-gas",
+   "overlays": [
+    "furnace-gas--lennox"
+   ],
+   "asset": {
+    "make": "Lennox",
+    "model": "G61MP-60C-090-05"
+   },
+   "values": {
+    "gh_igniter_ohms": 15
+   },
+   "field": "gh_igniter_ohms",
+   "why": "G61MP 10.9-19.7 ohm (secondary)",
+   "expected": {
+    "severity": "ok",
+    "position": "in",
+    "target_kind": "range",
+    "target_status": "secondary"
+   }
+  },
+  {
+   "id": "ovr-3",
+   "kind": "evaluate",
+   "base": "furnace-gas",
+   "overlays": [
+    "furnace-gas--lennox"
+   ],
+   "asset": {
+    "make": "Lennox",
+    "model": "SL297NV045V36A"
+   },
+   "values": {
+    "gh_igniter_ohms": 30
+   },
+   "field": "gh_igniter_ohms",
+   "why": "model not in any Lennox list: base manufacturer target, no flag",
+   "expected": {
+    "severity": null,
+    "position": null,
+    "target_kind": "manufacturer",
+    "target_status": "verified"
+   }
+  },
+  {
+   "id": "ovr-4",
+   "kind": "evaluate",
+   "base": "vfd",
+   "overlays": [
+    "vfd--abb"
+   ],
+   "asset": {
+    "make": "ABB",
+    "drive_model": "ACH580-31-046A-2"
+   },
+   "values": {
+    "pw_v_imbalance": 2.5
+   },
+   "field": "pw_v_imbalance",
+   "why": "ABB ACH580-31: max 3 %",
+   "expected": {
+    "severity": "ok",
+    "position": "in",
+    "target_kind": "max",
+    "target_status": "verified"
+   }
+  },
+  {
+   "id": "ovr-5",
+   "kind": "evaluate",
+   "base": "vfd",
+   "overlays": [
+    "vfd--abb"
+   ],
+   "asset": {
+    "make": "ABB",
+    "drive_model": "ACH580-01-12A7-4"
+   },
+   "values": {
+    "pw_v_imbalance": 2.5
+   },
+   "field": "pw_v_imbalance",
+   "why": "ACH580-01 hardware manual not read: base target (alert above 2 %)",
+   "expected": {
+    "severity": "alert",
+    "position": "above",
+    "target_kind": "max",
+    "target_status": "verified"
+   }
+  },
+  {
+   "id": "ovr-6",
+   "kind": "evaluate",
+   "base": "furnace-gas",
+   "overlays": [
+    "furnace-gas--goodman"
+   ],
+   "asset": {
+    "make": "Amana",
+    "model": "AM9S960804CN"
+   },
+   "values": {
+    "gh_igniter_ohms": 70
+   },
+   "field": "gh_igniter_ohms",
+   "why": "Goodman/Amana single-stage 92/96 %: 37-68 ohm",
+   "expected": {
+    "severity": "alert",
+    "position": "above",
+    "target_kind": "range",
+    "target_status": "verified"
+   }
+  },
+  {
+   "id": "pat-1",
+   "kind": "pattern",
+   "base": "split-ac-hp",
+   "table": "emerson_2018ect3",
+   "values": {
+    "pt_disch": "low",
+    "pt_suct": "low",
+    "pt_sh": "high",
+    "pt_sc": "high",
+    "pt_amps": "low"
+   },
+   "top": 3,
+   "why": "three rows match all five cells: liquid restriction (SC normal_or_high), low outside ambient (SH normal_or_high), TXV bulb lost charge; ties keep table order",
+   "expected": [
+    [
+     "Liquid restriction (drier)",
+     5,
+     5
+    ],
+    [
+     "Low outside ambient",
+     5,
+     5
+    ],
+    [
+     "TXV bulb lost charge",
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "id": "fault-1",
+   "kind": "fault_lookup",
+   "base": "vfd",
+   "overlay": "vfd--abb",
+   "query": "2310",
+   "asset": {
+    "drive_model": "ACH580-01-12A7-4"
+   },
+   "why": "numeric code of A2B1",
+   "expected": [
+    [
+     "code",
+     "abb-abb-002",
+     "A2B1 / 2310",
+     "in"
+    ],
+    [
+     "code",
+     "abb-abb-057",
+     "2310",
+     "in"
+    ]
+   ]
+  },
+  {
+   "id": "fault-2",
+   "kind": "fault_lookup",
+   "base": "vfd",
+   "overlay": "vfd--abb",
+   "query": "a2b1",
+   "asset": {},
+   "why": "aux code, model not entered",
+   "expected": [
+    [
+     "code",
+     "abb-abb-002",
+     "A2B1 / 2310",
+     "model_not_entered"
+    ],
+    [
+     "code",
+     "abb-abb-019",
+     "A2B1",
+     "model_not_entered"
+    ]
+   ]
+  },
+  {
+   "id": "fault-3",
+   "kind": "fault_lookup",
+   "base": "vfd",
+   "overlay": "vfd--danfoss",
+   "query": "8",
+   "asset": {},
+   "why": "Danfoss Warning/Alarm 8",
+   "expected": [
+    [
+     "code",
+     "danfoss-dan-008",
+     "Warning/Alarm 8",
+     "model_not_entered"
+    ]
+   ]
+  },
+  {
+   "id": "fault-4",
+   "kind": "fault_lookup",
+   "base": "furnace-gas",
+   "overlay": "furnace-gas--lennox",
+   "query": "e227",
+   "asset": {
+    "model": "ML180UH070E36A"
+   },
+   "why": "SL280UHNV code on another furnace: out of scope",
+   "expected": [
+    [
+     "code",
+     "lennox-lnx-057",
+     "E227",
+     "out"
+    ]
+   ]
+  },
+  {
+   "id": "fault-5",
+   "kind": "fault_lookup",
+   "base": "refrigeration-walkin-reachin",
+   "overlay": "refrigeration-walkin-reachin--heatcraft",
+   "query": "E1",
+   "asset": {},
+   "why": "Heatcraft display code",
+   "expected": [
+    [
+     "code",
+     "heatcraft-hc-026",
+     "E1",
+     "in"
+    ]
+   ]
+  },
+  {
+   "id": "merge-1",
+   "kind": "merge_log",
+   "base": "chiller-water-cooled",
+   "overlays": [
+    "chiller-water-cooled--york"
+   ],
+   "why": "phase 1 chiller base 1.0.0",
+   "expected": [
+    "chiller-water-cooled--york: applied"
+   ]
+  }
+ ]
+}

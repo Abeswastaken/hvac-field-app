@@ -1,8 +1,8 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://fieldapp.local/schema/template.schema.json",
- "title": "Field app checklist / document template",
- "description": "An importable equipment checklist. Fields are defined once per template and keyed by id; sections and modes only reference them. One check stores one value per field id (per repeat instance), so a reading entered in Troubleshooting appears in Comprehensive and Operational automatically. Templates are data: importing a new or updated file must not need an app rebuild.",
+ "title": "Field app checklist / document template (schema 1.1)",
+ "description": "An importable equipment checklist. Fields are defined once per template and keyed by id; sections and modes only reference them. One check stores one value per field id (per repeat instance), so a reading entered in Troubleshooting appears in Comprehensive and Operational automatically. Templates are data: importing a new or updated file must not need an app rebuild. Schema 1.1 adds manufacturer overlays (template_kind 'overlay'): a small template that extends a base by id and adds fault codes, data tables, known issues, notes, target overrides and extra check sections for one make. All 1.1 additions are optional, so every 1.0 file is still valid.",
  "type": "object",
  "required": [
   "format",
@@ -23,7 +23,7 @@
   "schema_version": {
    "type": "string",
    "pattern": "^1\\.[0-9]+\\.[0-9]+$",
-   "description": "Version of this schema the file conforms to. The app accepts any 1.x and ignores unknown x_ properties."
+   "description": "Version of this schema the file conforms to (1.0.x or 1.1.x). The app accepts any 1.x it knows and ignores unknown x_ properties."
   },
   "id": {
    "$ref": "#/$defs/id",
@@ -53,7 +53,7 @@
     "string",
     "null"
    ],
-   "description": "Optional 'base-id@version' for a manufacturer-specific template that adds fields, sections, targets, rules or known issues on top of a base template. Child entries with the same id replace the base entry."
+   "description": "'base-id@version'. For an overlay: the base template id and the lowest base version it was checked against; it applies to any base with that id, the same major version and an equal or higher version. Overlay entries with the same id as a base entry replace it; everything else is added."
   },
   "manufacturer": {
    "type": [
@@ -70,7 +70,46 @@
      "items": {
       "type": "string"
      },
-     "description": "Model numbers or patterns (glob, e.g. 'ZP*K5')."
+     "description": "Model numbers or glob patterns the overlay applies to ('*' = any model of the make). Individual items narrow this with their own models. Model lists match as prefixes (an implicit '*' at the end), with the glob normalisation described under condition."
+    },
+    "aliases": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Other names the asset 'make' may carry for the same manufacturer (e.g. Liebert for Vertiv). Matching ignores case, spaces and punctuation."
+    },
+    "controllers": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Controller / board names this overlay has codes for. The overlay is also offered when the asset 'controller' value matches one of them."
+    },
+    "scope_note": {
+     "type": "string",
+     "description": "Which model families the overlay's sources cover."
+    },
+    "match_asset": {
+     "type": "object",
+     "additionalProperties": false,
+     "description": "Which asset keys hold this overlay's make and model, in order; the first filled key is used. Default make ['make'], model ['model']. Example: a drive overlay reads drive_make / drive_model before the host unit's make / model, so an ABB drive on a Trane air handler still matches ABB (1.1).",
+     "properties": {
+      "make": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/id"
+       }
+      },
+      "model": {
+       "type": "array",
+       "minItems": 1,
+       "items": {
+        "$ref": "#/$defs/id"
+       }
+      }
+     }
     }
    }
   },
@@ -90,21 +129,18 @@
   },
   "modes": {
    "type": "array",
-   "minItems": 1,
    "items": {
     "$ref": "#/$defs/mode"
    }
   },
   "sections": {
    "type": "array",
-   "minItems": 1,
    "items": {
     "$ref": "#/$defs/section"
    }
   },
   "fields": {
    "type": "array",
-   "minItems": 1,
    "items": {
     "$ref": "#/$defs/field"
    }
@@ -145,6 +181,38 @@
   "status_note": {
    "type": "string",
    "description": "One-paragraph honesty statement: what is verified and what is not."
+  },
+  "template_kind": {
+   "enum": [
+    "base",
+    "overlay"
+   ],
+   "default": "base",
+   "description": "base = a full checklist. overlay = manufacturer add-on that extends a base (see APP-SPEC-phase2 'Overlays'). Missing = base."
+  },
+  "fault_codes": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/fault_code"
+   },
+   "description": "Controller / board fault, alarm and flash codes. Meanings come only from manufacturer documents."
+  },
+  "data_tables": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/data_table"
+   },
+   "description": "Sensor resistance tables, factory setpoint / parameter tables, switch settings, lookup grids."
+  },
+  "target_overrides": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/target_override"
+   },
+   "description": "Overlay only: targets placed in front of a base field's own target list when the overlay applies (first matching 'when' wins)."
+  },
+  "coverage": {
+   "$ref": "#/$defs/coverage"
   }
  },
  "patternProperties": {
@@ -262,6 +330,10 @@
     },
     "show_if": {
      "$ref": "#/$defs/condition"
+    },
+    "after": {
+     "$ref": "#/$defs/id",
+     "description": "Overlay sections only: show this section right after the base section with this id (else before the last base section)."
     }
    }
   },
@@ -425,7 +497,7 @@
     "args"
    ],
    "additionalProperties": false,
-   "description": "A call into the app's fixed function library (APP-SPEC 'Compute functions'). Each arg is one of: a field id; 'asset:<key>' (asset attribute); 'setting:<key>' (app or site setting, e.g. setting:site_elevation_ft); a literal number or string; 'a|b' = use field a if it is filled, else field b; 'a+b' = sum of fields a and b (empty if either is empty). Inside a repeat section a field id means the same instance. A compute with any required input empty stays empty. ratio_pct(a, b) = |a| / |b| x 100 (absolute values, so negative return-side statics give positive percentages). scale(a, k) = a x k. abs_plus(a, k) = |a| + k.",
+   "description": "A call into the app's fixed function library (APP-SPEC 'Compute functions'). Each arg is one of: a field id; 'asset:<key>' (asset attribute); 'setting:<key>' (app or site setting, e.g. setting:site_elevation_ft); a literal number or string; 'a|b' = use field a if it is filled, else field b; 'a+b' = sum of fields a and b (empty if either is empty). Inside a repeat section a field id means the same instance. A compute with any required input empty stays empty. ratio_pct(a, b) = |a| / |b| x 100 (absolute values, so negative return-side statics give positive percentages). scale(a, k) = a x k. abs_plus(a, k) = |a| + k. table_lookup_2d(table_id, row_value, col_value): reads a data_tables grid; each input is rounded to the nearest grid step (halves round up) and the cell returned; outside the grid or a blank cell = empty. 'table:<id>' names the table.",
    "properties": {
     "fn": {
      "enum": [
@@ -451,7 +523,8 @@
       "psy_rh_from_wb",
       "psy_enthalpy",
       "scale",
-      "abs_plus"
+      "abs_plus",
+      "table_lookup_2d"
      ]
     },
     "args": {
@@ -631,7 +704,7 @@
      "properties": {
       "field": {
        "type": "string",
-       "description": "Field id, or 'asset:<key>'."
+       "description": "Field id, or 'asset:<key>'. glob / not_glob: value is a pattern or list of patterns ('*' any run of characters, '?' one character), matched case-insensitively against the field's text, e.g. asset:model. Before matching, spaces, hyphens, slashes and dots are removed from both the pattern and the text, so 'ACH580-01*' matches 'ACH58001...' and 'ACH580-01-...' alike."
       },
       "op": {
        "enum": [
@@ -648,7 +721,9 @@
         "out_of_target",
         "above_target",
         "below_target",
-        "in_target"
+        "in_target",
+        "glob",
+        "not_glob"
        ]
       },
       "value": {}
@@ -805,8 +880,11 @@
           "high",
           "normal",
           "low",
-          "any"
-         ]
+          "any",
+          "normal_or_high",
+          "normal_or_low"
+         ],
+         "description": "Expected trend. 'any' = not scored. 'normal_or_high' matches a trend of normal or high; 'normal_or_low' matches normal or low (1.1)."
         }
        },
        "status": {
@@ -863,6 +941,16 @@
       },
       "condition": {
        "$ref": "#/$defs/condition"
+      },
+      "controllers": {
+       "type": "array",
+       "items": {
+        "type": "string"
+       }
+      },
+      "scope_note": {
+       "type": "string",
+       "description": "Plain statement of which models the issue is known on and that it is not known on others."
       }
      }
     },
@@ -877,6 +965,15 @@
     },
     "status": {
      "$ref": "#/$defs/status"
+    },
+    "checks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "page": {
+     "type": "string"
     }
    }
   },
@@ -908,6 +1005,42 @@
     },
     "status": {
      "$ref": "#/$defs/status"
+    },
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "kind": {
+     "enum": [
+      "setpoint",
+      "spec",
+      "maintenance",
+      "parameter",
+      "special_check",
+      "note"
+     ]
+    },
+    "title": {
+     "type": "string"
+    },
+    "value": {
+     "type": "string",
+     "description": "The value as printed in the source, with units."
+    },
+    "controller": {
+     "type": "string"
+    },
+    "applies_to_text": {
+     "type": "string",
+     "description": "Model scope as the source states it, when it is not a clean glob list."
+    },
+    "checks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "page": {
+     "type": "string"
     }
    }
   },
@@ -970,6 +1103,391 @@
      "description": "Data-tag labels that map to this key for OCR, e.g. ['RLA', 'R.L.A.']."
     }
    }
+  },
+  "fault_code": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "code",
+    "title",
+    "status",
+    "refs"
+   ],
+   "description": "One code. Lookup: the tech types or picks the code; the app shows meaning, checks, model scope, status and source.",
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "code": {
+     "type": "string",
+     "description": "As shown on the display or LED (e.g. 'E227', '3 flashes', 'A2B1 / 2310')."
+    },
+    "match": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "description": "Normalised search keys (upper case, no spaces) the lookup also accepts."
+    },
+    "title": {
+     "type": "string"
+    },
+    "meaning": {
+     "type": "string"
+    },
+    "checks": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "controller": {
+     "type": "string"
+    },
+    "models": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "applies_to_text": {
+     "type": "string"
+    },
+    "table": {
+     "$ref": "#/$defs/plain_table"
+    },
+    "page": {
+     "type": "string"
+    },
+    "refs": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "$ref": "#/$defs/status"
+    },
+    "notes": {
+     "type": "string"
+    }
+   }
+  },
+  "plain_table": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "columns",
+    "rows"
+   ],
+   "properties": {
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "number",
+        "null"
+       ]
+      }
+     }
+    }
+   }
+  },
+  "data_table": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "id",
+    "title",
+    "kind",
+    "status",
+    "refs"
+   ],
+   "properties": {
+    "id": {
+     "$ref": "#/$defs/id"
+    },
+    "title": {
+     "type": "string"
+    },
+    "kind": {
+     "enum": [
+      "sensor_resistance",
+      "setpoints",
+      "parameters",
+      "fault_list",
+      "specs",
+      "lookup_grid",
+      "other"
+     ]
+    },
+    "controller": {
+     "type": "string"
+    },
+    "models": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "applies_to_text": {
+     "type": "string"
+    },
+    "columns": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "rows": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": [
+        "string",
+        "number",
+        "null"
+       ]
+      }
+     }
+    },
+    "grid": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "row_label",
+      "col_label",
+      "row_values",
+      "col_values",
+      "cells"
+     ],
+     "description": "Numeric 2-D lookup (e.g. target split by return DB x return WB). cells[i][j] belongs to row_values[i], col_values[j]; null = no value.",
+     "properties": {
+      "row_label": {
+       "type": "string"
+      },
+      "row_unit": {
+       "type": "string"
+      },
+      "col_label": {
+       "type": "string"
+      },
+      "col_unit": {
+       "type": "string"
+      },
+      "cell_unit": {
+       "type": "string"
+      },
+      "row_values": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "col_values": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       }
+      },
+      "cells": {
+       "type": "array",
+       "items": {
+        "type": "array",
+        "items": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       }
+      },
+      "blank_means": {
+       "type": "string"
+      }
+     }
+    },
+    "page": {
+     "type": "string"
+    },
+    "refs": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "type": "string"
+     }
+    },
+    "status": {
+     "$ref": "#/$defs/status"
+    },
+    "notes": {
+     "type": "string"
+    }
+   },
+   "anyOf": [
+    {
+     "required": [
+      "columns",
+      "rows"
+     ]
+    },
+    {
+     "required": [
+      "grid"
+     ]
+    }
+   ]
+  },
+  "target_override": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "field",
+    "targets"
+   ],
+   "properties": {
+    "field": {
+     "$ref": "#/$defs/id",
+     "description": "Base field id."
+    },
+    "targets": {
+     "type": "array",
+     "minItems": 1,
+     "items": {
+      "$ref": "#/$defs/target"
+     },
+     "description": "Each should carry a 'when' (normally a glob on asset:model) so it applies only to the models its source covers."
+    }
+   }
+  },
+  "coverage": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "Honest summary of what this overlay's sources covered.",
+   "properties": {
+    "items_by_status": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "documents_read": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+       "title": {
+        "type": "string"
+       },
+       "doc_number": {
+        "type": "string"
+       },
+       "revision": {
+        "type": "string"
+       },
+       "date": {
+        "type": "string"
+       },
+       "publisher": {
+        "type": "string"
+       },
+       "url": {
+        "type": "string"
+       },
+       "hosted_by": {
+        "type": "string"
+       }
+      }
+     }
+    },
+    "sourced": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "unverified": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "missing": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "blocked": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
   }
- }
+ },
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "template_kind": {
+      "const": "overlay"
+     }
+    },
+    "required": [
+     "template_kind"
+    ]
+   },
+   "then": {
+    "required": [
+     "extends",
+     "manufacturer"
+    ],
+    "properties": {
+     "extends": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_\\-]*@[0-9]+\\.[0-9]+\\.[0-9]+$"
+     },
+     "manufacturer": {
+      "type": "object",
+      "required": [
+       "make"
+      ]
+     }
+    }
+   },
+   "else": {
+    "properties": {
+     "modes": {
+      "minItems": 1
+     },
+     "sections": {
+      "minItems": 1
+     },
+     "fields": {
+      "minItems": 1
+     }
+    },
+    "not": {
+     "required": [
+      "target_overrides"
+     ]
+    }
+   }
+  }
+ ]
 }

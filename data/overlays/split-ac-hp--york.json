@@ -1,0 +1,329 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "split-ac-hp--york",
+ "version": "1.0.0",
+ "title": "York add-on: Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@1.1.0",
+ "equipment_types": [
+  "split_ac",
+  "split_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "York",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "YORK",
+   "Johnson Controls",
+   "JCI",
+   "Johnson Controls Ducted Systems",
+   "York International"
+  ],
+  "controllers": [
+   "Simplicity SE UCB",
+   "Defrost control (DC) on PC/PD heat pumps"
+  ],
+  "scope_note": "Families the research looked at for York: York RTUs with Smart Equipment control (Sun/Predator/Choice ZF/ZR/ZH/ZJ/ZT etc., Series 40/Millennium mentioned); Predator DM (export 380 V); JCI PHG4 single-package heat pump with gas heat (dual fuel), 2-5 ton residential; York PC/PD commercial split condensing units and heat pumps, 7.5-20 ton (Simplicity SE UCB); York Affinity YP9C modulating furnace (also CP9C/LP9C/TP9C); York TM9E / TM9V residential furnaces. Each entry carries its own model scope; an entry applies only to the models its source covers. Coleman, Luxaire, Champion and Fraser-Johnston are not matched automatically; one furnace item names Coleman and Luxaire in its own scope."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "york_mfg_checks",
+   "title": "York: manufacturer checks",
+   "description": "Checks from York documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "york_yk_301",
+    "york_yk_307"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "york_yk_301",
+   "label": "Simplicity SE sensors (SAT, RAT, OAT, EC1/2, CC1/2, space): 10K ohm @ 77 F Type III NTC; open circuit reads 3.625 VDC at the input",
+   "type": "passfail",
+   "source_refs": [
+    "P2-YORK-YK-301"
+   ],
+   "tags": [
+    "manufacturer",
+    "york"
+   ],
+   "help": "Value: 10 kohm at 77 F, Type III NTC; 3.625 VDC across input with sensor open. Controller: Simplicity SE UCB. Applies to: York PC/PD split condensing units / heat pumps 7.5-20 ton. Source scope: Document covers PC090-240 / PD180-240 only (1192365-YIM-A-1114); other York models not checked. Source: Table 10, Simplicity SE UCB Details.",
+   "target": {
+    "kind": "info",
+    "text": "10 kohm at 77 F, Type III NTC; 3.625 VDC across input with sensor open",
+    "status": "verified",
+    "refs": [
+     "P2-YORK-YK-301"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "PC090*",
+       "PC120*",
+       "PC180*",
+       "PC240*",
+       "PD180*",
+       "PD240*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "york_yk_307",
+   "label": "PC/PD: crankcase heaters energized at least 8 h before starting compressors",
+   "type": "passfail",
+   "source_refs": [
+    "P2-YORK-YK-307"
+   ],
+   "tags": [
+    "manufacturer",
+    "york"
+   ],
+   "help": "Value: 8 h minimum. Controller: Simplicity SE UCB. Applies to: York PC/PD split condensing units / heat pumps 7.5-20 ton. Source scope: Document covers PC090-240 / PD180-240 only (1192365-YIM-A-1114); other York models not checked. Source: Start-up, Crankcase Heaters.",
+   "target": {
+    "kind": "info",
+    "text": "8 h minimum",
+    "status": "secondary",
+    "refs": [
+     "P2-YORK-YK-307"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "PC090*",
+       "PC120*",
+       "PC180*",
+       "PC240*",
+       "PD180*",
+       "PD240*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "york-yk-302",
+   "code": "FAULT LED",
+   "match": [
+    "FAULTLED"
+   ],
+   "title": "Simplicity SE red FAULT LED: 1/2 s on/off = one or more alarms active; 1/10 s on/off = networking or firmware error (often fixed by reloading firmware from USB)",
+   "meaning": "1/2 second flashing: alarm active. 1/10 second flashing: networking error (polarity, addressing) or firmware error.",
+   "checks": [
+    "Read active alarms on the 2-line display",
+    "Fast flash: check SA bus polarity/addressing; reload firmware from USB flash drive (J10)",
+    "Green POWER LED lit = 24 VAC at C and 24V"
+   ],
+   "controller": "Simplicity SE UCB",
+   "models": [
+    "PC090",
+    "PC120",
+    "PC180",
+    "PC240",
+    "PD180",
+    "PD240"
+   ],
+   "applies_to_text": "York PC/PD split condensing units / heat pumps 7.5-20 ton. Source scope: Document covers PC090-240 / PD180-240 only (1192365-YIM-A-1114); other York models not checked.",
+   "page": "Table 10",
+   "refs": [
+    "P2-YORK-YK-302"
+   ],
+   "status": "verified",
+   "notes": "One read of a cleanly extracted table."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "York",
+   "id": "york-yk-303",
+   "kind": "setpoint",
+   "title": "Simplicity SE safety-input logic: HPS 3 trips in 2 h = lockout; LPS ignored first 30 s of compressor run, 3 trips in 1 h = lockout; fan overload trip >5 min or 3 trips in 2 h = lockout; MV no input within 5 min of H1 = Ignition Failure, MV >5 min without H1 = Gas Valve Mis-wire",
+   "value": "HPS: 3 trips / 2 h. LPS: 30 s bypass after C1 starts, 3 trips / 1 h. FAN OVR: one trip >5 min or 3 trips / 2 h. MV: 5 min.",
+   "models": [
+    "PC090",
+    "PC120",
+    "PC180",
+    "PC240",
+    "PD180",
+    "PD240"
+   ],
+   "controller": "Simplicity SE UCB",
+   "applies_to_text": "York PC/PD split condensing units / heat pumps 7.5-20 ton. Source scope: Document covers PC090-240 / PD180-240 only (1192365-YIM-A-1114); other York models not checked.",
+   "page": "Table 10",
+   "text": "HPS: 3 trips / 2 h. LPS: 30 s bypass after C1 starts, 3 trips / 1 h. FAN OVR: one trip >5 min or 3 trips / 2 h. MV: 5 min. Two reads agree. Note: the Smart Equipment troubleshooting guide (YK-S1) says 3 HPS trips in ONE hour and a 6-minute MV timeout; these differ by document/board generation. Use the value for the board in front of you.",
+   "refs": [
+    "P2-YORK-YK-303"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-304",
+   "kind": "setpoint",
+   "title": "Simplicity SE APS (optional): must close within 30 s of blower start; open >10 s during blower run = 'APS open'; must open within 30 s after blower stops or 'APS stuck closed'; dirty filter switch closed >15 s with blower = notification",
+   "value": "APS close 30 s; max open 10 s; open after stop 30 s; DFS 15 s",
+   "models": [
+    "PC090",
+    "PC120",
+    "PC180",
+    "PC240",
+    "PD180",
+    "PD240"
+   ],
+   "controller": "Simplicity SE UCB",
+   "applies_to_text": "York PC/PD split condensing units / heat pumps 7.5-20 ton. Source scope: Document covers PC090-240 / PD180-240 only (1192365-YIM-A-1114); other York models not checked.",
+   "page": "Table 10",
+   "text": "APS close 30 s; max open 10 s; open after stop 30 s; DFS 15 s Two reads agree. SSE 5.0 sequence (YK-011) says 60 s for Smart Equipment; different board/firmware.",
+   "refs": [
+    "P2-YORK-YK-304"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-305",
+   "kind": "setpoint",
+   "title": "PC/PD heat pump defrost control (DC): time/temperature defrost",
+   "value": "Initiate: accumulated run time (factory 60 min; field 30/60/90) AND defrost switch closed (closes 28 F +/-3). Terminate: both liquid line thermostats open (55 F +/-3) or 10 min max. Reversing valve energized and condenser fans off in defrost; test pins force defrost, bypass ASCD, reset lockout.",
+   "models": [
+    "PC090",
+    "PC120",
+    "PC180",
+    "PC240",
+    "PD180",
+    "PD240"
+   ],
+   "controller": "Defrost control (DC) on PC/PD heat pumps",
+   "applies_to_text": "York PC/PD split condensing units / heat pumps 7.5-20 ton. Source scope: Document covers PC090-240 / PD180-240 only (1192365-YIM-A-1114); other York models not checked.",
+   "page": "Heating sequence / Defrost",
+   "text": "Initiate: accumulated run time (factory 60 min; field 30/60/90) AND defrost switch closed (closes 28 F +/-3). Terminate: both liquid line thermostats open (55 F +/-3) or 10 min max. Reversing valve energized and condenser fans off in defrost; test pins force defrost, bypass ASCD, reset lockout. Single detailed read (wording 'until one of the following' vs both conditions: the doc lists run time and switch closure under one heading; check the board/label). Heat pump models only.",
+   "refs": [
+    "P2-YORK-YK-305"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-306",
+   "kind": "spec",
+   "title": "PC/PD operating limits: voltage 187-252 (208/230), 432-504 (460), 540-630 (575); condenser ambient 40-125 F (0 F with low ambient kit); suction at compressor 101.6-156.6 psig (32-55 F sat)",
+   "value": "208/230-3-60: 187/252 V; 460-3-60: 432/504 V; 575-3-60: 540/630 V; ambient 40-125 F; suction 101.6-156.6 psig",
+   "models": [
+    "PC090",
+    "PC120",
+    "PC180",
+    "PC240",
+    "PD180",
+    "PD240"
+   ],
+   "controller": "Simplicity SE UCB",
+   "applies_to_text": "York PC/PD split condensing units / heat pumps 7.5-20 ton. Source scope: Document covers PC090-240 / PD180-240 only (1192365-YIM-A-1114); other York models not checked.",
+   "page": "Limitations, Table 2",
+   "text": "208/230-3-60: 187/252 V; 460-3-60: 432/504 V; 575-3-60: 540/630 V; ambient 40-125 F; suction 101.6-156.6 psig Single read.",
+   "refs": [
+    "P2-YORK-YK-306"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-308",
+   "kind": "note",
+   "title": "PC/PD charging: charge liquid into liquid line, finish with vapor into suction with compressor running; use charging charts (Figs 11-16, TXV at factory setting) with both condenser fans running",
+   "models": [
+    "PC090",
+    "PC120",
+    "PC180",
+    "PC240",
+    "PD180",
+    "PD240"
+   ],
+   "controller": "Simplicity SE UCB",
+   "applies_to_text": "York PC/PD split condensing units / heat pumps 7.5-20 ton. Source scope: Document covers PC090-240 / PD180-240 only (1192365-YIM-A-1114); other York models not checked.",
+   "page": "Charging",
+   "text": "PC/PD charging: charge liquid into liquid line, finish with vapor into suction with compressor running; use charging charts (Figs 11-16, TXV at factory setting) with both condenser fans running Single read. Operating charges (Table 1, 25 ft matched evaporator): PC090 23.9 lb, PC120 31.75 lb, PC180 54.0 lb, PD180 27.0 lb per system, PC240 60.0 lb, PD240 34.0 lb per system. Chart values not in text.",
+   "refs": [
+    "P2-YORK-YK-308"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "references": [
+  "P2-YORK-YK-301",
+  "P2-YORK-YK-302",
+  "P2-YORK-YK-303",
+  "P2-YORK-YK-304",
+  "P2-YORK-YK-305",
+  "P2-YORK-YK-306",
+  "P2-YORK-YK-307",
+  "P2-YORK-YK-308"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 4,
+   "secondary": 4
+  },
+  "documents_read": [
+   {
+    "title": "Installation Manual, R-410A condensing units / heat pumps PC090-240, PD180-240 (7.5-20 ton, 60 Hz), Simplicity SE",
+    "doc_number": "1192365-YIM-A-1114 (start-up sheet 1034350-UCL-B-1114)",
+    "revision": "A",
+    "date": "2014 (1114)",
+    "publisher": "Johnson Controls Unitary Products",
+    "url": "https://fwwebbimage.fwwebb.com/ProductInfo/HP_PC_Inst.pdf",
+    "hosted_by": "fwwebbimage.fwwebb.com (F.W. Webb distributor)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 8 items from 1 document(s): 1 fault / alarm codes, 2 manufacturer checks, 5 setpoints, specs, parameters and notes.",
+   "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU (rtu-gas-electric): Smart Equipment (SEC) alarm meanings and check steps for heat (limit, gas valve MV), cooling (LPS/HPS/coil freeze/fan OL/APS/VFD/smoke), sensor, low-voltage, firmware and economizer alarms; LPS 50/71 psig and HPS 625/500 psig; coil freeze 26 F; OA cutouts (heat 75 F, cool 45 F); reset-lockout procedure and firmware 4.0 LP-lockout quirk; phantom economizer alarm known issue; VFD fan defaults and P5 signal check; ZF180-300 voltage limits; old DM090-150 380 V flash code table. rtu-heat-pump: PHG4 packaged HP/gas fault codes, ignition codes, demand defrost timing; SE defrost 30 s compressor delay. split-ac-hp: York PC/PD 7.5-20 ton (commercial split) Simplicity SE UCB terminal/LED/lockout logic, 10K Type III sensors (3.625 VDC open), time-temp defrost control values, limits, crankcase 8 h, charging notes. furnace-gas: S1-33103010000 replacement IFC full LED table and flame current; two-stage furnace codes 5-13 red (form 701379); TM9E high-altitude (factory 0-7,999 ft, pressure switch >5,000 ft, vent lengths 4,001-6,000 ft); TM9V altitude pressure switch kits; YP9C auto-derate and 5,000 ft orifice column."
+  ],
+  "unverified": [
+   "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): None included. Third-party US Air Conditioning Distributors SSE commissioning sheet seen (typical fan % values match York sheet) but not used as a source."
+  ],
+  "missing": [
+   "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Simplicity / Simplicity Lite / Simplicity SE UCB flash-code tables and RTU ignition control flash codes for current US ZF/ZR/ZH/ZJ/XP/XN/ZT units (in IOM figures, which are images, or in PDF pages past the text-extraction cutoff). Any York 10K Type III resistance-vs-temperature table (always an image). Residential split HP demand-defrost board codes and defrost sensor tables (YHE/YZH/Affinity YXV/YZV, Coleman/Luxaire equivalents) - no readable doc found. Furnace igniter resistance specs, TM9/TG9/TM8 full IFC tables from the OEM IOM, inlet gas pressure tables. York/JCI service bulletins (none found publicly). Economizer (JADE/RRS) settings beyond SE alarms. Web search budget was exhausted partway, which ended the hunt for split-HP and service-bulletin documents."
+  ],
+  "blocked": [
+   "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): manualslib.com (IP blocked), manualshive.com (Anubis bot wall), all-guidesbox.com and usair-eng.com (fetch errors), homeappliance.manualsonline.com other pages (robots). PDFs truncated by the fetch tool: ZF036-072 5188244-YIM-B-1016 (fwwebb, text ends p. 38; flash codes p. 58), ZF180-300 5287207-YIM-G-0119 (docs.johnsoncontrols.com/ductedsystems/api/khub/documents/_7A9tiJG6dsNCI9usyDdqw/content, ends p. 31), ZF 15-25 5168270-YIM-C-0516 (ends p. 34), TM9E 6019630-UIM-F-0423 (ends p. 26), YP9C 1083292-UIM-H-0817 (ends p. 30). ZE036-060 5188235-YIM-B-1016 on manualmachine.com: flash-code tables are figures (Figure 30 Simplicity Lite UCB codes, Figure 31 ignition codes), text absent."
+  ]
+ },
+ "description": "York add-on for Split system air conditioner / heat pump: 8 entries read in York documents (4 verified, 4 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 4, secondary 4. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

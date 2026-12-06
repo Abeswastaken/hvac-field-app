@@ -1,0 +1,1154 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "split-ac-hp--carrier",
+ "version": "1.0.0",
+ "title": "Carrier add-on: Split system air conditioner / heat pump",
+ "extends": "split-ac-hp@1.1.0",
+ "equipment_types": [
+  "split_ac",
+  "split_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Carrier",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Carrier Commercial"
+  ],
+  "controllers": [
+   "Defrost board HK32EA001/007, HK32EA003",
+   "HK32EA001/007",
+   "HK32EA003",
+   "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "Outdoor control board / Infinity UI",
+   "Defrost board (time/temperature, quick-connect interval selection)",
+   "Defrost board speed-up",
+   "Infinity UI"
+  ],
+  "scope_note": "Families the research looked at for Carrier: WeatherMaker 48TC (gas/electric RTU); WeatherExpert 48LC (gas/electric RTU); 48/50PD (older ComfortLink RTU); WeatherMaker 50TCQ / WeatherExpert 50HCQ (packaged heat pump); Residential split Series 24 AC / 25 HP (2012+); Infinity 2-stage heat pump; Single-stage heat pump; Infinity System Control; FE4 communicating fan coil; 25HBC5 / 25HCE4 single-stage heat pumps. Each entry carries its own model scope; an entry applies only to the models its source covers. Bryant and Payne share many Carrier platforms but are separate overlays; items here keep Carrier's model scope."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "carrier_mfg_checks",
+   "title": "Carrier: manufacturer checks",
+   "description": "Checks from Carrier documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "carrier_car_105",
+    "carrier_car_106",
+    "carrier_car_141",
+    "carrier_car_152",
+    "carrier_o2_012"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "carrier_car_105",
+   "label": "Defrost speed-up test (HK32EA001/007): jumper DFT to R, short speed-up pins; timer runs 256x fast (90 min interval = ~21 s); remove short as soon as unit shifts to defrost or the 10-min defrost is sped through in ~2 s",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CARR-CAR-105"
+   ],
+   "tags": [
+    "manufacturer",
+    "carrier"
+   ],
+   "help": "Value: 90 min setting: defrost within ~21 s. Controller: HK32EA001/007. Applies to: Carrier residential split heat pump (Series 25). models as printed: 25* with HK32EA001/007. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read. Source: p. 15-16.",
+   "target": {
+    "kind": "info",
+    "text": "90 min setting: defrost within ~21 s",
+    "status": "verified",
+    "refs": [
+     "P2-CARR-CAR-105"
+    ]
+   }
+  },
+  {
+   "id": "carrier_car_106",
+   "label": "Defrost speed-up test (HK32EA003): short J1 speed-up pins with flat screwdriver for 5 s and release; to defeat 5-min time delay short pins 1 s only (not more)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CARR-CAR-106"
+   ],
+   "tags": [
+    "manufacturer",
+    "carrier"
+   ],
+   "help": "Value: 5 s short = forced defrost; 1 s short = defeat time delay. Controller: HK32EA003. Applies to: Carrier residential split heat pump (Series 25, Comfort). models as printed: 25* with HK32EA003. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read. Source: pp. 16-17.",
+   "target": {
+    "kind": "info",
+    "text": "5 s short = forced defrost; 1 s short = defeat time delay",
+    "status": "verified",
+    "refs": [
+     "P2-CARR-CAR-106"
+    ]
+   }
+  },
+  {
+   "id": "carrier_car_141",
+   "label": "Charge check: high stage only, subcooling method to rating-plate target; valid only at 70-100 F outdoor and 70-80 F indoor. Factory charge is for 15 ft line set; adjust 0.6 oz/ft of 3/8 in. liquid line",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CARR-CAR-141"
+   ],
+   "tags": [
+    "manufacturer",
+    "carrier"
+   ],
+   "help": "Value: 0.6 oz/ft of 3/8 in. liquid line vs 15 ft. Applies to: Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document. Source: Check Charge section.",
+   "target": {
+    "kind": "info",
+    "text": "0.6 oz/ft of 3/8 in. liquid line vs 15 ft",
+    "status": "verified",
+    "refs": [
+     "P2-CARR-CAR-141"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "25HNB624*",
+       "25HNB636*",
+       "25HNB648*",
+       "25HNB660*",
+       "25HNB924*",
+       "25HNB936*",
+       "25HNB948*",
+       "25HNB960*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "carrier_car_152",
+   "label": "Charging: TXV units by subcooling, piston units by superheat; valid at 70-100 F outdoor and 70-80 F indoor",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CARR-CAR-152"
+   ],
+   "tags": [
+    "manufacturer",
+    "carrier"
+   ],
+   "help": "Applies to: Carrier single-stage heat pump 25HBC5/25HCE4. Source scope: Document covers Carrier single-stage heat pumps 25HBC5 and 25HCE4 (R-410A, 07/17). Other lines not checked. Source: p. 9.",
+   "target": {
+    "kind": "info",
+    "text": "Charging: TXV units by subcooling, piston units by superheat; valid at 70-100 F outdoor and 70-80 F indoor",
+    "status": "verified",
+    "refs": [
+     "P2-CARR-CAR-152"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "25HBC5*",
+       "25HCE4*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "carrier_o2_012",
+   "label": "Piston (fixed orifice) superheat charging valid only with indoor airflow within 21% of rated CFM",
+   "type": "passfail",
+   "source_refs": [
+    "P2-O2-O2-012"
+   ],
+   "tags": [
+    "manufacturer",
+    "carrier"
+   ],
+   "help": "Value: within 21 percent of rated CFM. Applies to: 25HBC5 / 25HCE4. Source scope: Carrier 25HBC5/25HCE4 heat pumps, cooling-mode charging with indoor pistons. No CFM/ton requirement for heating stated in this document. Source: p. 9, Check Charge - Units with Indoor Pistons.",
+   "target": {
+    "kind": "info",
+    "text": "within 21 percent of rated CFM",
+    "status": "verified",
+    "refs": [
+     "P2-O2-O2-012"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "25HBC5*",
+       "25HCE4*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "carrier-car-120",
+   "code": "16",
+   "match": [
+    "16"
+   ],
+   "title": "Status code 16: System communications failure",
+   "meaning": "Communication with User Interface lost.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-120"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-121",
+   "code": "25",
+   "match": [
+    "25"
+   ],
+   "title": "Status code 25: Invalid model plug",
+   "meaning": "Invalid or missing model plug.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-121"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-122",
+   "code": "31",
+   "match": [
+    "31"
+   ],
+   "title": "Status code 31: High pressure switch open",
+   "meaning": "High-pressure trip. Contactor de-energized, outdoor fan runs up to 15 min, control retries every 15 min; 3 consecutive trips = code 84 lockout.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-122"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-123",
+   "code": "32",
+   "match": [
+    "32"
+   ],
+   "title": "Status code 32: Low pressure switch or discharge temp switch open",
+   "meaning": "LPS or discharge temperature switch open. Same 15-min retry sequence; 3 consecutive trips = code 83 lockout.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-123"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-124",
+   "code": "45",
+   "match": [
+    "45"
+   ],
+   "title": "Status code 45: Control fault",
+   "meaning": "Outdoor control board failed; replace board.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-124"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-125",
+   "code": "46",
+   "match": [
+    "46"
+   ],
+   "title": "Status code 46: Brown out (230 V)",
+   "meaning": "Line voltage < 187 V for at least 4 s. Compressor and fan not allowed until voltage > 190 V.",
+   "checks": [
+    "Measure line voltage at unit under load."
+   ],
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-125"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-126",
+   "code": "47",
+   "match": [
+    "47"
+   ],
+   "title": "Status code 47: No 230 V at unit",
+   "meaning": "No 230 V at contactor during a demand.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-126"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-127",
+   "code": "53",
+   "match": [
+    "53"
+   ],
+   "title": "Status code 53: Outdoor air temp sensor fault",
+   "meaning": "OAT thermistor fault.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-127"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-128",
+   "code": "55",
+   "match": [
+    "55"
+   ],
+   "title": "Status code 55: Outdoor coil sensor fault",
+   "meaning": "OCT thermistor fault.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-128"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-129",
+   "code": "56",
+   "match": [
+    "56"
+   ],
+   "title": "Status code 56: Thermistors out of range",
+   "meaning": "Coil and outdoor air sensors out of range relative to each other.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-129"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-130",
+   "code": "71",
+   "match": [
+    "71"
+   ],
+   "title": "Status code 71: Low stage thermal cutout",
+   "meaning": "Compressor thermal cutout, low stage. 15-min retry; 3 consecutive = code 81.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-130"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-131",
+   "code": "72",
+   "match": [
+    "72"
+   ],
+   "title": "Status code 72: High stage thermal cutout",
+   "meaning": "Compressor thermal cutout, high stage. 15-min retry; 3 consecutive = code 82.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-131"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-132",
+   "code": "73",
+   "match": [
+    "73"
+   ],
+   "title": "Status code 73: Contactor shorted",
+   "meaning": "Voltage sensed at compressor with no demand.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-132"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-133",
+   "code": "74",
+   "match": [
+    "74"
+   ],
+   "title": "Status code 74: No 230 V at compressor",
+   "meaning": "No 230 V at compressor when it should be starting.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-133"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-134",
+   "code": "81",
+   "match": [
+    "81"
+   ],
+   "title": "Status code 81: Low stage thermal lockout",
+   "meaning": "Thermal cutout in three consecutive cycles. Low stage locked out 4 h or until 24 V power recycled.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-134"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-135",
+   "code": "82",
+   "match": [
+    "82"
+   ],
+   "title": "Status code 82: High stage thermal lockout",
+   "meaning": "Thermal cutout in three consecutive cycles. High stage locked out 4 h or until 24 V recycled.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-135"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-136",
+   "code": "83",
+   "match": [
+    "83"
+   ],
+   "title": "Status code 83: Low-pressure lockout",
+   "meaning": "LPS trip during 3 consecutive cycles. Unit locked out 4 h or until 24 V recycled.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-136"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  },
+  {
+   "id": "carrier-car-137",
+   "code": "84",
+   "match": [
+    "84"
+   ],
+   "title": "Status code 84: High-pressure lockout",
+   "meaning": "HPS trip during 3 consecutive cycles. Unit locked out 4 h or until 24 V recycled.",
+   "controller": "Outdoor control board, amber status LED (short flashes = first digit, long flashes = second digit)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 - Troubleshooting",
+   "refs": [
+    "P2-CARR-CAR-137"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, identical. Meaning column paraphrased tightly from table text."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "carrier-car-151",
+   "title": "Defrost speed-up timing (Table 4): short speed-up terminals briefly once liquid line ~30 F; timing drops to 1/25; remove screwdriver as soon as reversing valve shifts",
+   "kind": "sensor_resistance",
+   "controller": "Defrost board speed-up",
+   "models": [
+    "25HBC5*",
+    "25HCE4*"
+   ],
+   "applies_to_text": "Carrier single-stage heat pump 25HBC5/25HCE4. Source scope: Document covers Carrier single-stage heat pumps 25HBC5 and 25HCE4 (R-410A, 07/17). Other lines not checked.",
+   "columns": [
+    "Cycle (as printed)",
+    "Min (min)",
+    "Max (min)",
+    "Speed-up nominal (s)"
+   ],
+   "rows": [
+    [
+     "30-minute cycle",
+     27,
+     33,
+     7
+    ],
+    [
+     "50-minute cycle",
+     45,
+     55,
+     12
+    ],
+    [
+     "90-minute cycle",
+     81,
+     99,
+     21
+    ],
+    [
+     "10-minute cycle",
+     9,
+     11,
+     2
+    ],
+    [
+     "5 minutes",
+     4.5,
+     5.5,
+     1
+    ]
+   ],
+   "page": "p. 8, Table 4 (procedure p. 7)",
+   "refs": [
+    "P2-CARR-CAR-151"
+   ],
+   "status": "verified",
+   "notes": "Not a sensor table; timing table stored in table form. Row printed as '50-minute cycle' in both reads although the board offers 30/60/90; possible misprint in the document, recorded as printed. Procedure: power off, disconnect outdoor fan lead from OF2 and tape, restart in heat, short speed-up terminals when liquid line ~30 F, reconnect fan after."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Carrier",
+   "id": "carrier-car-100",
+   "kind": "setpoint",
+   "title": "Low-pressure switch (AC only) opens on pressure drop",
+   "value": "Opens at about 50 psig (Puron/R-410A); about 27 psig (R-22)",
+   "applies_to_text": "Carrier residential split AC (Series 24). models as printed: 24* (AC only). Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read.",
+   "page": "p. 13, Pressure Switches",
+   "text": "Opens at about 50 psig (Puron/R-410A); about 27 psig (R-22) No close value given; switch should be closed when system pressure is above the opening point.",
+   "refs": [
+    "P2-CARR-CAR-100"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-101",
+   "kind": "setpoint",
+   "title": "High-pressure switch open / close",
+   "value": "Puron: opens around 610 or 670 psig (+/-10), closes 420 or 470 psig (+/-25). R-22: opens 400 psig (+/-10), closes 298 psig (+/-20)",
+   "models": [
+    "24*",
+    "25*"
+   ],
+   "applies_to_text": "Carrier residential split AC/HP. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read. Two possible Puron switch ratings are given; the document does not say which models use which. Confirm on the switch or unit wiring diagram.",
+   "page": "p. 13, Pressure Switches",
+   "text": "Puron: opens around 610 or 670 psig (+/-10), closes 420 or 470 psig (+/-25). R-22: opens 400 psig (+/-10), closes 298 psig (+/-20) Puron pressure switches are identified by a pink stripe down each wire (p. 13).",
+   "refs": [
+    "P2-CARR-CAR-101"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-102",
+   "kind": "setpoint",
+   "title": "Loss-of-charge switch (HP only) open / close",
+   "value": "Puron: opens 23 (+/-5) psig, closes 55 (+/-5) psig. R-22: opens 7 (+/-5), closes 22 (+/-5) psig",
+   "applies_to_text": "Carrier residential split heat pump (Series 25). models as printed: 25* (HP only). Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read.",
+   "page": "p. 13, Pressure Switches",
+   "text": "Puron: opens 23 (+/-5) psig, closes 55 (+/-5) psig. R-22: opens 7 (+/-5), closes 22 (+/-5) psig",
+   "refs": [
+    "P2-CARR-CAR-102"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-103",
+   "kind": "setpoint",
+   "title": "Defrost thermostat close / open",
+   "value": "Closed at 30 +/- 3 F, open at 65 +/- 5 F (check ranges: closes 33-27 F, opens 60-70 F)",
+   "applies_to_text": "Carrier residential split heat pump (Series 25). models as printed: 25* with defrost thermostat. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read. Preferred and Infinity series use a coil temperature thermistor instead of a defrost thermostat.",
+   "page": "p. 14 (test ranges p. 16)",
+   "text": "Closed at 30 +/- 3 F, open at 65 +/- 5 F (check ranges: closes 33-27 F, opens 60-70 F) Degree and +/- symbols garbled in extraction; values consistent with p. 16 test ranges 'from 33_F to 27_F' and 'from 60_F to 70_F'.",
+   "refs": [
+    "P2-CARR-CAR-103"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-104",
+   "kind": "setpoint",
+   "title": "Defrost interval selection and termination",
+   "value": "HK32EA001/007: 30, 60, 90 min. HK32EA003: 30, 60, 90, 120 min. Defrost ends when defrost thermostat opens (~65 F) or after 10 minutes",
+   "controller": "Defrost board HK32EA001/007, HK32EA003",
+   "applies_to_text": "Carrier residential split heat pump (Series 25). models as printed: 25* with HK32EA001/007 or HK32EA003 board. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read.",
+   "page": "pp. 14-16",
+   "text": "HK32EA001/007: 30, 60, 90 min. HK32EA003: 30, 60, 90, 120 min. Defrost ends when defrost thermostat opens (~65 F) or after 10 minutes HK32EA003 also has a 5-minute anti-short-cycle delay and optional 30 s compressor-off going into and out of defrost (Quiet Shift). No defrost board LED fault-code list found in pages read.",
+   "refs": [
+    "P2-CARR-CAR-104"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-107",
+   "kind": "spec",
+   "title": "Minimum cooling ambient without accessories 55 F; below 55 F requires low ambient controller and wind baffles",
+   "value": "55 F outdoor ambient",
+   "models": [
+    "24*",
+    "25*"
+   ],
+   "applies_to_text": "Carrier residential split AC/HP. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read.",
+   "page": "pp. 5-6, Accessories / Low-Ambient Guideline",
+   "text": "55 F outdoor ambient Also: 'A Low Ambient Controller must be used when cooling operation is used at outdoor temperatures below 55_F (12.8_C).' and 'Wind baffles are required when operating in cooling mode at ambients below 55_F/12.7_C.'",
+   "refs": [
+    "P2-CARR-CAR-107"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-108",
+   "kind": "spec",
+   "title": "Long-line guideline applies for line sets 80-200 ft and/or vertical difference over 35 ft (AC) or 20 ft (HP)",
+   "value": "80-200 ft; 35 ft vertical (AC), 20 ft vertical (HP)",
+   "models": [
+    "24*",
+    "25*"
+   ],
+   "applies_to_text": "Carrier residential split AC/HP. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read.",
+   "page": "p. 4, Table 1/Table 2 footnotes; Long Line Guideline p. 7",
+   "text": "80-200 ft; 35 ft vertical (AC), 20 ft vertical (HP) Heat pump footnote gives 20 ft. vertical differential. Long-line accessory requirements themselves not read.",
+   "refs": [
+    "P2-CARR-CAR-108"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-109",
+   "kind": "spec",
+   "title": "Cycle protector: 5 +/- 2 min delay after shutdown before compressor restart; 3 s delay after thermostat closes",
+   "value": "5 +/- 2 min; 3 s",
+   "models": [
+    "24*",
+    "25*"
+   ],
+   "applies_to_text": "Carrier residential split AC/HP. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read. Applies to units with the cycle protector device.",
+   "page": "p. 12, Cycle Protector",
+   "text": "5 +/- 2 min; 3 s",
+   "refs": [
+    "P2-CARR-CAR-109"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-110",
+   "kind": "spec",
+   "title": "460 V crankcase heater temperature switch: open above 85 F outdoor, closed below 65 F",
+   "value": "Open above 85 F; closes below 65 F",
+   "applies_to_text": "Carrier residential split AC/HP. models as printed: 24*/25* 460 V units. Source scope: Document covers Carrier residential split Series 24 (AC) and 25 (HP) produced 2012 and later, R-410A (Puron) and R-22; Bryant/Payne equivalents not named in text read. Statement is for 460 V units.",
+   "page": "p. 12, Crankcase Heater",
+   "text": "Open above 85 F; closes below 65 F",
+   "refs": [
+    "P2-CARR-CAR-110"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-140",
+   "kind": "setpoint",
+   "title": "Defrost: interval 30/60/90/120 min or AUTO (set at UI); initiate when coil <= 32 F for 4 min; terminate at 65 F coil or 10 min; at OAT <= 25 F high stage only, terminate at 50 F coil (min 2.5 min); defrost only below 50 F ambient",
+   "value": "Terminate 65 F coil or 10 min; OAT <= 25 F: 50 F coil, min 2.5 min",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "controller": "Outdoor control board / Infinity UI",
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Defrost section",
+   "text": "Terminate 65 F coil or 10 min; OAT <= 25 F: 50 F coil, min 2.5 min AUTO: defrost < 3 min -> next interval 120; 3-5 min -> 90; 5-7 min -> 60; > 7 min -> 30. First interval after power-up is 30 min. UI setting overrides board DIP switches. (AUTO steps and 4-min initiation read once.)",
+   "refs": [
+    "P2-CARR-CAR-140"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-142",
+   "kind": "note",
+   "title": "Pressure switch trips: contactor off, fan runs up to 15 min, retry every 15 min; LPS/HPS trip 3 consecutive cycles = 4 h lockout (or recycle 24 V)",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Table 6 footnote; Pressure switch section",
+   "text": "Pressure switch trips: contactor off, fan runs up to 15 min, retry every 15 min; LPS/HPS trip 3 consecutive cycles = 4 h lockout (or recycle 24 V) No numeric pressure switch cut-out values in this document. Compressor internal pressure relief (IPR) opens at 550-625 psi suction-to-discharge differential.",
+   "refs": [
+    "P2-CARR-CAR-142"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-143",
+   "kind": "note",
+   "title": "OAT/OCT thermistor curve is shown only as a graph (Fig. 8, ~0-90 kohm over ~0-120 F); no numeric table in this document",
+   "models": [
+    "25HNB624",
+    "25HNB636",
+    "25HNB648",
+    "25HNB660",
+    "25HNB924",
+    "25HNB936",
+    "25HNB948",
+    "25HNB960"
+   ],
+   "applies_to_text": "Carrier Infinity 2-stage heat pump 25HNB6/9. Source scope: Document covers Carrier Infinity 2-stage heat pump 25HNB6/25HNB9 (2-5 ton). Other Carrier/Bryant lines not checked; Bryant equivalent not named in document.",
+   "page": "Fig. 8",
+   "text": "OAT/OCT thermistor curve is shown only as a graph (Fig. 8, ~0-90 kohm over ~0-120 F); no numeric table in this document Numeric thermistor table not found for split lines; see coverage.missing.",
+   "refs": [
+    "P2-CARR-CAR-143"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-car-150",
+   "kind": "setpoint",
+   "title": "Defrost interval 30/60/90 min (factory 60 or 90); defrost thermostat reopens ~65 F liquid-line coil temperature",
+   "value": "30, 60, 90 min; terminate ~65 F",
+   "models": [
+    "25HBC5*",
+    "25HCE4*"
+   ],
+   "controller": "Defrost board (time/temperature, quick-connect interval selection)",
+   "applies_to_text": "Carrier single-stage heat pump 25HBC5/25HCE4. Source scope: Document covers Carrier single-stage heat pumps 25HBC5 and 25HCE4 (R-410A, 07/17). Other lines not checked.",
+   "page": "p. 7",
+   "text": "30, 60, 90 min; terminate ~65 F Read twice. Defrost timer runs only with T1 energized, defrost thermostat closed and contactor energized.",
+   "refs": [
+    "P2-CARR-CAR-150"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-o2-010",
+   "kind": "spec",
+   "title": "Infinity HP heating airflow selections: Comfort (default, varies), EFF325 = nominal 325 CFM/ton, EFF350 = nominal 350 CFM/ton, Max = fixed 400 CFM/ton",
+   "value": "HP Heat: Comfort (default), EFF325, EFF350, Max; Cool also offers Quiet (typically 300 CFM/ton)",
+   "models": [
+    "SYSTXCCITC01*"
+   ],
+   "controller": "Infinity UI",
+   "applies_to_text": "Infinity System Control. Source scope: Carrier Infinity communicating systems with SYSTXCCITC01 control; geothermal units label EFF1/EFF2 and nominal airflows differ; 2-stage outdoor units vary. Other Carrier lines not checked.",
+   "page": "Section 6.3.3.2, pp. 42-43",
+   "text": "HP Heat: Comfort (default), EFF325, EFF350, Max; Cool also offers Quiet (typically 300 CFM/ton) Cooling options identical plus Quiet: \"the minimum cooling airflow that the system can safely run (typically 300 CFM/ton)\". Comfort airflow \"is varied depending on humidity and temperature demand settings.\" Single read (not a fault table).",
+   "refs": [
+    "P2-O2-O2-010"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Carrier",
+   "id": "carrier-o2-011",
+   "kind": "spec",
+   "title": "FE4 fan coil nominal airflow 350 CFM/ton of nominal cooling capacity (adjusted by the User Interface)",
+   "value": "350 CFM/ton nominal",
+   "models": [
+    "FE4*"
+   ],
+   "applies_to_text": "FE4 communicating fan coil. Source scope: Carrier FE4 sizes 24-60; no separate HP heating figure in this document.",
+   "page": "p. 2 Introduction; p. 15 Sequence of Operation",
+   "text": "350 CFM/ton nominal",
+   "refs": [
+    "P2-O2-O2-011"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-CARR-CAR-100",
+  "P2-CARR-CAR-101",
+  "P2-CARR-CAR-102",
+  "P2-CARR-CAR-103",
+  "P2-CARR-CAR-104",
+  "P2-CARR-CAR-105",
+  "P2-CARR-CAR-106",
+  "P2-CARR-CAR-107",
+  "P2-CARR-CAR-108",
+  "P2-CARR-CAR-109",
+  "P2-CARR-CAR-110",
+  "P2-CARR-CAR-120",
+  "P2-CARR-CAR-121",
+  "P2-CARR-CAR-122",
+  "P2-CARR-CAR-123",
+  "P2-CARR-CAR-124",
+  "P2-CARR-CAR-125",
+  "P2-CARR-CAR-126",
+  "P2-CARR-CAR-127",
+  "P2-CARR-CAR-128",
+  "P2-CARR-CAR-129",
+  "P2-CARR-CAR-130",
+  "P2-CARR-CAR-131",
+  "P2-CARR-CAR-132",
+  "P2-CARR-CAR-133",
+  "P2-CARR-CAR-134",
+  "P2-CARR-CAR-135",
+  "P2-CARR-CAR-136",
+  "P2-CARR-CAR-137",
+  "P2-CARR-CAR-140",
+  "P2-CARR-CAR-141",
+  "P2-CARR-CAR-142",
+  "P2-CARR-CAR-143",
+  "P2-CARR-CAR-150",
+  "P2-CARR-CAR-151",
+  "P2-CARR-CAR-152",
+  "P2-O2-O2-010",
+  "P2-O2-O2-011",
+  "P2-O2-O2-012"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 39
+  },
+  "documents_read": [
+   {
+    "title": "Residential Air Conditioners and Heat Pumps Using R-22 and Puron Refrigerant, Application Guideline and Service Manual (units produced 2012 and later)",
+    "doc_number": "24-25-6SM (file name; supersedes 24-25-3SM for 2006-2012 units per text)",
+    "date": "not shown in text read",
+    "publisher": "Carrier (residential split, Series 24 AC / Series 25 HP)",
+    "url": "https://www.shareddocs.com/hvac/docs/1009/Public/07/24-25-6SM.pdf",
+    "hosted_by": "shareddocs.com (Carrier document host)"
+   },
+   {
+    "title": "Infinity 2-Stage Heat Pump with Puron Refrigerant, Installation Instructions (25HNB6/25HNB9, 2-5 ton)",
+    "doc_number": "25HNB6-9-6SI (replaces 25HNB6-9-5SI)",
+    "revision": "6",
+    "date": "03/15",
+    "publisher": "Carrier",
+    "url": "https://www.partstown.com/modelManual/CRR-25HNB6-9-6SI-English_im.pdf",
+    "hosted_by": "partstown.com (Carrier document)"
+   },
+   {
+    "title": "Installation Instructions, Single Stage Heat Pumps with Puron Refrigerant, 1-1/2 to 5 Nominal Tons (25HBC5, 25HCE4)",
+    "doc_number": "25HBC-HCE-01SI (replaces 25HBC-CC-CE-01SI)",
+    "revision": "01",
+    "date": "07/17",
+    "publisher": "Carrier",
+    "url": "https://www.partstown.com/modelManual/CRR-25HCE4-EN-II-English_iom.pdf",
+    "hosted_by": "partstown.com (Carrier document)"
+   },
+   {
+    "title": "Infinity System Control Installation Instructions",
+    "doc_number": "SYSTXCCITC01--B",
+    "revision": "B",
+    "date": "2017",
+    "publisher": "Carrier",
+    "url": "https://www.shareddocs.com/hvac/docs/1009/Public/03/SYSTXCCITC-01SI.pdf",
+    "hosted_by": "shareddocs.com (Carrier document library)"
+   },
+   {
+    "title": "FE4: Installation Instructions (Communicating Fan Coil, Puron)",
+    "doc_number": "IM-FE4-02",
+    "revision": "02",
+    "date": "10/24",
+    "publisher": "Carrier",
+    "url": "https://www.shareddocs.com/hvac/docs/1009/Public/0E/IM-FE4-02.pdf",
+    "hosted_by": "shareddocs.com (Carrier document library)"
+   },
+   {
+    "title": "Installation Instructions, Single Stage Heat Pumps with Puron Refrigerant, 1-1/2 to 5 Nominal Tons",
+    "doc_number": "25HBC---HCE---01SI",
+    "revision": "01",
+    "date": "07/17",
+    "publisher": "Carrier",
+    "url": "https://www.partstown.com/modelManual/CRR-25HCE4-EN-II-English_iom.pdf",
+    "hosted_by": "partstown.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 39 items from 6 document(s): 18 fault / alarm codes, 1 tables, 5 manufacturer checks, 15 setpoints, specs, parameters and notes.",
+   "All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU gas/electric: 48TC HPS/LPS/freeze settings, compressor protection notes, IGC flash codes 1-9 with actions/causes, 48TC and 48LC NG/LP supply and manifold pressures, 2,000 ft factory limit + 4%/1,000 ft derate (48TC 07-16, 17-30, 48LC 08-12), 10k thermistor table (PremierLink sensors), 48/50PD ComfortLink alarm codes (20). RTU heat pump: 50TCQ D17-D24 and 50HCQ 04-12 HPS/LOC/freeze, DFB intervals/defaults, DFT 30/80 F, 10 min max, test jumpers. Split: 24/25 series pressure switches, defrost thermostat and boards, speed-up procedures, 55 F min cooling ambient, cycle protector, 460 V CCH, long line thresholds; 25HNB6/9 status codes (18) + defrost + charging; 25HBC5/25HCE4 defrost and charging method.",
+   "Heat pump airflow research: Infinity control airflow selections for cooling and HP heating (CFM/ton); FE4 nominal 350 CFM/ton; 25HCE4 piston charging valid within 21% of rated CFM."
+  ],
+  "missing": [
+   "All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Furnace-gas: no Carrier/Bryant furnace document reached (search budget exhausted before any 59SC/58SC/59TP/59MN7/58MV or Bryant 915/925/986/987 document was found); no status codes, igniter specs, pressure switch or altitude kit data. RTU: ComfortLink v1-3 / SystemVu / RTU Open alarm tables for 48/50LC, 48/50HC, 48/50FC; EconoMi$er IV/X checks; 50TCQ/50HCQ defrost board LED codes (none in pages read); 48TC altitude orifice tables (garbled). Split: OAT/OCT numeric thermistor tables (only a graph in 25HNB6/9 IOM); 24ACC/25HCC, 24ANB/25VNA specific docs; known-issue service bulletins (none found).",
+   "Heat pump airflow research: No Carrier document read gives a single required HP heating CFM/ton for non-communicating systems; no Carrier target temperature split table found."
+  ],
+  "blocked": [
+   "All Carrier research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Text truncation (~94-100k chars) on: https://www.shareddocs.com/hvac/docs/1009/Public/0D/48-50LC-C01T.pdf, https://www.shareddocs.com/hvac/docs/1009/Public/05/48-50HC-C04T.pdf, https://www.shareddocs.com/hvac/docs/1009/Public/0F/48TC-4-16-01SM.pdf (protective devices p. 44 not reached), https://manuals.plus/m/6982d77062bc584ed2ad0ba18545ab8d15a7fefbf9079e6199b89f9fc24fc6d3 (SystemVu 48/50LC 04-26, S-VU-LC-4-26-03T), https://manualmachine.com/carrier/50hc0428/23137983-controls (48/50HC-05T). Bot check: manualshive.com. Robots refusal: https://brandportal.carrier.com/asset/69ab0dda-27f8-4936-8306-b38e1e5da4da/11-808-423-01.pdf (Carrier Sensors Installation Guide). manualslib.com not tried (blocked in phase 1)."
+  ]
+ },
+ "description": "Carrier add-on for Split system air conditioner / heat pump: 39 entries read in Carrier documents (39 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 39. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

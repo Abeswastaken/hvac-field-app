@@ -1,0 +1,237 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "boiler-hot-water--viessmann",
+ "version": "1.0.0",
+ "title": "Viessmann add-on: Hot water boiler (closed loop)",
+ "extends": "boiler-hot-water@1.1.0",
+ "equipment_types": [
+  "boiler_hot_water"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Viessmann",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Viessmann Manufacturing Company"
+  ],
+  "controllers": [
+   "Vitotronic",
+   "burner control unit"
+  ],
+  "scope_note": "Families the research looked at for Viessmann: Vitodens 200-W; Vitodens 100-W; Vitocrossal 200 CM2 / 300 CU3A. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "fault_codes": [
+  {
+   "id": "viessmann-vie-002",
+   "code": "F6",
+   "match": [
+    "F6"
+   ],
+   "title": "F6 lockout: faulty boiler water temperature sensor (dual-element sensor elements read too far apart)",
+   "meaning": "Burner locked out; faulty boiler water temperature sensor; dual elements disagree.",
+   "checks": [
+    "Test boiler water temperature sensor; replace per Vitocrossal 300 CU3A service instructions"
+   ],
+   "controller": "Vitotronic",
+   "models": [
+    "CU3A*"
+   ],
+   "applies_to_text": "Vitocrossal 300 CU3A. Source scope: TSB-010 applies to Vitocrossal 300 CU3A Series (all models); other Vitocrossal not covered",
+   "page": "TSB-010",
+   "refs": [
+    "P2-BOIL-VIE-002"
+   ],
+   "status": "verified",
+   "notes": "TSB notes the code was not yet in the service instructions (2017)."
+  }
+ ],
+ "known_issues": [
+  {
+   "id": "viessmann-vie-001",
+   "title": "Heat exchanger back plate can corrode through (condensate leak; rare flue gas leak/CO) on units built Sep 1 2014 - Apr 13 2017; inspect/replace HX under voluntary recall",
+   "applies_to": {
+    "make": "Viessmann",
+    "scope_note": "Known issue on Vitodens 200-W B2HB models 19/26/35 and 222-F B2TB models 19/35 manufactured September 1, 2014 to April 13, 2017 (check serial with Viessmann's tool); not stated for other Viessmann lines"
+   },
+   "text": "Heat exchanger back plate can corrode through (condensate leak; rare flue gas leak/CO) on units built Sep 1 2014 - Apr 13 2017; inspect/replace HX under voluntary recall Notice dated April 25, 2019. Remedy: Viessmann inspects and replaces the heat exchanger via a licensed contractor. Models as printed: B2HB 19; B2HB 26; B2HB 35; B2TB 19; B2TB 35.",
+   "refs": [
+    "P2-BOIL-VIE-001"
+   ],
+   "status": "verified",
+   "page": "recall page"
+  },
+  {
+   "id": "viessmann-vie-003",
+   "title": "F8 lockout / repeated flame loss in phase 6-7: check combustion air, gas pressure/fuel/pipe and regulator sizing, burner dust; pack insulation wool around burner tube and electrodes; give each boiler its own regulator close to boiler",
+   "applies_to": {
+    "make": "Viessmann",
+    "scope_note": "TSB-008 applies to Vitocrossal 200 CM2 models 400 to 620; other models not covered",
+    "controllers": [
+     "burner control unit"
+    ]
+   },
+   "text": "Repeated flame loss during phase 6 or 7. Models as printed: CM2 400; CM2 500; CM2 620.",
+   "refs": [
+    "P2-BOIL-VIE-003"
+   ],
+   "status": "verified",
+   "checks": [
+    "Ensure combustion air not contaminated; verify gas pressure, fuel type, gas pipe and regulator sizing; check burner cylinder for dust",
+    "Pack supplied insulation wool around burner tube and electrodes where they pass through burner door refractory (prevents condensate on flame sensing electrode)",
+    "Ensure each boiler has its own gas regulator installed as close to the boiler as possible"
+   ],
+   "page": "TSB-008"
+  },
+  {
+   "id": "viessmann-vie-004",
+   "title": "F4 recurring lockout (no flame signal during safety time): pre-August 2019 units have older ionization electrode; replace with nickel-iron electrode part 7861491",
+   "applies_to": {
+    "make": "Viessmann",
+    "scope_note": "Known issue on Vitocrossal 200 CM2 models 400, 500, 620 produced before August 2019; later units already have NiFe electrode Known on the models listed in the source; not documented for other Viessmann models in the documents read."
+   },
+   "text": "Flame does not build during safety time; no ionization signal. Models as printed: CM2 400; CM2 500; CM2 620.",
+   "refs": [
+    "P2-BOIL-VIE-004"
+   ],
+   "status": "verified",
+   "checks": [
+    "If built before August 2019 with older electrode and symptoms present, replace ionization electrode with NiFe electrode p/n 7861491"
+   ],
+   "page": "TSB-012"
+  },
+  {
+   "id": "viessmann-vie-005",
+   "title": "After service, misaligned burner tube (door pin vs flame body alignment hole) or poorly sealed gasket causes F.380/F.381 faults or safety shutdown and can overheat burner door: check alignment and gasket seating",
+   "applies_to": {
+    "make": "Viessmann",
+    "scope_note": "TSB-016 applies to Vitodens 100-W B1HE/B1KE and 200-W B2HE models 85 and 120; other sizes not covered"
+   },
+   "text": "After service, misaligned burner tube (door pin vs flame body alignment hole) or poorly sealed gasket causes F.380/F.381 faults or safety shutdown and can overheat burner door: check alignment and gasket seating Models as printed: B1HE 85; B1HE 120; B1KE 85; B1KE 120; B2HE 85; B2HE 120.",
+   "refs": [
+    "P2-BOIL-VIE-005"
+   ],
+   "status": "verified",
+   "checks": [
+    "Confirm burner door pin and flame body alignment hole are aligned",
+    "Verify gasket seated, aligned and sealed",
+    "Follow 'Checking the Burner Gasket and Flame Body Assembly' in model service instructions"
+   ],
+   "page": "TSB-016"
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Viessmann",
+   "id": "viessmann-vie-006",
+   "kind": "note",
+   "title": "Detailed fault codes are stored at coding address 38; listings are in the latest Start-up and Service Instructions and Viessmann's Fault Code Checker",
+   "models": [
+    "WB2B*",
+    "B2HA*",
+    "B2HB*",
+    "B2TA*",
+    "B2TB*"
+   ],
+   "applies_to_text": "Vitodens 200 / 200-W / 222-F. Source scope: TSB-009 applies to Vitodens 200 WB2B, 200-W B2HA/B2HB, 222-F B2TA/B2TB (all models)",
+   "page": "TSB-009",
+   "text": "Detailed fault codes are stored at coding address 38; listings are in the latest Start-up and Service Instructions and Viessmann's Fault Code Checker Code table itself (PDF/XLSX) not read.",
+   "refs": [
+    "P2-BOIL-VIE-006"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-BOIL-VIE-001",
+  "P2-BOIL-VIE-002",
+  "P2-BOIL-VIE-003",
+  "P2-BOIL-VIE-004",
+  "P2-BOIL-VIE-005",
+  "P2-BOIL-VIE-006"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 6
+  },
+  "documents_read": [
+   {
+    "title": "Safety notice / voluntary recall: Vitodens 200-W B2HB and Vitodens 222-F B2TB heat exchanger",
+    "date": "2019-04-25",
+    "publisher": "Viessmann Manufacturing Company (U.S.)",
+    "url": "https://www.viessmann-us.com/en/services/vitodens-2xx-recall.html",
+    "hosted_by": "viessmann-us.com"
+   },
+   {
+    "title": "TSB-010 Burner is locked out with fault code F6 (Vitocrossal 300 CU3A)",
+    "doc_number": "TSB-010",
+    "revision": "02",
+    "date": "2017-11-24",
+    "publisher": "Viessmann",
+    "url": "https://www.viessmann-us.com/en/services/tsb/tsb-010.html",
+    "hosted_by": "viessmann-us.com"
+   },
+   {
+    "title": "TSB-008 Burner is locked out with fault code F8 (Vitocrossal 200 CM2)",
+    "doc_number": "TSB-008",
+    "revision": "02",
+    "date": "2017-11-24",
+    "publisher": "Viessmann",
+    "url": "https://www.viessmann-us.com/en/services/tsb/tsb-008.html",
+    "hosted_by": "viessmann-us.com"
+   },
+   {
+    "title": "TSB-012 Burner is locked out with fault code F4 (Vitocrossal 200 CM2)",
+    "doc_number": "TSB-012",
+    "revision": "01",
+    "date": "2020-03-24",
+    "publisher": "Viessmann",
+    "url": "https://www.viessmann-us.com/en/services/tsb/tsb-012.html",
+    "hosted_by": "viessmann-us.com"
+   },
+   {
+    "title": "TSB-016 Burner tube misalignment can lead to faults (Vitodens 100-W/200-W 85 and 120)",
+    "doc_number": "TSB-016",
+    "revision": "01",
+    "date": "2026-05-05",
+    "publisher": "Viessmann",
+    "url": "https://www.viessmann-us.com/en/services/tsb/tsb-016.html",
+    "hosted_by": "viessmann-us.com"
+   },
+   {
+    "title": "TSB-009 Detailed fault codes at coding address 38 (Vitodens 200/222)",
+    "doc_number": "TSB-009",
+    "revision": "02",
+    "date": "2017-11-30",
+    "publisher": "Viessmann",
+    "url": "https://www.viessmann-us.com/en/services/tsb/tsb-009.html",
+    "hosted_by": "viessmann-us.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 6 items from 6 document(s): 1 fault / alarm codes, 4 known issues, 1 setpoints, specs, parameters and notes.",
+   "All Viessmann research (boiler-hot-water): Known issues and fault codes from manufacturer TSBs and recall notice with exact model scope (Vitodens 200-W/222-F HX recall; Vitocrossal F4/F6/F8; Vitodens 85/120 burner alignment)."
+  ],
+  "missing": [
+   "All Viessmann research (boiler-hot-water): Combustion CO2 targets, fault code tables, sensor resistance tables, altitude settings for Vitodens/Vitocrossal (service instruction PDFs not readable)."
+  ],
+  "blocked": [
+   "All Viessmann research (boiler-hot-water): https://www.viessmann-us.com/doc/b2he/vitodens_200-b2he_si.pdf and https://www.viessmann-us.com/doc/b1he/vitodens_100-b1he_is.pdf returned client error."
+  ]
+ },
+ "description": "Viessmann add-on for Hot water boiler (closed loop): 6 entries read in Viessmann documents (6 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 6. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

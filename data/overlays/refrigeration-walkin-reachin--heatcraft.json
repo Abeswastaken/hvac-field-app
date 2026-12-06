@@ -1,0 +1,2006 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "refrigeration-walkin-reachin--heatcraft",
+ "version": "1.0.0",
+ "title": "Heatcraft add-on: Commercial refrigeration: walk-in / reach-in",
+ "extends": "refrigeration-walkin-reachin@1.1.0",
+ "equipment_types": [
+  "walk_in",
+  "reach_in"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Heatcraft",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Bohn",
+   "Larkin",
+   "Climate Control",
+   "Chandler",
+   "Heatcraft Refrigeration Products",
+   "Heatcraft Worldwide Refrigeration"
+  ],
+  "controllers": [
+   "Beacon II",
+   "intelliGen iRC"
+  ],
+  "scope_note": "Families the research looked at for Heatcraft: Unit coolers (LOP, CM, LVCM, MP, LUC); Bohn Low Velocity Center Mount; Condensing units (A1 and A2L refrigerants); Beacon II refrigeration system; intelliGen Refrigeration Controller (iRC). Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "heatcraft_mfg_checks",
+   "title": "Heatcraft: manufacturer checks",
+   "description": "Checks from Heatcraft documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "heatcraft_hc_013",
+    "heatcraft_hc_014",
+    "heatcraft_hc_015",
+    "heatcraft_hc_017"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "heatcraft_hc_013",
+   "label": "Oil level must not exceed 3/4 sight glass",
+   "type": "passfail",
+   "source_refs": [
+    "P2-REFR-HC-013"
+   ],
+   "tags": [
+    "manufacturer",
+    "heatcraft"
+   ],
+   "help": "Value: max 3/4 sight glass. Applies to: Source scope: Heatcraft condensing units. Source: p. 7.",
+   "target": {
+    "kind": "info",
+    "text": "max 3/4 sight glass",
+    "status": "secondary",
+    "refs": [
+     "P2-REFR-HC-013"
+    ]
+   }
+  },
+  {
+   "id": "heatcraft_hc_014",
+   "label": "Crankcase heater on several hours before start-up",
+   "type": "passfail",
+   "source_refs": [
+    "P2-REFR-HC-014"
+   ],
+   "tags": [
+    "manufacturer",
+    "heatcraft"
+   ],
+   "help": "Applies to: Source scope: Heatcraft condensing units. Source: p. 7.",
+   "target": {
+    "kind": "info",
+    "text": "Crankcase heater on several hours before start-up",
+    "status": "verified",
+    "refs": [
+     "P2-REFR-HC-014"
+    ]
+   }
+  },
+  {
+   "id": "heatcraft_hc_015",
+   "label": "Fan delay / defrost termination thermostat: contacts switch above 55 F and below 35 F; fans won't start until coil ~35 F; not adjustable",
+   "type": "passfail",
+   "source_refs": [
+    "P2-REFR-HC-015"
+   ],
+   "tags": [
+    "manufacturer",
+    "heatcraft"
+   ],
+   "help": "Value: 55 F rising / 35 F falling. Steps: 1) Control must be below 35 F when checking black-red for a closed circuit. 2) If fan fails to start with control below 35 F, disconnect fan leads and check motor. Applies to: Source scope: Heatcraft unit coolers with the 3-wire (black/brown/red) fan delay & defrost termination control; H-IM-UC does not tie it to specific models. Source: H-IM-UC p. 4, Defrost Troubleshooting.",
+   "target": {
+    "kind": "info",
+    "text": "55 F rising / 35 F falling",
+    "status": "verified",
+    "refs": [
+     "P2-REFR-HC-015"
+    ]
+   }
+  },
+  {
+   "id": "heatcraft_hc_017",
+   "label": "Defrost heater: if little or no defrost, disconnect heater and test with correct voltage or continuity",
+   "type": "passfail",
+   "source_refs": [
+    "P2-REFR-HC-017"
+   ],
+   "tags": [
+    "manufacturer",
+    "heatcraft"
+   ],
+   "help": "Steps: 1) Disconnect heater. 2) Apply correct voltage across heater or use continuity tester. Applies to: Source scope: Heatcraft unit coolers; no ohm or amp values given. Source: p. 4.",
+   "target": {
+    "kind": "info",
+    "text": "Defrost heater: if little or no defrost, disconnect heater and test with correct voltage or continuity",
+    "status": "verified",
+    "refs": [
+     "P2-REFR-HC-017"
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "heatcraft-hc-022",
+   "code": "A1",
+   "match": [
+    "A1"
+   ],
+   "title": "High Box Temp",
+   "meaning": "High Box Temp. Alarm contacts close; clears when box returns below alarm setpoint",
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-022"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-023",
+   "code": "A2",
+   "match": [
+    "A2"
+   ],
+   "title": "Low Box temp",
+   "meaning": "Low Box temp. Alarm contacts close; clears when box returns above alarm setpoint",
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-023"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-024",
+   "code": "A3",
+   "match": [
+    "A3"
+   ],
+   "title": "System Start-up failure",
+   "meaning": "System Start-up failure. Compressor pumps down, retries after 4 min; after 4 failed attempts code displays and system keeps retrying; cleared by SERVICE MODE or power off",
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-024"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-025",
+   "code": "A4",
+   "match": [
+    "A4"
+   ],
+   "title": "Input Fault",
+   "meaning": "Input Fault. Cleared by replacing room sensor, suction sensor or pressure transducer",
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-025"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-026",
+   "code": "E1",
+   "match": [
+    "E1"
+   ],
+   "title": "Room temperature sensor shorted, open or not installed",
+   "meaning": "Room temperature sensor shorted, open or not installed. System pumps down and cycles off; no restart until cleared",
+   "checks": [
+    "Check sensor and board connection; replace as needed"
+   ],
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-026"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-027",
+   "code": "E2",
+   "match": [
+    "E2"
+   ],
+   "title": "Defrost temperature sensor shorted, open or not installed",
+   "meaning": "Defrost temperature sensor shorted, open or not installed",
+   "checks": [
+    "Check sensor and board connection; replace as needed"
+   ],
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-027"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-028",
+   "code": "E3",
+   "match": [
+    "E3"
+   ],
+   "title": "Suction temperature sensor shorted, open or not installed",
+   "meaning": "Suction temperature sensor shorted, open or not installed. System pumps down and cycles off; no restart until cleared",
+   "checks": [
+    "Check sensor and board connection; replace as needed"
+   ],
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-028"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-029",
+   "code": "E4",
+   "match": [
+    "E4"
+   ],
+   "title": "Suction pressure transducer shorted, open or not installed",
+   "meaning": "Suction pressure transducer shorted, open or not installed",
+   "checks": [
+    "Check transducer and board connection; replace as needed"
+   ],
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-029"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-030",
+   "code": "E5",
+   "match": [
+    "E5"
+   ],
+   "title": "Outdoor temperature sensor shorted",
+   "meaning": "Outdoor temperature sensor shorted",
+   "checks": [
+    "Check sensor, wiring and board connection; replace or remove"
+   ],
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-030"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-031",
+   "code": "E6",
+   "match": [
+    "E6"
+   ],
+   "title": "Low superheat during cooling",
+   "meaning": "Low superheat during cooling. At initial start-up the system may cycle off at 2 minutes with this error, then restart itself",
+   "checks": [
+    "Check refrigerant type setting",
+    "Check coil icing",
+    "Check EEV steps at control board",
+    "Check LPS operation",
+    "Check sensors",
+    "Check compressor/contactor"
+   ],
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-031"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-032",
+   "code": "E7",
+   "match": [
+    "E7"
+   ],
+   "title": "Compressor shutdown (high/low pressure switch or oil pressure switch open)",
+   "meaning": "Compressor shutdown (high/low pressure switch or oil pressure switch open). Retries after 4-minute hold-off; after fourth try alarm contacts close",
+   "checks": [
+    "Check wiring",
+    "Check refrigerant type and charge",
+    "Check LPS/HPS/OPS settings and related components"
+   ],
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-032"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-033",
+   "code": "E9",
+   "match": [
+    "E9"
+   ],
+   "title": "Multi-in/Multi-out wiring error",
+   "meaning": "Multi-in/Multi-out wiring error",
+   "checks": [
+    "Check 24 V power",
+    "Check for crossed communication wiring",
+    "Check for broken wiring between boards"
+   ],
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II boards 29310103 (Blue) and 29310101 (Green); H-IM-79G. No E8 is listed.",
+   "page": "pp. 14-18, troubleshooting pp. 25-27",
+   "refs": [
+    "P2-REFR-HC-033"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent. Check steps paraphrased from troubleshooting guide (read once)."
+  },
+  {
+   "id": "heatcraft-hc-037",
+   "code": "ER01",
+   "match": [
+    "ER01"
+   ],
+   "title": "Box Temp",
+   "meaning": "Box Temp",
+   "checks": [
+    "Check sensor and connections; replace as needed"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-037"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-038",
+   "code": "ER02",
+   "match": [
+    "ER02"
+   ],
+   "title": "Coil Temp",
+   "meaning": "Coil Temp",
+   "checks": [
+    "Check sensor and connections; replace as needed"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-038"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-039",
+   "code": "ER03",
+   "match": [
+    "ER03"
+   ],
+   "title": "EV Suc Temp",
+   "meaning": "EV Suc Temp",
+   "checks": [
+    "Check sensor and connections; replace as needed"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-039"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-040",
+   "code": "ER04",
+   "match": [
+    "ER04"
+   ],
+   "title": "EV Suc Press",
+   "meaning": "EV Suc Press",
+   "checks": [
+    "Check sensor and connections; replace as needed"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-040"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-041",
+   "code": "ER11",
+   "match": [
+    "ER11"
+   ],
+   "title": "Control Circuit (only if CU wired)",
+   "meaning": "Control Circuit (only if CU wired)",
+   "checks": [
+    "Check wiring connection to the board",
+    "Check field wiring"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-041"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-042",
+   "code": "ER13",
+   "match": [
+    "ER13"
+   ],
+   "title": "Spare I/O",
+   "meaning": "Spare I/O",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-042"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-043",
+   "code": "ER14",
+   "match": [
+    "ER14"
+   ],
+   "title": "Power Supply Low",
+   "meaning": "Power Supply Low",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-043"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-044",
+   "code": "ER15",
+   "match": [
+    "ER15"
+   ],
+   "title": "Power Supply High",
+   "meaning": "Power Supply High",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-044"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-045",
+   "code": "ER16",
+   "match": [
+    "ER16"
+   ],
+   "title": "Low Superheat",
+   "meaning": "Low Superheat - triggers if any iRC operates for 2 minutes below the minimum superheat setting",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-045"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-046",
+   "code": "ER18",
+   "match": [
+    "ER18"
+   ],
+   "title": "Aux Probe Temp",
+   "meaning": "Aux Probe Temp",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-046"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-047",
+   "code": "ER19",
+   "match": [
+    "ER19"
+   ],
+   "title": "Replace Battery / Set Time",
+   "meaning": "Replace Battery / Set Time",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-047"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-048",
+   "code": "ER20",
+   "match": [
+    "ER20"
+   ],
+   "title": "Log Disrupted",
+   "meaning": "Log Disrupted",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-048"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-049",
+   "code": "ER22",
+   "match": [
+    "ER22"
+   ],
+   "title": "UI Failure",
+   "meaning": "UI Failure",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-049"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-050",
+   "code": "ER23",
+   "match": [
+    "ER23"
+   ],
+   "title": "Board Comm",
+   "meaning": "Board Comm",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-050"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-051",
+   "code": "ER24",
+   "match": [
+    "ER24"
+   ],
+   "title": "Aux Temp Override",
+   "meaning": "Aux Temp Override",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-051"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-052",
+   "code": "ER25",
+   "match": [
+    "ER25"
+   ],
+   "title": "System Cxn Lost",
+   "meaning": "System Cxn Lost",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-052"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-053",
+   "code": "ER26",
+   "match": [
+    "ER26"
+   ],
+   "title": "EV Cxn Lost",
+   "meaning": "EV Cxn Lost",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-053"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-054",
+   "code": "ER27",
+   "match": [
+    "ER27"
+   ],
+   "title": "High Humidity",
+   "meaning": "High Humidity",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-054"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-055",
+   "code": "ER28",
+   "match": [
+    "ER28"
+   ],
+   "title": "Low Humidity",
+   "meaning": "Low Humidity",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-055"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-056",
+   "code": "ER29",
+   "match": [
+    "ER29"
+   ],
+   "title": "Humidity Sensor",
+   "meaning": "Humidity Sensor",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-056"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-057",
+   "code": "ER31",
+   "match": [
+    "ER31"
+   ],
+   "title": "LL Conn Lost - xxx (last 3 digits of IP of disconnected system)",
+   "meaning": "LL Conn Lost - xxx (last 3 digits of IP of disconnected system)",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-057"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-058",
+   "code": "ER32",
+   "match": [
+    "ER32"
+   ],
+   "title": "A2L Early Warning-X (X = sensor number)",
+   "meaning": "A2L Early Warning-X (X = sensor number)",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-058"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-059",
+   "code": "ER33",
+   "match": [
+    "ER33"
+   ],
+   "title": "A2L Sensor Fault",
+   "meaning": "A2L Sensor Fault",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-059"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-060",
+   "code": "ER34",
+   "match": [
+    "ER34"
+   ],
+   "title": "A2L Service-X",
+   "meaning": "A2L Service-X",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-060"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-061",
+   "code": "ER35",
+   "match": [
+    "ER35"
+   ],
+   "title": "A2L Mitigation-X",
+   "meaning": "A2L Mitigation-X",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-061"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-062",
+   "code": "ER36",
+   "match": [
+    "ER36"
+   ],
+   "title": "A2L Refrigerant Mismatch",
+   "meaning": "A2L Refrigerant Mismatch",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-062"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-063",
+   "code": "ER37",
+   "match": [
+    "ER37"
+   ],
+   "title": "A2L Mitigation Controller Communication Loss",
+   "meaning": "A2L Mitigation Controller Communication Loss",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-063"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-064",
+   "code": "AL01",
+   "match": [
+    "AL01"
+   ],
+   "title": "High Box Temp",
+   "meaning": "High Box Temp",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-064"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-065",
+   "code": "AL02",
+   "match": [
+    "AL02"
+   ],
+   "title": "Low Box Temp",
+   "meaning": "Low Box Temp",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-065"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-066",
+   "code": "AL03",
+   "match": [
+    "AL03"
+   ],
+   "title": "System Startup (only if CU wired)",
+   "meaning": "System Startup (only if CU wired)",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-066"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-067",
+   "code": "AL04",
+   "match": [
+    "AL04"
+   ],
+   "title": "Input Fault (ER01/ER03/ER04)",
+   "meaning": "Input Fault (ER01/ER03/ER04)",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-067"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-068",
+   "code": "AL06",
+   "match": [
+    "AL06"
+   ],
+   "title": "Door Open",
+   "meaning": "Door Open",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-068"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-069",
+   "code": "AL10",
+   "match": [
+    "AL10"
+   ],
+   "title": "LL High Box Temp",
+   "meaning": "LL High Box Temp",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-069"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-070",
+   "code": "AL11",
+   "match": [
+    "AL11"
+   ],
+   "title": "LL Low Box Temp",
+   "meaning": "LL Low Box Temp",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-070"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-071",
+   "code": "AL12",
+   "match": [
+    "AL12"
+   ],
+   "title": "A2L Override",
+   "meaning": "A2L Override",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-071"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-072",
+   "code": "IN01",
+   "match": [
+    "IN01"
+   ],
+   "title": "Too Many Defrosts (<5 min 8 consecutive)",
+   "meaning": "Too Many Defrosts (<5 min 8 consecutive)",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-072"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-073",
+   "code": "IN05",
+   "match": [
+    "IN05"
+   ],
+   "title": "Too Few Defrosts (time-term 8 consecutive)",
+   "meaning": "Too Few Defrosts (time-term 8 consecutive)",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC per H-IM-iRC (Sep 2026 text). LL = LeadLag.",
+   "page": "p. 44; troubleshooting pp. 55-56",
+   "refs": [
+    "P2-REFR-HC-073"
+   ],
+   "status": "verified",
+   "notes": "Code list read twice, consistent."
+  },
+  {
+   "id": "heatcraft-hc-075",
+   "code": "LPS trip",
+   "match": [
+    "LPSTRIP"
+   ],
+   "title": "Low pressure safety trip",
+   "meaning": "Low pressure safety trip. Corrective actions: Match setpoint to refrigerant; charge to proper level; correct LPS setting/wiring; clean/replace EEV; defrost coil; check sensor/transducer; replace nozzle; correct line sizing; reset time delay to 1 minute; replace LPS",
+   "checks": [
+    "Wrong refrigerant type",
+    "Low charge",
+    "Incorrect LPS setting or wiring",
+    "Stuck EEV",
+    "Coil icing",
+    "Incorrect superheat",
+    "Wrong distributor nozzle",
+    "Clogged EEV inlet screen",
+    "Improper line sizing",
+    "LPS time delay setting",
+    "Faulty LPS"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC troubleshooting guide (H-IM-iRC, Sep 2026 text), condensing unit safeties when CU is wired to the controller.",
+   "page": "pp. 56-57, Troubleshooting Guide",
+   "refs": [
+    "P2-REFR-HC-075"
+   ],
+   "status": "secondary",
+   "notes": "Read once; causes/actions condensed by fetch tool. Not a display code: the guide lists it by safety device."
+  },
+  {
+   "id": "heatcraft-hc-076",
+   "code": "HPS trip",
+   "match": [
+    "HPSTRIP"
+   ],
+   "title": "High pressure safety trip",
+   "meaning": "High pressure safety trip. Corrective actions: Reclaim excess charge; remove non-condensables; repair fan; clean coil; adjust/replace controls; correct line sizing/restriction; replace HPS",
+   "checks": [
+    "Overcharge",
+    "Non-condensables",
+    "Condenser fan motor or blade",
+    "Dirty condenser coil",
+    "Faulty head pressure / fan cycling controls",
+    "Liquid line sizing or restriction",
+    "Faulty HPS"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC troubleshooting guide (H-IM-iRC, Sep 2026 text), condensing unit safeties when CU is wired to the controller.",
+   "page": "pp. 56-57, Troubleshooting Guide",
+   "refs": [
+    "P2-REFR-HC-076"
+   ],
+   "status": "secondary",
+   "notes": "Read once; causes/actions condensed by fetch tool. Not a display code: the guide lists it by safety device."
+  },
+  {
+   "id": "heatcraft-hc-077",
+   "code": "OPS trip",
+   "match": [
+    "OPSTRIP"
+   ],
+   "title": "Oil pressure safety trip",
+   "meaning": "Oil pressure safety trip. Corrective actions: Add oil to minimum level; clean/replace screen; replace oil pump; correct piping; follow low-superheat steps; replace relay; replace OPS",
+   "checks": [
+    "Low oil level",
+    "Clogged or misplaced oil pickup screen",
+    "Low oil pump pressure",
+    "Improper piping (oil logging)",
+    "Low superheat",
+    "Faulty auxiliary relay",
+    "Faulty OPS sensor or switch"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC troubleshooting guide (H-IM-iRC, Sep 2026 text), condensing unit safeties when CU is wired to the controller.",
+   "page": "pp. 56-57, Troubleshooting Guide",
+   "refs": [
+    "P2-REFR-HC-077"
+   ],
+   "status": "secondary",
+   "notes": "Read once; causes/actions condensed by fetch tool. Not a display code: the guide lists it by safety device."
+  },
+  {
+   "id": "heatcraft-hc-078",
+   "code": "Compressor module trip",
+   "match": [
+    "COMPRESSORMODULETRIP"
+   ],
+   "title": "Compressor protection module trip (when supplied)",
+   "meaning": "Compressor protection module trip (when supplied). Corrective actions: Replace module; reduce superheat; correct overheating; consider crankcase pressure regulator",
+   "checks": [
+    "Faulty module",
+    "High superheat at compressor inlet",
+    "Compressor overheating",
+    "Low suction pressure"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC troubleshooting guide (H-IM-iRC, Sep 2026 text), condensing unit safeties when CU is wired to the controller.",
+   "page": "pp. 56-57, Troubleshooting Guide",
+   "refs": [
+    "P2-REFR-HC-078"
+   ],
+   "status": "secondary",
+   "notes": "Read once; causes/actions condensed by fetch tool. Not a display code: the guide lists it by safety device."
+  },
+  {
+   "id": "heatcraft-hc-079",
+   "code": "PLM trip",
+   "match": [
+    "PLMTRIP"
+   ],
+   "title": "Phase loss monitor trip",
+   "meaning": "Phase loss monitor trip. Corrective actions: Correct phase/power supply; replace PLM",
+   "checks": [
+    "Missing phase leg",
+    "Power supply problem",
+    "Faulty PLM"
+   ],
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC troubleshooting guide (H-IM-iRC, Sep 2026 text), condensing unit safeties when CU is wired to the controller.",
+   "page": "pp. 56-57, Troubleshooting Guide",
+   "refs": [
+    "P2-REFR-HC-079"
+   ],
+   "status": "secondary",
+   "notes": "Read once; causes/actions condensed by fetch tool. Not a display code: the guide lists it by safety device."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "heatcraft-hc-011",
+   "title": "Ambient fan cycle thermostat settings by design TD (Table 1)",
+   "kind": "sensor_resistance",
+   "applies_to_text": "Source scope: Heatcraft air-cooled condensing units. Note: 'Cycle pairs of fans on double wide units.'",
+   "columns": [
+    "Unit fan count",
+    "Design TD (F)",
+    "T1 (F)",
+    "T2 (F)",
+    "T3 (F)"
+   ],
+   "rows": [
+    [
+     "2-fan / 4-fan",
+     30,
+     40,
+     null,
+     null
+    ],
+    [
+     "2-fan / 4-fan",
+     25,
+     45,
+     null,
+     null
+    ],
+    [
+     "2-fan / 4-fan",
+     20,
+     50,
+     null,
+     null
+    ],
+    [
+     "2-fan / 4-fan",
+     15,
+     55,
+     null,
+     null
+    ],
+    [
+     "3-fan / 6-fan",
+     30,
+     40,
+     30,
+     null
+    ],
+    [
+     "3-fan / 6-fan",
+     25,
+     45,
+     35,
+     null
+    ],
+    [
+     "3-fan / 6-fan",
+     20,
+     50,
+     40,
+     null
+    ],
+    [
+     "3-fan / 6-fan",
+     15,
+     55,
+     45,
+     null
+    ],
+    [
+     "8-fan",
+     30,
+     40,
+     30,
+     20
+    ],
+    [
+     "8-fan",
+     25,
+     45,
+     35,
+     25
+    ],
+    [
+     "8-fan",
+     20,
+     50,
+     40,
+     30
+    ],
+    [
+     "8-fan",
+     15,
+     55,
+     45,
+     35
+    ]
+   ],
+   "page": "p. 6, Table 1",
+   "refs": [
+    "P2-REFR-HC-011"
+   ],
+   "status": "secondary",
+   "notes": "Text extraction lost column alignment; row grouping (2/4-fan, 3/6-fan, 8-fan) inferred from source order and the T1/T2/T3 pattern. Check against the printed table before using. kind=sensor_table used for a setting table."
+  },
+  {
+   "id": "heatcraft-hc-020",
+   "title": "WKE defrost heater watts and total amps (60 Hz)",
+   "kind": "specs",
+   "models": [
+    "WKE*"
+   ],
+   "applies_to_text": "Bohn Low Velocity Center Mount (electric defrost). Source scope: Bohn WKE electric defrost LVCM, 60 Hz; document BN-LVTB-0419 only.",
+   "columns": [
+    "Model",
+    "Defrost heaters (W)",
+    "Total amps 230/1/60",
+    "Total amps 460/1/60"
+   ],
+   "rows": [
+    [
+     "WKE050",
+     2000,
+     8.7,
+     4.4
+    ],
+    [
+     "WKE075",
+     2400,
+     10.5,
+     5.3
+    ],
+    [
+     "WKE100",
+     2800,
+     12.2,
+     6.1
+    ],
+    [
+     "WKE130",
+     4000,
+     17.4,
+     8.7
+    ],
+    [
+     "WKE155",
+     4000,
+     17.4,
+     8.7
+    ],
+    [
+     "WKE180",
+     4000,
+     17.4,
+     8.7
+    ],
+    [
+     "WKE210",
+     5200,
+     22.6,
+     11.3
+    ],
+    [
+     "WKE270",
+     5200,
+     22.6,
+     11.3
+    ],
+    [
+     "WKE340",
+     7000,
+     30.4,
+     15.2
+    ]
+   ],
+   "page": "Electrical data table, Model WKE Electric Defrost 60 Hz",
+   "refs": [
+    "P2-REFR-HC-020"
+   ],
+   "status": "secondary",
+   "notes": "Table headers were garbled in extraction; column assignment follows printed order. Read once. Heater amps ~ watts/volts for a check. Current CC-LVCM-0826 notes 'reduced heater wattages' so newer units may differ."
+  },
+  {
+   "id": "heatcraft-hc-034",
+   "title": "Beacon II factory defaults (Table 2 System Defaults)",
+   "kind": "parameters",
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II only; H-IM-79G.",
+   "columns": [
+    "Parameter",
+    "Code",
+    "Blue 29310103 Air",
+    "Blue Electric",
+    "Green 29310101 Air",
+    "Green Electric"
+   ],
+   "rows": [
+    [
+     "Refrigerant",
+     "rEF",
+     "R-404A",
+     "R-404A",
+     "R-22",
+     "R-404A"
+    ],
+    [
+     "Box Temperature",
+     "bot",
+     "35 F",
+     "-10 F",
+     "35 F",
+     "-10 F"
+    ],
+    [
+     "Superheat",
+     "SUP",
+     "7 F",
+     "7 F",
+     "8 F",
+     "8 F"
+    ],
+    [
+     "Slave Evaporator",
+     "SLA",
+     "No",
+     "No",
+     "No",
+     "No"
+    ],
+    [
+     "Demand Defrost Enable",
+     "ddF",
+     "N/A",
+     "Off",
+     "N/A",
+     "N/A"
+    ],
+    [
+     "No. of Defrost per Day",
+     "dFn",
+     "2",
+     "4",
+     "2",
+     "4"
+    ],
+    [
+     "Defrost Fail-safe time",
+     "dFF",
+     "40 min",
+     "30 min",
+     "40 min",
+     "30 min"
+    ],
+    [
+     "Defrost End Temperature",
+     "dFt",
+     "45 F",
+     "60 F",
+     "45 F",
+     "60 F"
+    ],
+    [
+     "Defrost Delay Start Time",
+     "dFS",
+     "0 hrs",
+     "0 hrs",
+     "0 hrs",
+     "0 hrs"
+    ],
+    [
+     "Alarm High Temperature",
+     "ALH",
+     "50 F",
+     "5 F",
+     "50 F",
+     "5 F"
+    ],
+    [
+     "Alarm Low Temperature",
+     "ALL",
+     "30 F",
+     "-15 F",
+     "30 F",
+     "-15 F"
+    ],
+    [
+     "Alarm Time",
+     "ALt",
+     "60 min",
+     "60 min",
+     "60 min",
+     "60 min"
+    ],
+    [
+     "Temperature Units",
+     "F-C",
+     "F",
+     "F",
+     "F",
+     "F"
+    ],
+    [
+     "Evaporator Fan Stir Cycle",
+     "FnS",
+     "Off",
+     "Off",
+     "N/A",
+     "N/A"
+    ]
+   ],
+   "page": "p. 21, Table 2",
+   "refs": [
+    "P2-REFR-HC-034"
+   ],
+   "status": "verified",
+   "notes": "Defrost end temp, fail-safe, defrosts/day, superheat and box temp agreed on both reads; the full table rows came from the second read. p. 12 lists default superheat 7 F (Blue board)."
+  },
+  {
+   "id": "heatcraft-hc-074",
+   "title": "intelliGen iRC factory defaults (Box and Defrost settings)",
+   "kind": "parameters",
+   "controller": "intelliGen iRC",
+   "applies_to_text": "intelliGen Refrigeration Controller. Source scope: intelliGen iRC; no hot gas column in this document.",
+   "columns": [
+    "Parameter",
+    "Air",
+    "Medium Electric",
+    "Low Electric",
+    "Range"
+   ],
+   "rows": [
+    [
+     "BOX TEMP SP",
+     "35 F",
+     "25 F",
+     "-10 F",
+     "-30 to 75 F"
+    ],
+    [
+     "ALARM HIGH BOX TEMPERATURE",
+     "50 F",
+     "40 F",
+     "5 F",
+     "-40 to +90 F"
+    ],
+    [
+     "ALARM LOW BOX TEMPERATURE",
+     "30 F",
+     "20 F",
+     "-15 F",
+     "-40 to +90 F"
+    ],
+    [
+     "ALARM DELAY TIME",
+     "60 min",
+     "60 min",
+     "60 min",
+     "2 to 120 min"
+    ],
+    [
+     "DEFROST END TEMP SP",
+     "45 F",
+     "60 F",
+     "60 F",
+     "40 to 100 F"
+    ],
+    [
+     "DEFROST FAIL SAFE",
+     "40 min",
+     "30 min",
+     "30 min",
+     "10 to 200 min"
+    ],
+    [
+     "NUMBER OF DEFROSTS",
+     "2",
+     "Defrost Style",
+     "Defrost Style",
+     ""
+    ],
+    [
+     "SUPERHEAT SP",
+     "8 F",
+     "8 F",
+     "8 F",
+     "4 to 20 F"
+    ],
+    [
+     "REFREEZE SUCTION SP",
+     "N/A",
+     "34 F",
+     "28 F",
+     "20 to 35 F"
+    ],
+    [
+     "REFREEZE TIME SAFETY",
+     "N/A",
+     "3 min",
+     "3 min",
+     "1 to 10 min"
+    ],
+    [
+     "DRAIN DOWN PERIOD",
+     "1 min",
+     "2 min",
+     "2 min",
+     "1 to 10 min"
+    ]
+   ],
+   "page": "pp. 28-29",
+   "refs": [
+    "P2-REFR-HC-074"
+   ],
+   "status": "verified",
+   "notes": "Box temp, alarms, defrost end, fail-safe, defrosts and superheat agreed on two reads; refreeze and drain-down rows from second read only."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-001",
+   "kind": "setpoint",
+   "title": "LVCM defrost termination (DOE AWEF set point)",
+   "value": "80 F (H-IM-CU-0926 and first block of H-IM-UC); 50 F (second block of H-IM-UC)",
+   "models": [
+    "LVCM*"
+   ],
+   "applies_to_text": "Low Velocity Center Mount unit cooler. Source scope: AWEF set points are listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default. Use nameplate / controller setting.",
+   "page": "H-IM-UC p. 2-3 (DOE AWEF Set Points, two blocks); H-IM-CU p. 2",
+   "text": "80 F (H-IM-CU-0926 and first block of H-IM-UC); 50 F (second block of H-IM-UC) Both values appear identically in H-IM-UC-0620 (Jun 2020), H-IM-UC-0720 (Jul 2020) and H-IM-UC-0626 (Jun 2026), so the conflict has existed since 2020 and was never corrected. In H-IM-UC the fetch tool reports the 50 F block sits next to a '\u00a9 2019' footer (possibly a carried-over older page); cannot confirm visually. The newest document read, H-IM-CU-0926 (Sep 2026), lists LVCM once, at 80 F, and contains no 50 F unit cooler value (checked by a second read). LVCM product guides BN-LVTB-0419 and CC-LVCM-0826 give no temperature: only 'standard fixed defrost termination thermostat' (part 5521R; hot gas uses 4267W adjustable termination/fan delay). Weight of evidence favors 80 F but it is not resolved by Heatcraft; field value = what the installed thermostat/controller does.",
+   "refs": [
+    "P2-REFR-HC-001"
+   ],
+   "status": "conflicting"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-002",
+   "kind": "setpoint",
+   "title": "Low Profile (LOP) defrost termination (DOE AWEF set point)",
+   "value": "55 F",
+   "models": [
+    "LOP*"
+   ],
+   "applies_to_text": "Low Profile (LOP) unit cooler. Source scope: Listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default.",
+   "page": "H-IM-UC p. 2-3; H-IM-CU p. 2",
+   "text": "55 F Same value in both blocks of H-IM-UC (2020 and 2026 versions) and in H-IM-CU-0926.",
+   "refs": [
+    "P2-REFR-HC-002"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-003",
+   "kind": "setpoint",
+   "title": "Center Mount (CM) defrost termination (DOE AWEF set point)",
+   "value": "85 F",
+   "models": [
+    "CM*"
+   ],
+   "applies_to_text": "Center Mount (CM) unit cooler. Source scope: Listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default.",
+   "page": "H-IM-UC p. 2-3; H-IM-CU p. 2",
+   "text": "85 F Same value in both blocks of H-IM-UC (2020 and 2026 versions) and in H-IM-CU-0926.",
+   "refs": [
+    "P2-REFR-HC-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-004",
+   "kind": "setpoint",
+   "title": "Medium Profile (MP) defrost termination (DOE AWEF set point)",
+   "value": "55 F",
+   "models": [
+    "MP*"
+   ],
+   "applies_to_text": "Medium Profile (MP) unit cooler. Source scope: Listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default.",
+   "page": "H-IM-UC p. 2-3; H-IM-CU p. 2",
+   "text": "55 F Same value in both blocks of H-IM-UC (2020 and 2026 versions) and in H-IM-CU-0926.",
+   "refs": [
+    "P2-REFR-HC-004"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-005",
+   "kind": "setpoint",
+   "title": "Large Unit Cooler (LUC) defrost termination (DOE AWEF set point)",
+   "value": "55 F",
+   "models": [
+    "LUC*"
+   ],
+   "applies_to_text": "Large Unit Cooler (LUC) unit cooler. Source scope: Listed 'for DOE AWEF test conditions (when adjustable)'; not stated as a field default.",
+   "page": "H-IM-UC p. 2-3; H-IM-CU p. 2",
+   "text": "55 F Same value in both blocks of H-IM-UC (2020 and 2026 versions) and in H-IM-CU-0926.",
+   "refs": [
+    "P2-REFR-HC-005"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-006",
+   "kind": "setpoint",
+   "title": "Evaporator superheat for DOE AWEF test conditions",
+   "value": "6.5 F",
+   "applies_to_text": "Source scope: AWEF test-condition set point (when adjustable), Heatcraft walk-in unit coolers/condensing units.",
+   "page": "H-IM-UC p. 2; H-IM-CU p. 2",
+   "text": "6.5 F",
+   "refs": [
+    "P2-REFR-HC-006"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-007",
+   "kind": "setpoint",
+   "title": "Condensing unit head pressure for DOE AWEF test conditions",
+   "value": "H-IM-CU-0926: A1 refrigerants LT Rev A 100 psi, LT Rev B 145 psi, MT Rev A 145 psi; A2L refrigerants LT Rev A 145 psi, MT Rev A 145 psi. Older H-IM-UC list: LT 100 psi, MT 150 psi.",
+   "applies_to_text": "Source scope: A1 = R-404A, R-507A, R-448A, R-449A, R-407A, R-407F, R-407C; A2L = R-454A, R-454C, R-455A. Revision letter is the condensing unit model revision.",
+   "page": "H-IM-CU p. 2; H-IM-UC p. 2",
+   "text": "H-IM-CU-0926: A1 refrigerants LT Rev A 100 psi, LT Rev B 145 psi, MT Rev A 145 psi; A2L refrigerants LT Rev A 145 psi, MT Rev A 145 psi. Older H-IM-UC list: LT 100 psi, MT 150 psi. H-IM-UC (unit cooler manual) still shows the older LT 100 / MT 150 list; H-IM-CU-0926 is newer and model-revision specific. Use H-IM-CU for condensing units.",
+   "refs": [
+    "P2-REFR-HC-007"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-008",
+   "kind": "setpoint",
+   "title": "Unloader pressure control (AWEF)",
+   "value": "MT - below 23 F SST; LT - below -22 F SST",
+   "applies_to_text": "Source scope: Heatcraft condensing units with unloaders, AWEF set points.",
+   "page": "H-IM-UC p. 3; H-IM-CU p. 2",
+   "text": "MT - below 23 F SST; LT - below -22 F SST",
+   "refs": [
+    "P2-REFR-HC-008"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-009",
+   "kind": "setpoint",
+   "title": "Head pressure control target discharge pressure",
+   "value": "Dual valve (ORI): 150 psig MT, 100 psig LT. Single valve: about 145 psig MT; about 100 or 145 psig LT depending on model. Variable speed fan: 145 psig MT; 100 or 145 psig LT depending on model.",
+   "applies_to_text": "Source scope: Heatcraft condensing units, H-IM-CU-0926.",
+   "page": "p. 6",
+   "text": "Dual valve (ORI): 150 psig MT, 100 psig LT. Single valve: about 145 psig MT; about 100 or 145 psig LT depending on model. Variable speed fan: 145 psig MT; 100 or 145 psig LT depending on model. Fetch tool paraphrased single-valve and VFD lines; read once in detail, consistent with the p. 2 AWEF list on re-read.",
+   "refs": [
+    "P2-REFR-HC-009"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-010",
+   "kind": "setpoint",
+   "title": "Ambient fan cycling: shut fan off at about 70 F condensing",
+   "value": "approximately 70 F condensing temperature",
+   "applies_to_text": "Source scope: Heatcraft air-cooled condensing units with ambient fan-cycle thermostats.",
+   "page": "p. 6",
+   "text": "approximately 70 F condensing temperature",
+   "refs": [
+    "P2-REFR-HC-010"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-012",
+   "kind": "spec",
+   "title": "Supply voltage and phase imbalance limits (warranty)",
+   "value": "Three-phase: +/-10% of nameplate. Single-phase: +10% / -5% of nameplate. Phase imbalance: 2% max.",
+   "applies_to_text": "Source scope: Heatcraft condensing units (warranty conditions).",
+   "page": "p. 2, Warranty Statement",
+   "text": "Three-phase: +/-10% of nameplate. Single-phase: +10% / -5% of nameplate. Phase imbalance: 2% max. Read twice, consistent.",
+   "refs": [
+    "P2-REFR-HC-012"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-016",
+   "kind": "setpoint",
+   "title": "Defrost fail-safe = defrost length + 25%",
+   "value": "defrost length + 25% (e.g. 20 min defrost, 25 min fail-safe)",
+   "applies_to_text": "Source scope: Heatcraft unit coolers (time clock with fail-safe).",
+   "page": "p. 6",
+   "text": "defrost length + 25% (e.g. 20 min defrost, 25 min fail-safe)",
+   "refs": [
+    "P2-REFR-HC-016"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-018",
+   "kind": "spec",
+   "title": "Drain line heater: 20 W/ft for 0 F rooms, 30 W/ft for -20 F rooms, run continuously",
+   "value": "20 W/ft (0 F room); 30 W/ft (-20 F room)",
+   "applies_to_text": "Source scope: Heatcraft unit coolers, drain traps outside or long outside drain runs.",
+   "page": "p. 5",
+   "text": "20 W/ft (0 F room); 30 W/ft (-20 F room)",
+   "refs": [
+    "P2-REFR-HC-018"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-019",
+   "kind": "setpoint",
+   "title": "Unit cooler TXV superheat: 6-10 F at 10 F design TD; 12-15 F at higher TD; min 20 F compressor suction superheat may override",
+   "value": "6-10 F (10 F TD); 12-15 F (higher TD)",
+   "applies_to_text": "Source scope: Heatcraft unit coolers.",
+   "page": "p. 6",
+   "text": "6-10 F (10 F TD); 12-15 F (higher TD) Already in phase 1 (D9); repeated for overlay completeness.",
+   "refs": [
+    "P2-REFR-HC-019"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-021",
+   "kind": "note",
+   "title": "LVCM electric defrost uses a fixed (non-adjustable) termination thermostat; hot gas uses shipped-loose adjustable fan delay/termination thermostat",
+   "models": [
+    "WK*",
+    "WKE*",
+    "WKG*",
+    "LVCM*"
+   ],
+   "applies_to_text": "Low Velocity Center Mount. Source scope: Bohn BN-LVTB-0419 and Heatcraft CC-LVCM-0826.",
+   "page": "Coil / Defrost sections; replacement parts list",
+   "text": "LVCM electric defrost uses a fixed (non-adjustable) termination thermostat; hot gas uses shipped-loose adjustable fan delay/termination thermostat Replacement parts: '5521R Defrost Termination', '4267W Defrost Termination/Fan Delay Thermostat'. Neither document gives a termination temperature.",
+   "refs": [
+    "P2-REFR-HC-021"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-035",
+   "kind": "setpoint",
+   "title": "Beacon II electric defrost refreeze: fans off until suction temp 28 F or 3 min",
+   "value": "28 F or 3 min",
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II, electric defrost mode.",
+   "page": "p. 17",
+   "text": "28 F or 3 min",
+   "refs": [
+    "P2-REFR-HC-035"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Heatcraft",
+   "id": "heatcraft-hc-036",
+   "kind": "note",
+   "title": "Beacon II 4-minute hold-off after power-up / power failure (can be bypassed)",
+   "controller": "Beacon II",
+   "applies_to_text": "Beacon II refrigeration system. Source scope: Beacon II.",
+   "page": "Initial Power On section",
+   "text": "Beacon II 4-minute hold-off after power-up / power failure (can be bypassed)",
+   "refs": [
+    "P2-REFR-HC-036"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-REFR-HC-001",
+  "P2-REFR-HC-002",
+  "P2-REFR-HC-003",
+  "P2-REFR-HC-004",
+  "P2-REFR-HC-005",
+  "P2-REFR-HC-006",
+  "P2-REFR-HC-007",
+  "P2-REFR-HC-008",
+  "P2-REFR-HC-009",
+  "P2-REFR-HC-010",
+  "P2-REFR-HC-011",
+  "P2-REFR-HC-012",
+  "P2-REFR-HC-013",
+  "P2-REFR-HC-014",
+  "P2-REFR-HC-015",
+  "P2-REFR-HC-016",
+  "P2-REFR-HC-017",
+  "P2-REFR-HC-018",
+  "P2-REFR-HC-019",
+  "P2-REFR-HC-020",
+  "P2-REFR-HC-021",
+  "P2-REFR-HC-022",
+  "P2-REFR-HC-023",
+  "P2-REFR-HC-024",
+  "P2-REFR-HC-025",
+  "P2-REFR-HC-026",
+  "P2-REFR-HC-027",
+  "P2-REFR-HC-028",
+  "P2-REFR-HC-029",
+  "P2-REFR-HC-030",
+  "P2-REFR-HC-031",
+  "P2-REFR-HC-032",
+  "P2-REFR-HC-033",
+  "P2-REFR-HC-034",
+  "P2-REFR-HC-035",
+  "P2-REFR-HC-036",
+  "P2-REFR-HC-037",
+  "P2-REFR-HC-038",
+  "P2-REFR-HC-039",
+  "P2-REFR-HC-040",
+  "P2-REFR-HC-041",
+  "P2-REFR-HC-042",
+  "P2-REFR-HC-043",
+  "P2-REFR-HC-044",
+  "P2-REFR-HC-045",
+  "P2-REFR-HC-046",
+  "P2-REFR-HC-047",
+  "P2-REFR-HC-048",
+  "P2-REFR-HC-049",
+  "P2-REFR-HC-050",
+  "P2-REFR-HC-051",
+  "P2-REFR-HC-052",
+  "P2-REFR-HC-053",
+  "P2-REFR-HC-054",
+  "P2-REFR-HC-055",
+  "P2-REFR-HC-056",
+  "P2-REFR-HC-057",
+  "P2-REFR-HC-058",
+  "P2-REFR-HC-059",
+  "P2-REFR-HC-060",
+  "P2-REFR-HC-061",
+  "P2-REFR-HC-062",
+  "P2-REFR-HC-063",
+  "P2-REFR-HC-064",
+  "P2-REFR-HC-065",
+  "P2-REFR-HC-066",
+  "P2-REFR-HC-067",
+  "P2-REFR-HC-068",
+  "P2-REFR-HC-069",
+  "P2-REFR-HC-070",
+  "P2-REFR-HC-071",
+  "P2-REFR-HC-072",
+  "P2-REFR-HC-073",
+  "P2-REFR-HC-074",
+  "P2-REFR-HC-075",
+  "P2-REFR-HC-076",
+  "P2-REFR-HC-077",
+  "P2-REFR-HC-078",
+  "P2-REFR-HC-079"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 70,
+   "secondary": 8,
+   "conflicting": 1
+  },
+  "documents_read": [
+   {
+    "title": "Unit Coolers Installation and Operations Manual",
+    "doc_number": "H-IM-UC-0626 (Part No. 25008201)",
+    "revision": "Version 04",
+    "date": "June 2026",
+    "publisher": "Heatcraft Refrigeration Products",
+    "url": "https://Heatcraftrpd.com/dA/372b2b9e1e/H-IM-UC.pdf",
+    "hosted_by": "heatcraftrpd.com"
+   },
+   {
+    "title": "Unit Coolers Installation and Operations Manual",
+    "doc_number": "H-IM-UC-0620 (Part No. 25008201)",
+    "revision": "Version 000",
+    "date": "June 2020",
+    "publisher": "Heatcraft Refrigeration Products",
+    "url": "https://www.uri.com/INTERSHOP/static/BOS/URI-URIUS-Site/-/URI/en_US/manuals/II-Heatcraft-Unit-Cooler.pdf",
+    "hosted_by": "uri.com (distributor copy of Heatcraft document)"
+   },
+   {
+    "title": "Unit Coolers Installation and Operations Manual",
+    "doc_number": "H-IM-UC-0720 (Part No. 25093301)",
+    "revision": "Version 000",
+    "date": "July 2020",
+    "publisher": "Heatcraft Refrigeration Products",
+    "url": "https://magna.heatcraftrpd.com/dA/7cde283419/iOManual/magna_h-im-uc.pdf",
+    "hosted_by": "magna.heatcraftrpd.com"
+   },
+   {
+    "title": "Condensing Units Installation and Operations Manual",
+    "doc_number": "H-IM-CU-0926 (Part No. 25014601)",
+    "revision": "Version 011",
+    "date": "September 2026 (replaces July 2025)",
+    "publisher": "Heatcraft Refrigeration Products",
+    "url": "https://www.heatcraftrpd.com/PDF/IO/H-IM-CU.pdf",
+    "hosted_by": "heatcraftrpd.com"
+   },
+   {
+    "title": "Low Velocity Center Mount Unit Coolers Technical Guide (Models WK, WKE, WKG)",
+    "doc_number": "BN-LVTB-0419",
+    "revision": "Version 001",
+    "date": "April 2019",
+    "publisher": "Bohn (Heatcraft Refrigeration Products)",
+    "url": "https://www.heatcraftrpd.com/dA/1067ee57bd/BN-TB-UC-WALKIN-LVCM.pdf",
+    "hosted_by": "heatcraftrpd.com"
+   },
+   {
+    "title": "Low Velocity Center Mount Evaporator Technical Guide",
+    "doc_number": "CC-LVCM-0826",
+    "revision": "Version 014",
+    "date": "August 2026",
+    "publisher": "Heatcraft Refrigeration Products (Climate Control)",
+    "url": "https://www.heatcraftrpd.com/dA/1ea1583373/NEW-CC-TB-LVCM.pdf",
+    "hosted_by": "heatcraftrpd.com"
+   },
+   {
+    "title": "Beacon II Refrigeration Systems Installation and Operation Manual",
+    "doc_number": "H-IM-79G (Part No. 25001401)",
+    "date": "June 2020",
+    "publisher": "Heatcraft Refrigeration Products",
+    "url": "https://assets.heatcraftrpd.com/literature/installation-and-operation-manual/controls-and-other-products/current/H-IM-79G.pdf",
+    "hosted_by": "assets.heatcraftrpd.com"
+   },
+   {
+    "title": "intelliGen Refrigeration Controller Installation and Operation Manual",
+    "doc_number": "H-IM-iRC (Part No. 25009901)",
+    "date": "September 2026 (as read; file name says 2023)",
+    "publisher": "Heatcraft Refrigeration Products",
+    "url": "https://www.heatcraftrpd.com/dA/8bc6685015/25009901 intelliGen iRC I&O Manual 2023.pdf",
+    "hosted_by": "heatcraftrpd.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 79 items from 8 document(s): 54 fault / alarm codes, 4 tables, 4 manufacturer checks, 17 setpoints, specs, parameters and notes.",
+   "All Heatcraft research (refrigeration-walkin-reachin): Unit cooler AWEF defrost termination set points by family (LOP/CM/LVCM/MP/LUC), fan delay/termination thermostat behavior, defrost fail-safe rule, defrost heater test method, drain line heater wattage, superheat guidance; LVCM (Bohn WKE) defrost heater watts/amps table; condensing unit AWEF head pressure set points, unloader SST, fan-cycle thermostat table, low-ambient fan setting, voltage/imbalance warranty limits, oil level; Beacon II A1-A4 / E1-E9 codes and Table 2 defaults; intelliGen iRC ER/AL/IN codes and defaults."
+  ],
+  "missing": [
+   "All Heatcraft research (refrigeration-walkin-reachin): Low/high pressure control cut-in/cut-out settings (not in H-IM-CU-0926 text read); defrost termination thermostat part 5521R open/close temperature (only parts-store listings, no ratings); defrosts per day guidance in H-IM-UC; Smart Defrost Kit and InterLink codes (not read); intelliGen LPS/HPS/OPS troubleshooting rows pp. 56-59 partially unread; Pro3 packaged units not read."
+  ],
+  "blocked": [
+   "All Heatcraft research (refrigeration-walkin-reachin): heatcraftrpd.com literature search pages (robots disallowed): https://www.heatcraftrpd.com/resources/literature/ ; LVCM thermostat rating not published in any Heatcraft doc found."
+  ]
+ },
+ "description": "Heatcraft add-on for Commercial refrigeration: walk-in / reach-in: 79 entries read in Heatcraft documents (70 verified, 8 secondary, 1 conflicting). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 70, secondary 8, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

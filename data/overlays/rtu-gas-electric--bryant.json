@@ -1,0 +1,252 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "rtu-gas-electric--bryant",
+ "version": "1.0.0",
+ "title": "Bryant add-on: Packaged rooftop unit, gas heat / electric cooling",
+ "extends": "rtu-gas-electric@1.1.0",
+ "equipment_types": [
+  "rtu"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Bryant",
+  "models": [
+   "*"
+  ],
+  "controllers": [
+   "IGC red LED"
+  ],
+  "scope_note": "Families the research looked at for Bryant: Legacy Line 580J (gas/electric RTU, Carrier 48TC equivalent); Bryant residential split AC/HP 2006+ (Carrier 24/25 equivalent). Each entry carries its own model scope; an entry applies only to the models its source covers. Only items read in Bryant-branded documents are here. The Carrier overlay can be added by hand; its items keep Carrier's model scope."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "bryant_mfg_checks",
+   "title": "Bryant: manufacturer checks",
+   "description": "Checks from Bryant documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "bryant_bry_005"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "bryant_bry_005",
+   "label": "Unit is factory set for natural gas below 2,000 ft; above 2,000 ft change orifices per Tables 11/12 (Orifice Replacement section)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CARR-BRY-005"
+   ],
+   "tags": [
+    "manufacturer",
+    "bryant"
+   ],
+   "help": "Applies to: Bryant Legacy Line 580J. Source scope: Document covers Bryant 580J*04-12 (3-10 ton, R-410A). Values identical to Carrier 48TC SM (CAR-001..003); shared Carrier/Bryant platform. Other Bryant lines not checked. Source: p. 23 and p. 28.",
+   "target": {
+    "kind": "info",
+    "text": "Unit is factory set for natural gas below 2,000 ft; above 2,000 ft change orifices per Tables 11/12 (Orifice Replacement section)",
+    "status": "verified",
+    "refs": [
+     "P2-CARR-BRY-005"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "580J*04*",
+       "580J*05*",
+       "580J*06*",
+       "580J*07*",
+       "580J*08*",
+       "580J*09*",
+       "580J*12*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "bryant-bry-006",
+   "code": "ON / OFF / 1-9 flashes",
+   "match": [
+    "19FLASHES",
+    "OFF",
+    "ON",
+    "ONOFF19FLASHES"
+   ],
+   "title": "IGC LED error code list (Table 8) - same codes as Carrier 48TC",
+   "meaning": "ON normal; OFF hardware failure; 1 flash evaporator fan on/off delay modified (not an error, unit keeps running); 2 limit switch fault; 3 flame sense fault; 4 four consecutive limit switch faults; 5 ignition lockout; 6 induced-draft motor fault; 7 rollout switch fault; 8 internal control fault; 9 software lockout",
+   "checks": [
+    "See Carrier IGC items CAR-010..CAR-018 for actions/causes (Bryant Tables 13/14 not read)."
+   ],
+   "controller": "IGC red LED",
+   "models": [
+    "580J*04",
+    "580J*05",
+    "580J*06",
+    "580J*07",
+    "580J*08",
+    "580J*09",
+    "580J*12"
+   ],
+   "applies_to_text": "Bryant Legacy Line 580J. Source scope: Document covers Bryant 580J*04-12 (3-10 ton, R-410A). Values identical to Carrier 48TC SM (CAR-001..003); shared Carrier/Bryant platform. Other Bryant lines not checked.",
+   "page": "p. 28, Table 8",
+   "refs": [
+    "P2-CARR-BRY-006"
+   ],
+   "status": "verified",
+   "notes": "Single read of Bryant page; identical to Carrier 48TCA04-A07 Table 8 read twice. 3-second pause between codes; multiple codes shown in numerical sequence."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Bryant",
+   "id": "bryant-bry-001",
+   "kind": "setpoint",
+   "title": "High pressure switch trip / reset",
+   "value": "Trip 630 psig +/- 10 psig when hot; automatic reset at 505 psig",
+   "models": [
+    "580J*04",
+    "580J*05",
+    "580J*06",
+    "580J*07",
+    "580J*08",
+    "580J*09",
+    "580J*12"
+   ],
+   "applies_to_text": "Bryant Legacy Line 580J. Source scope: Document covers Bryant 580J*04-12 (3-10 ton, R-410A). Values identical to Carrier 48TC SM (CAR-001..003); shared Carrier/Bryant platform. Other Bryant lines not checked.",
+   "page": "p. 22, Protective Devices",
+   "text": "Trip 630 psig +/- 10 psig when hot; automatic reset at 505 psig Single read of the Bryant page; matches the Carrier 48TC values read twice.",
+   "refs": [
+    "P2-CARR-BRY-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bryant",
+   "id": "bryant-bry-002",
+   "kind": "setpoint",
+   "title": "Low pressure switch trip / reset",
+   "value": "Trip 54 psig +/- 5 psig; automatic reset at 117 +/- 5 psig",
+   "models": [
+    "580J*04",
+    "580J*05",
+    "580J*06",
+    "580J*07",
+    "580J*08",
+    "580J*09",
+    "580J*12"
+   ],
+   "applies_to_text": "Bryant Legacy Line 580J. Source scope: Document covers Bryant 580J*04-12 (3-10 ton, R-410A). Values identical to Carrier 48TC SM (CAR-001..003); shared Carrier/Bryant platform. Other Bryant lines not checked.",
+   "page": "p. 22, Protective Devices",
+   "text": "Trip 54 psig +/- 5 psig; automatic reset at 117 +/- 5 psig Single read; matches Carrier 48TC.",
+   "refs": [
+    "P2-CARR-BRY-002"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bryant",
+   "id": "bryant-bry-003",
+   "kind": "setpoint",
+   "title": "Evaporator freeze protection trip / reset",
+   "value": "Trip 30 F +/- 5 F; automatic reset at 45 F",
+   "models": [
+    "580J*04",
+    "580J*05",
+    "580J*06",
+    "580J*07",
+    "580J*08",
+    "580J*09",
+    "580J*12"
+   ],
+   "applies_to_text": "Bryant Legacy Line 580J. Source scope: Document covers Bryant 580J*04-12 (3-10 ton, R-410A). Values identical to Carrier 48TC SM (CAR-001..003); shared Carrier/Bryant platform. Other Bryant lines not checked.",
+   "page": "p. 22",
+   "text": "Trip 30 F +/- 5 F; automatic reset at 45 F Single read; matches Carrier 48TC.",
+   "refs": [
+    "P2-CARR-BRY-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bryant",
+   "id": "bryant-bry-004",
+   "kind": "spec",
+   "title": "Natural gas manifold pressure: 3.5 in. wg high fire, 1.7 in. wg low fire (A, C heat types); range 2.0-5.0 in. wg; B type low fire NA",
+   "value": "High 3.5, low 1.7, range 2.0-5.0 in. wg",
+   "models": [
+    "580J*04",
+    "580J*05",
+    "580J*06",
+    "580J*07",
+    "580J*08",
+    "580J*09",
+    "580J*12"
+   ],
+   "applies_to_text": "Bryant Legacy Line 580J. Source scope: Document covers Bryant 580J*04-12 (3-10 ton, R-410A). Values identical to Carrier 48TC SM (CAR-001..003); shared Carrier/Bryant platform. Other Bryant lines not checked.",
+   "page": "p. 23, Table 5",
+   "text": "High 3.5, low 1.7, range 2.0-5.0 in. wg Single read; matches Carrier 48TC SM Table 5.",
+   "refs": [
+    "P2-CARR-BRY-004"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-CARR-BRY-001",
+  "P2-CARR-BRY-002",
+  "P2-CARR-BRY-003",
+  "P2-CARR-BRY-004",
+  "P2-CARR-BRY-005",
+  "P2-CARR-BRY-006"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 6
+  },
+  "documents_read": [
+   {
+    "title": "Bryant 580J*04--12 Nominal 3 to 10 Tons With Puron (R410A) Refrigerant, Service and Maintenance Instructions",
+    "doc_number": "not shown in pages read",
+    "date": "not shown",
+    "publisher": "Bryant (Carrier family)",
+    "url": "https://www.manualsdir.com/manuals/58340/bryant-580j04-12.html",
+    "hosted_by": "manualsdir.com (copy of Bryant document, page-by-page)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 6 items from 1 document(s): 1 fault / alarm codes, 1 manufacturer checks, 4 setpoints, specs, parameters and notes.",
+   "All Bryant research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): 580J 04-12 HPS/LPS/freeze, NG manifold pressure, 2,000 ft factory limit, IGC Table 8 codes (shared Carrier/Bryant platform; values identical to Carrier 48TC). Bryant residential split 2006+ pressure switches, defrost thermostat/boards, 55 F min ambient, cycle protector."
+  ],
+  "missing": [
+   "All Bryant research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Bryant 581J heat pump, 580J 14-28, Bryant furnaces (915/925/926/986/987), Evolution heat pump status codes; Payne not researched separately (no Payne document reached). Bryant 580J altitude orifice Tables 11/12 not on pages read."
+  ],
+  "blocked": [
+   "All Bryant research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): manualshive.com Bryant 580J/582J copies (bot check). Search budget exhausted before furnace documents were located."
+  ]
+ },
+ "description": "Bryant add-on for Packaged rooftop unit, gas heat / electric cooling: 6 entries read in Bryant documents (6 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 6. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

@@ -1,0 +1,131 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "boiler-hot-water--burnham",
+ "version": "1.0.0",
+ "title": "Burnham add-on: Hot water boiler (closed loop)",
+ "extends": "boiler-hot-water@1.1.0",
+ "equipment_types": [
+  "boiler_hot_water"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Burnham",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "U.S. Boiler Company",
+   "US Boiler Company",
+   "Burnham Commercial",
+   "Burnham Hydronics"
+  ],
+  "scope_note": "Families the research looked at for Burnham: Independence; V-9 Series; MPC; V11H. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "manufacturer_notes": [
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-012",
+   "kind": "spec",
+   "title": "MPC hot water operating limits: minimum return water 80 F, maximum supply-return delta T 80 F, minimum supply water 130 F (beyond these: sustained condensing in combustion chamber)",
+   "value": "min return 80 F; max delta T 80 F; min supply 130 F",
+   "applies_to_text": "MPC (commercial cast iron). models as printed: MPC4-MPC18. Source scope: document covers Burnham Commercial MPC4-MPC18; other Burnham commercial lines not checked",
+   "page": "p. 4",
+   "text": "min return 80 F; max delta T 80 F; min supply 130 F Read twice, consistent. MPC has return water mixing tubes (assembly section); limits are MPC-specific, not general cast iron values.",
+   "refs": [
+    "P2-BOIL-BUR-012"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-013",
+   "kind": "spec",
+   "title": "MPC: maintain positive 0.1 in. w.c. at breech (cast iron flue collector) at high fire; ratings based on 10.2% CO2 natural gas, 13.2% oil",
+   "value": "+0.1 in. w.c. at breech, high fire; rating basis 10.2% CO2 (NG)",
+   "applies_to_text": "MPC (commercial cast iron). models as printed: MPC4-MPC18. Source scope: document covers Burnham Commercial MPC4-MPC18; other Burnham commercial lines not checked",
+   "page": "pp. 15, 18",
+   "text": "+0.1 in. w.c. at breech, high fire; rating basis 10.2% CO2 (NG) Draft sentence read twice; CO2 rating basis read once (it is the rating basis, not a burner set-up target; burner manufacturer's settings govern).",
+   "refs": [
+    "P2-BOIL-BUR-013"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-014",
+   "kind": "note",
+   "title": "MPC / V11H high altitude: ratings apply to 2,000 ft on gas (1,000 ft oil); reduce 4% per 1,000 ft above sea level",
+   "value": "4% per 1,000 ft",
+   "applies_to_text": "MPC (commercial cast iron). models as printed: MPC4-MPC18. Source scope: MPC (BUR-S3 p. 15) and V11H (BUR-S4 p. 11)",
+   "page": "p. 15",
+   "text": "4% per 1,000 ft Single read per document.",
+   "refs": [
+    "P2-BOIL-BUR-014"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Burnham",
+   "id": "burnham-bur-015",
+   "kind": "spec",
+   "title": "V11H: return water not below 135 F for prolonged periods; do not introduce return water more than 40 F below idle boiler temperature (thermal shock)",
+   "value": "min return 135 F (prolonged); max 40 F below idle boiler temp",
+   "applies_to_text": "V11H (commercial cast iron). models as printed: V1104H-V1123H. Source scope: document covers V11H Series V1104H-V1123H; other models not checked",
+   "page": "p. 3",
+   "text": "min return 135 F (prolonged); max 40 F below idle boiler temp Single read.",
+   "refs": [
+    "P2-BOIL-BUR-015"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "references": [
+  "P2-BOIL-BUR-012",
+  "P2-BOIL-BUR-013",
+  "P2-BOIL-BUR-014",
+  "P2-BOIL-BUR-015"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 2,
+   "secondary": 2
+  },
+  "documents_read": [
+   {
+    "title": "Burnham Commercial Model MPC Cast Iron Commercial Boilers, Installation, Operating and Service Instructions",
+    "doc_number": "101786-01",
+    "revision": "R10",
+    "date": "2021-07",
+    "publisher": "Burnham Commercial",
+    "url": "https://www.burnhamcommercial.com/wp-content/uploads/2019/08/101786-01-MPC-IO-Manual-R10_07-21.pdf",
+    "hosted_by": "burnhamcommercial.com"
+   },
+   {
+    "title": "Installation, Operating and Service Instructions for V11H Series Commercial Cast Iron Boiler",
+    "doc_number": "8142621",
+    "revision": "R4",
+    "date": "2021-05",
+    "publisher": "Burnham Commercial",
+    "url": "https://www.burnhamcommercial.com/wp-content/uploads/2019/08/V11H_8142621R4-5-21.pdf",
+    "hosted_by": "burnhamcommercial.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 4 items from 2 document(s): 4 setpoints, specs, parameters and notes.",
+   "All Burnham research (boiler-steam-low-pressure, boiler-hot-water): Steam: boil-out/skimming procedures (Independence, V-9), water quality table, pressure limit settings, LWCO test, altitude derate, spillage/flame current. Commercial hot water: MPC min return/max delta T/min supply limits, breech pressure; V11H min return 135 F; altitude derate."
+  ],
+  "missing": [
+   "All Burnham research (boiler-steam-low-pressure, boiler-hot-water): Alpine and K2 condensing (fault codes, combustion), Series 2/3 and V8H steam, current Burnham Commercial manuals; Hartford loop dimension and header height not printed in text of the manuals read (piping figures are images). MPC 'Recommended Periodic Testing' table (Section VI pp. 80-81) not reached by text extraction."
+  ],
+  "blocked": [
+   "All Burnham research (boiler-steam-low-pressure, boiler-hot-water): none hit; not attempted for Alpine/K2 due to budget"
+  ]
+ },
+ "description": "Burnham add-on for Hot water boiler (closed loop): 4 entries read in Burnham documents (2 verified, 2 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 2, secondary 2. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

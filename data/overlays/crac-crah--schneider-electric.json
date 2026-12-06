@@ -1,0 +1,700 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "crac-crah--schneider-electric",
+ "version": "1.0.0",
+ "title": "Schneider Electric add-on: Computer room air conditioner / air handler (CRAC / CRAH)",
+ "extends": "crac-crah@1.1.0",
+ "equipment_types": [
+  "crac",
+  "crah"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Schneider Electric",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "APC",
+   "APC by Schneider Electric"
+  ],
+  "controllers": [
+   "InRow display / NMC"
+  ],
+  "scope_note": "Families the research looked at for Schneider Electric: InRow RC 300 mm; InRow RC 600 mm; InRow RD / RP (DX). Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "schneider_electric_mfg_maint",
+   "title": "Schneider Electric: manufacturer maintenance",
+   "description": "Maintenance items from Schneider Electric documents.",
+   "modes": [
+    "comprehensive"
+   ],
+   "fields": [
+    "schneider_electric_se_017",
+    "schneider_electric_se_018",
+    "schneider_electric_se_019"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "schneider_electric_se_017",
+   "label": "InRow RC monthly PM (ACRC301)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-SE-017"
+   ],
+   "tags": [
+    "manufacturer",
+    "schneider-electric"
+   ],
+   "help": "Value: Monthly. Steps: 1) Unit maintaining temperature setpoint; record setpoint. 2) Visible damage; environmental damage (dirt, dust, liquid stains). 3) Record room temp/RH near unit return. 4) Record last month's alarm history. 5) Return air filters: clean or replace if necessary. 6) Drain pan condition/debris: clean as required. 7) Fans move freely, no binding or damage. 8) Condensate line flowing freely. 9) Record chilled water supply temperature. 10) LOTO, then inspect electrical panel for tight/overheated connections. 11) Incoming power within 10% of nameplate. Controller: InRow display / NMC. Applies to: InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked. Source: pp. 43-45.",
+   "target": {
+    "kind": "info",
+    "text": "Monthly",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-SE-017"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "ACRC301S*",
+       "ACRC301H*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "schneider_electric_se_018",
+   "label": "InRow RC quarterly PM (ACRC301) - all monthly items plus",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-SE-018"
+   ],
+   "tags": [
+    "manufacturer",
+    "schneider-electric"
+   ],
+   "help": "Value: Quarterly. Steps: 1) LOTO; fan hardware tight. 2) Clean or replace filters. 3) Clean condensate pans and drain line. 4) Remove debris from condensate floats. 5) Clean dust from door perforations and fan bezels. 6) Clean dust from fan power supply ventilation openings. 7) Verify cooling operation mode. 8) Verify chilled water actuator operation. 9) Check status LEDs on fan power supplies. Controller: InRow display / NMC. Applies to: InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked. Source: p. 46.",
+   "target": {
+    "kind": "info",
+    "text": "Quarterly",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-SE-018"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "ACRC301S*",
+       "ACRC301H*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "schneider_electric_se_019",
+   "label": "InRow RC semi-annual PM (ACRC301) - all monthly and quarterly items plus",
+   "type": "passfail",
+   "source_refs": [
+    "P2-CRAC-SE-019"
+   ],
+   "tags": [
+    "manufacturer",
+    "schneider-electric"
+   ],
+   "help": "Value: Semi-annual. Steps: 1) Check evaporator coil cleanliness; clean if required. 2) Check operation of all system alarms. Controller: InRow display / NMC. Applies to: InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked. Source: p. 47.",
+   "target": {
+    "kind": "info",
+    "text": "Semi-annual",
+    "status": "verified",
+    "refs": [
+     "P2-CRAC-SE-019"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "ACRC301S*",
+       "ACRC301H*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "schneider-electric-se-001",
+   "code": "Insufficient Airflow Detected",
+   "match": [
+    "INSUFFICIENTAIRFLOWDETECTED"
+   ],
+   "title": "Insufficient Airflow Detected",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Air ports clear of obstructions",
+    "Sufficient cooling capacity for the load",
+    "Contact support if it persists"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-001"
+   ],
+   "status": "verified",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase."
+  },
+  {
+   "id": "schneider-electric-se-002",
+   "code": "Condensate Pan Full",
+   "match": [
+    "CONDENSATEPANFULL"
+   ],
+   "title": "Condensate Pan Full",
+   "meaning": "Severity: Critical",
+   "checks": [
+    "Floats operating correctly",
+    "Clear debris from pan and drain lines",
+    "Contact support if it persists"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-002"
+   ],
+   "status": "verified",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase."
+  },
+  {
+   "id": "schneider-electric-se-003",
+   "code": "Check Condensate Management System",
+   "match": [
+    "CHECKCONDENSATEMANAGEMENTSYSTEM"
+   ],
+   "title": "Check Condensate Management System",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Clear debris from condensate pump reservoir and removal lines",
+    "Check for obstructions and free float movement",
+    "Contact support"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-003"
+   ],
+   "status": "verified",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase."
+  },
+  {
+   "id": "schneider-electric-se-004",
+   "code": "Coil Condensation Possible",
+   "match": [
+    "COILCONDENSATIONPOSSIBLE"
+   ],
+   "title": "Coil Condensation Possible",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Keep chilled water temperature above room dew point",
+    "Contact support if it persists"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-004"
+   ],
+   "status": "verified",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase."
+  },
+  {
+   "id": "schneider-electric-se-005",
+   "code": "Cool Function Unavailable",
+   "match": [
+    "COOLFUNCTIONUNAVAILABLE"
+   ],
+   "title": "Cool Function Unavailable",
+   "meaning": "Severity: Critical",
+   "checks": [
+    "Check for hardware error",
+    "Verify chiller operating properly and chilled water pump running",
+    "Contact support"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-005"
+   ],
+   "status": "verified",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase."
+  },
+  {
+   "id": "schneider-electric-se-006",
+   "code": "Idle Due To Leak Detected",
+   "match": [
+    "IDLEDUETOLEAKDETECTED"
+   ],
+   "title": "Idle Due To Leak Detected",
+   "meaning": "Severity: Critical",
+   "checks": [
+    "Find leak source",
+    "Shut off main water supply valve",
+    "Contact support"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-006"
+   ],
+   "status": "verified",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase."
+  },
+  {
+   "id": "schneider-electric-se-007",
+   "code": "Air Filter Clogged",
+   "match": [
+    "AIRFILTERCLOGGED"
+   ],
+   "title": "Air Filter Clogged",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Clean or replace air filter",
+    "Contact support for help"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-007"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  },
+  {
+   "id": "schneider-electric-se-008",
+   "code": "Chilled Water Valve Actuator Error Detected",
+   "match": [
+    "CHILLEDWATERVALVEACTUATORERRORDETECTED"
+   ],
+   "title": "Chilled Water Valve Actuator Error Detected",
+   "meaning": "Severity: Critical",
+   "checks": [
+    "Check actuator hardware and wiring",
+    "Contact Schneider Electric"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-008"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  },
+  {
+   "id": "schneider-electric-se-009",
+   "code": "Fan #n Error Detected",
+   "match": [
+    "FANNERRORDETECTED"
+   ],
+   "title": "Fan #n Error Detected",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Verify air intakes clear",
+    "Contact support if it persists (fans numbered from bottom, Fan 1)"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-009"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  },
+  {
+   "id": "schneider-electric-se-010",
+   "code": "Entering Chilled Water High Temperature Condition",
+   "match": [
+    "ENTERINGCHILLEDWATERHIGHTEMPERATURECONDITION"
+   ],
+   "title": "Entering Chilled Water High Temperature Condition",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Verify chiller operation",
+    "Verify threshold setting",
+    "Contact support if it persists"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-010"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  },
+  {
+   "id": "schneider-electric-se-011",
+   "code": "Rack High Temperature Condition",
+   "match": [
+    "RACKHIGHTEMPERATURECONDITION"
+   ],
+   "title": "Rack High Temperature Condition",
+   "meaning": "Severity: Critical",
+   "checks": [
+    "Verify Rack Inlet High Temperature Threshold",
+    "Replace sensor if needed",
+    "Contact support"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-011"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  },
+  {
+   "id": "schneider-electric-se-012",
+   "code": "Supply / Return / Rack / Coil / Entering / Leaving water / Humidity sensor 'Error Detected' alarms",
+   "match": [
+    "COIL",
+    "ENTERING",
+    "HUMIDITYSENSORERRORDETECTEDALARMS",
+    "LEAVINGWATER",
+    "RACK",
+    "RETURN",
+    "SUPPLY",
+    "SUPPLYRETURNRACKCOILENTERINGLEAVINGWATERHUMIDITYSENSORERRORDETECTEDALARMS"
+   ],
+   "title": "Supply / Return / Rack / Coil / Entering / Leaving water / Humidity sensor 'Error Detected' alarms",
+   "meaning": "Severity: Critical for upper/lower supply and return air and rack sensors; Warning for water and humidity sensors",
+   "checks": [
+    "Verify sensor connection",
+    "Replace sensor or contact support"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-012"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  },
+  {
+   "id": "schneider-electric-se-013",
+   "code": "Unit Service Required",
+   "match": [
+    "UNITSERVICEREQUIRED"
+   ],
+   "title": "Unit Service Required",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Unit exceeded its service interval; contact Schneider Electric support"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-013"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  },
+  {
+   "id": "schneider-electric-se-014",
+   "code": "Output Relay #n Abnormal",
+   "match": [
+    "OUTPUTRELAYNABNORMAL"
+   ],
+   "title": "Output Relay #n Abnormal",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Relay switched due to an active alarm: check the alarm log"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-014"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  },
+  {
+   "id": "schneider-electric-se-015",
+   "code": "Shutdown Due to Input Contact",
+   "match": [
+    "SHUTDOWNDUETOINPUTCONTACT"
+   ],
+   "title": "Shutdown Due to Input Contact",
+   "meaning": "Severity: Warning",
+   "checks": [
+    "Likely user-initiated external shutdown; no action needed"
+   ],
+   "controller": "InRow display / NMC",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "pp. 28-32, Alarm messages and suggested actions",
+   "refs": [
+    "P2-CRAC-SE-015"
+   ],
+   "status": "secondary",
+   "notes": "Alarm table read twice (13 Critical + 34 Warning rows, consistent). Action text paraphrased except quoted phrase. No verbatim quote was captured: status capped at secondary."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Schneider Electric",
+   "id": "schneider-electric-se-016",
+   "kind": "setpoint",
+   "title": "InRow RC setpoint ranges (ACRC301)",
+   "value": "Cool setpoint 18.0-35.0 C (64.4-95.0 F); Supply Air setpoint 15.0-30.2 C (59.0-86.4 F); defaults not printed",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "controller": "InRow display / NMC",
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "page": "p. 19",
+   "text": "Cool setpoint 18.0-35.0 C (64.4-95.0 F); Supply Air setpoint 15.0-30.2 C (59.0-86.4 F); defaults not printed Read twice; agrees. Manual: 'The default setpoints are appropriate for most cooling applications' (values not given). Threshold defaults (rack inlet, supply, return, entering CHW) not printed.",
+   "refs": [
+    "P2-CRAC-SE-016"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Schneider Electric",
+   "id": "schneider-electric-se-020",
+   "kind": "note",
+   "title": "InRow RC troubleshooting: water carryover / cannot reach setpoint (ACRC301)",
+   "models": [
+    "ACRC301S",
+    "ACRC301H"
+   ],
+   "controller": "InRow display / NMC",
+   "applies_to_text": "InRow RC (300 mm chilled water). Source scope: Document covers InRow RC ACRC301S/ACRC301H (990-4739B, 2016); ACRC500-series uses different alarm names (see SE-S2); RD/RP not checked.",
+   "checks": [
+    "Water carryover: fan speed too high, inlet water too cold, room humidity too high, dirty coil/filter -> next higher fan speed setting, check inlet water, adjust dehumidification, clean coil/filter",
+    "Cannot obtain setpoint: remote sensor placement, dirty filter/coil, valve/actuator fault, closed isolation valve, high entering water temp, heat load too far away, tuning",
+    "Incorrect filter dP reading: clear plastic air tubes obstructed, disconnected or pinched",
+    "Form C alarms not reaching monitoring: external load must be under 50 mA"
+   ],
+   "page": "pp. 47-48",
+   "text": "InRow RC troubleshooting: water carryover / cannot reach setpoint (ACRC301) Troubleshooting table read once; paraphrased by fetch tool (no verbatim quote).",
+   "refs": [
+    "P2-CRAC-SE-020"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Schneider Electric",
+   "id": "schneider-electric-se-021",
+   "kind": "setpoint",
+   "title": "InRow RC service interval alarm defaults (ACRC500 series)",
+   "value": "Air filter 18 weeks (alarm enabled by default); condensate pump 52 weeks and fan 52 weeks (alarms disabled by default)",
+   "models": [
+    "ACRC500",
+    "ACRC501",
+    "ACRC502"
+   ],
+   "controller": "InRow display / NMC",
+   "applies_to_text": "InRow RC (600 mm chilled water). Source scope: Document covers InRow RC ACRC500/501/502 (990-3237B, 2014); other InRow models not checked.",
+   "page": "p. 20",
+   "text": "Air filter 18 weeks (alarm enabled by default); condensate pump 52 weeks and fan 52 weeks (alarms disabled by default) Read twice; agrees. Setpoint ranges in this manual printed as 'Cool: 18.0 \u2013 25.0 \u00b0C (64.4 \u2013 90.0\u00b0F)' and 'Supply Air: 17.0 \u2013 23.0 \u00b0C (59.0\u201386.4\u00b0F)' - C and F values do not match each other as printed (read twice); differs from ACRC301 manual. Alarm names in this manual differ from ACRC301 (e.g. 'Cooling Failure', 'Fan #n Fault', 'Rack Inlet #n High Temperature Violation', 'Water Detection Fault', 'Containment Differential Pressure High').",
+   "refs": [
+    "P2-CRAC-SE-021"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Schneider Electric",
+   "id": "schneider-electric-se-022",
+   "kind": "setpoint",
+   "title": "InRow RC setpoint ranges as printed (ACRC500 series) - C/F mismatch in document",
+   "value": "Cool: 18.0-25.0 C (64.4-90.0 F); Supply Air: 17.0-23.0 C (59.0-86.4 F)",
+   "models": [
+    "ACRC500",
+    "ACRC501",
+    "ACRC502"
+   ],
+   "controller": "InRow display / NMC",
+   "applies_to_text": "InRow RC (600 mm chilled water). Source scope: Document covers ACRC500/501/502 (990-3237B, 2014).",
+   "page": "p. 17",
+   "text": "Cool: 18.0-25.0 C (64.4-90.0 F); Supply Air: 17.0-23.0 C (59.0-86.4 F) Conflicting within the document: 25.0 C = 77 F, not 90 F; 17.0 C = 62.6 F and 23.0 C = 73.4 F, not 59.0-86.4 F. Possibly a print error or hosted-text error; check the unit display.",
+   "refs": [
+    "P2-CRAC-SE-022"
+   ],
+   "status": "conflicting"
+  }
+ ],
+ "references": [
+  "P2-CRAC-SE-001",
+  "P2-CRAC-SE-002",
+  "P2-CRAC-SE-003",
+  "P2-CRAC-SE-004",
+  "P2-CRAC-SE-005",
+  "P2-CRAC-SE-006",
+  "P2-CRAC-SE-007",
+  "P2-CRAC-SE-008",
+  "P2-CRAC-SE-009",
+  "P2-CRAC-SE-010",
+  "P2-CRAC-SE-011",
+  "P2-CRAC-SE-012",
+  "P2-CRAC-SE-013",
+  "P2-CRAC-SE-014",
+  "P2-CRAC-SE-015",
+  "P2-CRAC-SE-016",
+  "P2-CRAC-SE-017",
+  "P2-CRAC-SE-018",
+  "P2-CRAC-SE-019",
+  "P2-CRAC-SE-020",
+  "P2-CRAC-SE-021",
+  "P2-CRAC-SE-022"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 11,
+   "secondary": 10,
+   "conflicting": 1
+  },
+  "documents_read": [
+   {
+    "title": "InRow Chilled Water Air Conditioners Operation and Maintenance (InRow RC ACRC301S, ACRC301H)",
+    "doc_number": "990-4739B-001",
+    "revision": "B",
+    "date": "January 2016",
+    "publisher": "Schneider Electric IT Corporation",
+    "url": "https://iportal.se.com/Contents/docs/ACRC301S_User%20Guide.pdf",
+    "hosted_by": "iportal.se.com (Schneider Electric)"
+   },
+   {
+    "title": "Operation and Maintenance Manual, InRow Chilled Water Cooling Units, InRow RC (ACRC500, ACRC501, ACRC502)",
+    "doc_number": "990-3237B-001",
+    "revision": "B",
+    "date": "November 2014",
+    "publisher": "Schneider Electric IT Corporation",
+    "url": "https://manualmachine.com/schneiderelectric/acrc501/1285849-user-manual",
+    "hosted_by": "manualmachine.com (manufacturer manual reproduced as text)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 22 items from 2 document(s): 15 fault / alarm codes, 3 maintenance items, 4 setpoints, specs, parameters and notes.",
+   "All Schneider Electric research (crac-crah): ACRC301 alarm table (47 rows; key alarms itemized), monthly/quarterly/semi-annual PM, setpoint ranges, troubleshooting (secondary); ACRC500 service interval alarm defaults; ACRC500 setpoint ranges (conflicting C/F as printed)."
+  ],
+  "missing": [
+   "All Schneider Electric research (crac-crah): InRow RD/RP (DX) and ACRD/ACRP alarms, refrigerant pressures, pressure switch settings; default high-temperature thresholds; sensor resistance tables; service bulletins."
+  ],
+  "blocked": [
+   "All Schneider Electric research (crac-crah): Search budget ran out before InRow RD/RP O&M manuals could be located; manualsonline per-page copies (robots_disallowed)."
+  ]
+ },
+ "description": "Schneider Electric add-on for Computer room air conditioner / air handler (CRAC / CRAH): 22 entries read in Schneider Electric documents (11 verified, 10 secondary, 1 conflicting). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 11, secondary 10, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

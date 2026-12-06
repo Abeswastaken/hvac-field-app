@@ -17,5 +17,11 @@ object TestData {
     }
     val computer = Computer(refrigerants)
     fun template(id: String) = Template.parse(File(dir, "templates/$id.json").readText())
+    fun overlay(id: String) = Template.parse(File(dir, "overlays/$id.json").readText())
+    fun allOverlayFiles() = File(dir, "overlays").listFiles()!!.filter { it.name.endsWith(".json") && it.name != "index.json" }.sortedBy { it.name }
+    val refIds: Set<String> by lazy {
+        FieldAppJson.parseToJsonElement(File(dir, "references.json").readText()).jsonObject["references"]!!.jsonArray
+            .map { it.jsonObject["id"]!!.jsonPrimitive.content }.toSet()
+    }
     fun allTemplateFiles() = File(dir, "templates").listFiles()!!.filter { it.name.endsWith(".json") && it.name != "index.json" }.sortedBy { it.name }
 }

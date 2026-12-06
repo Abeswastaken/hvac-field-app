@@ -1,0 +1,68 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "boiler-hot-water--cleaver-brooks",
+ "version": "1.0.0",
+ "title": "Cleaver-Brooks add-on: Hot water boiler (closed loop)",
+ "extends": "boiler-hot-water@1.1.0",
+ "equipment_types": [
+  "boiler_hot_water"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Cleaver-Brooks",
+  "models": [
+   "*"
+  ],
+  "scope_note": "Families the research looked at for Cleaver-Brooks: (white paper, not model specific). Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "manufacturer_notes": [
+  {
+   "make": "Cleaver-Brooks",
+   "id": "cleaver-brooks-cb-001",
+   "kind": "note",
+   "title": "Natural gas condensing: flue gas dew point 127 F at 5% O2 (about 30% excess air); return water must be below 127 F to begin condensing; at 10% O2 (80% excess air) dew point drops to 117 F",
+   "value": "dew point 127 F at 5% O2; 117 F at 10% O2",
+   "applies_to_text": "Condensing hydronic boilers (general). Source scope: Cleaver-Brooks white paper, natural gas condensing boilers; not a model specification",
+   "page": "p. 2",
+   "text": "dew point 127 F at 5% O2; 117 F at 10% O2 Read twice, consistent. Higher excess air lowers dew point, so a lean burner (common after high-altitude derate or poor setup) needs colder return water to condense.",
+   "refs": [
+    "P2-BOIL-CB-001"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-BOIL-CB-001"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 1
+  },
+  "documents_read": [
+   {
+    "title": "Effects of Ultra-High Turndown in Hydronic Boilers (S. Lobdell, B. Huibregtse)",
+    "date": "2014-01",
+    "publisher": "Cleaver-Brooks (white paper; directs readers to cleaverbrooks.com)",
+    "url": "https://www.globalspec.com/CleaverBrooks/ref/UltraHighTurndown.pdf",
+    "hosted_by": "globalspec.com (Cleaver-Brooks reference library)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 1 items from 1 document(s): 1 setpoints, specs, parameters and notes.",
+   "All Cleaver-Brooks research (boiler-hot-water, boiler-steam-low-pressure): Natural gas flue gas dew point vs excess air (used for the General open item)."
+  ],
+  "missing": [
+   "All Cleaver-Brooks research (boiler-hot-water, boiler-steam-low-pressure): All model data: CBEX/CB firetube, ClearFire CFC/CFH combustion and fault codes, CB780E/Hawk/CB Falcon lockout codes, steam boiler items."
+  ],
+  "blocked": [
+   "All Cleaver-Brooks research (boiler-hot-water, boiler-steam-low-pressure): cleaverbrooks.com home page returned no document links; https://cleaverbrooks.com/reference-center/ client error; web search budget exhausted before Cleaver-Brooks manuals could be located."
+  ]
+ },
+ "description": "Cleaver-Brooks add-on for Hot water boiler (closed loop): 1 entries read in Cleaver-Brooks documents (1 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

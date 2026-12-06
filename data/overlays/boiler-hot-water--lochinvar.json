@@ -1,0 +1,1873 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "boiler-hot-water--lochinvar",
+ "version": "1.0.0",
+ "title": "Lochinvar add-on: Hot water boiler (closed loop)",
+ "extends": "boiler-hot-water@1.1.0",
+ "equipment_types": [
+  "boiler_hot_water"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Lochinvar",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Lochinvar LLC"
+  ],
+  "controllers": [
+   "SMART SYSTEM",
+   "SMART SYSTEM w/CON-X-US"
+  ],
+  "scope_note": "Families the research looked at for Lochinvar: Knight 81-286; Crest 751-6001. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "lochinvar_mfg_checks",
+   "title": "Lochinvar: manufacturer checks",
+   "description": "Checks from Lochinvar documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "lochinvar_loc_001",
+    "lochinvar_loc_002"
+   ]
+  },
+  {
+   "id": "lochinvar_mfg_maint",
+   "title": "Lochinvar: manufacturer maintenance",
+   "description": "Maintenance items from Lochinvar documents.",
+   "modes": [
+    "comprehensive"
+   ],
+   "fields": [
+    "lochinvar_loc_003"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "lochinvar_loc_001",
+   "label": "Low water flow test: close outlet isolation valve slowly in Service Mode; control modulates down at 55 F delta T and turns burner off at 60 F delta T",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-LOC-001"
+   ],
+   "tags": [
+    "manufacturer",
+    "lochinvar"
+   ],
+   "help": "Value: modulate down at delta T 55 F; burner off at delta T 60 F. Steps: 1) Enter Service Mode (thin wire in pinhole below RESET, hold 5 s); boiler goes to full fire. 2) Let inlet/outlet temps stabilize with steady delta T. 3) Slowly close outlet isolation valve. 4) Watch Status Screen inlet, outlet, delta T. 5) At 55 F delta T control reduces firing rate; at 60 F burner turns off = pass. 6) Fully reopen outlet valve and resume operation. Controller: SMART SYSTEM. Applies to: Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked Source: p. 32, Section 2, Test low water flow conditions, steps 6-7.",
+   "target": {
+    "kind": "info",
+    "text": "modulate down at delta T 55 F; burner off at delta T 60 F",
+    "status": "verified",
+    "refs": [
+     "P2-BOIL-LOC-001"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "KBN081*",
+       "KBN106*",
+       "KBN151*",
+       "KBN211*",
+       "KBN286*",
+       "KBL*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lochinvar_loc_002",
+   "label": "Low water flow test (Crest): control modulates down at 70 F delta T and turns burner off at 80 F delta T",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-LOC-002"
+   ],
+   "tags": [
+    "manufacturer",
+    "lochinvar"
+   ],
+   "help": "Value: modulate down at delta T 70 F; burner off at delta T 80 F. Controller: SMART SYSTEM w/CON-X-US. Applies to: Crest (751-6001). models as printed: FBN0751-FBN6001. Source scope: Crest service manuals Rev R (models 2500-6000) and Rev X (models 751-6001, Series 100-101/110-111) both give 70/80 F; other Lochinvar lines not checked Source: p. 40, low water flow test, steps 7-8.",
+   "target": {
+    "kind": "info",
+    "text": "modulate down at delta T 70 F; burner off at delta T 80 F",
+    "status": "verified",
+    "refs": [
+     "P2-BOIL-LOC-002"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "FB*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "lochinvar_loc_003",
+   "label": "Clean heat exchanger if flue temperature is more than 54 F above return water temperature",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-LOC-003"
+   ],
+   "tags": [
+    "manufacturer",
+    "lochinvar"
+   ],
+   "help": "Value: flue temp - return water temp > 54 F = clean HX. Controller: SMART SYSTEM. Applies to: Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked Source: p. 28, Table 2-1 maintenance checklist.",
+   "target": {
+    "kind": "info",
+    "text": "flue temp - return water temp > 54 F = clean HX",
+    "status": "verified",
+    "refs": [
+     "P2-BOIL-LOC-003"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "KBN081*",
+       "KBN106*",
+       "KBN151*",
+       "KBN211*",
+       "KBN286*",
+       "KBL*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "lochinvar-loc-008",
+   "code": "Gas Pressure SW",
+   "match": [
+    "GASPRESSURESW"
+   ],
+   "title": "Gas Pressure SW",
+   "meaning": "Optional manual-reset low or high gas pressure switch tripped, or gas pressure switch contacts on Low Voltage Connection Board open.",
+   "checks": [
+    "Reset pressure switches",
+    "Measure supply gas pressure; correct (NG 4-14 in. w.c., LP 8-14 in. w.c.)",
+    "If no switches installed, check for loose/misplaced jumper",
+    "Check LV Connection Board for loose/misplaced jumper or device across switch terminals"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 36-37, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-008"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-009",
+   "code": "Flow Switch/LWCO",
+   "match": [
+    "FLOWSWITCHLWCO"
+   ],
+   "title": "Flow Switch/LWCO",
+   "meaning": "Optional flow switch or low water cutoff not closing. Manual reset.",
+   "checks": [
+    "Check boiler pump runs on call for heat",
+    "Check for closed valves/obstructions in boiler piping",
+    "Verify system full and purged",
+    "If neither device installed, check jumpers",
+    "Check/replace fuse F3 on control board"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 36-37, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-009"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-010",
+   "code": "Blocked Drain SW",
+   "match": [
+    "BLOCKEDDRAINSW"
+   ],
+   "title": "Blocked Drain SW",
+   "meaning": "Blocked drain switch detected excessive condensate build-up inside unit. Manual reset.",
+   "checks": [
+    "Check condensate tube to floor drain for installation/obstruction",
+    "Inspect and clean condensate trap",
+    "Check wire harness plug",
+    "Replace blocked drain switch if faulty"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 36-37, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-010"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-011",
+   "code": "APS / HEX Temp Sw Open",
+   "match": [
+    "APS",
+    "APSHEXTEMPSWOPEN",
+    "HEXTEMPSWOPEN"
+   ],
+   "title": "APS / HEX Temp Sw Open",
+   "meaning": "Air pressure switch contacts, O-temp heat exchanger switch (286 only) or burner door temperature switch (286 only) opened. Manual reset.",
+   "checks": [
+    "APS: check wiring (C and NC), vent/intake lengths, blockages, reference hoses; inspect/clean burner and HX; replace switch if faulty",
+    "286 O-Temp HEX switch: inspect refractory; check continuity",
+    "286 burner door switch: find and fix root cause before reset; door may be very hot"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 38, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-011"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-012",
+   "code": "Anti-cycling",
+   "match": [
+    "ANTICYCLING"
+   ],
+   "title": "Anti-cycling",
+   "meaning": "Call for heat received too soon after previous call ended (not a lockout).",
+   "checks": [
+    "No action; control releases call after set time or if outlet temp drops quickly"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 38, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-012"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-013",
+   "code": "Flame Fail Ign",
+   "match": [
+    "FLAMEFAILIGN"
+   ],
+   "title": "Flame Fail Ign",
+   "meaning": "Main burner ignition failed after four attempts. Manual reset.",
+   "checks": [
+    "Check gas valve and control harness wiring",
+    "Check spark/flame electrode and grounding",
+    "Check supply gas pressure",
+    "Check gas valve hose to air inlet and vent/air pipes",
+    "Verify 24 VAC at gas valve during ignition; check valve outlet pressure change, replace valve if no change",
+    "Inspect/clean flame sensor, burner, heat exchanger",
+    "Replace control board if needed"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 38-39, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-013"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-014",
+   "code": "Flame Sequence",
+   "match": [
+    "FLAMESEQUENCE"
+   ],
+   "title": "Flame Sequence",
+   "meaning": "Flame circuit sees a flame signal with no flame present. Manual reset.",
+   "checks": [
+    "Check supply voltage polarity",
+    "Check external wiring for voltage feedback",
+    "Clean flame rod",
+    "Check internal wiring",
+    "Replace main control board"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 39, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-014"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-015",
+   "code": "Outlet ARHL",
+   "match": [
+    "OUTLETARHL"
+   ],
+   "title": "Outlet ARHL",
+   "meaning": "Outlet water temperature exceeded automatic reset high limit setting.",
+   "checks": [
+    "Raise auto reset limit if appropriate (max 200 F)",
+    "Verify system full and purged",
+    "Check piping, 120 VAC to pump on call, pump operation",
+    "Check sensor vs Table 3-2A/3-2C",
+    "Replace control board, pump or high limit as needed"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 40, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-015"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-016",
+   "code": "Outlet MRHL",
+   "match": [
+    "OUTLETMRHL"
+   ],
+   "title": "Outlet MRHL",
+   "meaning": "Outlet water temperature exceeded manual reset high limit setting. Manual reset.",
+   "checks": [
+    "Raise manual reset limit if appropriate (max 210 F)",
+    "Same checks as Outlet ARHL"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 40-41, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-016"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-017",
+   "code": "Fan Low/High (Fan Speed Low/High)",
+   "match": [
+    "FANLOWHIGHFANSPEEDLOWHIGH"
+   ],
+   "title": "Fan Low/High (Fan Speed Low/High)",
+   "meaning": "Actual fan RPM 30% from commanded speed. Manual reset.",
+   "checks": [
+    "Check vent/air intake lengths and blockages",
+    "Check fan and control wiring",
+    "Replace fan, then control board",
+    "Check fuse F2"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 41, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-017"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-018",
+   "code": "Sensor Open",
+   "match": [
+    "SENSOROPEN"
+   ],
+   "title": "Sensor Open",
+   "meaning": "Inlet or outlet water temperature sensor disconnected. Manual reset.",
+   "checks": [
+    "Check sensor and wiring",
+    "Measure resistance vs tables p. 35",
+    "Replace sensor if needed"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 41, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-018"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-019",
+   "code": "Sensor Shorted",
+   "match": [
+    "SENSORSHORTED"
+   ],
+   "title": "Sensor Shorted",
+   "meaning": "Inlet or outlet water temperature sensor shorted. Manual reset.",
+   "checks": [
+    "Check sensor and wiring",
+    "Measure resistance vs tables p. 35",
+    "Replace sensor if needed"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 42, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-019"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-020",
+   "code": "Louver Proving Sw",
+   "match": [
+    "LOUVERPROVINGSW"
+   ],
+   "title": "Louver Proving Sw",
+   "meaning": "Optional remote proving switch not making. Manual reset.",
+   "checks": [
+    "Check function of remote devices",
+    "Check for loose/misplaced jumper if no auxiliary switch installed (rest of entry not readable)"
+   ],
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 42, Table 3-4 Fault Messages Displayed on Boiler Interface",
+   "refs": [
+    "P2-BOIL-LOC-020"
+   ],
+   "status": "verified",
+   "notes": "Message name and actions consistent across 3 reads (actions paraphrased by fetch tool). Table 3-4 continues past Louver Proving Sw but text extraction ended there; remaining messages not read."
+  },
+  {
+   "id": "lochinvar-loc-021",
+   "code": "Gas Pressure SW Open",
+   "match": [
+    "GASPRESSURESWOPEN"
+   ],
+   "title": "Gas Pressure SW Open",
+   "meaning": "Low or high gas pressure switch tripped. Manual reset.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-021"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-022",
+   "code": "Low Water Cutoff Open",
+   "match": [
+    "LOWWATERCUTOFFOPEN"
+   ],
+   "title": "Low Water Cutoff Open",
+   "meaning": "The low water cutoff is not making. Manual reset; verify system full and purged; check jumpers if no device.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-022"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-023",
+   "code": "Blocked Drain SW Open",
+   "match": [
+    "BLOCKEDDRAINSWOPEN"
+   ],
+   "title": "Blocked Drain SW Open",
+   "meaning": "Excessive condensate build-up inside the unit.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-023"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-024",
+   "code": "APS Open",
+   "match": [
+    "APSOPEN"
+   ],
+   "title": "APS Open",
+   "meaning": "Blocked flue/inlet pressure switch contacts are open.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-024"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-025",
+   "code": "Anti-cycling",
+   "match": [
+    "ANTICYCLING"
+   ],
+   "title": "Anti-cycling",
+   "meaning": "Call for heat received too quickly after previous call ended.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-025"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-026",
+   "code": "Flame Failure Ignition",
+   "match": [
+    "FLAMEFAILUREIGNITION"
+   ],
+   "title": "Flame Failure Ignition",
+   "meaning": "Main burner ignition not proven. Checks: spark electrode/wiring, spark at view port, grounding, gas pressure 4-14 in. w.c., hose gas valve 1 to air inlet, vent/intake, 120 VAC and wiring to gas valve, valve outlet pressure change, flame sensor, burner.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-026"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-027",
+   "code": "Flame Out of Sequence 1",
+   "match": [
+    "FLAMEOUTOFSEQUENCE1"
+   ],
+   "title": "Flame Out of Sequence 1",
+   "meaning": "Flame detector 1 sees flame signal with no flame present.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-027"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-028",
+   "code": "Flame Out of Sequence 2",
+   "match": [
+    "FLAMEOUTOFSEQUENCE2"
+   ],
+   "title": "Flame Out of Sequence 2",
+   "meaning": "Flame detector 2 sees a flame signal from burner 1.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-028"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-029",
+   "code": "Flame Failure Running 1",
+   "match": [
+    "FLAMEFAILURERUNNING1"
+   ],
+   "title": "Flame Failure Running 1",
+   "meaning": "Unit was running and lost the flame signal (burner 1).",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-029"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-030",
+   "code": "Flame Failure Running 2",
+   "match": [
+    "FLAMEFAILURERUNNING2"
+   ],
+   "title": "Flame Failure Running 2",
+   "meaning": "Unit was running and lost the flame signal (burner 2).",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-030"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-031",
+   "code": "Gas Valve / Relay Failure 1",
+   "match": [
+    "GASVALVE",
+    "GASVALVERELAYFAILURE1",
+    "RELAYFAILURE1"
+   ],
+   "title": "Gas Valve / Relay Failure 1",
+   "meaning": "Main control board did not detect gas valve 1.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-031"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-032",
+   "code": "Gas Valve / Relay Failure 2",
+   "match": [
+    "GASVALVE",
+    "GASVALVERELAYFAILURE2",
+    "RELAYFAILURE2"
+   ],
+   "title": "Gas Valve / Relay Failure 2",
+   "meaning": "Main control board did not detect gas valve 2.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-032"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-033",
+   "code": "Auto Reset High Limit",
+   "match": [
+    "AUTORESETHIGHLIMIT"
+   ],
+   "title": "Auto Reset High Limit",
+   "meaning": "Outlet water temperature exceeded auto reset high limit setting.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-033"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-034",
+   "code": "Manual Reset High Limit Open",
+   "match": [
+    "MANUALRESETHIGHLIMITOPEN"
+   ],
+   "title": "Manual Reset High Limit Open",
+   "meaning": "Outlet water temperature exceeded high limit setting. Manual reset.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-034"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-035",
+   "code": "Fan Speed Low 1",
+   "match": [
+    "FANSPEEDLOW1"
+   ],
+   "title": "Fan Speed Low 1",
+   "meaning": "Fan 1 RPM 30% lower than commanded.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-035"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-036",
+   "code": "Fan Speed Low 2",
+   "match": [
+    "FANSPEEDLOW2"
+   ],
+   "title": "Fan Speed Low 2",
+   "meaning": "Fan 2 RPM 30% lower than commanded.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-036"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-037",
+   "code": "Fan Speed High 1",
+   "match": [
+    "FANSPEEDHIGH1"
+   ],
+   "title": "Fan Speed High 1",
+   "meaning": "Fan 1 RPM 30% higher than commanded.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-037"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-038",
+   "code": "Fan Speed High 2",
+   "match": [
+    "FANSPEEDHIGH2"
+   ],
+   "title": "Fan Speed High 2",
+   "meaning": "Fan 2 RPM 30% higher than commanded.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 45-50, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-038"
+   ],
+   "status": "verified",
+   "notes": "Name and cause consistent across two reads."
+  },
+  {
+   "id": "lochinvar-loc-039",
+   "code": "Louver Proving Sw Open",
+   "match": [
+    "LOUVERPROVINGSWOPEN"
+   ],
+   "title": "Louver Proving Sw Open",
+   "meaning": "An optional remote proving switch is not making.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 51, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-039"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-040",
+   "code": "Flue Temp High",
+   "match": [
+    "FLUETEMPHIGH"
+   ],
+   "title": "Flue Temp High",
+   "meaning": "Stack temperature exceeded the boiler's set parameters.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 51, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-040"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-041",
+   "code": "Delta T High",
+   "match": [
+    "DELTATHIGH"
+   ],
+   "title": "Delta T High",
+   "meaning": "Temperature rise across the heat exchanger exceeded the set parameters.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 51, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-041"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-042",
+   "code": "Outlet Temp High",
+   "match": [
+    "OUTLETTEMPHIGH"
+   ],
+   "title": "Outlet Temp High",
+   "meaning": "Outlet water temperature has exceeded the maximum outlet water temperature.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "pp. 51-52, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-042"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-043",
+   "code": "Rem Ctrl Flt",
+   "match": [
+    "REMCTRLFLT"
+   ],
+   "title": "Rem Ctrl Flt",
+   "meaning": "External control is cycling too often.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 52, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-043"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-044",
+   "code": "Parameters Saved",
+   "match": [
+    "PARAMETERSSAVED"
+   ],
+   "title": "Parameters Saved",
+   "meaning": "Parameters downloaded from a laptop; main control board must be reset.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 52, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-044"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-045",
+   "code": "Service Blk",
+   "match": [
+    "SERVICEBLK"
+   ],
+   "title": "Service Blk",
+   "meaning": "In Service Mode, outlet temperature exceeded 185 F.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 52, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-045"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-046",
+   "code": "Sensor Open",
+   "match": [
+    "SENSOROPEN"
+   ],
+   "title": "Sensor Open",
+   "meaning": "Inlet or outlet water temperature sensor disconnected.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 53, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-046"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-047",
+   "code": "Sensor Shorted",
+   "match": [
+    "SENSORSHORTED"
+   ],
+   "title": "Sensor Shorted",
+   "meaning": "Inlet or outlet water temperature sensor shorted.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 53, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-047"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-048",
+   "code": "Flue Sensor Open",
+   "match": [
+    "FLUESENSOROPEN"
+   ],
+   "title": "Flue Sensor Open",
+   "meaning": "Flue sensor disconnected or removed from flue.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 53, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-048"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-049",
+   "code": "Flue Sensor Shorted",
+   "match": [
+    "FLUESENSORSHORTED"
+   ],
+   "title": "Flue Sensor Shorted",
+   "meaning": "Flue sensor shorted.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 53, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-049"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-050",
+   "code": "Tank Open",
+   "match": [
+    "TANKOPEN"
+   ],
+   "title": "Tank Open",
+   "meaning": "Tank sensor internal limit opened (195 F) or sensor disconnected.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 53, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-050"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  },
+  {
+   "id": "lochinvar-loc-051",
+   "code": "Blower Proving Switch Open 1 / Proof of Closure Switch",
+   "match": [
+    "BLOWERPROVINGSWITCHOPEN1",
+    "BLOWERPROVINGSWITCHOPEN1PROOFOFCLOSURESWITCH",
+    "PROOFOFCLOSURESWITCH"
+   ],
+   "title": "Blower Proving Switch Open 1 / Proof of Closure Switch",
+   "meaning": "Blower proving pressure switch 1 contacts are open.",
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "models": [
+    "FB*"
+   ],
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 53, Table 3G",
+   "refs": [
+    "P2-BOIL-LOC-051"
+   ],
+   "status": "secondary",
+   "notes": "Seen in one read only (second read did not reach this part of the table); page numbers approximate. Table continues past 'Blower Proving Switch Open 2' (not read)."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "lochinvar-loc-004",
+   "title": "Inlet water / system sensor resistance vs temperature (Table 3-2A)",
+   "kind": "sensor_resistance",
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "columns": [
+    "Temp (F)",
+    "Resistance (ohm)"
+   ],
+   "rows": [
+    [
+     50,
+     18780
+    ],
+    [
+     68,
+     12263
+    ],
+    [
+     86,
+     8194
+    ],
+    [
+     104,
+     5592
+    ],
+    [
+     122,
+     3893
+    ],
+    [
+     140,
+     2760
+    ],
+    [
+     158,
+     1990
+    ],
+    [
+     176,
+     1458
+    ],
+    [
+     194,
+     1084
+    ],
+    [
+     212,
+     817
+    ]
+   ],
+   "page": "p. 35, Table 3-2A",
+   "refs": [
+    "P2-BOIL-LOC-004"
+   ],
+   "status": "verified",
+   "notes": "Read three times with different prompts; all rows agree. Manual: if resistance does not closely match the table, replace the sensor. Crest 2500-6000 service manual Table 3B prints the same values (one read)."
+  },
+  {
+   "id": "lochinvar-loc-005",
+   "title": "Outdoor air sensor resistance vs temperature (Table 3-2B)",
+   "kind": "sensor_resistance",
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "columns": [
+    "Temp (F)",
+    "Resistance (ohm)"
+   ],
+   "rows": [
+    [
+     -50,
+     490813
+    ],
+    [
+     -40,
+     336606
+    ],
+    [
+     -30,
+     234196
+    ],
+    [
+     -20,
+     165180
+    ],
+    [
+     -10,
+     118018
+    ],
+    [
+     0,
+     85362
+    ],
+    [
+     10,
+     62465
+    ],
+    [
+     20,
+     46218
+    ],
+    [
+     30,
+     34558
+    ],
+    [
+     40,
+     26099
+    ],
+    [
+     50,
+     19900
+    ],
+    [
+     60,
+     15311
+    ],
+    [
+     70,
+     11883
+    ],
+    [
+     80,
+     9299
+    ]
+   ],
+   "page": "p. 35, Table 3-2B",
+   "refs": [
+    "P2-BOIL-LOC-005"
+   ],
+   "status": "secondary",
+   "notes": "Values agree across three reads, but the PDF text prints the 118,018 row as '10' (minus sign lost); placed at -10 F by sequence. Confirm on the printed manual before relying on that one row."
+  },
+  {
+   "id": "lochinvar-loc-006",
+   "title": "Outlet water sensor (dual element) resistance vs temperature (Table 3-2C): S1a (R/BK and Y wires), S1b (G and Y wires)",
+   "kind": "sensor_resistance",
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "columns": [
+    "Temp (F)",
+    "S1a (ohm)",
+    "S1b (ohm)"
+   ],
+   "rows": [
+    [
+     50,
+     19553,
+     40030
+    ],
+    [
+     68,
+     12690,
+     25030
+    ],
+    [
+     86,
+     8406,
+     16090
+    ],
+    [
+     104,
+     5715,
+     10610
+    ],
+    [
+     122,
+     3958,
+     7166
+    ],
+    [
+     140,
+     2786,
+     4943
+    ],
+    [
+     158,
+     2004,
+     3478
+    ],
+    [
+     176,
+     1464,
+     2492
+    ],
+    [
+     194,
+     1084,
+     1816
+    ],
+    [
+     212,
+     816,
+     1344
+    ]
+   ],
+   "page": "p. 35, Table 3-2C",
+   "refs": [
+    "P2-BOIL-LOC-006"
+   ],
+   "status": "verified",
+   "notes": "Full table read once; spot rows (50/104/140/212 F) re-read and agree. Manual notes flue and outlet sensors have two sensing devices in one housing."
+  },
+  {
+   "id": "lochinvar-loc-007",
+   "title": "Flue sensor (dual element) resistance vs temperature (Table 3-2D): S3a (W/B and Y wires), S3b (PR and Y wires)",
+   "kind": "sensor_resistance",
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "columns": [
+    "Temp (F)",
+    "S3a (ohm)",
+    "S3b (ohm)"
+   ],
+   "rows": [
+    [
+     50,
+     40030,
+     258500
+    ],
+    [
+     68,
+     25030,
+     125500
+    ],
+    [
+     86,
+     16090,
+     80220
+    ],
+    [
+     104,
+     10610,
+     52590
+    ],
+    [
+     122,
+     7166,
+     35270
+    ],
+    [
+     140,
+     4943,
+     24160
+    ],
+    [
+     158,
+     3478,
+     16870
+    ],
+    [
+     176,
+     2492,
+     12000
+    ],
+    [
+     194,
+     1816,
+     8674
+    ],
+    [
+     212,
+     1344,
+     6369
+    ]
+   ],
+   "page": "p. 35, Table 3-2D",
+   "refs": [
+    "P2-BOIL-LOC-007"
+   ],
+   "status": "verified",
+   "notes": "Full table read once; spot rows re-read and agree."
+  },
+  {
+   "id": "lochinvar-loc-056",
+   "title": "Boiler pump flow at 20 F rise (Table 6A): 81: 7.5 GPM/24 ft; 106: 9.8/27; 151: 14.0/20; 211: 19.6/29; 286: 26.5/15",
+   "kind": "specs",
+   "controller": "SMART SYSTEM",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "columns": [
+    "Model",
+    "20F rise GPM",
+    "20F ft head",
+    "25F rise GPM",
+    "25F ft head",
+    "35F rise GPM",
+    "35F ft head"
+   ],
+   "rows": [
+    [
+     81,
+     7.5,
+     24,
+     5.9,
+     15.0,
+     4.2,
+     7.3
+    ],
+    [
+     106,
+     9.8,
+     27,
+     7.7,
+     17.5,
+     5.5,
+     9.3
+    ],
+    [
+     151,
+     14.0,
+     20,
+     11.0,
+     12.8,
+     7.9,
+     9.5
+    ],
+    [
+     211,
+     19.6,
+     29,
+     15.5,
+     19.0,
+     11.0,
+     9.1
+    ],
+    [
+     286,
+     26.5,
+     15,
+     21.0,
+     11.5,
+     15.0,
+     7.3
+    ]
+   ],
+   "page": "p. 38, Table 6A",
+   "refs": [
+    "P2-BOIL-LOC-056"
+   ],
+   "status": "secondary",
+   "notes": "Single read; boiler-side pump sizing table (flow vs head) for 20/25/35 F rise, with 20 ft piping, 4 elbows, 2 ball valves. Minimum-flow figure FIG. 6-3 is an image and was not readable."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Lochinvar",
+   "id": "lochinvar-loc-052",
+   "kind": "spec",
+   "title": "Gas supply pressure (Crest): minimum 4 in. w.c. flowing, maximum 14 in. w.c. lockup or firing (NG and LP)",
+   "value": "Min 4 in. w.c. (natural and LP) with gas flowing; max 14 in. w.c. no flow (lockup) or boiler on",
+   "models": [
+    "FB*"
+   ],
+   "controller": "SMART SYSTEM w/CON-X-US",
+   "applies_to_text": "Crest (2500-6000). models as printed: FBN2500-FBN6000. Source scope: document covers Crest models 2500-6000; Crest 751-2001 and other lines not checked",
+   "page": "p. 41",
+   "text": "Min 4 in. w.c. (natural and LP) with gas flowing; max 14 in. w.c. no flow (lockup) or boiler on",
+   "refs": [
+    "P2-BOIL-LOC-052"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Lochinvar",
+   "id": "lochinvar-loc-053",
+   "kind": "spec",
+   "title": "Gas supply pressure (Knight per fault table): NG 4-14 in. w.c.; LP 8-14 in. w.c.",
+   "value": "natural gas 4-14 in. w.c.; LP 8-14 in. w.c.",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "controller": "SMART SYSTEM",
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "pp. 36-39, Table 3-4 (Gas Pressure SW and Flame Fail Ign entries)",
+   "text": "natural gas 4-14 in. w.c.; LP 8-14 in. w.c. Values given inside fault-table corrective actions; consistent across reads.",
+   "refs": [
+    "P2-BOIL-LOC-053"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Lochinvar",
+   "id": "lochinvar-loc-054",
+   "kind": "note",
+   "title": "High altitude: standard Knight sea level to 4,500 ft, derates 4% per 1,000 ft; high-altitude Knight 3,000-12,000 ft, derates 2% per 1,000 ft, different control module and high-altitude label",
+   "value": "Standard: 0-4,500 ft, 4%/1,000 ft. High altitude model: 3,000-12,000 ft, 2%/1,000 ft",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "controller": "SMART SYSTEM",
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 7, Notes 5 and 6",
+   "text": "Standard: 0-4,500 ft, 4%/1,000 ft. High altitude model: 3,000-12,000 ft, 2%/1,000 ft At about 5,000 ft a standard Knight is outside its listed range: verify the high-altitude label on site. Derate values assume CO2 adjusted to recommended levels.",
+   "refs": [
+    "P2-BOIL-LOC-054"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Lochinvar",
+   "id": "lochinvar-loc-055",
+   "kind": "note",
+   "title": "Pump temperature rise decreases 3% per 1,000 ft elevation; installer must keep system flow at or above boiler minimum flow",
+   "value": "3% per 1,000 ft",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "controller": "SMART SYSTEM",
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "pp. 37-38, Section 6 Hydronic piping, Table 6A notes",
+   "text": "3% per 1,000 ft",
+   "refs": [
+    "P2-BOIL-LOC-055"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Lochinvar",
+   "id": "lochinvar-loc-057",
+   "kind": "note",
+   "title": "Glycol: use only inhibited propylene glycol formulated for hydronic systems; never automotive antifreeze; ethylene glycol is toxic and can attack gaskets; test system fluid at least yearly",
+   "value": "inhibited propylene glycol only; test at least once a year",
+   "applies_to_text": "Knight 81-286; Crest. models as printed: KBN081-KBN286; FBN2500-FBN6000. Source scope: stated in Knight 81-286 I&O and Crest I&O/service manuals; no maximum concentration given in the parts read",
+   "page": "Knight I&O p. 3 and p. 35; Crest I&O p. 24",
+   "text": "inhibited propylene glycol only; test at least once a year No maximum % or refractometer method found in the Lochinvar pages read.",
+   "refs": [
+    "P2-BOIL-LOC-057"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Lochinvar",
+   "id": "lochinvar-loc-058",
+   "kind": "spec",
+   "title": "Minimum system pressure on T&P gauge 12 psi; makeup water not over 5% of system volume per year",
+   "value": "min 12 psi; makeup <= 5%/yr",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "controller": "SMART SYSTEM",
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "pp. 36-37",
+   "text": "min 12 psi; makeup <= 5%/yr Single read.",
+   "refs": [
+    "P2-BOIL-LOC-058"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Lochinvar",
+   "id": "lochinvar-loc-059",
+   "kind": "setpoint",
+   "title": "Freeze protection (pump on / burner on) settings: range -3 to 45 F; burner-on default 37 F",
+   "value": "min -3 F, max 45 F; Freeze Protection Burner On default 37 F",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "controller": "SMART SYSTEM",
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "pp. 20-21",
+   "text": "min -3 F, max 45 F; Freeze Protection Burner On default 37 F Single read.",
+   "refs": [
+    "P2-BOIL-LOC-059"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Lochinvar",
+   "id": "lochinvar-loc-060",
+   "kind": "spec",
+   "title": "Flame signal at least 10 microamps at high fire",
+   "value": "10 uA minimum at high fire",
+   "models": [
+    "KBN081",
+    "KBN106",
+    "KBN151",
+    "KBN211",
+    "KBN286",
+    "KBL*"
+   ],
+   "controller": "SMART SYSTEM",
+   "applies_to_text": "Knight (wall/floor, 81-286). Source scope: document covers Knight models 81-286; other Knight sizes (Knight XL) and other Lochinvar lines not checked",
+   "page": "p. 32",
+   "text": "10 uA minimum at high fire Single read; seen in fetch-tool summary, verbatim wording not captured.",
+   "refs": [
+    "P2-BOIL-LOC-060"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "references": [
+  "P2-BOIL-LOC-001",
+  "P2-BOIL-LOC-002",
+  "P2-BOIL-LOC-003",
+  "P2-BOIL-LOC-004",
+  "P2-BOIL-LOC-005",
+  "P2-BOIL-LOC-006",
+  "P2-BOIL-LOC-007",
+  "P2-BOIL-LOC-008",
+  "P2-BOIL-LOC-009",
+  "P2-BOIL-LOC-010",
+  "P2-BOIL-LOC-011",
+  "P2-BOIL-LOC-012",
+  "P2-BOIL-LOC-013",
+  "P2-BOIL-LOC-014",
+  "P2-BOIL-LOC-015",
+  "P2-BOIL-LOC-016",
+  "P2-BOIL-LOC-017",
+  "P2-BOIL-LOC-018",
+  "P2-BOIL-LOC-019",
+  "P2-BOIL-LOC-020",
+  "P2-BOIL-LOC-021",
+  "P2-BOIL-LOC-022",
+  "P2-BOIL-LOC-023",
+  "P2-BOIL-LOC-024",
+  "P2-BOIL-LOC-025",
+  "P2-BOIL-LOC-026",
+  "P2-BOIL-LOC-027",
+  "P2-BOIL-LOC-028",
+  "P2-BOIL-LOC-029",
+  "P2-BOIL-LOC-030",
+  "P2-BOIL-LOC-031",
+  "P2-BOIL-LOC-032",
+  "P2-BOIL-LOC-033",
+  "P2-BOIL-LOC-034",
+  "P2-BOIL-LOC-035",
+  "P2-BOIL-LOC-036",
+  "P2-BOIL-LOC-037",
+  "P2-BOIL-LOC-038",
+  "P2-BOIL-LOC-039",
+  "P2-BOIL-LOC-040",
+  "P2-BOIL-LOC-041",
+  "P2-BOIL-LOC-042",
+  "P2-BOIL-LOC-043",
+  "P2-BOIL-LOC-044",
+  "P2-BOIL-LOC-045",
+  "P2-BOIL-LOC-046",
+  "P2-BOIL-LOC-047",
+  "P2-BOIL-LOC-048",
+  "P2-BOIL-LOC-049",
+  "P2-BOIL-LOC-050",
+  "P2-BOIL-LOC-051",
+  "P2-BOIL-LOC-052",
+  "P2-BOIL-LOC-053",
+  "P2-BOIL-LOC-054",
+  "P2-BOIL-LOC-055",
+  "P2-BOIL-LOC-056",
+  "P2-BOIL-LOC-057",
+  "P2-BOIL-LOC-058",
+  "P2-BOIL-LOC-059",
+  "P2-BOIL-LOC-060"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 42,
+   "secondary": 18
+  },
+  "documents_read": [
+   {
+    "title": "Knight Service Manual, Models 81-286",
+    "doc_number": "KBII-SER_100161472_2000013391",
+    "revision": "Rev K",
+    "publisher": "Lochinvar",
+    "url": "https://assets.lochinvar.com/damroot/Original/10014/662034KBII-SER%20Rev%20K_100161472_2000013391%20(Water%20Chemistry).pdf",
+    "hosted_by": "assets.lochinvar.com"
+   },
+   {
+    "title": "Crest Service Manual w/CON-X-US Interface, Models 2500-6000",
+    "doc_number": "FB-SER_100161013_2000004598",
+    "revision": "Rev R",
+    "publisher": "Lochinvar",
+    "url": "https://assets.lochinvar.com/damroot/Original/10014/551913FB-SER_100161013_2000004598 Rev R (Water Chemistry).pdf",
+    "hosted_by": "assets.lochinvar.com"
+   },
+   {
+    "title": "Knight Installation & Operation Manual, Models 81-286",
+    "doc_number": "KBII-I-O_100161470_2000013387",
+    "revision": "Rev AA",
+    "publisher": "Lochinvar",
+    "url": "https://assets.lochinvar.com/damroot/Original/10014/KBII-I-O Rev AA_100161470_2000013387 (8808).pdf",
+    "hosted_by": "assets.lochinvar.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 60 items from 3 document(s): 44 fault / alarm codes, 5 tables, 2 manufacturer checks, 1 maintenance items, 8 setpoints, specs, parameters and notes.",
+   "All Lochinvar research (boiler-hot-water): Knight 81-286: low-flow test (55/60 F delta T, resolves phase 1 item), all four sensor tables, 13 fault messages, HX cleaning trigger, altitude rules, pump/flow table, glycol type. Crest 751-6001: low-flow test (70/80 F, two manuals), 31 fault messages (18 double-read), gas pressure."
+  ],
+  "missing": [
+   "All Lochinvar research (boiler-hot-water): Combustion CO2/O2 tables for Crest/Armor/FTXL (later pages not reached by text extraction); Knight combustion Table 3-5 is in phase 1 (C8). Water chemistry numbers (pH, hardness, chlorides) not reached in Lochinvar PDFs. Armor and FTXL not researched. Knight fault table beyond 'Louver Proving Sw' not readable. Glycol max %."
+  ],
+  "blocked": [
+   "All Lochinvar research (boiler-hot-water): Text extraction of Lochinvar PDFs stops around p. 39-54 (WebFetch); Knight I&O (KBII-I-O Rev AA) start-up/combustion pp. 57-63 and Crest I&O start-up not readable."
+  ]
+ },
+ "description": "Lochinvar add-on for Hot water boiler (closed loop): 60 entries read in Lochinvar documents (42 verified, 18 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 42, secondary 18. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

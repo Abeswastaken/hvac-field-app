@@ -1,0 +1,233 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "boiler-steam-low-pressure--weil-mclain",
+ "version": "1.0.0",
+ "title": "Weil-McLain add-on: Low-pressure steam boiler",
+ "extends": "boiler-steam-low-pressure@1.1.0",
+ "equipment_types": [
+  "boiler_steam"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Weil-McLain",
+  "models": [
+   "*"
+  ],
+  "scope_note": "Families the research looked at for Weil-McLain: EG/PEG Series 7; EG/PEG/EGH Series 5; Evergreen Series 2. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "modes": [],
+ "sections": [
+  {
+   "id": "weil_mclain_mfg_checks",
+   "title": "Weil-McLain: manufacturer checks",
+   "description": "Checks from Weil-McLain documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "weil_mclain_wm_002",
+    "weil_mclain_wm_005"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "weil_mclain_wm_002",
+   "label": "Skim new steam boiler: 1-1/2 in. pipe from skim tapping to drain, water line at midpoint of skim tapping, fire below steaming rate, feed water, skim until discharge is clear (may take several hours)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-WM-002"
+   ],
+   "tags": [
+    "manufacturer",
+    "weil-mclain"
+   ],
+   "help": "Steps: 1) Pipe 1-1/2 in. from skim tapping to floor drain. 2) Set water line to midpoint of skim tapping (Figure 5). 3) Fire boiler, keep temperature below steaming rate; cycle burners to prevent pressure rise. 4) Feed water to hold level; skim until discharge is clear (may take several hours). 5) Drain warm (not hot); flush interior under full pressure until clear. 6) Remove skim piping, plug tapping. 7) Refill with fresh water to water line; steam 15 min to drive off dissolved gases; stop burners. 8) Check traps and air vents. 9) Repeat after several weeks of operation if needed. Applies to: EG/PEG/EGH Series 5 (steam). Source scope: document covers EG/PEG/EGH Series 5 (EGH = steam); Series 7 and other lines not checked Source: p. 25, Start-up, cleaning steam boilers.",
+   "target": {
+    "kind": "info",
+    "text": "Skim new steam boiler: 1-1/2 in. pipe from skim tapping to drain, water line at midpoint of skim tapping, fire below steaming rate, feed water, skim until discharge is clear (may take several hours)",
+    "status": "verified",
+    "refs": [
+     "P2-BOIL-WM-002"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "EGH-*",
+       "EG-*",
+       "PEG-*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "weil_mclain_wm_005",
+   "label": "LWCO blowdown line piped near floor close to floor drain; never plugged, valved or obstructed; feeders not for primary low-water control",
+   "type": "passfail",
+   "source_refs": [
+    "P2-BOIL-WM-005"
+   ],
+   "tags": [
+    "manufacturer",
+    "weil-mclain"
+   ],
+   "help": "Applies to: EG/PEG Series 7 (steam). Source scope: document covers EG and PEG Series 7 gas steam/water boilers; other Weil-McLain steam lines not checked Source: p. 28.",
+   "target": {
+    "kind": "info",
+    "text": "LWCO blowdown line piped near floor close to floor drain; never plugged, valved or obstructed; feeders not for primary low-water control",
+    "status": "verified",
+    "refs": [
+     "P2-BOIL-WM-005"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "EG-*",
+       "PEG-*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Weil-McLain",
+   "id": "weil-mclain-wm-001",
+   "kind": "spec",
+   "title": "Steam header: minimum 24 in. from water line to bottom of header; steam supply on same end as controls; offset header to prevent bending at section tappings",
+   "value": "24 in. minimum, water line to bottom of header",
+   "models": [
+    "EG-*",
+    "PEG-*"
+   ],
+   "applies_to_text": "EG/PEG Series 7 (steam). Source scope: document covers EG and PEG Series 7 gas steam/water boilers; other Weil-McLain steam lines not checked",
+   "page": "p. 24, Table 7 note and Figure 21",
+   "text": "24 in. minimum, water line to bottom of header Phase 1 had this (C10c); same 24 in. figure printed in EG/PEG/EGH Series 5 manual (WM-S2 p. 17). Equalizer sizes in Table 7 garbled in extraction; Hartford loop dimension not legible.",
+   "refs": [
+    "P2-BOIL-WM-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Weil-McLain",
+   "id": "weil-mclain-wm-003",
+   "kind": "spec",
+   "title": "Steam gauge glass level: fill to normal water line, halfway up gauge glass; operating no more than 1/2 glass and not less than 1/4 in. above bottom of glass",
+   "value": "normal = 1/2 glass; operating limits: <= 1/2 glass, >= 1/4 in. above bottom",
+   "models": [
+    "EGH-*",
+    "EG-*",
+    "PEG-*"
+   ],
+   "applies_to_text": "EG/PEG/EGH Series 5 (steam). Source scope: document covers EG/PEG/EGH Series 5 (EGH = steam); Series 7 and other lines not checked",
+   "page": "pp. 24-25",
+   "text": "normal = 1/2 glass; operating limits: <= 1/2 glass, >= 1/4 in. above bottom Read twice, consistent.",
+   "refs": [
+    "P2-BOIL-WM-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Weil-McLain",
+   "id": "weil-mclain-wm-004",
+   "kind": "spec",
+   "title": "Hydrostatic test steam boilers at 45-55 psi; inlet gas pressure 5-13 in. w.c.; manifold 3.5 in. w.c. (natural gas)",
+   "value": "hydro test 45-55 psi; gas inlet 5 in. w.c. min / 13 in. w.c. max; manifold 3-1/2 in. w.c.",
+   "models": [
+    "EG-*",
+    "PEG-*"
+   ],
+   "applies_to_text": "EG/PEG Series 7 (steam). Source scope: document covers EG and PEG Series 7 gas steam/water boilers; other Weil-McLain steam lines not checked",
+   "page": "p. 15 (hydro test); p. 30 (gas pressures)",
+   "text": "hydro test 45-55 psi; gas inlet 5 in. w.c. min / 13 in. w.c. max; manifold 3-1/2 in. w.c. Gas figures seen once in fetch summary. EGH Series 5 manual gives manifold NAT 3.5 in. w.c., LP 10.0 in. w.c. (WM-S2 p. 27).",
+   "refs": [
+    "P2-BOIL-WM-004"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Weil-McLain",
+   "id": "weil-mclain-wm-006",
+   "kind": "spec",
+   "title": "Steam limit control maximum setting 15 psi (240 F for water); test controls with burners firing (burners must go off)",
+   "value": "max 15 psi steam limit",
+   "models": [
+    "EGH-*"
+   ],
+   "applies_to_text": "EG/PEG/EGH Series 5 (steam). Source scope: document covers EG/PEG/EGH Series 5 (EGH = steam); Series 7 and other lines not checked",
+   "page": "p. 27 (checkout); p. 14",
+   "text": "max 15 psi steam limit Single read; 15 psi max limit wording paraphrased by fetch tool.",
+   "refs": [
+    "P2-BOIL-WM-006"
+   ],
+   "status": "secondary"
+  }
+ ],
+ "references": [
+  "P2-BOIL-WM-001",
+  "P2-BOIL-WM-002",
+  "P2-BOIL-WM-003",
+  "P2-BOIL-WM-004",
+  "P2-BOIL-WM-005",
+  "P2-BOIL-WM-006"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 4,
+   "secondary": 2
+  },
+  "documents_read": [
+   {
+    "title": "EG/PEG Series 7 Natural Gas-Fired Boilers, Boiler Manual",
+    "doc_number": "550-100-225",
+    "revision": "0425",
+    "date": "2025-04",
+    "publisher": "Weil-McLain",
+    "url": "https://www.weil-mclain.com/wp-content/uploads/EG-Series-7-Boiler-Manual-0425.pdf",
+    "hosted_by": "weil-mclain.com"
+   },
+   {
+    "title": "EG/PEG/EGH Series 5 Gas-Fired Boilers, Boiler Manual (file EGH-Boiler-Manual.pdf; cover reads Control Supplement and Gas Control Parts)",
+    "doc_number": "550-142-905",
+    "revision": "0319",
+    "date": "2019-03",
+    "publisher": "Weil-McLain",
+    "url": "https://www.weil-mclain.com/wp-content/uploads/EGH-Boiler-Manual.pdf",
+    "hosted_by": "weil-mclain.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 6 items from 2 document(s): 2 manufacturer checks, 4 setpoints, specs, parameters and notes.",
+   "All Weil-McLain research (boiler-hot-water, boiler-steam-low-pressure): Steam: header height, skimming procedure (resolves open item), gauge glass levels, LWCO blowdown piping, hydro test. Evergreen S2: min flow table, design temperature rise by size and 50 F firing-rate reduction, glycol restriction, altitude parameter."
+  ],
+  "missing": [
+   "All Weil-McLain research (boiler-hot-water, boiler-steam-low-pressure): Combustion CO2/CO targets (Evergreen boiler manual 550-100-579 and Evergreen 70-155 manual pp. 91-92 beyond extraction cap); Evergreen fault/lockout code list; Hartford loop dimension (figure label '2\"' garbled); Ultra, SlimFit, CGa not researched; sensor resistance tables; approved freeze fluid list and max %."
+  ],
+  "blocked": [
+   "All Weil-McLain research (boiler-hot-water, boiler-steam-low-pressure): Evergreen-Series-2-Boiler-Manual-0126.pdf (weil-mclain.com) returned client error; partstown copy WLCM-220-299-300-399_iom.pdf client error; long Weil-McLain PDFs truncated by fetch text cap at about 100k characters."
+  ]
+ },
+ "description": "Weil-McLain add-on for Low-pressure steam boiler: 6 entries read in Weil-McLain documents (4 verified, 2 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 4, secondary 2. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

@@ -1,0 +1,2522 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "vfd--abb",
+ "version": "1.0.0",
+ "title": "ABB add-on: Variable frequency drive",
+ "extends": "vfd@1.1.0",
+ "equipment_types": [
+  "vfd"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "ABB",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "ABB Drives"
+  ],
+  "match_asset": {
+   "make": [
+    "drive_make",
+    "make"
+   ],
+   "model": [
+    "drive_model",
+    "model"
+   ]
+  },
+  "controllers": [
+   "ACH580 HVAC control program"
+  ],
+  "scope_note": "Families the research looked at for ABB: ACH580; ACS580; ACS880. Each entry carries its own model scope; an entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "drive_make",
+   "label": "Drive make",
+   "type": "text"
+  },
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "abb_mfg_maint",
+   "title": "ABB: manufacturer maintenance",
+   "description": "Maintenance items from ABB documents.",
+   "modes": [
+    "comprehensive"
+   ],
+   "fields": [
+    "abb_abb_069",
+    "abb_abb_070",
+    "abb_abb_071"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "abb_abb_069",
+   "label": "Annual drive inspection (user)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-VFD-ABB-069"
+   ],
+   "tags": [
+    "manufacturer",
+    "abb"
+   ],
+   "help": "Value: Annually: tightness of terminals; dustiness, corrosion and temperature; heat sink cleaning. Applies to: ACH580-01 / ACS580-01 0.75-250 kW. Source scope: Rev C (2014) applies to ACS580-01 and ACH580-01 0.75-250 kW. Source: Maintenance schedule (1 page).",
+   "target": {
+    "kind": "info",
+    "text": "Annually: tightness of terminals; dustiness, corrosion and temperature; heat sink cleaning",
+    "status": "verified",
+    "refs": [
+     "P2-VFD-ABB-069"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:drive_model",
+        "op": "empty"
+       },
+       {
+        "field": "asset:model",
+        "op": "empty"
+       }
+      ]
+     },
+     {
+      "field": "asset:drive_model",
+      "op": "glob",
+      "value": [
+       "ACS580-01*",
+       "ACH580-01*"
+      ]
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "ACS580-01*",
+       "ACH580-01*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "abb_abb_070",
+   "label": "Cooling fan and DC capacitor replacement intervals",
+   "type": "passfail",
+   "source_refs": [
+    "P2-VFD-ABB-070"
+   ],
+   "tags": [
+    "manufacturer",
+    "abb"
+   ],
+   "help": "Value: Not verified: replacement markers present but their year columns could not be read. Applies to: ACH580-01 / ACS580-01. Source scope: Rev C (2014) schedule; Rev N (2023) splits main fans R0-R5 and R6-R9 LONGLIFE. Source: Maintenance schedule table.",
+   "target": {
+    "kind": "info",
+    "text": "Not verified: replacement markers present but their year columns could not be read",
+    "status": "unverified",
+    "refs": [
+     "P2-VFD-ABB-070"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:drive_model",
+        "op": "empty"
+       },
+       {
+        "field": "asset:model",
+        "op": "empty"
+       }
+      ]
+     },
+     {
+      "field": "asset:drive_model",
+      "op": "glob",
+      "value": [
+       "ACS580-01*",
+       "ACH580-01*"
+      ]
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "ACS580-01*",
+       "ACH580-01*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "abb_abb_071",
+   "label": "Cooling fan run-time counter",
+   "type": "passfail",
+   "source_refs": [
+    "P2-VFD-ABB-071"
+   ],
+   "tags": [
+    "manufacturer",
+    "abb"
+   ],
+   "help": "Value: Warning A88F Cooling fan is raised when the fan maintenance timer limit is exceeded; 05.04 Fan on-time counter shows fan running time. Applies to: ACH580. Source scope: ACH580 HVAC control program (ACH580-31 IOM). Source: p. 57.",
+   "target": {
+    "kind": "info",
+    "text": "Warning A88F Cooling fan is raised when the fan maintenance timer limit is exceeded; 05.04 Fan on-time counter shows fan running time",
+    "status": "verified",
+    "refs": [
+     "P2-VFD-ABB-071"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "all": [
+       {
+        "field": "asset:drive_model",
+        "op": "empty"
+       },
+       {
+        "field": "asset:model",
+        "op": "empty"
+       }
+      ]
+     },
+     {
+      "field": "asset:drive_model",
+      "op": "glob",
+      "value": [
+       "ACH580-*"
+      ]
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "ACH580-*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "abb-abb-001",
+   "code": "A2A1 / 2281",
+   "match": [
+    "2281",
+    "A2A1",
+    "A2A12281"
+   ],
+   "title": "Current calibration (QISG short list)",
+   "meaning": "Warning: current calibration is done at the next start. Fault: output phase current measurement fault.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-001"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-002",
+   "code": "A2B1 / 2310",
+   "match": [
+    "2310",
+    "A2B1",
+    "A2B12310"
+   ],
+   "title": "Overcurrent (QISG short list)",
+   "meaning": "Output current is more than the internal limit; can also be caused by an earth fault or phase loss.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-002"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-003",
+   "code": "A2B3 / 2330",
+   "match": [
+    "2330",
+    "A2B3",
+    "A2B32330"
+   ],
+   "title": "Earth leakage (QISG short list)",
+   "meaning": "Load unbalance, typically caused by an earth fault in the motor or motor cable.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-003"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-004",
+   "code": "A2B4 / 2340",
+   "match": [
+    "2340",
+    "A2B4",
+    "A2B42340"
+   ],
+   "title": "Short circuit (QISG short list)",
+   "meaning": "Short circuit in the motor or motor cable.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-004"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-005",
+   "code": "3130",
+   "match": [
+    "3130"
+   ],
+   "title": "Input phase loss (QISG short list)",
+   "meaning": "DC circuit voltage oscillates due to a missing input power line phase.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-005"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-006",
+   "code": "3181",
+   "match": [
+    "3181"
+   ],
+   "title": "Wiring or earth fault (QISG short list)",
+   "meaning": "Incorrect input and motor cable connection.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-006"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-007",
+   "code": "A3A1 / 3210",
+   "match": [
+    "3210",
+    "A3A1",
+    "A3A13210"
+   ],
+   "title": "DC link overvoltage (QISG short list)",
+   "meaning": "Intermediate DC circuit voltage is too high.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-007"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-008",
+   "code": "A3A2 / 3220",
+   "match": [
+    "3220",
+    "A3A2",
+    "A3A23220"
+   ],
+   "title": "DC link undervoltage (QISG short list)",
+   "meaning": "Intermediate DC circuit voltage is too low.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-008"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-009",
+   "code": "3381",
+   "match": [
+    "3381"
+   ],
+   "title": "Output phase loss (QISG short list)",
+   "meaning": "All three phases are not connected to the motor.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-009"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-010",
+   "code": "5090",
+   "match": [
+    "5090"
+   ],
+   "title": "STO hardware failure (QISG short list)",
+   "meaning": "STO hardware diagnostics detected a hardware failure. Contact ABB.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-010"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-011",
+   "code": "A5A0 / 5091",
+   "match": [
+    "5091",
+    "A5A0",
+    "A5A05091"
+   ],
+   "title": "Safe torque off (QISG short list)",
+   "meaning": "The Safe torque off (STO) function is active.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-011"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-012",
+   "code": "A7CE / 6681",
+   "match": [
+    "6681",
+    "A7CE",
+    "A7CE6681"
+   ],
+   "title": "EFB comm loss (QISG short list)",
+   "meaning": "Break in embedded fieldbus communication.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-012"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-013",
+   "code": "A7C1 / 7510",
+   "match": [
+    "7510",
+    "A7C1",
+    "A7C17510"
+   ],
+   "title": "FBA A communication (QISG short list)",
+   "meaning": "Communication lost between drive (or PLC) and fieldbus adapter.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-013"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-014",
+   "code": "A7AB",
+   "match": [
+    "A7AB"
+   ],
+   "title": "Extension I/O configuration failure (QISG short list)",
+   "meaning": "Installed C-type module is not the same as configured, or communication error between drive and module.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-014"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-015",
+   "code": "AFF6",
+   "match": [
+    "AFF6"
+   ],
+   "title": "Identification run (QISG short list)",
+   "meaning": "Motor ID run occurs at the next start.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-015"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-016",
+   "code": "FA81",
+   "match": [
+    "FA81"
+   ],
+   "title": "Safe torque off 1 (QISG short list)",
+   "meaning": "Safe torque off circuit 1 is broken.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-016"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-017",
+   "code": "FA82",
+   "match": [
+    "FA82"
+   ],
+   "title": "Safe torque off 2 (QISG short list)",
+   "meaning": "Safe torque off circuit 2 is broken.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: Short list printed in the ACH580-01 quick installation and start-up guides (NEC Rev C and IEC IP66 Rev A agree on codes, names and descriptions). QISG gives no 'what to do' column; see the IOM rows for checks.",
+   "page": "Warnings and faults table",
+   "refs": [
+    "P2-VFD-ABB-017"
+   ],
+   "status": "verified",
+   "notes": "Second read: ABB-S2 (ACH580-01 NEC QISG 3AXD50000788286 Rev C) gave the same codes and names; its descriptions were paraphrased by the fetch tool but matched. Warning code / fault code pairs are as the QISG table pairs them."
+  },
+  {
+   "id": "abb-abb-018",
+   "code": "64FF",
+   "match": [
+    "64FF"
+   ],
+   "title": "Fault reset",
+   "meaning": "A fault has been reset from the panel, Drive composer PC tool, fieldbus or I/O.",
+   "checks": [
+    "Event. Informative only."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 51",
+   "refs": [
+    "P2-VFD-ABB-018"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-019",
+   "code": "A2B1",
+   "match": [
+    "A2B1"
+   ],
+   "title": "Overcurrent (warning)",
+   "meaning": "Output current has exceeded internal fault limit; may also be caused by an earth fault or supply phase loss.",
+   "checks": [
+    "Check motor load.",
+    "Check acceleration times (group 23 speed ramp or group 28 frequency reference chain); also 46.01 Speed scaling, 46.02 Frequency scaling, 46.03 Torque scaling.",
+    "Check motor and motor cable (including phasing and delta/star connection).",
+    "Check for an earth fault: measure insulation resistance of motor and motor cable (Hardware manual, Checking the insulation of the assembly).",
+    "Check there are no contactors opening and closing in the motor cable.",
+    "Check group 99 start-up data matches the motor rating plate.",
+    "Check there are no power factor correction capacitors or surge absorbers in the motor cable."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 51",
+   "refs": [
+    "P2-VFD-ABB-019"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-020",
+   "code": "A2B3",
+   "match": [
+    "A2B3"
+   ],
+   "title": "Earth leakage (warning)",
+   "meaning": "Drive has detected load unbalance typically due to earth fault in motor or motor cable.",
+   "checks": [
+    "Check there are no power factor correction capacitors or surge absorbers in the motor cable.",
+    "Measure insulation resistance of motor and motor cable for an earth fault.",
+    "If an earth fault is found, fix or change the motor cable and/or motor.",
+    "If no earth fault can be detected, contact ABB."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 51",
+   "refs": [
+    "P2-VFD-ABB-020"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-021",
+   "code": "A2B4",
+   "match": [
+    "A2B4"
+   ],
+   "title": "Short circuit (warning)",
+   "meaning": "Short-circuit in motor cable(s) or motor.",
+   "checks": [
+    "Check motor and motor cable for cabling errors.",
+    "Check motor and motor cable (including phasing and delta/star connection).",
+    "Measure insulation resistance of motor and motor cable for an earth fault.",
+    "Check there are no power factor correction capacitors or surge absorbers in the motor cable."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 52",
+   "refs": [
+    "P2-VFD-ABB-021"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-022",
+   "code": "A2BA",
+   "match": [
+    "A2BA"
+   ],
+   "title": "IGBT overload",
+   "meaning": "Excessive IGBT junction to case temperature; protects the IGBTs and can be activated by a short circuit in the motor cable.",
+   "checks": [
+    "Check motor cable.",
+    "Check ambient conditions.",
+    "Check air flow and fan operation.",
+    "Check heatsink fins for dust pick-up.",
+    "Check motor power against drive power."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 52",
+   "refs": [
+    "P2-VFD-ABB-022"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-023",
+   "code": "A3A1",
+   "match": [
+    "A3A1"
+   ],
+   "title": "DC link overvoltage (warning)",
+   "meaning": "Intermediate circuit DC voltage too high (when the drive is stopped).",
+   "checks": [
+    "Check the supply voltage setting, parameter 95.01 Supply voltage (a wrong setting may make the motor rush uncontrollably or overload the brake chopper/resistor).",
+    "Check the supply voltage.",
+    "If the problem persists, contact ABB."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 52",
+   "refs": [
+    "P2-VFD-ABB-023"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-024",
+   "code": "A3A2",
+   "match": [
+    "A3A2"
+   ],
+   "title": "DC link undervoltage (warning)",
+   "meaning": "Intermediate circuit DC voltage too low (when the drive is stopped).",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 52",
+   "refs": [
+    "P2-VFD-ABB-024"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-025",
+   "code": "A3AA",
+   "match": [
+    "A3AA"
+   ],
+   "title": "DC not charged",
+   "meaning": "The voltage of the intermediate DC circuit has not yet risen to operating level.",
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 52",
+   "refs": [
+    "P2-VFD-ABB-025"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-026",
+   "code": "A491",
+   "match": [
+    "A491"
+   ],
+   "title": "External temperature 1",
+   "meaning": "Measured temperature 1 has exceeded warning limit.",
+   "checks": [
+    "Check the value of parameter 35.02 Measured temperature 1.",
+    "Check the cooling of the motor (or other equipment whose temperature is being measured).",
+    "Check the value of 35.13 Temperature 1 warning limit."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 52",
+   "refs": [
+    "P2-VFD-ABB-026"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-027",
+   "code": "A4A1",
+   "match": [
+    "A4A1"
+   ],
+   "title": "IGBT overtemperature",
+   "meaning": "Estimated drive IGBT temperature is excessive.",
+   "checks": [
+    "Check ambient conditions.",
+    "Check air flow and fan operation.",
+    "Check heatsink fins for dust pick-up.",
+    "Check motor power against drive power."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 53",
+   "refs": [
+    "P2-VFD-ABB-027"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-028",
+   "code": "A4A9",
+   "match": [
+    "A4A9"
+   ],
+   "title": "Cooling",
+   "meaning": "Drive module temperature is excessive.",
+   "checks": [
+    "Check ambient temperature; above 40 C/104 F (IP21 R4-R9) or 50 C/122 F (IP21 R0-R9) make sure load current does not exceed the derated load capacity.",
+    "IP55 frames: check derating temperatures in the Hardware manual (Technical data, Derating).",
+    "Check drive module cooling air flow and fan operation.",
+    "Check inside of cabinet and heatsink for dust pick-up; clean whenever necessary."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 53",
+   "refs": [
+    "P2-VFD-ABB-028"
+   ],
+   "status": "secondary",
+   "notes": "The frame ranges in the quote are as printed (R4-R9 at 40 C and R0-R9 at 50 C overlap); confirm in the drive's hardware manual. Read twice (list pass and detail pass) with matching text. Spot check: the frame ranges printed in the source look internally inconsistent (R4...R9 at 40 C, R0...R9 at 50 C); confirm in the drive's hardware manual. Erratum: Spot check: source's own frame ranges look inconsistent; status capped at secondary."
+  },
+  {
+   "id": "abb-abb-029",
+   "code": "A4B0",
+   "match": [
+    "A4B0"
+   ],
+   "title": "Excess temperature",
+   "meaning": "Power unit module temperature is excessive.",
+   "checks": [
+    "Check ambient conditions.",
+    "Check air flow and fan operation.",
+    "Check heatsink fins for dust pick-up.",
+    "Check motor power against drive power."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 53",
+   "refs": [
+    "P2-VFD-ABB-029"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-030",
+   "code": "A4B1",
+   "match": [
+    "A4B1"
+   ],
+   "title": "Excess temperature difference",
+   "meaning": "High temperature difference between the IGBTs of different phases.",
+   "checks": [
+    "Check the motor cabling.",
+    "Check cooling of drive module(s)."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 53",
+   "refs": [
+    "P2-VFD-ABB-030"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-031",
+   "code": "A4F6",
+   "match": [
+    "A4F6"
+   ],
+   "title": "IGBT temperature",
+   "meaning": "Drive IGBT temperature is excessive.",
+   "checks": [
+    "Check ambient conditions.",
+    "Check air flow and fan operation.",
+    "Check heatsink fins for dust pick-up.",
+    "Check motor power against drive power."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 53",
+   "refs": [
+    "P2-VFD-ABB-031"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-032",
+   "code": "A581",
+   "match": [
+    "A581"
+   ],
+   "title": "Fan",
+   "meaning": "Cooling fan feedback missing.",
+   "checks": [
+    "Check the auxiliary code to identify the fan (code 0 = main fan 1; format XYZ: X state 1 ID run / 2 normal, Z fan index 1-3).",
+    "Check fan operation and connection.",
+    "Replace fan if faulty."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 53",
+   "refs": [
+    "P2-VFD-ABB-032"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-033",
+   "code": "A582",
+   "match": [
+    "A582"
+   ],
+   "title": "Auxiliary fan missing",
+   "meaning": "An auxiliary cooling fan (IP55 internal fan) is stuck or disconnected.",
+   "checks": [
+    "Check the auxiliary code.",
+    "Check the auxiliary fan and connection.",
+    "Replace faulty fan.",
+    "Make sure the front cover of the drive is in place and tightened (cover off during commissioning gives this warning; see fault 5081 Auxiliary fan broken)."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 54",
+   "refs": [
+    "P2-VFD-ABB-033"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-034",
+   "code": "A5A0",
+   "match": [
+    "A5A0"
+   ],
+   "title": "Safe torque off (warning)",
+   "meaning": "Safe torque off function is active, ie safety circuit signal(s) connected to connector STO is lost.",
+   "checks": [
+    "Check safety circuit connections (Hardware manual, The Safe torque off function; parameter 31.22 STO indication run/stop).",
+    "Check the value of parameter 95.04 Control board supply."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 54",
+   "refs": [
+    "P2-VFD-ABB-034"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-035",
+   "code": "A6A4",
+   "match": [
+    "A6A4"
+   ],
+   "title": "Motor nominal value",
+   "meaning": "The motor parameters are set incorrectly, or the drive is not dimensioned correctly.",
+   "checks": [
+    "Check the auxiliary code.",
+    "Aux 0001 (slip frequency too small): check motor configuration parameters in groups 98 and 99; check the drive is sized correctly for the motor."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "pp. 54-55",
+   "refs": [
+    "P2-VFD-ABB-035"
+   ],
+   "status": "verified",
+   "notes": "Aux codes 0002-0007 (synchronous/nominal speed, nominal current/voltage/power outside limits) were listed without separate actions in the text read. Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-036",
+   "code": "A6A5",
+   "match": [
+    "A6A5"
+   ],
+   "title": "No motor data",
+   "meaning": "Parameters in group 99 have not been set.",
+   "checks": [
+    "Check that all the required parameters in group 99 have been set. (Normal during start-up until motor data is entered.)"
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 55",
+   "refs": [
+    "P2-VFD-ABB-036"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-037",
+   "code": "A6A6",
+   "match": [
+    "A6A6"
+   ],
+   "title": "Voltage category unselected",
+   "meaning": "The voltage category has not been defined.",
+   "checks": [
+    "Set voltage category in parameter 95.01 Supply voltage."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 55",
+   "refs": [
+    "P2-VFD-ABB-037"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-038",
+   "code": "A780",
+   "match": [
+    "A780"
+   ],
+   "title": "Motor stall",
+   "meaning": "Motor is operating in stall region because of e.g. excessive load or insufficient motor power.",
+   "checks": [
+    "Check motor load and drive ratings.",
+    "Check fault function parameters."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 56",
+   "refs": [
+    "P2-VFD-ABB-038"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-039",
+   "code": "A7C1",
+   "match": [
+    "A7C1"
+   ],
+   "title": "FBA A communication (warning)",
+   "meaning": "Cyclical communication between drive and fieldbus adapter module A, or between PLC and adapter A, is lost.",
+   "checks": [
+    "Check status of fieldbus communication (fieldbus interface documentation).",
+    "Check parameter groups 50, 51, 52, 53.",
+    "Check cable connections.",
+    "Check if communication master is able to communicate."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 57",
+   "refs": [
+    "P2-VFD-ABB-039"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-040",
+   "code": "A7CE",
+   "match": [
+    "A7CE"
+   ],
+   "title": "EFB comm loss (warning)",
+   "meaning": "Communication break in embedded fieldbus (EFB) communication.",
+   "checks": [
+    "Check the status of the fieldbus master (online/offline/error etc.).",
+    "Check cable connections to the EIA-485/X5 terminals 29, 30 and 31 on the control unit."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 57",
+   "refs": [
+    "P2-VFD-ABB-040"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-041",
+   "code": "A7EE",
+   "match": [
+    "A7EE"
+   ],
+   "title": "Panel loss",
+   "meaning": "Control panel or PC tool selected as active control location has ceased communicating.",
+   "checks": [
+    "Check PC tool or control panel connection.",
+    "Check control panel connector.",
+    "Check mounting platform if used.",
+    "Disconnect and reconnect the control panel."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 57",
+   "refs": [
+    "P2-VFD-ABB-041"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-042",
+   "code": "A88F",
+   "match": [
+    "A88F"
+   ],
+   "title": "Cooling fan (maintenance timer)",
+   "meaning": "Maintenance timer limit exceeded.",
+   "checks": [
+    "Consider changing the cooling fan.",
+    "Parameter 05.04 Fan on-time counter shows the running time of the cooling fan."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 57",
+   "refs": [
+    "P2-VFD-ABB-042"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-043",
+   "code": "A8A0",
+   "match": [
+    "A8A0"
+   ],
+   "title": "AI supervision",
+   "meaning": "An analog signal is outside the limits specified for the analog input.",
+   "checks": [
+    "Check signal level at the analog input.",
+    "Check the wiring connected to the input.",
+    "Check the minimum and maximum limits of the input in parameter group 12 Standard AI."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 58",
+   "refs": [
+    "P2-VFD-ABB-043"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-044",
+   "code": "A8A1",
+   "match": [
+    "A8A1"
+   ],
+   "title": "RO life warning",
+   "meaning": "The relay has changed states more than the recommended number of times.",
+   "checks": [
+    "Change the control board or stop using the relay output (aux code 0001/0002/0003 = relay output 1/2/3)."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 58",
+   "refs": [
+    "P2-VFD-ABB-044"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-045",
+   "code": "A981",
+   "match": [
+    "A981"
+   ],
+   "title": "External warning 1",
+   "meaning": "Fault in external device 1.",
+   "checks": [
+    "Check the external device.",
+    "Check setting of parameter 31.01 External event 1 source."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 59",
+   "refs": [
+    "P2-VFD-ABB-045"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-046",
+   "code": "AF8C",
+   "match": [
+    "AF8C"
+   ],
+   "title": "Process PID sleep mode",
+   "meaning": "The drive is entering sleep mode.",
+   "checks": [
+    "Informative warning; see parameters 40.43-40.48 (sleep and boost functions)."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 60",
+   "refs": [
+    "P2-VFD-ABB-046"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-047",
+   "code": "AFAA",
+   "match": [
+    "AFAA"
+   ],
+   "title": "Autoreset",
+   "meaning": "A fault is about to be autoreset.",
+   "checks": [
+    "Informative warning; see parameter group 31 Fault functions."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 60",
+   "refs": [
+    "P2-VFD-ABB-047"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-048",
+   "code": "AFE1",
+   "match": [
+    "AFE1"
+   ],
+   "title": "Emergency stop (off2)",
+   "meaning": "Drive has received an emergency stop (mode selection off2) command.",
+   "checks": [
+    "Check that it is safe to continue operation; return emergency stop push button to normal position; restart drive.",
+    "If unintentional, check the source selected by parameter 21.05 Emergency stop source."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 60",
+   "refs": [
+    "P2-VFD-ABB-048"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-049",
+   "code": "AFE9",
+   "match": [
+    "AFE9"
+   ],
+   "title": "Start delay",
+   "meaning": "The start delay is active and the drive will start the motor after a predefined delay.",
+   "checks": [
+    "Informative warning; see parameter 21.22 Start delay."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 60",
+   "refs": [
+    "P2-VFD-ABB-049"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-050",
+   "code": "AFED",
+   "match": [
+    "AFED"
+   ],
+   "title": "Run permissive",
+   "meaning": "Run permissive is keeping the drive from running the motor.",
+   "checks": [
+    "Check the setting of (and source selected by) parameter 20.40 Run permissive."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 60",
+   "refs": [
+    "P2-VFD-ABB-050"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-051",
+   "code": "AFEE",
+   "match": [
+    "AFEE"
+   ],
+   "title": "Start interlock 1",
+   "meaning": "Start interlock 1 is keeping the drive from starting.",
+   "checks": [
+    "Check the signal source selected for parameter 20.41 Start interlock 1."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 60",
+   "refs": [
+    "P2-VFD-ABB-051"
+   ],
+   "status": "verified",
+   "notes": "Start interlocks 2-4 (AFEF, AFF0, AFF1) point to parameters 20.42, 20.43, 20.44 the same way (pp. 60-61). Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-052",
+   "code": "AFF5",
+   "match": [
+    "AFF5"
+   ],
+   "title": "Override new start required",
+   "meaning": "STO was active and has been reset while in Override.",
+   "checks": [
+    "A new start signal is required to start the drive again."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 61",
+   "refs": [
+    "P2-VFD-ABB-052"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-053",
+   "code": "AFF8",
+   "match": [
+    "AFF8"
+   ],
+   "title": "Motor heating active",
+   "meaning": "Pre-heating is being performed.",
+   "checks": [
+    "Informative warning: current set by parameter 21.16 Pre-heating current is passed through the motor."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 61",
+   "refs": [
+    "P2-VFD-ABB-053"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-054",
+   "code": "AFFE",
+   "match": [
+    "AFFE"
+   ],
+   "title": "Override active",
+   "meaning": "Drive is in override mode.",
+   "checks": [
+    "Informative warning."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 61",
+   "refs": [
+    "P2-VFD-ABB-054"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-055",
+   "code": "B5A0",
+   "match": [
+    "B5A0"
+   ],
+   "title": "STO event",
+   "meaning": "Safe torque off function is active (programmable event, 31.22 STO indication run/stop).",
+   "checks": [
+    "Informative warning.",
+    "Check safety circuit connections (Hardware manual STO chapter; parameter 31.22)."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 61",
+   "refs": [
+    "P2-VFD-ABB-055"
+   ],
+   "status": "verified",
+   "notes": "Read twice (list pass and detail pass) with matching text."
+  },
+  {
+   "id": "abb-abb-056",
+   "code": "1081",
+   "match": [
+    "1081"
+   ],
+   "title": "Rating ID fault",
+   "meaning": "Drive software has not been able to read the rating ID of the drive.",
+   "checks": [
+    "Reset the fault to make the drive try to reread the rating ID.",
+    "If the fault reappears, cycle the power (may need repeating).",
+    "If the fault persists, contact ABB."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 61",
+   "refs": [
+    "P2-VFD-ABB-056"
+   ],
+   "status": "verified",
+   "notes": "Fault table read once from the IOM (text cut off after 2330); the same row in the ACS580 firmware manual (manualslib copy, p. 389) matched for 2310 and 1081."
+  },
+  {
+   "id": "abb-abb-057",
+   "code": "2310",
+   "match": [
+    "2310"
+   ],
+   "title": "Overcurrent (fault)",
+   "meaning": "Output current has exceeded internal fault limit; may also be caused by an earth fault or supply phase loss.",
+   "checks": [
+    "Check motor load.",
+    "Check acceleration times (group 23 or group 28); also 46.01, 46.02, 46.03 scaling.",
+    "Check motor and motor cable (including phasing and delta/star connection).",
+    "Check there are no contactors opening and closing in the motor cable.",
+    "Check group 99 start-up data matches the motor rating plate.",
+    "Check there are no power factor correction capacitors or surge absorbers in the motor cable.",
+    "Measure insulation resistance of motor and motor cable for an earth fault."
+   ],
+   "controller": "ACH580 HVAC control program",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580 (HVAC control program). Source scope: Document is the ACH580 Ultra-Low Harmonic (ACH580-31) drives IOM; same ACH580 HVAC control program as other ACH580 drives, but other ACH580 variants were not checked against this table.",
+   "page": "p. 61",
+   "refs": [
+    "P2-VFD-ABB-057"
+   ],
+   "status": "verified",
+   "notes": "Fault table read once from the IOM (text cut off after 2330); the same row in the ACS580 firmware manual (manualslib copy, p. 389) matched for 2310 and 1081."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "ABB",
+   "id": "abb-abb-058",
+   "kind": "spec",
+   "title": "Allowed input frequency (ACH580-31 208/230 V ULH)",
+   "value": "47.5...63 Hz",
+   "models": [
+    "ACH580-31*"
+   ],
+   "applies_to_text": "ACH580-31 (208/230 V ULH). Source scope: Supplement covers ACH580-31/ACQ580-31 208/230 V ULH drives only.",
+   "page": "Electrical power network specification",
+   "text": "47.5...63 Hz Open item (a). Hardware-manual-level value for ACH580-31 208/230 V. The ACH580-01 hardware manual (3AXD50000044839) technical data could not be read (PDF text cut off ~90k characters; manualslib/manualshive blocked). See ABB-conflict item for other values.",
+   "refs": [
+    "P2-VFD-ABB-058"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-059",
+   "kind": "spec",
+   "title": "Allowed input frequency (ACS580-01 hardware manual)",
+   "value": "47 to 63 Hz",
+   "models": [
+    "ACS580-01*"
+   ],
+   "applies_to_text": "ACS580-01. Source scope: ACS580-01 (general purpose, same hardware platform as ACH580-01); not confirmed for ACH580-01.",
+   "page": "Technical data, Electrical power network specification (manualslib p. 149 of 226)",
+   "text": "47 to 63 Hz Read twice, same text. Document revision not visible on the hosted page.",
+   "refs": [
+    "P2-VFD-ABB-059"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-060",
+   "kind": "spec",
+   "title": "Input frequency: ABB documents disagree on the lower limit",
+   "value": "47 Hz (ACS580-01 HW manual) / 47.5 Hz (ACH580-31 supplement; ACH580-01 product data page) / 48 Hz (ACH580 catalogs and flyer)",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 family",
+   "page": "Technical specification (catalog)",
+   "text": "47 Hz (ACS580-01 HW manual) / 47.5 Hz (ACH580-31 supplement; ACH580-01 product data page) / 48 Hz (ACH580 catalogs and flyer) Open item (a) result: the ACH580-01 hardware manual itself was not reachable, so not settled for ACH580-01. All values cover a 60 Hz US supply with margin; upper limit 63 Hz in every source. Catalog ABB-S6 and ACH480/ACH580 catalog ABB-S7 both say 48 to 63 Hz; hardware-manual-level docs say 47 or 47.5 Hz.",
+   "refs": [
+    "P2-VFD-ABB-060"
+   ],
+   "status": "conflicting"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-061",
+   "kind": "spec",
+   "title": "Allowed input voltage imbalance",
+   "value": "Max. +/-3% of nominal phase to phase input voltage",
+   "models": [
+    "ACH580-31*",
+    "ACS580-01*"
+   ],
+   "applies_to_text": "ACH580-31 208/230 V; ACS580-01. Source scope: Stated in the ACH580-31 208/230 V supplement and the ACS580-01 hardware manual; ACH580-01 hardware manual not read.",
+   "page": "Electrical power network specification",
+   "text": "Max. +/-3% of nominal phase to phase input voltage Open item (b): +/-3% confirmed in two ABB hardware documents (ABB-S4 and ABB-S5 p. 149, read twice). Not yet read in the ACH580-01 manual itself.",
+   "refs": [
+    "P2-VFD-ABB-061"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-062",
+   "kind": "spec",
+   "title": "Input voltage range (ACH580-31 208/230 V)",
+   "value": "3~ 208...240 V AC +10%/-15%",
+   "models": [
+    "ACH580-31*"
+   ],
+   "applies_to_text": "ACH580-31 (208/230 V ULH). Source scope: ACH580-31 208/230 V ULH drives.",
+   "page": "Electrical power network specification",
+   "text": "3~ 208...240 V AC +10%/-15% Network type: TN (grounded) and IT (ungrounded) systems. Fundamental power factor 1 at nominal load.",
+   "refs": [
+    "P2-VFD-ABB-062"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-063",
+   "kind": "spec",
+   "title": "Network types allowed (ACS580-01)",
+   "value": "TN (grounded), IT (ungrounded) and corner-grounded TN systems",
+   "models": [
+    "ACS580-01*"
+   ],
+   "applies_to_text": "ACS580-01. Source scope: ACS580-01 hardware manual; ACH580-01 not checked.",
+   "page": "p. 149",
+   "text": "TN (grounded), IT (ungrounded) and corner-grounded TN systems Relevant to corner-grounded delta services. Read once (first read of p. 149); second read focused on frequency/imbalance.",
+   "refs": [
+    "P2-VFD-ABB-063"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-064",
+   "kind": "spec",
+   "title": "Switching frequency options (ACS580-01)",
+   "value": "2 kHz, 4 kHz, 8 kHz, 12 kHz (depends on the frame and parameter settings)",
+   "models": [
+    "ACS580-01*"
+   ],
+   "applies_to_text": "ACS580-01. Source scope: ACS580-01 hardware manual; ACH580 not checked.",
+   "page": "p. 149, Motor connection data",
+   "text": "2 kHz, 4 kHz, 8 kHz, 12 kHz (depends on the frame and parameter settings) Open item (d): the default carrier frequency was NOT found. Read once; page layout was partly garbled by the extraction, hence secondary. Output frequency 0...500 Hz on the same page.",
+   "refs": [
+    "P2-VFD-ABB-064"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-065",
+   "kind": "note",
+   "title": "Switching frequency and derating (ACH580-31 208/230 V)",
+   "value": "Raising 97.02 Minimum switching frequency requires derating per the manual's table; changing 97.01 Switching frequency reference does not require derating.",
+   "models": [
+    "ACH580-31*"
+   ],
+   "applies_to_text": "ACH580-31 (208/230 V ULH). Source scope: ACH580-31 208/230 V supplement only.",
+   "page": "Derating section",
+   "text": "Raising 97.02 Minimum switching frequency requires derating per the manual's table; changing 97.01 Switching frequency reference does not require derating. Open item (d) guidance. The derating table itself was not reproduced. Other quote: 'If you change the minimum switching frequency with parameter 97.02 Minimum switching frequency' ... 'derate according to the table below.'",
+   "refs": [
+    "P2-VFD-ABB-065"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-066",
+   "kind": "note",
+   "title": "Motor cable length limits and output phase balance",
+   "value": "Not found in any ABB document read",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580",
+   "text": "Not found in any ABB document read Open item (e): no motor cable length limit or output current/phase balance tolerance was found. The ACH580 catalog only says the drive can 'overcome voltage drops caused by long supply or long motor cables'. Limits are in the hardware manual chapter on EMC and motor cable length, which was not reachable.",
+   "refs": [
+    "P2-VFD-ABB-066"
+   ],
+   "status": "unverified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-067",
+   "kind": "spec",
+   "title": "Ambient temperature and current derating (ACH580-01 NEC)",
+   "value": "-15 to +50 C (5-122 F), no frost; derate 1% per added 1 C (1.8 F) above 40 C (104 F)",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: ACH580-01 NEC types.",
+   "page": "Ambient conditions",
+   "text": "-15 to +50 C (5-122 F), no frost; derate 1% per added 1 C (1.8 F) above 40 C (104 F) Converted: -15 C = 5 F, 50 C = 122 F (shown in source). Confirms phase 1 E7b for ACH580-01. Relative humidity 5-95%, no condensation.",
+   "refs": [
+    "P2-VFD-ABB-067"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-068",
+   "kind": "spec",
+   "title": "Altitude derating (ACH580-01 NEC)",
+   "value": "0-4000 m (0-13123 ft); derate output current 1% per 100 m (328 ft) above 1000 m (3281 ft)",
+   "models": [
+    "ACH580-01*"
+   ],
+   "applies_to_text": "ACH580-01. Source scope: ACH580-01.",
+   "page": "Ambient conditions",
+   "text": "0-4000 m (0-13123 ft); derate output current 1% per 100 m (328 ft) above 1000 m (3281 ft) Confirms phase 1 E7a for ACH580-01 (phase 1 had it from ACS580-01 only). Also stated in ABB-S3 (IEC IP66 QISG).",
+   "refs": [
+    "P2-VFD-ABB-068"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-072",
+   "kind": "parameter",
+   "title": "Supply voltage (parameter 95.01)",
+   "value": "Set manually on ACH580-31/-34: 380...415 V or 440...480 V; wrong setting can make the motor rush uncontrollably or overload the brake chopper/resistor (A3A1).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 5",
+   "text": "Set manually on ACH580-31/-34: 380...415 V or 440...480 V; wrong setting can make the motor rush uncontrollably or overload the brake chopper/resistor (A3A1).",
+   "refs": [
+    "P2-VFD-ABB-072"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-073",
+   "kind": "parameter",
+   "title": "Motor data (parameter Group 99)",
+   "value": "Record group 99 motor data; must match the motor rating plate (A6A5 if not set; 2310 check).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 61",
+   "text": "Record group 99 motor data; must match the motor rating plate (A6A5 if not set; 2310 check).",
+   "refs": [
+    "P2-VFD-ABB-073"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-074",
+   "kind": "parameter",
+   "title": "Speed reference ramp / Frequency reference chain (acceleration and deceleration times) (parameter Group 23 / 28)",
+   "value": "Acceleration times live in group 23 (speed control) or group 28 (frequency control).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 61",
+   "text": "Acceleration times live in group 23 (speed control) or group 28 (frequency control).",
+   "refs": [
+    "P2-VFD-ABB-074"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-075",
+   "kind": "parameter",
+   "title": "Limits (min/max speed/frequency, current, torque) (parameter Group 30)",
+   "value": "Default settings only allow forward direction; for ID run min limit negative and max limit positive.",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 48",
+   "text": "Default settings only allow forward direction; for ID run min limit negative and max limit positive.",
+   "refs": [
+    "P2-VFD-ABB-075"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-076",
+   "kind": "parameter",
+   "title": "AI1 scaled at AI1 min / max (parameter 12.19 / 12.20)",
+   "value": "Check AI1 scaling against the speed reference signal.",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 49",
+   "text": "Check AI1 scaling against the speed reference signal.",
+   "refs": [
+    "P2-VFD-ABB-076"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-077",
+   "kind": "parameter",
+   "title": "Run permissive (parameter 20.40)",
+   "value": "Source of the run permissive (warning AFED).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 60",
+   "text": "Source of the run permissive (warning AFED).",
+   "refs": [
+    "P2-VFD-ABB-077"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-078",
+   "kind": "parameter",
+   "title": "Start interlock 1-4 (parameter 20.41-20.44)",
+   "value": "Sources of start interlocks (warnings AFEE-AFF1).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 60",
+   "text": "Sources of start interlocks (warnings AFEE-AFF1).",
+   "refs": [
+    "P2-VFD-ABB-078"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-079",
+   "kind": "parameter",
+   "title": "Emergency stop source (parameter 21.05)",
+   "value": "Source of emergency stop (AFE1).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 60",
+   "text": "Source of emergency stop (AFE1).",
+   "refs": [
+    "P2-VFD-ABB-079"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-080",
+   "kind": "parameter",
+   "title": "Process PID sleep/boost (parameter 40.43-40.48)",
+   "value": "Sleep and boost settings for process PID (AF8C).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 60",
+   "text": "Sleep and boost settings for process PID (AF8C).",
+   "refs": [
+    "P2-VFD-ABB-080"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-081",
+   "kind": "parameter",
+   "title": "Fault functions (incl. autoreset) (parameter Group 31)",
+   "value": "Autoreset and fault function settings (AFAA).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 60",
+   "text": "Autoreset and fault function settings (AFAA).",
+   "refs": [
+    "P2-VFD-ABB-081"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-082",
+   "kind": "parameter",
+   "title": "Control board supply (parameter 95.04)",
+   "value": "Checked for STO warning A5A0.",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "p. 54",
+   "text": "Checked for STO warning A5A0.",
+   "refs": [
+    "P2-VFD-ABB-082"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-083",
+   "kind": "parameter",
+   "title": "Switching frequency reference / Minimum switching frequency (parameter 97.01 / 97.02)",
+   "value": "Record carrier settings; 97.02 changes require derating (ACH580-31 208/230 V).",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program; numbers as cited in the IOM/QSG text, full parameter chapter not read.",
+   "page": "Derating",
+   "text": "Record carrier settings; 97.02 changes require derating (ACH580-31 208/230 V).",
+   "refs": [
+    "P2-VFD-ABB-083"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-084",
+   "kind": "note",
+   "title": "Where the fault history is",
+   "value": "Main menu > Diagnostics on the control panel; the warnings table also lists events that only appear in the Event log.",
+   "models": [
+    "ACH580-*"
+   ],
+   "applies_to_text": "ACH580. Source scope: ACH580 HVAC control program.",
+   "page": "pp. 46, 51",
+   "text": "Main menu > Diagnostics on the control panel; the warnings table also lists events that only appear in the Event log. The firmware manual Rev J places the full fault tracing chapter at p. 245 (warnings p. 248, faults p. 263) and group 99 at p. 700; those pages were not reachable.",
+   "refs": [
+    "P2-VFD-ABB-084"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-085",
+   "kind": "parameter",
+   "title": "Motor type (parameter 99.03)",
+   "value": "Set from the motor nameplate.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Set from the motor nameplate. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-085"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-086",
+   "kind": "parameter",
+   "title": "Motor ctrl mode (parameter 99.04)",
+   "value": "DTC or Scalar; DTC suits most cases.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "DTC or Scalar; DTC suits most cases. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-086"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-087",
+   "kind": "parameter",
+   "title": "Motor nominal current (parameter 99.06)",
+   "value": "From nameplate; allowed range depends on DTC or Scalar.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "From nameplate; allowed range depends on DTC or Scalar. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-087"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-088",
+   "kind": "parameter",
+   "title": "Motor nominal voltage (parameter 99.07)",
+   "value": "From nameplate (PM motors: BackEMF voltage at nominal speed).",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "From nameplate (PM motors: BackEMF voltage at nominal speed). Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-088"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-089",
+   "kind": "parameter",
+   "title": "Motor nominal frequency (parameter 99.08)",
+   "value": "From nameplate.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "From nameplate. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-089"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-090",
+   "kind": "parameter",
+   "title": "Motor nominal speed (parameter 99.09)",
+   "value": "Optional; improves accuracy.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Optional; improves accuracy. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-090"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-091",
+   "kind": "parameter",
+   "title": "Motor nominal power (parameter 99.10)",
+   "value": "Optional; improves accuracy.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Optional; improves accuracy. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-091"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-092",
+   "kind": "parameter",
+   "title": "Identification run request (parameter 99.13)",
+   "value": "Selects ID run mode (DTC only); reverts to No when complete.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Selects ID run mode (DTC only); reverts to No when complete. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-092"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-093",
+   "kind": "parameter",
+   "title": "Phase order (parameter 99.16)",
+   "value": "Adjust if the motor ran in the wrong direction (or correct the motor cabling).",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Adjust if the motor ran in the wrong direction (or correct the motor cabling). Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-093"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-094",
+   "kind": "parameter",
+   "title": "Supply voltage (parameter 95.01)",
+   "value": "Options: Not given, 208...240 V, 380...415 V, 440...480 V, 500 V.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Options: Not given, 208...240 V, 380...415 V, 440...480 V, 500 V. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-094"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-095",
+   "kind": "parameter",
+   "title": "Ext1 commands (parameter 20.01)",
+   "value": "Start/stop source; default DI1 = start/stop, DI2 = direction.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Start/stop source; default DI1 = start/stop, DI2 = direction. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-095"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-096",
+   "kind": "parameter",
+   "title": "Acceleration time 1 (parameter 23.12)",
+   "value": "Time from 0 to scaling speed 46.10.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Time from 0 to scaling speed 46.10. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-096"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-097",
+   "kind": "parameter",
+   "title": "Deceleration time 1 (parameter 23.13)",
+   "value": "Time from scaling speed 46.10 to 0.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Time from scaling speed 46.10 to 0. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-097"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-098",
+   "kind": "parameter",
+   "title": "Minimum speed (parameter 30.11)",
+   "value": "Check and set if necessary.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Check and set if necessary. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-098"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-099",
+   "kind": "parameter",
+   "title": "Maximum speed (parameter 30.12)",
+   "value": "Check and set if necessary.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Check and set if necessary. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-099"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-100",
+   "kind": "parameter",
+   "title": "Maximum current (parameter 30.17)",
+   "value": "Check and set if necessary.",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Check and set if necessary. Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-100"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-101",
+   "kind": "parameter",
+   "title": "AI1 min / AI1 max (parameter 12.17 / 12.18)",
+   "value": "Speed reference analog input limits (12.15 unit mA/V must match jumper J1).",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program, quick start-up guide Rev D (2012); later firmware not checked. Defaults not given except where stated.",
+   "page": "English section",
+   "text": "Speed reference analog input limits (12.15 unit mA/V must match jumper J1). Read twice; names matched.",
+   "refs": [
+    "P2-VFD-ABB-101"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "ABB",
+   "id": "abb-abb-102",
+   "kind": "note",
+   "title": "ACS880 fault history location",
+   "value": "Main Menu > Event log",
+   "models": [
+    "ACS880-*"
+   ],
+   "applies_to_text": "ACS880 (primary control program). Source scope: ACS880 primary control program QSG Rev D.",
+   "page": "English section",
+   "text": "Main Menu > Event log Menu items read: Parameters, Assistants, Energy efficiency, Event log.",
+   "refs": [
+    "P2-VFD-ABB-102"
+   ],
+   "status": "verified"
+  }
+ ],
+ "target_overrides": [
+  {
+   "field": "pw_v_imbalance",
+   "targets": [
+    {
+     "when": {
+      "any": [
+       {
+        "field": "asset:drive_model",
+        "op": "glob",
+        "value": [
+         "ACH580-31*",
+         "ACS580-01*"
+        ]
+       },
+       {
+        "field": "asset:model",
+        "op": "glob",
+        "value": [
+         "ACH580-31*",
+         "ACS580-01*"
+        ]
+       }
+      ]
+     },
+     "kind": "max",
+     "max": 3,
+     "unit": "%",
+     "text": "ABB ACH580-31 (208/230 V supplement) and ACS580-01 hardware manual: input voltage imbalance max +/-3 % of nominal phase-to-phase voltage. ABB states it against nominal voltage; this field computes NEMA unbalance against the measured average. The ACH580-01 hardware manual was not read.",
+     "status": "verified",
+     "refs": [
+      "P2-VFD-ABB-061",
+      "E1c"
+     ]
+    }
+   ]
+  }
+ ],
+ "references": [
+  "P2-VFD-ABB-001",
+  "P2-VFD-ABB-002",
+  "P2-VFD-ABB-003",
+  "P2-VFD-ABB-004",
+  "P2-VFD-ABB-005",
+  "P2-VFD-ABB-006",
+  "P2-VFD-ABB-007",
+  "P2-VFD-ABB-008",
+  "P2-VFD-ABB-009",
+  "P2-VFD-ABB-010",
+  "P2-VFD-ABB-011",
+  "P2-VFD-ABB-012",
+  "P2-VFD-ABB-013",
+  "P2-VFD-ABB-014",
+  "P2-VFD-ABB-015",
+  "P2-VFD-ABB-016",
+  "P2-VFD-ABB-017",
+  "P2-VFD-ABB-018",
+  "P2-VFD-ABB-019",
+  "P2-VFD-ABB-020",
+  "P2-VFD-ABB-021",
+  "P2-VFD-ABB-022",
+  "P2-VFD-ABB-023",
+  "P2-VFD-ABB-024",
+  "P2-VFD-ABB-025",
+  "P2-VFD-ABB-026",
+  "P2-VFD-ABB-027",
+  "P2-VFD-ABB-028",
+  "P2-VFD-ABB-029",
+  "P2-VFD-ABB-030",
+  "P2-VFD-ABB-031",
+  "P2-VFD-ABB-032",
+  "P2-VFD-ABB-033",
+  "P2-VFD-ABB-034",
+  "P2-VFD-ABB-035",
+  "P2-VFD-ABB-036",
+  "P2-VFD-ABB-037",
+  "P2-VFD-ABB-038",
+  "P2-VFD-ABB-039",
+  "P2-VFD-ABB-040",
+  "P2-VFD-ABB-041",
+  "P2-VFD-ABB-042",
+  "P2-VFD-ABB-043",
+  "P2-VFD-ABB-044",
+  "P2-VFD-ABB-045",
+  "P2-VFD-ABB-046",
+  "P2-VFD-ABB-047",
+  "P2-VFD-ABB-048",
+  "P2-VFD-ABB-049",
+  "P2-VFD-ABB-050",
+  "P2-VFD-ABB-051",
+  "P2-VFD-ABB-052",
+  "P2-VFD-ABB-053",
+  "P2-VFD-ABB-054",
+  "P2-VFD-ABB-055",
+  "P2-VFD-ABB-056",
+  "P2-VFD-ABB-057",
+  "P2-VFD-ABB-058",
+  "P2-VFD-ABB-059",
+  "P2-VFD-ABB-060",
+  "P2-VFD-ABB-061",
+  "P2-VFD-ABB-062",
+  "P2-VFD-ABB-063",
+  "P2-VFD-ABB-064",
+  "P2-VFD-ABB-065",
+  "P2-VFD-ABB-066",
+  "P2-VFD-ABB-067",
+  "P2-VFD-ABB-068",
+  "P2-VFD-ABB-069",
+  "P2-VFD-ABB-070",
+  "P2-VFD-ABB-071",
+  "P2-VFD-ABB-072",
+  "P2-VFD-ABB-073",
+  "P2-VFD-ABB-074",
+  "P2-VFD-ABB-075",
+  "P2-VFD-ABB-076",
+  "P2-VFD-ABB-077",
+  "P2-VFD-ABB-078",
+  "P2-VFD-ABB-079",
+  "P2-VFD-ABB-080",
+  "P2-VFD-ABB-081",
+  "P2-VFD-ABB-082",
+  "P2-VFD-ABB-083",
+  "P2-VFD-ABB-084",
+  "P2-VFD-ABB-085",
+  "P2-VFD-ABB-086",
+  "P2-VFD-ABB-087",
+  "P2-VFD-ABB-088",
+  "P2-VFD-ABB-089",
+  "P2-VFD-ABB-090",
+  "P2-VFD-ABB-091",
+  "P2-VFD-ABB-092",
+  "P2-VFD-ABB-093",
+  "P2-VFD-ABB-094",
+  "P2-VFD-ABB-095",
+  "P2-VFD-ABB-096",
+  "P2-VFD-ABB-097",
+  "P2-VFD-ABB-098",
+  "P2-VFD-ABB-099",
+  "P2-VFD-ABB-100",
+  "P2-VFD-ABB-101",
+  "P2-VFD-ABB-102",
+  "E1c"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 97,
+   "secondary": 2,
+   "unverified": 2,
+   "conflicting": 1
+  },
+  "documents_read": [
+   {
+    "title": "ACH580-01 IP66 (UL Type 4X) drives, IEC types, Quick installation and start-up guide",
+    "doc_number": "3AXD50001020163",
+    "revision": "A",
+    "date": "2023-07-10",
+    "publisher": "ABB",
+    "url": "https://library.e.abb.com/public/683542c27c0e4f999aa0583604f537d3/3AXD50001020163_ACH580-01_QISG_B5_IEC.pdf",
+    "hosted_by": "library.e.abb.com"
+   },
+   {
+    "title": "ACH580 Ultra-Low Harmonic Drives Installation, Operation and Maintenance Manual (covers ACH580 HVAC drives, BCR/BDR E-Clipse bypass, PCR/PDR packaged)",
+    "doc_number": "3AXD50000358670 (from file name; not printed in text read)",
+    "revision": "A (file name)",
+    "publisher": "ABB",
+    "url": "https://library.e.abb.com/public/4c0536f8cbc544b3afe28487d28f0280/3AXD50000358670_ACH580-31_IOM_A.pdf",
+    "hosted_by": "library.e.abb.com"
+   },
+   {
+    "title": "ACH580-31 and ACQ580-31 Hardware Manual Supplement, 580-31 Series 208/230 V ULH Drive",
+    "doc_number": "3AXD50001015619",
+    "revision": "A",
+    "date": "2023-08-03 (printed 08/03/2023)",
+    "publisher": "ABB",
+    "url": "https://library.e.abb.com/public/6511456445bf466c849fa20ec32b2565/3AXD50001015619_580-31_Series_208_230_V_ULH_Drive_Supplement_Manual_Rev_A.pdf",
+    "hosted_by": "library.e.abb.com"
+   },
+   {
+    "title": "ACS580-01 Hardware Manual (manualslib copy)",
+    "doc_number": "not visible",
+    "revision": "not visible",
+    "publisher": "ABB",
+    "url": "https://www.manualslib.com/manual/1261097/Abb-Acs580-01.html?page=149",
+    "hosted_by": "manualslib.com (stored copy)"
+   },
+   {
+    "title": "ABB drives for HVAC, ACH580 0.75 to 500 kW (catalog)",
+    "doc_number": "3AUA0000186691",
+    "revision": "B",
+    "date": "2017-09-11",
+    "publisher": "ABB",
+    "url": "https://cdn.shopify.com/s/files/1/0650/8013/1835/files/ACH580_drives_for_HVAC_catalog.pdf",
+    "hosted_by": "cdn.shopify.com (distributor)"
+   },
+   {
+    "title": "ACH580-01 drives, NEC types, Quick installation and start-up guide",
+    "doc_number": "3AXD50000788286",
+    "revision": "C",
+    "date": "2022-11-18",
+    "publisher": "ABB",
+    "url": "https://library.e.abb.com/public/b2af0f0d9d13400f81067445539703c7/EN_ACH580-01_QISG_C_NEC.pdf",
+    "hosted_by": "library.e.abb.com"
+   },
+   {
+    "title": "Maintenance Schedule, ACS580-01 and ACH580-01 drives 0.75-250 kW",
+    "doc_number": "4FPS10000309652",
+    "revision": "C",
+    "date": "2014-05-28",
+    "publisher": "ABB Oy, Drives Service",
+    "url": "https://cdn.shopify.com/s/files/1/0288/8554/files/Maintenance_schedule_ACS580_and_ACH580_drives_rev_C.pdf",
+    "hosted_by": "cdn.shopify.com (distributor)"
+   },
+   {
+    "title": "ACH580 HVAC control program Quick start-up guide",
+    "doc_number": "3AXD50000047658",
+    "revision": "B",
+    "date": "2019-09-19",
+    "publisher": "ABB",
+    "url": "https://library.e.abb.com/public/ddd0d4b51f6d43ec938b90665ddfce57/MUL_ACH580_QSG_B.pdf",
+    "hosted_by": "library.e.abb.com"
+   },
+   {
+    "title": "Quick start-up guide for ACS880 drives with primary control program",
+    "doc_number": "3AUA0000098062",
+    "revision": "D",
+    "date": "2012-10-22",
+    "publisher": "ABB",
+    "url": "https://library.e.abb.com/public/12f1c093cd5e4191c1257a9f003b2c6b/MUL_ACS880_Primary_ctrl_prg_Quick_start-up_guide_D.pdf",
+    "hosted_by": "library.e.abb.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 102 items from 9 document(s): 57 fault / alarm codes, 3 maintenance items, 42 setpoints, specs, parameters and notes.",
+   "All ABB research (vfd): ACH580: QISG warning/fault short list (17 rows, verified from two QISGs); 38 ACH580 warnings with causes and checks from the ACH580 IOM (verified, two reads); faults 1081 and 2310 with checks; input imbalance +/-3% (ACH580-31 208/230 V and ACS580-01 HW manuals); input frequency values (conflicting 47/47.5/48 Hz lower limit); ACH580-01 ambient and altitude derating confirmed for ACH580-01; switching-frequency derating rule (97.01/97.02); annual inspection items; 05.04 fan counter; parameter pointers (95.01, group 99, 23/28 ramps, group 30 limits, 12.19/12.20, 20.40-20.44, 21.05, 40.43-40.48, group 31, 95.04, 97.01/97.02); ACS880 start-up parameter names (99.03-99.16, 95.01, 20.01, 23.12/23.13, 30.11/30.12/30.17) and Event log location."
+  ],
+  "unverified": [
+   "All ABB research (vfd): Fan and DC-capacitor replacement intervals (marker counts only); motor cable length / output balance (not found)."
+  ],
+  "missing": [
+   "All ABB research (vfd): Full ACH580 fault table (only 1080/1081/2310/2330-start reached) incl. 3130, 3210, 3220, 3381, 4210, 4290, 4310, 5081, 7121, 80A0, FA81/FA82 causes/actions; default switching frequency; ACH580 parameter defaults (group 99, min/max frequency 30.13/30.14 etc. NOT confirmed); ACS880 fault/warning codes, parameter defaults and maintenance (only start-up parameter names sourced); ACH580-01 hardware manual electrical network spec; motor cable length limits."
+  ],
+  "blocked": [
+   "All ABB research (vfd): ABB library PDFs (firmware manual Rev J/H/E/D/C, ACH580-01 and ACS580-01 hardware manuals, ACS880 manuals) are cut at ~90,737 extracted characters, so fault tracing (p. 245+), parameters (p. 393+), technical data and maintenance chapters are unreachable; offset reading cannot go past the cut. manualslib.com returned 'Your ip blocked due to suspicious activity' except for a few stored pages; manualshive.com Anubis block; mans.io and click2electro robots-disallowed; hoffman-hoffman.com ACH580 IOM Rev K (https://www.hoffman-hoffman.com/wp-content/uploads/2025/09/ACH580_Inst_Op_Maint_Rev-K.pdf) client error; ABB library maintenance schedule (https://library.e.abb.com/public/b1328df39c7c45f5b9134c3b7de000f0/Maintenance_schedule_ACS580_ACH580_ACQ580_drives.pdf) client error."
+  ]
+ },
+ "description": "ABB add-on for Variable frequency drive: 102 entries read in ABB documents (97 verified, 2 secondary, 2 unverified, 1 conflicting). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 97, secondary 2, unverified 2, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

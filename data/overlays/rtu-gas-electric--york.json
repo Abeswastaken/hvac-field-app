@@ -1,0 +1,1143 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "rtu-gas-electric--york",
+ "version": "1.0.0",
+ "title": "York add-on: Packaged rooftop unit, gas heat / electric cooling",
+ "extends": "rtu-gas-electric@1.1.0",
+ "equipment_types": [
+  "rtu"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "York",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "YORK",
+   "Johnson Controls",
+   "JCI",
+   "Johnson Controls Ducted Systems",
+   "York International"
+  ],
+  "controllers": [
+   "Smart Equipment (SEC board)",
+   "Smart Equipment (SEC board) with SE-ECO1001 economizer module",
+   "Unit control board (pre-Simplicity naming)",
+   "Ignition control board (PHG4 gas section)",
+   "Smart Equipment (SEC board), firmware 3.3+",
+   "Smart Equipment (SSE) with economizer controller",
+   "Smart Equipment UCB"
+  ],
+  "scope_note": "Families the research looked at for York: York RTUs with Smart Equipment control (Sun/Predator/Choice ZF/ZR/ZH/ZJ/ZT etc., Series 40/Millennium mentioned); Predator DM (export 380 V); JCI PHG4 single-package heat pump with gas heat (dual fuel), 2-5 ton residential; York PC/PD commercial split condensing units and heat pumps, 7.5-20 ton (Simplicity SE UCB); York Affinity YP9C modulating furnace (also CP9C/LP9C/TP9C); York TM9E / TM9V residential furnaces. Each entry carries its own model scope; an entry applies only to the models its source covers. Coleman, Luxaire, Champion and Fraser-Johnston are not matched automatically; one furnace item names Coleman and Luxaire in its own scope."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "york_mfg_checks",
+   "title": "York: manufacturer checks",
+   "description": "Checks from York documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "york_yk_019",
+    "york_yk_020",
+    "york_yk_025",
+    "york_yk_030",
+    "york_yk_031",
+    "york_yk_036"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "york_yk_019",
+   "label": "Two control transformers: measure hot-to-hot (R to '24 VAC for outputs') to verify phasing",
+   "type": "passfail",
+   "source_refs": [
+    "P2-YORK-YK-019"
+   ],
+   "tags": [
+    "manufacturer",
+    "york"
+   ],
+   "help": "Value: YK-S1: 0-2 V correct, about 50 VAC out of phase. YK-S2: 1-3 V correct, 50-53 V out of phase.. Controller: Smart Equipment (SEC board). Applies to: York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: Units with two control transformers (Smart Equipment). Both York sheets agree on the pattern; exact 'correct' window differs slightly (0-2 vs 1-3 V). Source: YK-S1 p. 32, p. 62; YK-S2 step 3.",
+   "target": {
+    "kind": "info",
+    "text": "YK-S1: 0-2 V correct, about 50 VAC out of phase. YK-S2: 1-3 V correct, 50-53 V out of phase.",
+    "status": "verified",
+    "refs": [
+     "P2-YORK-YK-019"
+    ]
+   }
+  },
+  {
+   "id": "york_yk_020",
+   "label": "On 208 V supply, move both control transformers to the 208 V tap (ship tapped 230 V)",
+   "type": "passfail",
+   "source_refs": [
+    "P2-YORK-YK-020"
+   ],
+   "tags": [
+    "manufacturer",
+    "york"
+   ],
+   "help": "Controller: Smart Equipment (SEC board). Applies to: York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment (208/230 V). Source scope: YK-S2: 208/230 V units; most units have two control transformers and both must be tapped correctly. Source: step 2.",
+   "target": {
+    "kind": "info",
+    "text": "On 208 V supply, move both control transformers to the 208 V tap (ship tapped 230 V)",
+    "status": "verified",
+    "refs": [
+     "P2-YORK-YK-020"
+    ]
+   }
+  },
+  {
+   "id": "york_yk_025",
+   "label": "BAS/sensor control (no thermostat): StgHtgCmd must reach 100% for 1-stage heat; 2-stage: stage 1 at 50%, stage 2 at 100%",
+   "type": "passfail",
+   "source_refs": [
+    "P2-YORK-YK-025"
+   ],
+   "tags": [
+    "manufacturer",
+    "york"
+   ],
+   "help": "Controller: Smart Equipment (SEC board). Applies to: York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S2, Smart Equipment boards. Source: step 6.",
+   "target": {
+    "kind": "info",
+    "text": "BAS/sensor control (no thermostat): StgHtgCmd must reach 100% for 1-stage heat; 2-stage: stage 1 at 50%, stage 2 at 100%",
+    "status": "verified",
+    "refs": [
+     "P2-YORK-YK-025"
+    ]
+   }
+  },
+  {
+   "id": "york_yk_030",
+   "label": "No cooling with sensor/BAS control: StgClgCmd (Details>Clg>Service>Unit) must reach 100% for 1-stage; 2-stage: stage 1 above 50%, stage 2 at 100%; count-up starts when OprSt is 0.6 F above OprCVClg-Sp",
+   "type": "passfail",
+   "source_refs": [
+    "P2-YORK-YK-030"
+   ],
+   "tags": [
+    "manufacturer",
+    "york"
+   ],
+   "help": "Controller: Smart Equipment (SEC board), firmware 3.3+. Applies to: York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: Tech Corner sheet for SE control board version 3.3 to present; no unit models named. Source: step 6.",
+   "target": {
+    "kind": "info",
+    "text": "No cooling with sensor/BAS control: StgClgCmd (Details>Clg>Service>Unit) must reach 100% for 1-stage; 2-stage: stage 1 above 50%, stage 2 at 100%; count-up starts when OprSt is 0.6 F above OprCVClg-Sp",
+    "status": "secondary",
+    "refs": [
+     "P2-YORK-YK-030"
+    ]
+   }
+  },
+  {
+   "id": "york_yk_031",
+   "label": "No C1/C2 output with ECON-S showing Free Cooling = unit is economizing, not a fault (check changeover settings); measure C1/C2 at P10 plug",
+   "type": "passfail",
+   "source_refs": [
+    "P2-YORK-YK-031"
+   ],
+   "tags": [
+    "manufacturer",
+    "york"
+   ],
+   "help": "Controller: Smart Equipment (SEC board), firmware 3.3+. Applies to: York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: Tech Corner sheet for SE control board version 3.3 to present; no unit models named. Source: step 8.",
+   "target": {
+    "kind": "info",
+    "text": "No C1/C2 output with ECON-S showing Free Cooling = unit is economizing, not a fault (check changeover settings); measure C1/C2 at P10 plug",
+    "status": "secondary",
+    "refs": [
+     "P2-YORK-YK-031"
+    ]
+   }
+  },
+  {
+   "id": "york_yk_036",
+   "label": "Check SE fan speed signal at P5 (Com to VFD pins): 2-10 VDC; at 100% command expect 10 VDC / 60 Hz; more than 0.3 VDC low = degrading SE control, replace",
+   "type": "passfail",
+   "source_refs": [
+    "P2-YORK-YK-036"
+   ],
+   "tags": [
+    "manufacturer",
+    "york"
+   ],
+   "help": "Value: 2-10 VDC; replace board if signal >0.3 VDC below expected. Steps: 1) Read live command at Details>FanVFD>Service>FanVFD. 2) Measure Com-VFD on P5. 3) Compare: 100% = 10 VDC = 60 Hz. Controller: Smart Equipment (SEC board). Applies to: York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment, supply fan VFD. Source scope: Tech Corner sheet for SE control board. Source: single sheet.",
+   "target": {
+    "kind": "info",
+    "text": "2-10 VDC; replace board if signal >0.3 VDC below expected",
+    "status": "verified",
+    "refs": [
+     "P2-YORK-YK-036"
+    ]
+   }
+  }
+ ],
+ "fault_codes": [
+  {
+   "id": "york-yk-001",
+   "code": "HS1 Lockout due to limit switch (HS2/HS3 same on 4-stage expansion board LIMIT 2/LIMIT 3)",
+   "match": [
+    "HS1LOCKOUTDUETOLIMITSWITCHHS2HS3SAMEON4STAGEEXPANSIONBOARDLIMIT2LIMIT3"
+   ],
+   "title": "HS1 lockout due to limit switch",
+   "meaning": "Loss of 24 VAC to the SEC board LIMIT terminal (HS2: LIMIT 2, HS3: LIMIT 3 on four-stage expansion board).",
+   "checks": [
+    "Check 24 VAC at LIMIT terminal (upper left of SEC board); if none, trace wiring diagram to where 24 VAC is lost",
+    "Find the open limit and why it tripped",
+    "Inspect circuit wiring for damage/loose connections",
+    "Test the limit; tripping below rated temp may mean it is faulty",
+    "Confirm filters clean",
+    "Verify airflow: return static not above 0.2 in. w.c., 350-450 cfm/ton; VAV heat: boxes open/fan fast enough; two transformers: verify low-voltage phasing",
+    "After 3 trips in 1 hour a power reset may be needed to clear"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 7-9",
+   "refs": [
+    "P2-YORK-YK-001"
+   ],
+   "status": "verified",
+   "notes": "Source: LIMIT 2 is only on the Millennium / Series 40 RTUs. Erratum: Spot check: added the source's scope note for LIMIT 2."
+  },
+  {
+   "id": "york-yk-002",
+   "code": "HS1 Off Due to Gas Valve",
+   "match": [
+    "HS1OFFDUETOGASVALVE"
+   ],
+   "title": "HS1 off due to gas valve (HS2/HS3 same with GV2/GV3)",
+   "meaning": "Heat command present but the MV input does not see 24 VAC within 6 minutes (HS2: GV2 input, HS3: GV3 input).",
+   "checks": [
+    "Thermostat: check 24 VAC at W1 on heat command; sensor/BAS: check space temp below occupied heating setpoint / heating status",
+    "Confirm H1 output sends 24 VAC to ignition control module; if no output check '24 VAC for outputs' terminal (always 24 VAC)",
+    "If H1 and outputs powered, check ignition control module and gas valve (MV input comes from ignition module MV output or directly from gas valve, by model)",
+    "Confirm ignition module follows correct sequence; no MV feedback may mean faulty ignition module, ignitor, flame sensor or gas valve",
+    "If W1 is a 24 VAC input, check for voltage leakage: as little as 0.5 VAC can cause the alarm",
+    "Two transformers: verify low-voltage phasing",
+    "Power reset may be needed after lockout"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 10-13",
+   "refs": [
+    "P2-YORK-YK-002"
+   ],
+   "status": "verified",
+   "notes": "Read twice, consistent."
+  },
+  {
+   "id": "york-yk-003",
+   "code": "Excessive Supply Air Temp",
+   "match": [
+    "EXCESSIVESUPPLYAIRTEMP"
+   ],
+   "title": "Excessive supply air temp alarm",
+   "meaning": "Occurs when Supply Air Heating Limit or Supply Air Cooling Limit is enabled and the SAT passes that limit setpoint.",
+   "checks": [
+    "Read SAT at SEC, Map Gateway or BAS",
+    "Compare with your own thermometer: agrees = likely airflow (filters, blockages, closed dampers, return static <=0.2 in. w.c., 350-450 cfm/ton, VAV boxes open enough); disagrees = check SAT sensor",
+    "SAT is a 10 kohm type 3 thermistor: measure resistance vs chart, check wiring, replace sensor or repair wiring"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "p. 15",
+   "refs": [
+    "P2-YORK-YK-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "york-yk-004",
+   "code": "C1 (C2/C3/C4) Locked Out Due to Low Pressure",
+   "match": [
+    "C1C2C3C4LOCKEDOUTDUETOLOWPRESSURE"
+   ],
+   "title": "C1-C4 locked out due to low pressure",
+   "meaning": "24 VAC lost from LPS1 (LPS2/3/4) terminal. Three alarms within one hour = lockout; power down and restart to clear.",
+   "checks": [
+    "Gauges on; check suction/discharge on that circuit",
+    "If switch open because pressure below 50 psig, check airflow (clean filters, correct cooling cfm)",
+    "Leak check (oil, then electronic detector)",
+    "Compressor not running in abnormally low OAT without low-ambient control or suction pressure control (e.g. hot gas bypass)",
+    "Economizer not admitting excessively cold OA",
+    "Fix airflow/leak/low-ambient issues and test",
+    "Then check charge and components (compressor, liquid line filter, TXV, evaporator and condenser coil); if it won't run long enough for SH/SC, recover and weigh charge",
+    "If charge correct, replace TXV and test"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 17-21",
+   "refs": [
+    "P2-YORK-YK-004"
+   ],
+   "status": "verified",
+   "notes": "Doc text for C2-C4 repeats 'circuit 1' wording and the C4 trigger mentions LPS3; verify terminal on wiring diagram."
+  },
+  {
+   "id": "york-yk-006",
+   "code": "C1 (C2/C3/C4) Locked Out Due to High Pressure",
+   "match": [
+    "C1C2C3C4LOCKEDOUTDUETOHIGHPRESSURE"
+   ],
+   "title": "C1-C4 locked out due to high pressure",
+   "meaning": "24 VAC lost from HPS1 (HPS2/3/4) terminal. Three alarms within one hour = lockout; power down and restart.",
+   "checks": [
+    "Gauges on; check suction/discharge",
+    "Condenser coil clean, adequate airflow; clean/clear and test",
+    "Condenser fan and low-ambient control (if used) working",
+    "Split systems: solenoid valves energize/open; SEC configured per condensing unit setup",
+    "Then check charge, liquid line filter, TXV (temp drop across filter, test TXV; may need to remove and weigh charge); replace filter/TXV if charge correct",
+    "Check accessories that affect head pressure",
+    "Confirm HPS wire connections correct"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 22-26",
+   "refs": [
+    "P2-YORK-YK-006"
+   ],
+   "status": "verified",
+   "notes": "C4 section text names HPS1 terminal (document error); verify on wiring diagram."
+  },
+  {
+   "id": "york-yk-008",
+   "code": "C1 (C2/C3/C4) Locked Out Due to Coil Freeze",
+   "match": [
+    "C1C2C3C4LOCKEDOUTDUETOCOILFREEZE"
+   ],
+   "title": "C1-C4 locked out due to coil freeze",
+   "meaning": "Evaporator coil sensor (EC1..EC4) reads below freeze setpoint (default 26 F, adjustable 20-32 F). Three trips in one hour = hard lockout.",
+   "checks": [
+    "Check evaporator/suction line frozen or cold",
+    "Gauges, record pressures",
+    "Filters/dampers/accessories not blocking airflow",
+    "Airflow balanced 350-450 cfm/ton",
+    "Static within IOM range; return static not over 0.2 in. w.c.",
+    "Check SH/SC: high SH with low SC can indicate low charge",
+    "Add charge and watch pressures",
+    "Leak check (oil, electronic or bubbles)",
+    "No leak: check TXV/other accessory",
+    "Then ohm-check EC sensor (10 kohm thermistor) not shorted and reads correctly"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 26-31",
+   "refs": [
+    "P2-YORK-YK-008"
+   ],
+   "status": "verified",
+   "notes": "20-32 F adjustment range from second read only (summarized, not quoted); 26 F read twice."
+  },
+  {
+   "id": "york-yk-009",
+   "code": "Supply Fan Overload",
+   "match": [
+    "SUPPLYFANOVERLOAD"
+   ],
+   "title": "Unit locked out due to supply fan overload",
+   "meaning": "Loss of 24 VAC to FANOVR input on SEC board.",
+   "checks": [
+    "Check FANOVR 24 VAC; trace through overload or VFD; if open check motor amp settings on overload/VFD",
+    "Check blower sheave not closed (overloads motor); adjust to reduce amps",
+    "With jumper installed and no 24 VAC at both terminals, board may be faulty",
+    "Measure R to '24 VAC for outputs': 0-2 V = transformers phased correctly; about 50 VAC = primaries out of phase, rewire; check any added 4-stage transformer phasing too"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 31-32",
+   "refs": [
+    "P2-YORK-YK-009"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "york-yk-010",
+   "code": "APS alarm; Air Proving Switch Stuck Closed",
+   "match": [
+    "AIRPROVINGSWITCHSTUCKCLOSED",
+    "APSALARM",
+    "APSALARMAIRPROVINGSWITCHSTUCKCLOSED"
+   ],
+   "title": "Unit locked out due to air proving switch / APS stuck closed",
+   "meaning": "APS: APS input loses 24 VAC with fan command (APS SETUP = CONSTANT or VARIABLE). Stuck closed: APS input has 24 VAC with no fan command.",
+   "checks": [
+    "Confirm APS installed, wired and set up: CONSTANT VOLUME or FIXED VARIABLE fan = APS Setup CONSTANT; VARIABLE fan with APS = APS Setup VARIABLE",
+    "Check 24 VAC out and in at APS terminal; trace wiring",
+    "No APS installed: set APS setup to NONE (relearn and power cycle may be needed); do not tie APS wires together",
+    "Check pressure tubing unrestricted and reads pressure with blower running, using a manometer (do not blow into tubing)",
+    "Stuck closed: APS should not be closed with no fan; replace if needed"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 32-34",
+   "refs": [
+    "P2-YORK-YK-010"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "york-yk-012",
+   "code": "Supply Fan VFD Failure",
+   "match": [
+    "SUPPLYFANVFDFAILURE"
+   ],
+   "title": "Supply fan VFD failure",
+   "meaning": "Occurs when the VFD fails (VFD fault input on SEC board).",
+   "checks": [
+    "Check 24 VAC at VFD fault input on SEC board",
+    "If not present: unplug VFD-to-SEC plug, reset; if alarm continues, replace SEC board",
+    "If present: read the VFD's own fault and correct it; most common is over-amperage: confirm air balance and motor not over amps; VFD amp/voltage settings match blower motor"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 34-35",
+   "refs": [
+    "P2-YORK-YK-012"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "york-yk-013",
+   "code": "Unit Shutdown Due to Smoke",
+   "match": [
+    "UNITSHUTDOWNDUETOSMOKE"
+   ],
+   "title": "Unit shutdown due to smoke",
+   "meaning": "24 VAC lost at SDR input on SEC board.",
+   "checks": [
+    "Check SD24 output for 24 VAC (runs through factory return/supply smoke detector or third-party detector into SDR)",
+    "Check SDR for 24 VAC; if none trace circuit",
+    "Loss of comm with economizer/4-stage board, fan overload and sensor failure alarms may appear alongside"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "p. 35",
+   "refs": [
+    "P2-YORK-YK-013"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "york-yk-014",
+   "code": "<sensor> sensor failure",
+   "match": [
+    "SENSORSENSORFAILURE"
+   ],
+   "title": "Sensor failure alarms (EC1-4, CC1-4, OAT, RAT, SAT, space, space offset)",
+   "meaning": "Sensor fails due to an open circuit or by exceeding its input range. Space sensor failure also gives 'No heat-cool due to unreliable space temp'.",
+   "checks": [
+    "Unplug sensor and ohm it; compare to resistance chart (10 kohm type 3 thermistor for SAT/EC sensors)",
+    "Check reading matches actual temperature and what SEC displays",
+    "Inspect wiring/plug pins; replace sensor or repair wiring"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 37-49",
+   "refs": [
+    "P2-YORK-YK-014"
+   ],
+   "status": "verified",
+   "notes": "Resistance chart is in a figure not readable by the fetch tool; no table captured."
+  },
+  {
+   "id": "york-yk-015",
+   "code": "Duct Pressure Sensor Failure; Unit Locked Out Due to High Duct Pressure",
+   "match": [
+    "DUCTPRESSURESENSORFAILURE",
+    "DUCTPRESSURESENSORFAILUREUNITLOCKEDOUTDUETOHIGHDUCTPRESSURE",
+    "UNITLOCKEDOUTDUETOHIGHDUCTPRESSURE"
+   ],
+   "title": "Duct pressure sensor failure / high duct pressure lockout",
+   "meaning": "Sensor failure: duct pressure input once recognized (VAV) is lost, or goes below SEC minimum limit of 0.1 in. w.c. High duct pressure: duct pressure exceeds duct pressure shutdown setpoint.",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment (VAV). Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 52-53",
+   "refs": [
+    "P2-YORK-YK-015"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "york-yk-016",
+   "code": "Outputs Disabled Due to Low Input Voltage; Outputs Disabled Due to Brownout Input Voltage",
+   "match": [
+    "OUTPUTSDISABLEDDUETOBROWNOUTINPUTVOLTAGE",
+    "OUTPUTSDISABLEDDUETOLOWINPUTVOLTAGE",
+    "OUTPUTSDISABLEDDUETOLOWINPUTVOLTAGEOUTPUTSDISABLEDDUETOBROWNOUTINPUTVOLTAGE"
+   ],
+   "title": "Outputs disabled due to low input voltage / brownout",
+   "meaning": "Low input: 24 VAC dropped below 20 VAC at '24 V For Outputs' terminal. Brownout: below 20 VAC at the '24 V' terminal; can also be triggered by switching from utility to generator power.",
+   "checks": [
+    "Confirm 24 VAC at terminal; check breaker, fuse, transformer",
+    "Under 20 VAC: check wiring, transformer primary voltage and tap",
+    "R to '24 V For Outputs': about 50 VAC = transformers out of phase; rewire primaries to same legs, then confirm 2 VAC or less",
+    "Persisting: unplug P10, isolate C1, C2, Fan, Aux HGR, CN Fan outputs one at a time starting with fan",
+    "Then unplug P3 and isolate heating output (ignition module, gas valve, spark igniter, sensor, limit)",
+    "24 VAC present and alarm won't clear: replace SEC board"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "pp. 62-63",
+   "refs": [
+    "P2-YORK-YK-016"
+   ],
+   "status": "verified",
+   "notes": "YK-S2 (No Heat sheet) says this terminal must be above 22 volts; see YK-021."
+  },
+  {
+   "id": "york-yk-017",
+   "code": "Firmware Not Matching",
+   "match": [
+    "FIRMWARENOTMATCHING"
+   ],
+   "title": "Firmware not matching",
+   "meaning": "SE-ECO1001 economizer board, four-stage board or FDD board firmware differs from SEC board.",
+   "checks": [
+    "Read SEC firmware at Controller > SysCntrls > UCB > UCBMainVer",
+    "Compare EconMainVer, 4StgMainVer, FDDMMainVer; must match exactly (e.g. 3.1.0.0128)",
+    "Mismatch: contact technical support for update"
+   ],
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "p. 65",
+   "refs": [
+    "P2-YORK-YK-017"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "york-yk-018",
+   "code": "Econ Economizing When It Should Not",
+   "match": [
+    "ECONECONOMIZINGWHENITSHOULDNOT"
+   ],
+   "title": "Econ economizing when it should not",
+   "meaning": "OA damper open beyond minimum position in occupied mode when economizer enabling parameters not met.",
+   "checks": [
+    "Status > Econ-S should read Economizer Minimum Position in occupied, no free cooling",
+    "Compare Econ-MinPos and LowSpeedFan-MinPos with EconDampPos",
+    "ECON output 2-10 VDC matching min position: expected V = (min% x 8) + 2 (20% = 3.6 VDC, 25% = 4 VDC)",
+    "Module power 20-29 VAC between COMMON and HOT; replace SE-ECO1001 if power good and output exceeds command",
+    "ECOFB higher than ECON output: check actuator forward/reverse switch, 24 VAC and feedback; replace actuator if powered with bad feedback"
+   ],
+   "controller": "Smart Equipment (SEC board) with SE-ECO1001 economizer module",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment + SE-ECO1001. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label.",
+   "page": "p. 66",
+   "refs": [
+    "P2-YORK-YK-018"
+   ],
+   "status": "verified"
+  },
+  {
+   "id": "york-yk-028",
+   "code": "Table 37",
+   "match": [
+    "TABLE37"
+   ],
+   "title": "Unit control board flash codes (DM090-150)",
+   "meaning": "Flash code table",
+   "controller": "Unit control board (pre-Simplicity naming)",
+   "models": [
+    "DM090",
+    "DM120"
+   ],
+   "applies_to_text": "York Predator DM (2003, export 380 V). models as printed: DM150 (380V 3ph 60Hz). Source scope: Document covers DM090/120/150 380 V export units only (form 035-17311-002-A-0803); other York models not checked. Similar tables likely exist in US ZF/ZR/ZH/ZJ IOMs but were not readable this session.",
+   "table": {
+    "columns": [
+     "Flash code",
+     "Description"
+    ],
+    "rows": [
+     [
+      "On Steady",
+      "Control Failure - Replace Control"
+     ],
+     [
+      "Heart Beat",
+      "Normal Operation"
+     ],
+     [
+      "1 Flash",
+      "Not Applicable"
+     ],
+     [
+      "2 Flashes",
+      "Control waiting ASCD *"
+     ],
+     [
+      "3 Flashes",
+      "HPS1 - Compressor Lock out"
+     ],
+     [
+      "4 Flashes",
+      "HPS2 - Compressor Lock out"
+     ],
+     [
+      "5 Flashes",
+      "LPS1 - Compressor Lock out"
+     ],
+     [
+      "6 Flashes",
+      "LPS2 - Compressor Lock out"
+     ],
+     [
+      "7 Flashes",
+      "FS1 - Compressor Lock out"
+     ],
+     [
+      "8 Flashes",
+      "FS2 - Compressor Lock out"
+     ],
+     [
+      "9 Flashes",
+      "Ignition Control Locked Out/ Ignition Control Failure / Limit Switch Trip / No Jumper Plug in Heat Section"
+     ],
+     [
+      "10 Flashes",
+      "Compressors Locked Out On Low Outdoor Air Temperature *"
+     ],
+     [
+      "11 Flashes",
+      "Compressors Locked Out Because The Economizer Is Using Free Cooling *"
+     ],
+     [
+      "12 Flashes",
+      "Fan Overload Switch Trip - Not Applicable On This Unit *"
+     ],
+     [
+      "13 Flashes",
+      "Compressor Held Off Due To Low Voltage *"
+     ],
+     [
+      "14 Flashes",
+      "EEPROM Storage Failure (Control Failure)"
+     ],
+     [
+      "OFF",
+      "No Power or Control Failure"
+     ]
+    ]
+   },
+   "page": "p. 40, Table 37",
+   "refs": [
+    "P2-YORK-YK-028"
+   ],
+   "status": "secondary",
+   "notes": "Read twice on the manual-hosting copy, rows agreed. Old (2003) export-model document, so secondary. FS = freezestat."
+  },
+  {
+   "id": "york-yk-202",
+   "code": "Table 18",
+   "match": [
+    "TABLE18"
+   ],
+   "title": "PHG4 ignition control board flash codes (Table 18)",
+   "meaning": "Ignition control LED codes",
+   "controller": "Ignition control board (PHG4 gas section)",
+   "applies_to_text": "JCI PHG4 packaged heat pump / gas heat. models as printed: PHG4A24-PHG4B60. Source scope: Document covers PHG4 series 2-5 ton only (5132210-UIM-K-0417); other York/JCI models not checked.",
+   "table": {
+    "columns": [
+     "LED",
+     "Meaning"
+    ],
+    "rows": [
+     [
+      "Green Heartbeat",
+      "Standby mode"
+     ],
+     [
+      "Amber Heartbeat",
+      "Call for furnace heat active"
+     ],
+     [
+      "Steady ON (any color)",
+      "Control failure"
+     ],
+     [
+      "Rapid Amber Flash",
+      "Low flame current <1.5 VDC at test pad"
+     ],
+     [
+      "1 Red Flash",
+      "Flame sensed with gas valve off"
+     ],
+     [
+      "2 Red Flashes",
+      "Pressure switch closed with inducer off"
+     ],
+     [
+      "3 Red Flashes",
+      "Pressure switch open with inducer on"
+     ],
+     [
+      "4 Red Flashes",
+      "Limit switch or rollout switch open"
+     ],
+     [
+      "5 Red Flashes",
+      "Limit switch or rollout switch open >15 minutes"
+     ],
+     [
+      "6 Red Flashes",
+      "Pressure switch cycle lockout"
+     ],
+     [
+      "7 Red Flashes",
+      "Lockout due to failed ignition"
+     ],
+     [
+      "8 Red Flashes",
+      "Lockout due to too many flame dropouts"
+     ],
+     [
+      "9 Red Flashes",
+      "Incorrect low voltage polarity"
+     ],
+     [
+      "10 Red Flashes",
+      "Gas valve fault"
+     ],
+     [
+      "11 Red Flashes",
+      "Limit/Rollout switch open between 5 and 15 minutes"
+     ],
+     [
+      "4 Amber Flashes",
+      "Y thermostat demand without a G"
+     ]
+    ]
+   },
+   "page": "p. 18, Table 18",
+   "refs": [
+    "P2-YORK-YK-202"
+   ],
+   "status": "verified",
+   "notes": "Two reads agree. Doc prints 'VDC' for flame current at the test pad (likely represents 1.5 uA as voltage at test pad; take wording as printed). Note this board's 5 and 11 red differ from the S1-33103010000 furnace control (YK-101)."
+  }
+ ],
+ "known_issues": [
+  {
+   "id": "york-yk-033",
+   "title": "Phantom economizer sensor alarms (IAQ, OAQ, OAH, SAH, MAT, BPS, Fresh Air) on SSE units for sensors not installed",
+   "applies_to": {
+    "make": "York",
+    "scope_note": "Tech Corner sheet; SSE controller with accessory economizer controller; no models named. Known on the models listed in the source; not documented for other York models in the documents read.",
+    "controllers": [
+     "Smart Equipment (SSE) with economizer controller"
+    ]
+   },
+   "text": "SSE controller can show failures for sensors not physically installed, or after a sensor/controller is removed. Phantom alarms do not stop heating or cooling. Single read of short sheet. Models as printed: York RTU w/ SSE controller + Smart economizer.",
+   "refs": [
+    "P2-YORK-YK-033"
+   ],
+   "status": "verified",
+   "checks": [
+    "Confirm on wiring diagram and in unit that the sensor is really not installed",
+    "Installed sensor in alarm: inspect it and wiring",
+    "Open economizer controller cover; replace controller if moisture damage/corrosion",
+    "Run Relearn: Controller > Network > Relearn = True, Enter, confirm",
+    "If alarms persist and firmware (Update > View Version) starts 3.0 or 3.1, update to 3.4 or later"
+   ]
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "York",
+   "id": "york-yk-005",
+   "kind": "setpoint",
+   "title": "Low pressure switch open/close",
+   "value": "Opens 50 psig (+/-5 psig), closes 71 psig (+/-5 psig)",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label. Value read in the troubleshooting guide, not on a specific unit label.",
+   "page": "pp. 17-21",
+   "text": "Opens 50 psig (+/-5 psig), closes 71 psig (+/-5 psig) Read twice, consistent.",
+   "refs": [
+    "P2-YORK-YK-005"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-007",
+   "kind": "setpoint",
+   "title": "High pressure switch open/close",
+   "value": "Opens 625 psig (+/-25 psig), closes 500 psig (+/-25 psig)",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S1 covers Smart Equipment Control (SEC) boards in York ducted RTUs (mentions Millennium / Series 40); it does not list unit model numbers. Confirm switch values on the unit's own IOM/wiring label. R-410A units implied by the values; refrigerant not stated in this passage.",
+   "page": "pp. 22-26",
+   "text": "Opens 625 psig (+/-25 psig), closes 500 psig (+/-25 psig) Read twice, consistent.",
+   "refs": [
+    "P2-YORK-YK-007"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-011",
+   "kind": "setpoint",
+   "title": "APS must prove within 60 s of fan command; fan retries 30 min after unit lockout",
+   "value": "APS must close within 60 seconds of any fan command or fan and all heat/cool outputs turn off; fan retries after 30 minutes of any unit lockout",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S4 covers packaged and split units with Smart Equipment controller (Release 5.0); no unit models named.",
+   "page": "p. 52",
+   "text": "APS must close within 60 seconds of any fan command or fan and all heat/cool outputs turn off; fan retries after 30 minutes of any unit lockout Single read of this passage.",
+   "refs": [
+    "P2-YORK-YK-011"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-021",
+   "kind": "setpoint",
+   "title": "Minimum voltage at '24V for outputs' terminal",
+   "value": "YK-S2: must be above 22 volts. YK-S1: low-voltage / brownout alarms trip below 20 VAC.",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: Smart Equipment boards; the two York documents give different numbers (22 V required vs 20 V alarm trip). Treat <22 V as low, <20 V as alarm.",
+   "page": "YK-S2 step 5; YK-S1 pp. 62-63",
+   "text": "YK-S2: must be above 22 volts. YK-S1: low-voltage / brownout alarms trip below 20 VAC. Not necessarily contradictory (requirement vs alarm trip) but flagged.",
+   "refs": [
+    "P2-YORK-YK-021"
+   ],
+   "status": "conflicting"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-022",
+   "kind": "setpoint",
+   "title": "Heating OA cutout (Off-OAT Lockout) default",
+   "value": "Heating outdoor air cutout default 75 F (heat locked out above it)",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S2, Smart Equipment boards; no models named.",
+   "page": "step 7",
+   "text": "Heating outdoor air cutout default 75 F (heat locked out above it) Read twice. Sheet says unplugging a bad OAT sensor is only a temporary fix; replace sensor.",
+   "refs": [
+    "P2-YORK-YK-022"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-023",
+   "kind": "setpoint",
+   "title": "SATHtgLimit-Sp factory default as printed",
+   "value": "Factory default is 45\u00b0 (as printed)",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S2 only.",
+   "page": "step 7",
+   "text": "Factory default is 45\u00b0 (as printed) Read twice, same text. 45 degrees does not look like an absolute supply-air heating high limit (may be a rise/delta or a typo). Do not use as a pass/fail number; read the actual point on the board. The No Cooling sheet (YK-S10) gives SATCoolLimit-Sp default 45 F with the same wording pattern, so the No Heat sheet's 45 may be a copy of the cooling value.",
+   "refs": [
+    "P2-YORK-YK-023"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-024",
+   "kind": "note",
+   "title": "Shutdown vs Locked out wording; heat-blocking alarms",
+   "value": "'Shutdown' = circuit open now; 'Locked out' = tripped 3 times within its time frame. Reset with Reset-LO or power cycle after the circuit closes. Heat is blocked by: HS1 limit, smoke shutdown, low input V, brownout, supply fan OL, HS1 gas valve.",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S2, Smart Equipment boards.",
+   "page": "step 5",
+   "text": "'Shutdown' = circuit open now; 'Locked out' = tripped 3 times within its time frame. Reset with Reset-LO or power cycle after the circuit closes. Heat is blocked by: HS1 limit, smoke shutdown, low input V, brownout, supply fan OL, HS1 gas valve. Quote reconstructed from tool summary (wording may differ slightly); meaning clear.",
+   "refs": [
+    "P2-YORK-YK-024"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-026",
+   "kind": "spec",
+   "title": "Evaporator coil sensor: 10K thermistor; unreliable outside -40 to +190 F; replacement S1-02549696000 (10 ft lead)",
+   "value": "Valid range -40 F to +190 F; EC sensors on every unit since 2015, CC sensors on every heat pump since 2015",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York units with SE control, built since 2015. Source scope: YK-S3; no model list.",
+   "page": "single sheet",
+   "text": "Valid range -40 F to +190 F; EC sensors on every unit since 2015, CC sensors on every heat pump since 2015 Single read; quote from tool summary. Sheet's resistance chart is an image (not captured). Sheet says unplugging one sensor lead lets that compressor run temporarily while fault shows; temporary only.",
+   "refs": [
+    "P2-YORK-YK-026"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-027",
+   "kind": "setpoint",
+   "title": "Minimum heat run timer 120 s; heat pump defrost adds 30 s compressor delay entering/exiting defrost",
+   "value": "Minimum Heat Run Timers 120 s; defrost delay parameter: 30 s compressor delay entering and exiting defrost, reversing valve delay expires 5 s before compressor delay",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: YK-S4 Release 5.0, Smart Equipment packaged/split units.",
+   "page": "p. 27; p. 55",
+   "text": "Minimum Heat Run Timers 120 s; defrost delay parameter: 30 s compressor delay entering and exiting defrost, reversing valve delay expires 5 s before compressor delay Single read each; defrost part applies to heat pump units (rtu-heat-pump).",
+   "refs": [
+    "P2-YORK-YK-027"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-205",
+   "kind": "spec",
+   "title": "PHG4 gas heat: reduce input 4% per 1,000 ft above sea level (orifice Table 9)",
+   "value": "4% per 1,000 ft; at 5,000 ft about 20% (calculated, not in doc)",
+   "applies_to_text": "JCI PHG4 packaged heat pump / gas heat. models as printed: PHG4A24-PHG4B60. Source scope: Document covers PHG4 series 2-5 ton only (5132210-UIM-K-0417); other York/JCI models not checked.",
+   "page": "p. 11, Table 9",
+   "text": "4% per 1,000 ft; at 5,000 ft about 20% (calculated, not in doc) Two reads agree. Table 9 orifice sizes by altitude band: natural gas row 1 goes 36 (0-2000 factory) ... 38 at 4001-5000, 39 at 5001-6000; a second unlabeled row exists and could not be assigned, so table not included. Read the unit's own label/IOM.",
+   "refs": [
+    "P2-YORK-YK-205"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-029",
+   "kind": "setpoint",
+   "title": "Cooling OA cutout (Off-OAT Lockout) default 45 F; SATCoolLimit-Sp default 45 F",
+   "value": "Cooling blocked when OAT below cutout, default 45 F. Excessive Supply Air Cooling when SAT below SATCoolLimit-Sp, default 45 F (Details>Clg>Setup>SATCoolLimitSp).",
+   "controller": "Smart Equipment (SEC board), firmware 3.3+",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: Tech Corner sheet for SE control board version 3.3 to present; no unit models named.",
+   "page": "step 7",
+   "text": "Cooling blocked when OAT below cutout, default 45 F. Excessive Supply Air Cooling when SAT below SATCoolLimit-Sp, default 45 F (Details>Clg>Setup>SATCoolLimitSp). Single read; quote pieced from tool output. Unplugging one OAT lead is a temporary workaround only; replace sensor.",
+   "refs": [
+    "P2-YORK-YK-029"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-032",
+   "kind": "note",
+   "title": "Reset lockouts: Summary > Unit > ResetLO set to On (returns to Off in 3-5 s). Before firmware 4.0, ResetLO does NOT clear a low-pressure lockout; power cycle required. 4.0+ ResetLO clears it.",
+   "controller": "Smart Equipment (SEC board), firmware 3.3+",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment. Source scope: SE control firmware 3.3 and later; v4.0 behavior noted in doc.",
+   "page": "procedure",
+   "text": "Reset lockouts: Summary > Unit > ResetLO set to On (returns to Off in 3-5 s). Before firmware 4.0, ResetLO does NOT clear a low-pressure lockout; power cycle required. 4.0+ ResetLO clears it. Single read of a short sheet; the firmware-4.0 distinction is the useful part.",
+   "refs": [
+    "P2-YORK-YK-032"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-034",
+   "kind": "spec",
+   "title": "ZF180-300 applied voltage limits: 208/230-3-60 187-252 V; 460-3-60 432-504 V; 575-3-60 540-630 V; max outdoor DB 125 F",
+   "value": "187/252, 432/504, 540/630 V; 125 F max OAT",
+   "models": [
+    "ZF180",
+    "ZF210",
+    "ZF240",
+    "ZF300"
+   ],
+   "controller": "Smart Equipment UCB",
+   "applies_to_text": "York ZF 15-25 ton (Smart Equipment, FW 3.1). Source scope: Document covers ZF180-300 only (5168270-YIM-C-0516).",
+   "page": "Table 1, Unit Limitations",
+   "text": "187/252, 432/504, 540/630 V; 125 F max OAT Single read. Same voltage ranges as PC/PD doc (YK-306).",
+   "refs": [
+    "P2-YORK-YK-034"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "York",
+   "id": "york-yk-035",
+   "kind": "setpoint",
+   "title": "SE 'Fixed Variable' supply fan defaults: Fan only 50%; 1st cool 70% (2-stg) / 100% (1-stg); 2nd cool 100% (2-stg) / 80% (4-stg); 3rd 90%; 4th 100%; all heat stages 100%",
+   "value": "50/70/100/80/90/100/100 % as listed",
+   "controller": "Smart Equipment (SEC board)",
+   "applies_to_text": "York packaged RTUs / split units with Smart Equipment control. models as printed: York RTU w/ Smart Equipment, supply fan VFD. Source scope: Tech Corner sheet for SE control board; VFD model not named.",
+   "checks": [
+    "Keep fan commands ascending from Fan Only to full cool/heat",
+    "Set heating commands to 100% whenever possible",
+    "Points: Commission>Options>FanCtl-Type; Details>Fan>Setup (FanOnly-%Cmd, 1ClgStg-%Cmd...)"
+   ],
+   "page": "single sheet",
+   "text": "50/70/100/80/90/100/100 % as listed Two reads agree. VFD runs at its programmed minimum (typically 25 Hz) when VFDR closes via FAN output on P10.",
+   "refs": [
+    "P2-YORK-YK-035"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-YORK-YK-001",
+  "P2-YORK-YK-002",
+  "P2-YORK-YK-003",
+  "P2-YORK-YK-004",
+  "P2-YORK-YK-005",
+  "P2-YORK-YK-006",
+  "P2-YORK-YK-007",
+  "P2-YORK-YK-008",
+  "P2-YORK-YK-009",
+  "P2-YORK-YK-010",
+  "P2-YORK-YK-011",
+  "P2-YORK-YK-012",
+  "P2-YORK-YK-013",
+  "P2-YORK-YK-014",
+  "P2-YORK-YK-015",
+  "P2-YORK-YK-016",
+  "P2-YORK-YK-017",
+  "P2-YORK-YK-018",
+  "P2-YORK-YK-019",
+  "P2-YORK-YK-020",
+  "P2-YORK-YK-021",
+  "P2-YORK-YK-022",
+  "P2-YORK-YK-023",
+  "P2-YORK-YK-024",
+  "P2-YORK-YK-025",
+  "P2-YORK-YK-026",
+  "P2-YORK-YK-027",
+  "P2-YORK-YK-028",
+  "P2-YORK-YK-202",
+  "P2-YORK-YK-205",
+  "P2-YORK-YK-029",
+  "P2-YORK-YK-030",
+  "P2-YORK-YK-031",
+  "P2-YORK-YK-032",
+  "P2-YORK-YK-033",
+  "P2-YORK-YK-034",
+  "P2-YORK-YK-035",
+  "P2-YORK-YK-036"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 28,
+   "secondary": 9,
+   "conflicting": 1
+  },
+  "documents_read": [
+   {
+    "title": "Smart Equipment Control Troubleshooting Guide",
+    "doc_number": "6138895-UTG-A-0721 (header also shows A-0521)",
+    "revision": "A",
+    "date": "2021-05-25",
+    "publisher": "Johnson Controls Ducted Systems / York International Corp., Norman OK",
+    "url": "https://www.york.com/-/media/project/jci-global/york-sites/united-states-york/tech-corner/documents/diagnostics/smart-equipment-troubleshooting-guide.pdf",
+    "hosted_by": "york.com (National Accounts Tech Corner)"
+   },
+   {
+    "title": "Smart Equipment Controls Sequence of Operation Technical Bulletin",
+    "doc_number": "LIT-12011950",
+    "revision": "Release 5.0",
+    "date": "2024-06-06",
+    "publisher": "Johnson Controls",
+    "url": "https://www.york.com/-/media/project/jci-global/york-sites/united-states-york/tech-corner/documents/engineering/sequence-of-operations-sse--50.pdf",
+    "hosted_by": "york.com"
+   },
+   {
+    "title": "No Heat (Tech Corner diagnostic sheet)",
+    "doc_number": "No Heat_Rev2_12072019",
+    "revision": "Rev2",
+    "date": "2019-12-07",
+    "publisher": "York / Johnson Controls",
+    "url": "https://www.york.com/-/media/project/jci-global/york-sites/united-states-york/tech-corner/documents/diagnostics/no-heat_rev2_12072019.pdf",
+    "hosted_by": "york.com"
+   },
+   {
+    "title": "Evaporator Coil Sensor Failure (Tech Corner diagnostic sheet)",
+    "doc_number": "Evaporator Coil Sensor Failure_REV2_12112019",
+    "revision": "REV2",
+    "date": "2019-12-11",
+    "publisher": "York / Johnson Controls",
+    "url": "https://www.york.com/-/media/project/jci-global/york-sites/united-states-york/tech-corner/documents/diagnostics/coil-sensor-failure_rev2_12112019.pdf",
+    "hosted_by": "york.com"
+   },
+   {
+    "title": "Installation Manual, Single Package Air Conditioners and Single Package Electric Units, DM090, 120 and 150 (7-1/2 to 12-1/2 ton, 380V 3ph 60Hz) (listed as 'York PREDATOR 150')",
+    "doc_number": "035-17311-002-A-0803",
+    "revision": "A",
+    "date": "0803 suffix (not stated)",
+    "publisher": "Unitary Products Group (York)",
+    "url": "https://www.manualsdir.com/manuals/231100/york-predator-150.html?page=40",
+    "hosted_by": "manualsdir.com"
+   },
+   {
+    "title": "Single Package Heat Pump / Gas Heat Installation Manual, PHG4 Series 2-5 ton 208/230V 1ph",
+    "doc_number": "5132210-UIM-K-0417",
+    "revision": "K",
+    "date": "2017 (0417)",
+    "publisher": "Johnson Controls Unitary Products (York International Corp.)",
+    "url": "https://inspectapedia.com/aircond/Johnson-Controls-Installation-Manual-PHG4.pdf",
+    "hosted_by": "inspectapedia.com (copy of JCI PDF)"
+   },
+   {
+    "title": "No Cooling (Tech Corner diagnostic sheet), Version 3.3 to present",
+    "doc_number": "No Cool_Rev2_02112020",
+    "revision": "Rev2",
+    "date": "2020-02-11",
+    "publisher": "York / Johnson Controls National Accounts",
+    "url": "https://www.york.com/-/media/project/jci-global/york-sites/united-states-york/tech-corner/documents/diagnostics/no-cool_rev2_02112020.pdf",
+    "hosted_by": "york.com"
+   },
+   {
+    "title": "Reset Lockouts Ver 3.3 and later",
+    "doc_number": "reset-lockouts-ver-33-and-later_rev1_01252020",
+    "revision": "Rev1",
+    "date": "2020-01-25",
+    "publisher": "York / Johnson Controls",
+    "url": "https://www.york.com/-/media/project/jci-global/york-sites/united-states-york/tech-corner/documents/diagnostics/reset-lockouts-ver-33-and-later_rev1_01252020.pdf",
+    "hosted_by": "york.com"
+   },
+   {
+    "title": "Phantom Economizer Faults (Tech Corner)",
+    "doc_number": "phantom-economizer-faults_rev1_02122020",
+    "revision": "Rev1",
+    "date": "2020-02-12",
+    "publisher": "York / Johnson Controls",
+    "url": "https://www.york.com/-/media/project/jci-global/york-sites/united-states-york/tech-corner/documents/diagnostics/phantom-economizer-faults_rev1_02122020.pdf",
+    "hosted_by": "york.com"
+   },
+   {
+    "title": "Installation Manual, ZF Series with Smart Equipment, 15-25 Ton 60 Hz R-410A (ZF180/210/240/300)",
+    "doc_number": "5168270-YIM-C-0516",
+    "revision": "C",
+    "date": "0516 suffix",
+    "publisher": "Johnson Controls Unitary Products",
+    "url": "https://fwwebbimage.fwwebb.com/ProductInfo/ZF_15-25_Inst.pdf",
+    "hosted_by": "fwwebbimage.fwwebb.com"
+   },
+   {
+    "title": "VFD Speed Settings and Troubleshooting (Tech Corner)",
+    "doc_number": "vfd-speed-settings-and-troubleshooting_rev1_09252020",
+    "revision": "Rev1",
+    "date": "2020-09-25",
+    "publisher": "York / Johnson Controls National Accounts",
+    "url": "https://www.york.com/-/media/project/jci-global/york-sites/united-states-york/tech-corner/documents/diagnostics/vfd-speed-settings-and-troubleshooting_rev1_09252020.pdf",
+    "hosted_by": "york.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 38 items from 11 document(s): 17 fault / alarm codes, 1 known issues, 6 manufacturer checks, 14 setpoints, specs, parameters and notes.",
+   "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): RTU (rtu-gas-electric): Smart Equipment (SEC) alarm meanings and check steps for heat (limit, gas valve MV), cooling (LPS/HPS/coil freeze/fan OL/APS/VFD/smoke), sensor, low-voltage, firmware and economizer alarms; LPS 50/71 psig and HPS 625/500 psig; coil freeze 26 F; OA cutouts (heat 75 F, cool 45 F); reset-lockout procedure and firmware 4.0 LP-lockout quirk; phantom economizer alarm known issue; VFD fan defaults and P5 signal check; ZF180-300 voltage limits; old DM090-150 380 V flash code table. rtu-heat-pump: PHG4 packaged HP/gas fault codes, ignition codes, demand defrost timing; SE defrost 30 s compressor delay. split-ac-hp: York PC/PD 7.5-20 ton (commercial split) Simplicity SE UCB terminal/LED/lockout logic, 10K Type III sensors (3.625 VDC open), time-temp defrost control values, limits, crankcase 8 h, charging notes. furnace-gas: S1-33103010000 replacement IFC full LED table and flame current; two-stage furnace codes 5-13 red (form 701379); TM9E high-altitude (factory 0-7,999 ft, pressure switch >5,000 ft, vent lengths 4,001-6,000 ft); TM9V altitude pressure switch kits; YP9C auto-derate and 5,000 ft orifice column."
+  ],
+  "unverified": [
+   "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): None included. Third-party US Air Conditioning Distributors SSE commissioning sheet seen (typical fan % values match York sheet) but not used as a source."
+  ],
+  "missing": [
+   "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Simplicity / Simplicity Lite / Simplicity SE UCB flash-code tables and RTU ignition control flash codes for current US ZF/ZR/ZH/ZJ/XP/XN/ZT units (in IOM figures, which are images, or in PDF pages past the text-extraction cutoff). Any York 10K Type III resistance-vs-temperature table (always an image). Residential split HP demand-defrost board codes and defrost sensor tables (YHE/YZH/Affinity YXV/YZV, Coleman/Luxaire equivalents) - no readable doc found. Furnace igniter resistance specs, TM9/TG9/TM8 full IFC tables from the OEM IOM, inlet gas pressure tables. York/JCI service bulletins (none found publicly). Economizer (JADE/RRS) settings beyond SE alarms. Web search budget was exhausted partway, which ended the hunt for split-HP and service-bulletin documents."
+  ],
+  "blocked": [
+   "All York research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): manualslib.com (IP blocked), manualshive.com (Anubis bot wall), all-guidesbox.com and usair-eng.com (fetch errors), homeappliance.manualsonline.com other pages (robots). PDFs truncated by the fetch tool: ZF036-072 5188244-YIM-B-1016 (fwwebb, text ends p. 38; flash codes p. 58), ZF180-300 5287207-YIM-G-0119 (docs.johnsoncontrols.com/ductedsystems/api/khub/documents/_7A9tiJG6dsNCI9usyDdqw/content, ends p. 31), ZF 15-25 5168270-YIM-C-0516 (ends p. 34), TM9E 6019630-UIM-F-0423 (ends p. 26), YP9C 1083292-UIM-H-0817 (ends p. 30). ZE036-060 5188235-YIM-B-1016 on manualmachine.com: flash-code tables are figures (Figure 30 Simplicity Lite UCB codes, Figure 31 ignition codes), text absent."
+  ]
+ },
+ "description": "York add-on for Packaged rooftop unit, gas heat / electric cooling: 38 entries read in York documents (28 verified, 9 secondary, 1 conflicting). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 28, secondary 9, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

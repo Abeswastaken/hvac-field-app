@@ -1,0 +1,35 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "rtu-heat-pump--american-standard",
+ "version": "1.0.0",
+ "title": "American Standard add-on: Packaged rooftop heat pump",
+ "extends": "rtu-heat-pump@1.1.0",
+ "equipment_types": [
+  "rtu_heat_pump"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "American Standard",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "American Standard Heating & Air Conditioning",
+   "American Standard Heating and Air Conditioning"
+  ],
+  "scope_note": "Each entry carries its own model scope; an entry applies only to the models its source covers. The Trane overlay can be added by hand; its items keep Trane's model scope."
+ },
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "references": [],
+ "coverage": {
+  "missing": [
+   "No American Standard document covering this equipment type was read in phase 2, so this overlay has no American Standard values. Use the American Standard manual."
+  ]
+ },
+ "description": "American Standard add-on for Packaged rooftop heat pump: no American Standard document for this equipment was read; this overlay only says so.",
+ "status_note": "Entry statuses: none. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

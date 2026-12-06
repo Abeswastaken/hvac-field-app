@@ -1,8 +1,8 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.0.0",
+ "schema_version": "1.1.0",
  "id": "rtu-gas-electric",
- "version": "1.0.0",
+ "version": "1.1.0",
  "title": "Packaged rooftop unit, gas heat / electric cooling",
  "equipment_types": [
   "rtu"
@@ -741,6 +741,8 @@
     "gh_igniter_type",
     "gh_igniter_ohms",
     "gh_ps_close_s",
+    "gh_ps_rating_inwc",
+    "gh_ps_inwc",
     "gh_sequence_ok",
     "gh_sequence_fail_step",
     "gh_flash_code",
@@ -1597,28 +1599,29 @@
    },
    "target": {
     "kind": "max",
-    "text": "NCI: keep at or below 100% of rated. The training sheet's 'rated x 140% = max recommended' conflicts with NCI, so 100-140% is only a watch; above 140% is over both. measureQuick uses 140% as a sign the ducts are the main restriction.",
+    "text": "Limit is 100% of the rated (nameplate / IOM) external static (NCI and measureQuick agree). Above 140% is measureQuick's sign that the ducts are almost certainly the main restriction; it is not a second limit. The training sheet's 'rated x 140% = max recommended' misstates this.",
     "status": "secondary",
     "refs": [
      "B5",
-     "TS-SP-BUDGET"
+     "TS-SP-BUDGET",
+     "P2-O1-O1-310"
     ],
     "max": 100,
     "bands": [
      {
       "severity": "ok",
-      "text": "At or below rated (NCI)",
+      "text": "At or below rated",
       "max": 100
      },
      {
       "severity": "watch",
-      "text": "Above rated (NCI); the training sheet still calls up to 140% the maximum recommended. Sources conflict.",
+      "text": "Above rated: outside the equipment's design static",
       "min": 100,
       "max": 140
      },
      {
       "severity": "alert",
-      "text": "Above 140%: over both NCI and the training sheet's maximum",
+      "text": "Above 140% of rated: ducts almost certainly the main restriction (measureQuick)",
       "min": 140
      }
     ]
@@ -1767,7 +1770,7 @@
     "troubleshooting",
     "comprehensive"
    ],
-   "help": "Look up with return DB and WB. The app does not ship a target-split table yet (table values were not confirmed)."
+   "help": "Look up with return DB and WB (Title 24 2008 Table RA3.2-3 is built into the split system template) or use manufacturer data."
   },
   {
    "id": "air_split_dev",
@@ -1788,10 +1791,11 @@
    },
    "target": {
     "kind": "range",
-    "text": "Within +/-3 F of target: airflow probably OK. More than 3 F above target suggests low airflow; more than 3 F below suggests low capacity from another fault.",
+    "text": "Within +/-3 F of target passes (Title 24 installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. 3 F or more below target after remeasuring: airflow passes but capacity is likely low from another fault.",
     "status": "secondary",
     "refs": [
-     "B3"
+     "B3",
+     "P2-O2-O2-002"
     ],
     "min": -3,
     "max": 3
@@ -4213,17 +4217,35 @@
    ],
    "target": {
     "kind": "manufacturer",
-    "text": "Part-number specific; the common 'nitride = 11-17 ohm' rule contradicts Lennox's 39-70 ohm spec for its nitride igniter and 45-90 ohm Glowfly/Kyocera parts. Use the OEM or igniter maker's value.",
-    "status": "conflicting",
+    "text": "Part-number specific: use the value printed for this furnace or igniter part. Material does not predict it (Lennox nitride igniters read 39-70 ohm on current furnaces and 10.9-19.7 ohm on the 2004 G61MP; Goodman calls one part both carbide and nitride). The generic 'nitride 11-17 / carbide 40-90 ohm' charts are not manufacturer values.",
+    "status": "verified",
     "refs": [
      "C5"
     ],
     "examples": [
      {
-      "text": "Lennox EL180UHE nitride igniter: 39-70 ohm",
+      "text": "Lennox EL296UHE, EL296DF*, SL280UHNV, ML180*, EL180UHE: 39-70 ohm",
       "min": 39,
       "max": 70,
       "ref": "C5"
+     },
+     {
+      "text": "Goodman p/n 0130F00008 (GM9S/GC9S/GR9S/GD9S and 80% models): 37-68 ohm",
+      "min": 37,
+      "max": 68,
+      "ref": "P2-DKGD-GDM-004"
+     },
+     {
+      "text": "Goodman carbide mini p/n 20165703: 30-300 ohm",
+      "min": 30,
+      "max": 300,
+      "ref": "P2-DKGD-GDM-009"
+     },
+     {
+      "text": "Lennox G61MP (2004 literature): 10.9-19.7 ohm",
+      "min": 10.9,
+      "max": 19.7,
+      "ref": "P2-LENN-LNX-023"
      }
     ]
    }
@@ -4239,12 +4261,44 @@
    ],
    "target": {
     "kind": "info",
-    "text": "Board-specific. Ecoer FG7SA: within 10 s; Lennox EL180UHE: within 2.5 min or 5-min Watchguard. A manometer procedure against the switch rating was not found.",
-    "status": "unverified",
+    "text": "Board-specific. Ecoer FG7SA: within 10 s; Lennox EL180UHE: within 2.5 min or 5-min Watchguard. If it does not close, do the manometer check below.",
+    "status": "verified",
     "refs": [
      "C7b"
     ]
    }
+  },
+  {
+   "id": "gh_ps_rating_inwc",
+   "label": "Pressure switch closing point (switch label or trip-point chart)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting"
+   ],
+   "help": "Enter as a positive number, from the switch label or the furnace's pressure switch trip-point chart for this model and altitude."
+  },
+  {
+   "id": "gh_ps_inwc",
+   "label": "Inducer pressure at the switch (manometer)",
+   "type": "number",
+   "unit": "in. w.c.",
+   "decimals": 2,
+   "modes": [
+    "troubleshooting"
+   ],
+   "target": {
+    "kind": "relative",
+    "text": "Goodman: if the switch stays open, compare this reading with the switch's closing point. Short of the rating = not enough draft to close the switch (venting, inducer, hose, drain); at or beyond it = switch defective.",
+    "status": "verified",
+    "refs": [
+     "C7b"
+    ],
+    "abs": true,
+    "min_from": "gh_ps_rating_inwc"
+   },
+   "help": "Goodman method: power off, remove the switch wires, connect the manometer in place of the switch hose; call for heat with the inducer running and check across the switch with an ohmmeter. Enter the reading (sign ignored)."
   },
   {
    "id": "gh_sequence_ok",
@@ -5375,7 +5429,7 @@
     "op": "gt",
     "value": 100
    },
-   "status": "conflicting",
+   "status": "secondary",
    "suggest_checks": [
     "Check filter condition and drop first (training flowchart: re-measure TESP with the filter out)",
     "Compare return-side and supply-side duct static against their 20% budgets",
@@ -5390,9 +5444,10 @@
    ],
    "refs": [
     "B5",
-    "TS-SP-BUDGET"
+    "TS-SP-BUDGET",
+    "P2-O1-O1-310"
    ],
-   "notes": "NCI limit is 100% of rated; the training sheet tolerates up to 140%."
+   "notes": "Limit is 100% of rated (NCI, measureQuick). The training flowchart's filter-out and .1 in. steps are sourced only to the UA sheet."
   },
   {
    "id": "sp_r_return",
@@ -5541,21 +5596,23 @@
      }
     ]
    },
-   "status": "conflicting",
+   "status": "verified",
    "suggest_checks": [
     "Leak search before adding refrigerant",
-    "Check for a liquid line restriction: temperature drop across the drier, flashing sight glass",
+    "Check subcooling at the TXV inlet as well as the condenser outlet: flash gas at the valve with good condenser subcooling points to a restriction (Danfoss)",
     "Confirm charging conditions (ambient above the manufacturer minimum)"
    ],
    "possible_causes": [
     "Undercharge / leak",
-    "Liquid line restriction (drier)"
+    "Liquid line restriction (drier), if subcooling at the valve inlet is low but normal at the condenser"
    ],
    "refs": [
     "TS-EMERSON-TABLE",
-    "B2"
+    "B2",
+    "P2-O1-O1-207",
+    "P2-O1-O1-202"
    ],
-   "notes": "Emerson table: both rows show superheat up, subcooling down. TruTech shows subcooling UP for a liquid restriction."
+   "notes": "Danfoss: low charge gives higher superheat and lower subcooling (TXV systems). A liquid line restriction shows normal to high subcooling at the condenser (Goodman), so it is the second suspect here."
   },
   {
    "id": "dx_r_sh_lo_sc_hi",
@@ -5594,21 +5651,22 @@
      }
     ]
    },
-   "status": "conflicting",
+   "status": "secondary",
    "suggest_checks": [
     "Check indoor airflow first (filter, static, blower, coil)",
     "Then check charge against the nameplate method"
    ],
    "possible_causes": [
-    "Low evaporator airflow",
     "Overcharge",
-    "Low outdoor ambient (head pressure)"
+    "Low evaporator airflow"
    ],
    "refs": [
     "TS-EMERSON-TABLE",
-    "B2"
+    "B2",
+    "P2-O1-O1-210",
+    "P2-O1-O1-204"
    ],
-   "notes": "Emerson table: overcharged and low evaporator airflow both show superheat down, subcooling up; TruTech shows subcooling DOWN for low airflow on fixed orifice."
+   "notes": "Overcharge: superheat low, subcooling high in the Emerson form and TruTech. Low evaporator airflow: superheat low in every chart; its subcooling direction is unresolved (Emerson high, TruTech FO low). Low outdoor ambient was removed from this hint: Sporlan (TXV) and TruTech (FO) show superheat HIGH at low head pressure."
   },
   {
    "id": "dx_r_cond_split_hi",
@@ -5797,6 +5855,71 @@
    ]
   },
   {
+   "id": "gh_r_ps_draft_low",
+   "title": "Pressure switch open: draft short of its closing point",
+   "when": {
+    "all": [
+     {
+      "field": "gh_sequence_fail_step",
+      "op": "eq",
+      "value": "ps"
+     },
+     {
+      "field": "gh_ps_inwc",
+      "op": "below_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Check the vent and combustion air pipes for blockage or wrong size for the altitude",
+    "Check the inducer wheel, motor speed and housing",
+    "Check the switch hose and port for water, cracks or blockage",
+    "Check the condensate drain and trap (condensing furnaces)"
+   ],
+   "possible_causes": [
+    "Restricted vent or intake",
+    "Weak inducer",
+    "Blocked or split hose / port",
+    "Plugged drain or trap"
+   ],
+   "refs": [
+    "C7b"
+   ],
+   "notes": "Goodman: a reading short of the switch rating means the negative pressure is not enough to close the switch. The checks are general practice."
+  },
+  {
+   "id": "gh_r_ps_defective",
+   "title": "Pressure switch open with draft at or beyond its closing point",
+   "when": {
+    "all": [
+     {
+      "field": "gh_sequence_fail_step",
+      "op": "eq",
+      "value": "ps"
+     },
+     {
+      "field": "gh_ps_inwc",
+      "op": "in_target"
+     }
+    ]
+   },
+   "status": "verified",
+   "suggest_checks": [
+    "Confirm the ohmmeter reading across the switch with the inducer running",
+    "Confirm the rating used matches this model and altitude kit",
+    "Replace the switch with the specified part"
+   ],
+   "possible_causes": [
+    "Defective pressure switch",
+    "Wrong switch for the model / altitude"
+   ],
+   "refs": [
+    "C7b"
+   ],
+   "notes": "Goodman: reading at or beyond the switch rating with the switch open = switch defective."
+  },
+  {
    "id": "gh_r_rise_high",
    "title": "Temperature rise above the rating plate",
    "when": {
@@ -5842,7 +5965,7 @@
  "pattern_tables": [
   {
    "id": "emerson_2018ect3",
-   "title": "Emerson 2018ECT-3 system diagnostic table",
+   "title": "System diagnostic table (Emerson 2018ECT-3, two cells corrected, three not scored)",
    "columns": [
     {
      "field": "pt_disch",
@@ -5896,11 +6019,11 @@
       "pt_disch": "low",
       "pt_suct": "low",
       "pt_sh": "high",
-      "pt_sc": "low",
+      "pt_sc": "normal_or_high",
       "pt_amps": "low"
      },
-     "status": "conflicting",
-     "notes": "TruTech shows subcooling HIGH (both FO and TXV); other columns agree."
+     "status": "verified",
+     "notes": "Subcooling corrected from the printed form's LOW: Goodman S-112 says a restricted liquid line shows low discharge and suction pressures but normal to high subcooling, with a temperature drop (frost if severe) at the restriction. TruTech agrees (FO and TXV). Other columns as printed."
     },
     {
      "label": "Low evaporator airflow",
@@ -5908,35 +6031,35 @@
       "pt_disch": "low",
       "pt_suct": "low",
       "pt_sh": "low",
-      "pt_sc": "high",
+      "pt_sc": "any",
       "pt_amps": "low"
      },
      "status": "conflicting",
-     "notes": "TruTech FO shows subcooling LOW; TruTech TXV: superheat and subcooling normal."
+     "notes": "Subcooling not scored: the printed form says HIGH, TruTech FO says LOW, TruTech TXV normal, and no manufacturer document read gives a direction. Pressures low agree in every chart (Carrier 48TC, Goodman: low airflow lowers suction and head pressure, can ice the coil)."
     },
     {
      "label": "Dirty condenser",
      "cells": {
       "pt_disch": "high",
       "pt_suct": "high",
-      "pt_sh": "high",
-      "pt_sc": "high",
+      "pt_sh": "any",
+      "pt_sc": "any",
       "pt_amps": "high"
      },
      "status": "conflicting",
-     "notes": "TruTech FO: superheat LOW and subcooling LOW; TXV: superheat, subcooling and suction normal. Tomczyk (TXV): superheat normal, subcooling normal to moderately high. Discharge and amps up agree everywhere."
+     "notes": "Superheat and subcooling not scored: the printed form says both HIGH; TruTech FO says both LOW, TruTech TXV normal; Tomczyk (TXV) superheat normal, subcooling normal to moderately high. No manufacturer document read gives a direction. Discharge and amps high agree everywhere (Carrier 48TC: dirty condenser coil gives excessive head pressure)."
     },
     {
      "label": "Low outside ambient",
      "cells": {
       "pt_disch": "low",
       "pt_suct": "low",
-      "pt_sh": "low",
+      "pt_sh": "normal_or_high",
       "pt_sc": "high",
       "pt_amps": "low"
      },
-     "status": "conflicting",
-     "notes": "TruTech FO: superheat HIGH (TXV normal). Tomczyk: superheat high if the TXV is not built for low head pressure."
+     "status": "verified",
+     "notes": "Superheat corrected from the printed form's LOW: Sporlan says abnormally low condensing pressure makes a TXV underfeed (superheat too high, suction low); TruTech FO and Tomczyk also show superheat high. Normal if head pressure control holds condensing pressure. Subcooling HIGH is as printed and was not checked."
     },
     {
      "label": "Inefficient compressor",
@@ -5989,10 +6112,14 @@
    ],
    "refs": [
     "TS-EMERSON-TABLE",
-    "B2"
+    "B2",
+    "P2-O1-O1-210",
+    "P2-O1-O1-202",
+    "P2-O1-O1-203",
+    "P2-O1-O1-206"
    ],
    "status": "training_sheet",
-   "notes": "Transcribed from the training copy; the original Emerson form was not retrieved. Four rows disagree with TruTech/Tomczyk; the app shows each matched row's note so the tech sees the disagreement."
+   "notes": "Rows as printed on the Emerson 2018ECT-3 training copy (photo re-read in phase 2), except: liquid restriction subcooling set to normal-or-high (Goodman) and low outside ambient superheat set to normal-or-high (Sporlan), both against the printed LOW; low evaporator airflow subcooling and dirty condenser superheat and subcooling are not scored ('any') because sources disagree and no manufacturer gives a direction. Each row's note says what it rests on. 'normal_or_high' matches a trend of normal or high."
   }
  ],
  "known_issues": [
@@ -6139,9 +6266,20 @@
   "D10",
   "D14",
   "D9",
+  "P2-DKGD-GDM-004",
+  "P2-DKGD-GDM-009",
+  "P2-LENN-LNX-023",
+  "P2-O1-O1-202",
+  "P2-O1-O1-203",
+  "P2-O1-O1-204",
+  "P2-O1-O1-206",
+  "P2-O1-O1-207",
+  "P2-O1-O1-210",
+  "P2-O1-O1-310",
+  "P2-O2-O2-002",
   "TS-EMERSON-CHECKLIST",
   "TS-EMERSON-TABLE",
   "TS-SP-BUDGET"
  ],
- "status_note": "Normal values by status: verified 69, secondary 15, training_sheet 1, practice 14, unverified 7, conflicting 1. Hints by status: verified 5, secondary 7, practice 7, conflicting 3. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+ "status_note": "Normal values by status: verified 72, secondary 15, training_sheet 1, practice 14, unverified 6. Hints by status: verified 8, secondary 9, practice 7. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

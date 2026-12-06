@@ -1,0 +1,162 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "chiller-air-cooled--trane",
+ "version": "1.0.0",
+ "title": "Trane add-on: Air-cooled chiller",
+ "extends": "chiller-air-cooled@1.0.0",
+ "equipment_types": [
+  "chiller_air_cooled"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Trane",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Trane Technologies",
+   "Trane Commercial"
+  ],
+  "controllers": [
+   "CH530"
+  ],
+  "scope_note": "Families the research looked at for Trane: Trane Series R RTHD; Trane Series R RTAC air-cooled; Trane CenTraVac CVHE/CVHF/CVHG. Each entry carries its own model scope; an entry applies only to the models its source covers. American Standard is a separate overlay; shared Trane / American Standard documents are listed in both where the research read them for both."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "fault_codes": [
+  {
+   "id": "trane-trn-015",
+   "code": "1AE / 1AF Low Differential Refrigerant Pressure",
+   "match": [
+    "1AE",
+    "1AE1AFLOWDIFFERENTIALREFRIGERANTPRESSURE",
+    "1AF",
+    "1AFLOWDIFFERENTIALREFRIGERANTPRESSURE"
+   ],
+   "title": "Low differential refrigerant pressure, circuit 1 / 2",
+   "meaning": "Circuit differential pressure below 35 psid for more than 2000 psid-sec (ignored first 1 min single-compressor circuit, 2.5 min manifolded). Immediate, latch, remote reset.",
+   "controller": "CH530",
+   "models": [
+    "RTAC*"
+   ],
+   "applies_to_text": "Trane Series R RTAC. Source scope: RTAC 140-500 ton 60 Hz per RTAC-SVX01F-EN p. 131 (older revision, CH530-era controls); other Trane models and newer UC800 RTAC firmware not checked",
+   "page": "p. 131 Diagnostics",
+   "refs": [
+    "P2-CHIL-TRN-015"
+   ],
+   "status": "secondary",
+   "notes": "Status secondary: older revision viewed on a manual-hosting site. Numbers agreed across two reads. Differs from RTHD UC800 (15/23 psid) - model-specific."
+  },
+  {
+   "id": "trane-trn-016",
+   "code": "194 / 195 Low Evaporator Refrigerant Temperature",
+   "match": [
+    "194",
+    "194195LOWEVAPORATORREFRIGERANTTEMPERATURE",
+    "195",
+    "195LOWEVAPORATORREFRIGERANTTEMPERATURE"
+   ],
+   "title": "Low evaporator refrigerant temperature, circuit 1 / 2",
+   "meaning": "Saturated evaporator temp below the Low Refrigerant Temperature Cutout setpoint for 120 F-sec (8 F-sec max rate, min trip 15 s); minimum LRTC setpoint -5 F (18.7 psia). Immediate, latch, remote reset.",
+   "controller": "CH530",
+   "models": [
+    "RTAC*"
+   ],
+   "applies_to_text": "Trane Series R RTAC. Source scope: RTAC 140-500 ton 60 Hz per RTAC-SVX01F-EN p. 131 (older revision, CH530-era controls); other Trane models and newer UC800 RTAC firmware not checked",
+   "page": "p. 131 Diagnostics",
+   "refs": [
+    "P2-CHIL-TRN-016"
+   ],
+   "status": "secondary",
+   "notes": "Status secondary: older revision viewed on a manual-hosting site. Numbers agreed across two reads."
+  },
+  {
+   "id": "trane-trn-017",
+   "code": "198-19B Low Oil Flow",
+   "match": [
+    "198",
+    "19819BLOWOILFLOW",
+    "19B"
+   ],
+   "title": "Low oil flow, compressor 1A/1B/2A/2B",
+   "meaning": "Intermediate oil pressure transducer out of acceptable range for 15 s (with circuit delta P above 35 psid); ratio limit 0.50 first 2.5 min, 0.25 after. Immediate, latch, local reset.",
+   "controller": "CH530",
+   "models": [
+    "RTAC*"
+   ],
+   "applies_to_text": "Trane Series R RTAC. Source scope: RTAC 140-500 ton 60 Hz per RTAC-SVX01F-EN p. 131 (older revision, CH530-era controls); other Trane models and newer UC800 RTAC firmware not checked",
+   "page": "p. 131 Diagnostics",
+   "refs": [
+    "P2-CHIL-TRN-017"
+   ],
+   "status": "secondary",
+   "notes": "Status secondary: older revision viewed on a manual-hosting site. Numbers agreed across two reads. Ratio values from verification read only (not quoted)."
+  },
+  {
+   "id": "trane-trn-018",
+   "code": "C6 Low Chilled Water Temp: Unit On",
+   "match": [
+    "C6",
+    "C6LOWCHILLEDWATERTEMPUNITON"
+   ],
+   "title": "Low chilled water temperature, unit on",
+   "meaning": "Chilled water below the cutout setpoint for 30 F-sec while compressor running; auto-resets 2 min above cutout; does not de-energize the evaporator pump.",
+   "controller": "CH530",
+   "models": [
+    "RTAC*"
+   ],
+   "applies_to_text": "Trane Series R RTAC. Source scope: RTAC 140-500 ton 60 Hz per RTAC-SVX01F-EN p. 131 (older revision, CH530-era controls); other Trane models and newer UC800 RTAC firmware not checked",
+   "page": "p. 131 Diagnostics",
+   "refs": [
+    "P2-CHIL-TRN-018"
+   ],
+   "status": "secondary",
+   "notes": "Status secondary: older revision viewed on a manual-hosting site. Numbers agreed across two reads."
+  }
+ ],
+ "references": [
+  "P2-CHIL-TRN-015",
+  "P2-CHIL-TRN-016",
+  "P2-CHIL-TRN-017",
+  "P2-CHIL-TRN-018"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "secondary": 4
+  },
+  "documents_read": [
+   {
+    "title": "RTAC air-cooled Series R chiller manual (140-500 ton, 60 Hz), Diagnostics section",
+    "doc_number": "RTAC-SVX01F-EN",
+    "revision": "F",
+    "date": "not shown on page",
+    "publisher": "Trane",
+    "url": "https://auto.manualsonline.com/manuals/mfg/trane/rtac_140500_ton_units_60_hz.html?p=131",
+    "hosted_by": "auto.manualsonline.com (manual-hosting site; page view of the Trane document)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 4 items from 1 document(s): 4 fault / alarm codes.",
+   "All Trane research (chiller-water-cooled, chiller-air-cooled): RTHD water-cooled screw UC800 diagnostics (RLC-SVU006B-GB, 2020): HPC 180/135 psig, low/high differential refrigerant pressure, low oil flow, LERT, flow lost/overdue, low evap water temp, phase loss/reversal, over/under voltage, loss of oil, starter failed - with hex code, severity, persistence, reset. RTAC (RTAC-SVX01F, older, via manualsonline, secondary): low diff pressure 35 psid, LRTC, low oil flow, low chilled water temp. CenTraVac CVHE/F/G (CVHE-SVX005E, 2026): oil/refrigerant pairing (R-123 OIL00022; R-514A OIL00379/380), 9 gal oil, >3 psid differential at all times, 104 F max room, 150/300 psig waterside."
+  ],
+  "missing": [
+   "All Trane research (chiller-water-cooled, chiller-air-cooled): CenTraVac Symbio/UC800 diagnostics list, CenTraVac recommended maintenance/oil change/purge intervals, operator log and annual inspection list (all past the fetch-tool cutoff at ~p. 41 of the IOM). CGAM, RTWD, RTAF, CVHH not reached. No sensor tables. Phase 1 already holds Trane purge (D5) and approach (D2) values."
+  ],
+  "blocked": [
+   "All Trane research (chiller-water-cooled, chiller-air-cooled): CVHE-SVX005E-EN text cut at ~103k characters (p. ~41 of ~103). Web search budget for the session ran out before Trane CenTraVac diagnostics, CGAM and RTWD documents could be located. support.trane.com section pages list article titles without links."
+  ]
+ },
+ "description": "Trane add-on for Air-cooled chiller: 4 entries read in Trane documents (4 secondary). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: secondary 4. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

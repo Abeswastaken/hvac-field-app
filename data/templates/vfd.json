@@ -1,8 +1,8 @@
 {
  "format": "fieldapp.template",
- "schema_version": "1.0.0",
+ "schema_version": "1.1.0",
  "id": "vfd",
- "version": "1.0.0",
+ "version": "1.1.0",
  "title": "Variable frequency drive",
  "equipment_types": [
   "vfd"
@@ -861,7 +861,7 @@
    },
    "target": {
     "kind": "info",
-    "text": "No output phase-balance tolerance verified.",
+    "text": "No output phase-balance tolerance was found in the ABB, Danfoss or Schneider documents read.",
     "status": "unverified",
     "refs": [
      "E7e"
@@ -994,7 +994,7 @@
    ],
    "target": {
     "kind": "info",
-    "text": "Default and limits not verified.",
+    "text": "Drive-specific; record the setting. Examples: Schneider ATV212 nominal 12 kHz (small) / 8 kHz (larger), settable 6-16 kHz; ATV630 frames 1-4 rated 4 kHz; ABB ACH580-31: raising 97.02 needs derating. See the drive's overlay.",
     "status": "unverified",
     "refs": [
      "E7e"
@@ -1053,8 +1053,8 @@
    ],
    "target": {
     "kind": "info",
-    "text": "No ABB fault-code meanings were verified; read them from the firmware manual's fault tracing chapter.",
-    "status": "unverified",
+    "text": "Look codes up in the drive's overlay fault list (ABB ACH580: 57 codes read in ABB documents). A code not listed: read the firmware manual's fault tracing chapter.",
+    "status": "verified",
     "refs": [
      "E6"
     ]
@@ -1642,9 +1642,9 @@
   },
   {
    "id": "ki_abb_imbalance",
-   "title": "ABB input voltage imbalance limit not verified",
-   "text": "The expected +/-3% figure was not confirmed; it is in the hardware manual's power network specification.",
-   "status": "unverified",
+   "title": "ABB input voltage imbalance limit",
+   "text": "ABB: max +/-3% of nominal phase-to-phase input voltage (ACH580-31 208/230 V hardware manual supplement; the ACH580-01 hardware manual itself was not read for this figure).",
+   "status": "verified",
    "applies_to": {
     "make": "ABB"
    },
@@ -1677,5 +1677,5 @@
   "E8",
   "E9"
  ],
- "status_note": "Normal values by status: verified 16, secondary 3, practice 6, unverified 7. Hints by status: verified 4, secondary 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
+ "status_note": "Normal values by status: verified 17, secondary 3, practice 6, unverified 6. Hints by status: verified 4, secondary 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

@@ -64,7 +64,7 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
             "difference", "abs_difference", "sum", "ratio_pct", "deviation_pct", "abs_deviation_pct", "sat_temp",
             "superheat", "subcooling", "imbalance_pct", "tesp", "cfm_per_ton", "expected_amps_resistive",
             "transformer_load_pct", "hydronic_fill_psig", "max_operating_psig_for_relief", "dc_bus_expected",
-            "bpi_min_draft_pa", "psy_dewpoint", "psy_rh_from_wb", "psy_enthalpy", "scale", "abs_plus",
+            "bpi_min_draft_pa", "psy_dewpoint", "psy_rh_from_wb", "psy_enthalpy", "scale", "abs_plus", "table_lookup_2d",
         )
 
         fun side(s: String) = if (s.equals("bubble", true)) Side.BUBBLE else Side.DEW

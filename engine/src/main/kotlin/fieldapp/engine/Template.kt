@@ -41,6 +41,7 @@ data class Section(
     val fields: List<String>,
     val repeat: Repeat? = null,
     @SerialName("show_if") val showIf: JsonElement? = null,
+    val after: String? = null,
 ) {
     val repeatGroup: String? get() = repeat?.let { it.group ?: id }
 }
@@ -151,19 +152,81 @@ data class PatternTable(
 data class AppliesTo(val make: String? = null, val models: List<String>? = null, val condition: JsonElement? = null)
 
 @Serializable
+data class FaultCode(
+    val id: String,
+    val code: String,
+    val match: List<String> = emptyList(),
+    val title: String,
+    val meaning: String? = null,
+    val checks: List<String> = emptyList(),
+    val reset: String? = null,
+    val controller: String? = null,
+    val models: List<String> = emptyList(),
+    @SerialName("applies_to_text") val appliesToText: String? = null,
+    val page: String? = null,
+    val table: JsonElement? = null,
+    val refs: List<String> = emptyList(),
+    val status: String,
+    val notes: String? = null,
+)
+
+@Serializable
+data class Grid(
+    @SerialName("row_label") val rowLabel: String,
+    @SerialName("row_unit") val rowUnit: String? = null,
+    @SerialName("col_label") val colLabel: String,
+    @SerialName("col_unit") val colUnit: String? = null,
+    @SerialName("cell_unit") val cellUnit: String? = null,
+    @SerialName("row_values") val rowValues: List<Double>,
+    @SerialName("col_values") val colValues: List<Double>,
+    val cells: List<List<Double?>>,
+    @SerialName("blank_means") val blankMeans: String? = null,
+)
+
+@Serializable
+data class DataTable(
+    val id: String,
+    val title: String,
+    val kind: String,
+    val controller: String? = null,
+    val models: List<String> = emptyList(),
+    @SerialName("applies_to_text") val appliesToText: String? = null,
+    val columns: List<String> = emptyList(),
+    val rows: List<List<JsonElement?>> = emptyList(),
+    val grid: Grid? = null,
+    val page: String? = null,
+    val refs: List<String> = emptyList(),
+    val status: String,
+    val notes: String? = null,
+)
+
+@Serializable
+data class TargetOverride(val field: String, val targets: List<JsonElement>)
+
+@Serializable
 data class KnownIssue(
     val id: String,
     val title: String,
     @SerialName("applies_to") val appliesTo: AppliesTo? = null,
     val text: String,
+    val checks: List<String> = emptyList(),
+    val page: String? = null,
     val refs: List<String> = emptyList(),
     val status: String,
 )
 
 @Serializable
 data class ManufacturerNote(
+    val id: String? = null,
     val make: String,
     val models: List<String>? = null,
+    val title: String? = null,
+    val kind: String? = null,
+    val value: String? = null,
+    val controller: String? = null,
+    val checks: List<String> = emptyList(),
+    @SerialName("applies_to_text") val appliesToText: String? = null,
+    val page: String? = null,
     val text: String,
     val refs: List<String> = emptyList(),
     val status: String? = null,
@@ -181,12 +244,23 @@ data class AssetField(
 )
 
 @Serializable
-data class ManufacturerMatch(val make: String? = null, val models: List<String>? = null)
+data class MatchAsset(val make: List<String>? = null, val model: List<String>? = null)
+
+@Serializable
+data class ManufacturerMatch(
+    val make: String? = null,
+    val models: List<String>? = null,
+    val aliases: List<String> = emptyList(),
+    val controllers: List<String> = emptyList(),
+    @SerialName("scope_note") val scopeNote: String? = null,
+    @SerialName("match_asset") val matchAsset: MatchAsset? = null,
+)
 
 @Serializable
 data class Template(
     val format: String,
     @SerialName("schema_version") val schemaVersion: String,
+    @SerialName("template_kind") val templateKind: String = "base",
     val id: String,
     val version: String,
     val title: String,
@@ -203,9 +277,15 @@ data class Template(
     @SerialName("pattern_tables") val patternTables: List<PatternTable> = emptyList(),
     @SerialName("known_issues") val knownIssues: List<KnownIssue> = emptyList(),
     @SerialName("manufacturer_notes") val manufacturerNotes: List<ManufacturerNote> = emptyList(),
+    @SerialName("fault_codes") val faultCodes: List<FaultCode> = emptyList(),
+    @SerialName("data_tables") val dataTables: List<DataTable> = emptyList(),
+    @SerialName("target_overrides") val targetOverrides: List<TargetOverride> = emptyList(),
+    val coverage: JsonElement? = null,
     val references: List<String> = emptyList(),
     @SerialName("status_note") val statusNote: String? = null,
 ) {
+    val isOverlay: Boolean get() = templateKind == "overlay"
+    val dataTableById: Map<String, DataTable> by lazy { dataTables.associateBy { it.id } }
     val fieldById: Map<String, Field> by lazy { fields.associateBy { it.id } }
     val sectionById: Map<String, Section> by lazy { sections.associateBy { it.id } }
     /** field id -> repeat group of the section holding it. */
@@ -222,11 +302,20 @@ data class Template(
     }
 }
 
-/** Simple glob for model patterns such as `ZP*K5` (case-insensitive; * and ? only). */
+/** Glob text normalisation (APP-SPEC-phase2 A2): upper case; spaces, hyphens, slashes and dots removed. */
+fun normGlobText(s: String): String = s.replace(Regex("""[\s\-/.]"""), "").uppercase()
+
+/** Make / alias comparison: lower-case letters and digits only. */
+fun normMake(s: String): String = s.lowercase().replace(Regex("[^a-z0-9]"), "")
+
+/** Fault-code key: upper-case letters and digits only. */
+fun normCode(s: String): String = s.uppercase().replace(Regex("[^A-Z0-9]"), "")
+
+/** `*` any run, `?` one character, full match after normalisation. */
 fun globMatch(pattern: String, text: String): Boolean {
     val rx = buildString {
         append("^")
-        pattern.forEach { c ->
+        normGlobText(pattern).forEach { c ->
             when (c) {
                 '*' -> append(".*")
                 '?' -> append(".")
@@ -235,5 +324,12 @@ fun globMatch(pattern: String, text: String): Boolean {
         }
         append("$")
     }
-    return Regex(rx, RegexOption.IGNORE_CASE).matches(text.trim())
+    return Regex(rx).matches(normGlobText(text))
 }
+
+fun globMatchAny(patterns: List<String>, text: String?): Boolean =
+    !text.isNullOrBlank() && patterns.any { globMatch(it, text) }
+
+/** Model lists match as prefixes: implicit trailing `*`. */
+fun modelListMatch(models: List<String>, text: String?): Boolean =
+    globMatchAny(models.map { if (it.endsWith("*")) it else "$it*" }, text)

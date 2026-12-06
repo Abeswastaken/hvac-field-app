@@ -1,0 +1,241 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "chiller-water-cooled--daikin",
+ "version": "1.0.0",
+ "title": "Daikin add-on: Water-cooled chiller",
+ "extends": "chiller-water-cooled@1.0.0",
+ "equipment_types": [
+  "chiller_water_cooled"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Daikin",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Daikin Comfort",
+   "Daikin Comfort Technologies",
+   "Daikin Applied",
+   "McQuay",
+   "Daikin McQuay"
+  ],
+  "controllers": [
+   "MicroTech (Magnitude HMI)"
+  ],
+  "scope_note": "Families the research looked at for Daikin: Daikin Magnitude WMC-D / TMC; Daikin Trailblazer AGZ-F; Daikin Pathfinder AWV-B. Each entry carries its own model scope; an entry applies only to the models its source covers. Goodman and Amana are a separate overlay."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "data_tables": [
+  {
+   "id": "daikin-dkn-001",
+   "title": "Operating limits (Table 1): leaving chilled water 38-60 F; entering condenser water 55-105 F running (40-105 F at startup); leaving condenser water max 111 F; equipment room 40-104 F",
+   "kind": "specs",
+   "controller": "MicroTech (Magnitude HMI)",
+   "models": [
+    "WMC*-D",
+    "TMC*"
+   ],
+   "applies_to_text": "Daikin Magnitude WMC. Source scope: Magnitude WMC-D (dual) / TMC, 86-400 tons, R-134a or R-513A, per IOM 1210-8; WME, WMC-E, WMT and other Daikin models not checked",
+   "columns": [
+    "Condition",
+    "Parameter",
+    "Value (F)"
+   ],
+   "rows": [
+    [
+     "Equipment room",
+     "Operating",
+     "40-104"
+    ],
+    [
+     "Equipment room",
+     "Standby, water in vessels",
+     "40-104"
+    ],
+    [
+     "Equipment room",
+     "Standby, no water in vessels",
+     "0-104"
+    ],
+    [
+     "Standby",
+     "Max entering chilled water, R-134a",
+     "115"
+    ],
+    [
+     "Standby",
+     "Max entering chilled water, R-513A",
+     "112"
+    ],
+    [
+     "Startup",
+     "Max entering chilled water, R-134a",
+     "90"
+    ],
+    [
+     "Startup",
+     "Max entering chilled water, R-513A",
+     "90"
+    ],
+    [
+     "Startup",
+     "Max entering condenser water",
+     "105"
+    ],
+    [
+     "Startup",
+     "Min entering condenser water",
+     "40"
+    ],
+    [
+     "Operating",
+     "Max leaving chilled water, cooling",
+     "60"
+    ],
+    [
+     "Operating",
+     "Min leaving chilled water, cooling",
+     "38"
+    ],
+    [
+     "Operating",
+     "Max leaving condenser water, cooling",
+     "111"
+    ],
+    [
+     "Operating",
+     "Max entering condenser water, cooling",
+     "105"
+    ],
+    [
+     "Operating",
+     "Min entering condenser water, cooling",
+     "55"
+    ]
+   ],
+   "page": "p. 6 Table 1",
+   "refs": [
+    "P2-CHIL-DKN-001"
+   ],
+   "status": "verified",
+   "notes": "Read twice, values agree. Second read noted the Startup/Standby column assignment for the condenser-water 105/40 F rows was inferred from layout; first read placed them under standby/startup. Free cooling: 'FREE COOLING INSTALLATIONS MUST PROVIDE CONDENSER WATER ABOVE 60\u00b0F BEFORE STARTING.' (p. 15 wiring note). Value as printed: LCHW 38-60 F; ECWT 55-105 F (operating), 40-105 F (startup)."
+  },
+  {
+   "id": "daikin-dkn-002",
+   "title": "Relief valve settings: evaporator 200 psi, condenser 225 psi (2 valves), each suction line 200 psi",
+   "kind": "specs",
+   "controller": "MicroTech (Magnitude HMI)",
+   "models": [
+    "WMC*-D",
+    "TMC*"
+   ],
+   "applies_to_text": "Daikin Magnitude WMC. Source scope: Magnitude WMC-D (dual) / TMC, 86-400 tons, R-134a or R-513A, per IOM 1210-8; WME, WMC-E, WMT and other Daikin models not checked",
+   "columns": [
+    "Valve",
+    "Location",
+    "Setting (psi)",
+    "Capacity (lb/min air)",
+    "Qty",
+    "Connection"
+   ],
+   "rows": [
+    [
+     "Evaporator",
+     "Top of evaporator",
+     200,
+     75.5,
+     "1",
+     "1.0 in FNPT"
+    ],
+    [
+     "Condenser",
+     "Top of condenser",
+     225,
+     84.4,
+     "2",
+     "1.0 in FNPT"
+    ],
+    [
+     "Suction line",
+     "Each suction line",
+     200,
+     6.9,
+     "1 per compressor",
+     "3/8 in flare"
+    ]
+   ],
+   "page": "p. 11 Table 2",
+   "refs": [
+    "P2-CHIL-DKN-002"
+   ],
+   "status": "verified",
+   "notes": "Read twice, agree. Value as printed: Evap 200 / Cond 225 / Suction 200 psi."
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Daikin",
+   "id": "daikin-dkn-003",
+   "kind": "setpoint",
+   "title": "Lenient Flow logic (default On): evaporator flow-loss timer 3-12 s (default 12 s); condenser flow-loss timer 3-20 s (default 20 s)",
+   "value": "evap 12 s default (3-12); cond 20 s default (3-20)",
+   "models": [
+    "WMC*-D",
+    "TMC*"
+   ],
+   "controller": "MicroTech (Magnitude HMI)",
+   "applies_to_text": "Daikin Magnitude WMC. Source scope: Magnitude WMC-D (dual) / TMC, 86-400 tons, R-134a or R-513A, per IOM 1210-8; WME, WMC-E, WMT and other Daikin models not checked",
+   "page": "p. 32",
+   "text": "evap 12 s default (3-12); cond 20 s default (3-20) Read twice.",
+   "refs": [
+    "P2-CHIL-DKN-003"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "P2-CHIL-DKN-001",
+  "P2-CHIL-DKN-002",
+  "P2-CHIL-DKN-003"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 3
+  },
+  "documents_read": [
+   {
+    "title": "Installation, Operation, and Maintenance Manual, Magnitude Magnetic Bearing Centrifugal Chillers, Model WMC-D / TMC",
+    "doc_number": "IOM 1210-8",
+    "revision": "8",
+    "date": "January 2023",
+    "publisher": "Daikin Applied",
+    "url": "https://tahoeweb.daikinapplied.com/api/general/DownloadDocumentByName/media/IOM1210-8_WMC-D_01102023_HR.pdf/",
+    "hosted_by": "tahoeweb.daikinapplied.com (linked from daikinapplied.com Magnitude page)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 3 items from 1 document(s): 2 tables, 1 setpoints, specs, parameters and notes.",
+   "All Daikin research (chiller-water-cooled, chiller-air-cooled): Magnitude WMC-D/TMC (IOM 1210-8, 2023): operating limits table (LCHW 38-60 F, ECWT 55-105 F running / 40 F min at startup), relief valve settings 200/225/200 psi, Lenient Flow timers. Trailblazer AGZ-F (IOM 1359-4, 2026, R-32): operating limits. Pathfinder AWV-B (IOM 1242-11, 2025): operating limits."
+  ],
+  "missing": [
+   "All Daikin research (chiller-water-cooled, chiller-air-cooled): MicroTech alarm tables (WMC p. 53, AGZ p. 44+, AWV p. 79) and maintenance schedules (WMC p. 66, AGZ p. 99, AWV p. 101) - all past the fetch-tool cutoff. WME, WMC-E, AWV-C, older AGZ vintages not read. No sensor tables."
+  ],
+  "blocked": [
+   "All Daikin research (chiller-water-cooled, chiller-air-cooled): All three Daikin IOM PDFs at tahoeweb.daikinapplied.com are readable only for roughly the first 32-40 pages (fetch tool truncation)."
+  ]
+ },
+ "description": "Daikin add-on for Water-cooled chiller: 3 entries read in Daikin documents (3 verified). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: verified 3. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

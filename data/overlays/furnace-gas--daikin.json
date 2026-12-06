@@ -1,0 +1,160 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "furnace-gas--daikin",
+ "version": "1.0.0",
+ "title": "Daikin add-on: Gas furnace",
+ "extends": "furnace-gas@1.1.0",
+ "equipment_types": [
+  "furnace"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Daikin",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Daikin Comfort",
+   "Daikin Comfort Technologies",
+   "Daikin Applied",
+   "McQuay",
+   "Daikin McQuay"
+  ],
+  "controllers": [
+   "integrated control, 7-segment"
+  ],
+  "scope_note": "Families the research looked at for Daikin: DC3SEA condensing units / DH4SEA heat pumps (R-32); Light commercial package gas/electric 3-6 ton DFG / DSG; Light commercial DCC (cooling) / DCH (heat pump) package units, 2014 Daikin Applied IMs; DR96TN / DD96TN two-stage 96% furnaces; Daikin split heat pumps covered by IOD-4002G (hosted in DZ14 folder; document names no model numbers). Each entry carries its own model scope; an entry applies only to the models its source covers. Goodman and Amana are a separate overlay."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / control board",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [],
+ "fields": [],
+ "fault_codes": [
+  {
+   "id": "daikin-dkn-013",
+   "code": "EE1, EE2, EE3, EE4, EE5, EE6, EE8, EE9",
+   "match": [
+    "EE1",
+    "EE1EE2EE3EE4EE5EE6EE8EE9",
+    "EE2",
+    "EE3",
+    "EE4",
+    "EE5",
+    "EE6",
+    "EE8",
+    "EE9"
+   ],
+   "title": "Furnace codes EE1-EE6, EE8, EE9: pairing not resolved - check the chart on the unit door",
+   "meaning": "Read 1: EE1 low-stage pressure switch; EE2 pressure switch closed at start; EE3 pressure switch not closed; EE4 lingering flame/slow gas valve; EE8/EE9 high-stage pressure switch closed at start / not closing. Read 2: EE2 inducer runs continuously; EE3 circulator runs continuously; EE9 high-stage pressure switch not closed; others unclear.",
+   "controller": "integrated control, 7-segment",
+   "models": [
+    "DR96TN*",
+    "DD96TN*"
+   ],
+   "applies_to_text": "DR96TN / DD96TN. Source scope: DR96TN/DD96TN only.",
+   "page": "pp. 28-29",
+   "refs": [
+    "P2-DKGD-DKN-013"
+   ],
+   "status": "conflicting",
+   "notes": "Do not use as pass/fail. The pressure-switch meanings for EE1-EE3/EE8-EE9 are plausible but unconfirmed in this extraction."
+  }
+ ],
+ "data_tables": [
+  {
+   "id": "daikin-dkn-012",
+   "title": "Furnace fault codes (pairings confirmed on two reads)",
+   "kind": "fault_list",
+   "controller": "integrated control, 7-segment",
+   "models": [
+    "DR96TN*",
+    "DD96TN*"
+   ],
+   "applies_to_text": "DR96TN / DD96TN. Source scope: Document covers DR96TN/DD96TN only; other Daikin/Goodman furnaces use similar 7-segment codes but were not checked.",
+   "columns": [
+    "Code",
+    "Meaning (paraphrased from chart)"
+   ],
+   "rows": [
+    [
+     "EE0",
+     "Lockout after 3 ignition retries (failure to establish flame or loss of flame)"
+    ],
+    [
+     "E10",
+     "Grounding fault / poor neutral connection"
+    ],
+    [
+     "E11",
+     "Open rollout switch"
+    ],
+    [
+     "EbL",
+     "Main blower motor current too low (after heat-on delay)"
+    ],
+    [
+     "EbU",
+     "Main blower motor current too high (during inducer pre-purge)"
+    ],
+    [
+     "EAF",
+     "Lost communication with R-32 sensor - furnace in mitigation mode"
+    ],
+    [
+     "EAL",
+     "R-32 sensor detected refrigerant leak - furnace in mitigation mode"
+    ],
+    [
+     "EAS",
+     "R-32 sensor fault - furnace in mitigation mode"
+    ]
+   ],
+   "page": "pp. 28-29 troubleshooting chart",
+   "refs": [
+    "P2-DKGD-DKN-012"
+   ],
+   "status": "secondary",
+   "notes": "Marked secondary: PDF text extraction runs codes and descriptions together; only codes that both reads paired the same way are listed. See DKN-013 for codes not resolved."
+  }
+ ],
+ "references": [
+  "P2-DKGD-DKN-012",
+  "P2-DKGD-DKN-013"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "secondary": 1,
+   "conflicting": 1
+  },
+  "documents_read": [
+   {
+    "title": "Service Instructions, DR96TN/DD96TN Two Stage Furnace with Nine Speed ECM Motor",
+    "doc_number": "RSD6612304",
+    "date": "May 2024",
+    "publisher": "Daikin Comfort Technologies Manufacturing",
+    "url": "https://mobile.goodmanmfg.com/mobileapp/stellent/pdf/infoPdf/Lit/RSD6612304.pdf",
+    "hosted_by": "mobile.goodmanmfg.com"
+   }
+  ],
+  "sourced": [
+   "This overlay: 2 items from 1 document(s): 1 fault / alarm codes, 1 tables.",
+   "All Daikin research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Split HP/AC: DC3SEA/DH4SEA R-32 HP 660/LP 21 psig switches, defrost thermostat close/open by part number, subcooling charge rule, RDS R-32 LED codes, CoreSense codes (DC4SEA/DC5SEA/DH4SEA/DH5SEA); IOD-4002G charge targets (8/6 F subcooling), defrost 30/60/90 + DLY jumper, 55 F cooling limit. Package: DFG inlet gas pressures, high-altitude note (DFG/DSG); DCH (2014 IM 1214/1215) defrost 30/60/90, ~31/~75 F, 10-min override. Furnace: DR96TN/DD96TN 8 fault codes (secondary). Shared Goodman documents also cover Daikin DSXC/DSZC (10k sensor table, 610 psig HP) and VM9S96/VC9S96, VR9S80/VD9S80 furnaces (pressure-switch procedure, trip points) - see Goodman entry."
+  ],
+  "missing": [
+   "All Daikin research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Daikin Rebel (DPS) MicroTech III/4 alarm lists; current DCC/DCG/DCH/DSG/DFG unit control board flash codes, sensor tables and factory switch settings; DM96VC/DM80 furnace fault codes and pressure-switch charts; DZ communicating (ComfortNet) 7-segment codes; manufacturer known-issue bulletins."
+  ],
+  "blocked": [
+   "All Daikin research (rtu-gas-electric, rtu-heat-pump, split-ac-hp, furnace-gas): Text extraction truncated: IOD-1062B (DSG, ends p. 12), IOD-1052A (DFG, ends p. 16), OM 1288-1 Rebel Applied (ends p. 43, alarms pp. 128-139), RSD6200302 (troubleshooting p. 46+), RSD6612304 fault chart scrambled. robots.txt unreadable: https://backend.daikincomfort.com/docs/default-source/product-documents/light-commercial/manual/installation-manual/iod-1031c.pdf. manualslib Rebel DPS manual (https://www.manualslib.com/manual/1413948/Daikin-Dps.html) IP-blocked. OM 1164, OM 1355, OM 1407 read but contain no alarm list."
+  ]
+ },
+ "description": "Daikin add-on for Gas furnace: 2 entries read in Daikin documents (1 secondary, 1 conflicting). Known issues apply only to the models named in their scope.",
+ "status_note": "Entry statuses: secondary 1, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}
