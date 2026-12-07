@@ -1,5 +1,8 @@
 package fieldapp.app.ui
 
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Tab
+import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -153,6 +156,7 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
     var editingAsset by rememberSaveable { mutableStateOf(false) }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { if (editingAsset) { editingAsset = false; reload++ } }
     val collapsed = rememberCollapsed(checkId)
+    val tabs = rememberCollapsed("tabs_$checkId")
 
     LaunchedEffect(checkId, reload) {
         val o = r.openCheck(checkId)
@@ -230,6 +234,7 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
             val visible = t.sections.filter { mode in it.modes }
             val shownGroups = mutableSetOf<String>()
             var lastUnit: String? = "\u0000"
+            var prevGroup: String? = null
             for (s in visible) {
                 // Unit header before the first section of each unit (phase 3 C4); collapsing it hides that unit's sections.
                 if (t.components.isNotEmpty() && s.component != lastUnit && eng.sectionVisible(s, mode)) {
@@ -241,19 +246,32 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                             unit = true)
                     }
                 }
-                if (t.components.isNotEmpty() && ("unit_" + (s.component ?: "system")) in collapsed) continue
+                if (t.components.isNotEmpty() && ("unit_" + (s.component ?: "system")) in collapsed) { prevGroup = s.repeatGroup; continue }
                 val g = s.repeatGroup
-                val insts: List<Int?> = g?.let { eng.instances(it) } ?: listOf(null)
+                val all: List<Int?> = g?.let { eng.instances(it) } ?: listOf(null)
+                // Two or more instances: one tab row per run of the group's sections, showing the selected instance (density spec 6.1).
+                val tabbed = g != null && all.size >= 2
+                if (tabbed && g != prevGroup) {
+                    val label = s.repeat?.label ?: "Unit"
+                    item(key = "tabs_${g}_${s.id}") {
+                        InstanceTabs(label, all.filterNotNull(), selectedInst(tabs, g!!, all.size), eng.groupRepeat(g!!), flags.filter { t.repeatOf[it.fieldId] == g },
+                            onSelect = { n -> tabs.removeAll { it.startsWith("$g=") }; tabs.add("$g=$n") },
+                            onAdd = { eng.repeatCounts[g] = all.size + 1; eng.recompute(); tick++; persist() },
+                            onRemove = { eng.repeatCounts[g] = all.size - 1; tabs.removeAll { it.startsWith("$g=") }; eng.recompute(); tick++; persist() })
+                    }
+                }
+                prevGroup = g
+                val insts: List<Int?> = if (tabbed) listOf(selectedInst(tabs, g!!, all.size)) else all
                 for (inst in insts) {
-                    val showCtl = g != null && inst == insts.last() && g !in shownGroups
-                    if (g != null && inst == insts.last()) shownGroups += g
+                    val showCtl = g != null && !tabbed && g !in shownGroups
+                    if (g != null) shownGroups += g
                     if (!eng.sectionVisible(s, mode, inst)) continue
                     val fields = s.fields.mapNotNull { t.fieldById[it] }.filter { eng.fieldVisible(it, s, mode, inst) }
                     if (fields.isEmpty()) continue
                     val secKey = "s_${s.id}_$inst"
                     val isOpen = secKey !in collapsed
                     item(key = "h_${s.id}_$inst") {
-                        val title = if (inst != null) "${s.repeat?.label ?: "Unit"} $inst · ${s.title}" else s.title
+                        val title = s.title
                         val filled = fields.count { !CheckEngine.isEmptyValue(eng.get(it.id, inst)) }
                         val worst = fields.filter { eng.isShown(it.id, inst) }.mapNotNull { eng.evaluate(it.id, inst).severity }.maxByOrNull { it.ordinal }
                         CollapsibleHeader(title, isOpen, { if (isOpen) collapsed.add(secKey) else collapsed.remove(secKey) }, progress = filled.toFloat() / fields.size) {
@@ -261,8 +279,8 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                             Text(" $filled/${fields.size}" + (if (filled == fields.size) " ✓" else ""), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (showCtl && g != null) {
                                 val rep = eng.groupRepeat(g)
-                                IconButton(onClick = { if (insts.size > (rep?.min ?: 1)) { eng.repeatCounts[g] = insts.size - 1; eng.recompute(); tick++; persist() } }) { Icon(Icons.Default.Remove, "Remove ${s.repeat?.label}") }
-                                IconButton(onClick = { if (insts.size < (rep?.max ?: 8)) { eng.repeatCounts[g] = insts.size + 1; eng.recompute(); tick++; persist() } }) { Icon(Icons.Default.Add, "Add ${s.repeat?.label}") }
+                                if (all.size > (rep?.min ?: 1)) IconButton(onClick = { eng.repeatCounts[g] = all.size - 1; eng.recompute(); tick++; persist() }) { Icon(Icons.Default.Remove, "Remove ${s.repeat?.label}") }
+                                if (all.size < (rep?.max ?: 8)) IconButton(onClick = { eng.repeatCounts[g] = all.size + 1; eng.recompute(); tick++; persist() }) { Icon(Icons.Default.Add, "Add ${s.repeat?.label}") }
                             }
                         }
                         if (isOpen) s.description?.let { Text(it, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -483,6 +501,37 @@ private fun ChoiceRow(f: Field, sel: String?, onInfo: () -> Unit, trailing: @Com
         }
     }
     if (f.autoFrom != null) Unit
+}
+
+private fun selectedInst(tabs: List<String>, g: String, n: Int): Int =
+    (tabs.firstOrNull { it.startsWith("$g=") }?.substringAfter('=')?.toIntOrNull() ?: 1).coerceIn(1, n)
+
+/** Tab row for a repeat group (density spec 6.1): one tab per instance with a severity dot, + and remove-last. */
+@Composable
+private fun InstanceTabs(label: String, insts: List<Int>, selected: Int, rep: fieldapp.engine.Repeat?, flags: List<fieldapp.engine.Flag>,
+                         onSelect: (Int) -> Unit, onAdd: () -> Unit, onRemove: () -> Unit) {
+    var menu by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+        ScrollableTabRow(selectedTabIndex = (selected - 1).coerceIn(0, insts.lastIndex), edgePadding = 16.dp, modifier = Modifier.weight(1f)) {
+            insts.forEach { n ->
+                Tab(selected = n == selected, onClick = { onSelect(n) }, text = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("$label $n", fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1)
+                        flags.filter { it.instance == n }.maxByOrNull { it.eval.severity!!.ordinal }?.let { f ->
+                            Box(Modifier.padding(start = 6.dp).size(8.dp).background(severityColor(f.eval.severity), androidx.compose.foundation.shape.CircleShape))
+                        }
+                    }
+                })
+            }
+        }
+        if (insts.size < (rep?.max ?: 8)) IconButton(onClick = onAdd) { Icon(Icons.Default.Add, "Add $label") }
+        Box {
+            IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, "More") }
+            DropdownMenu(menu, { menu = false }) {
+                DropdownMenuItem(text = { Text("Remove $label ${insts.last()}") }, enabled = insts.size > (rep?.min ?: 1), onClick = { menu = false; onRemove() })
+            }
+        }
+    }
 }
 
 /** Lines moved off the row into the info sheet (spec 3.3, 3.11, 3.12). */
