@@ -1,5 +1,9 @@
 package fieldapp.app.ui
 
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.Dispatchers
+import androidx.compose.material.icons.filled.Article
+import androidx.compose.material.icons.filled.ViewList
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Tab
 import androidx.compose.material3.ScrollableTabRow
@@ -139,6 +143,7 @@ private fun AssetCard(oc: OpenCheck, collapsed: MutableList<String>, onEdit: () 
 fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh: () -> Unit, onPsych: () -> Unit,
                 onEditAsset: (siteId: String, assetId: String) -> Unit) {
     val r = repo()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
     val scope = rememberCoroutineScope()
     var open by remember { mutableStateOf<OpenCheck?>(null) }
     var entity by remember { mutableStateOf<CheckEntity?>(null) }
@@ -148,6 +153,8 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
     var menu by remember { mutableStateOf(false) }
     var info by remember { mutableStateOf<Pair<Field, Int?>?>(null) }
     var descShown by remember { mutableStateOf<Pair<String, String>?>(null) }
+    var sheetView by remember { mutableStateOf(r.settings.sheetView) }
+    var exporting by remember { mutableStateOf(false) }
     var showFaults by remember { mutableStateOf(false) }
     var showOverlays by remember { mutableStateOf(false) }
     var confirmComplete by remember { mutableStateOf(false) }
@@ -209,6 +216,10 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
             BackBar((oc.assetMap["tag"]?.toString()?.takeIf { it.isNotBlank() } ?: "(no tag)"), { flush(); onBack() },
                 subtitle = "${t.title.substringBefore(" (").substringBefore(",")} · ${fmtDay(e.startedAt)} · ${fmtNum(e.elevationFt)} ft" +
                     (if (oc.overlays.isNotEmpty()) " · " + oc.overlays.joinToString { it.manufacturer?.make ?: it.id } else "")) {
+                // List / Sheet toggle: both show the same values (sheet view)
+                IconButton(onClick = { flush(); sheetView = !sheetView; r.settings.sheetView = sheetView }) {
+                    Icon(if (sheetView) Icons.Default.ViewList else Icons.Default.Article, if (sheetView) "List view" else "Sheet view")
+                }
                 IconButton(onClick = { scope.launch { r.saveCheck(e, eng, overrides); onReport() } }) { Icon(Icons.Default.Description, "Report") }
                 IconButton(onClick = { menu = true }) { Icon(Icons.Default.MoreVert, "More") }
                 DropdownMenu(menu, { menu = false }) {
@@ -216,6 +227,12 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                     DropdownMenuItem(text = { Text("Manufacturer add-ons") }, onClick = { menu = false; showOverlays = true })
                     DropdownMenuItem(text = { Text("Plot on P-H chart") }, onClick = { menu = false; scope.launch { r.saveCheck(e, eng, overrides); onPh() } })
                     DropdownMenuItem(text = { Text("Plot on psych chart") }, onClick = { menu = false; scope.launch { r.saveCheck(e, eng, overrides); onPsych() } })
+                    DropdownMenuItem(text = { Text("Share filled sheet (PDF)") }, enabled = !exporting, onClick = { menu = false; exporting = true
+                        scope.launch { flush(); val f = withContext(Dispatchers.Default) { runCatching { SheetExport.filledPdf(ctx, oc, mode) }.getOrNull() }
+                            exporting = false; if (f != null) SheetExport.share(ctx, f) else snack.showSnackbar("No printable sheet for this equipment type.") } })
+                    DropdownMenuItem(text = { Text("Print filled sheet") }, enabled = !exporting, onClick = { menu = false; exporting = true
+                        scope.launch { flush(); val f = withContext(Dispatchers.Default) { runCatching { SheetExport.filledPdf(ctx, oc, mode) }.getOrNull() }
+                            exporting = false; if (f != null) SheetExport.print(ctx, f) else snack.showSnackbar("No printable sheet for this equipment type.") } })
                     DropdownMenuItem(text = { Text("Edit asset") }, onClick = { menu = false; flush(); editingAsset = true; onEditAsset(oc.asset.siteId, oc.asset.id) })
                     DropdownMenuItem(text = { Text(if (e.completedAt == null) "Mark complete" else "Reopen") }, onClick = { menu = false; confirmComplete = true })
                 }
@@ -228,6 +245,23 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
         }
     }) { pad ->
         CompositionLocalProvider(LocalKeyBar provides keyBar) {
+        if (sheetView) {
+            Box(Modifier.padding(pad).fillMaxSize()) {
+                SheetView(oc, mode, tick, onSet = { fid, inst, v -> set(fid, inst, v) },
+                    onSetAsset = { key, v ->
+                        scope.launch {
+                            r.updateAssetKeys(e.assetId, mapOf(key to v), "changed on the sheet during check ${fmtDate(e.startedAt)}")?.let { a ->
+                                eng.asset[key] = v
+                                r.dao.updateCheckRevision(e.id, a.currentRevision); entity = e.copy(assetRevision = a.currentRevision)
+                                eng.recompute(); tick++
+                            }
+                        }
+                    },
+                    onInfo = { f, i -> info = f to i },
+                    onEditAsset = { flush(); editingAsset = true; onEditAsset(oc.asset.siteId, oc.asset.id) },
+                    suspects = suspects, held = held)
+            }
+        } else
         LazyColumn(Modifier.padding(pad).fillMaxSize()) {
             item(key = "asset_card") { AssetCard(oc, collapsed, onEdit = { flush(); editingAsset = true; onEditAsset(oc.asset.siteId, oc.asset.id) },
                 onUseCurrent = { scope.launch { flush(); r.useCurrentAsset(e); reload++ } }) }

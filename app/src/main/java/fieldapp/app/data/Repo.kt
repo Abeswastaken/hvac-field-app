@@ -72,6 +72,10 @@ class Settings(ctx: Context) {
     var gaugeReadsLocal: Boolean
         get() = p.getBoolean("gauge_reads_local", true)
         set(v) = p.edit().putBoolean("gauge_reads_local", v).apply()
+    /** Check screen shows the printable sheet instead of the list (sheet view). */
+    var sheetView: Boolean
+        get() = p.getBoolean("sheet_view", false)
+        set(v) = p.edit().putBoolean("sheet_view", v).apply()
     var ptRefrigerant: String
         get() = p.getString("pt_refrigerant", "R-410A") ?: "R-410A"
         set(v) = p.edit().putString("pt_refrigerant", v).apply()
