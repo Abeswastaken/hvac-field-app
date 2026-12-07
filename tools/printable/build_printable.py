@@ -3,7 +3,9 @@
 
     python3 tools/printable/build_printable.py data/templates docs/printable
 
-Writes one landscape PDF per base template (<id>.pdf), MASTER-field-checklists.pdf and coverage-report.txt.
+Writes one landscape PDF per base template (<id>.pdf) with its box layout (<id>.layout.json),
+MASTER-field-checklists.pdf and coverage-report.txt. Each sheet PDF and layout is also copied to
+data/sheets/ (next to the templates folder), which the app bundles for its sheet view.
 Exits non-zero, after writing the report, if any template has a missing, duplicate or unknown id.
 Needs reportlab, pypdf and the DejaVu Sans fonts (DEJAVU_DIR overrides /usr/share/fonts/truetype/dejavu).
 BUILD_DATE overrides today's date on the cover and in the report.
@@ -53,6 +55,13 @@ def main(argv):
     if bad:
         print("Coverage failed for: " + ", ".join(bad), file=sys.stderr)
         return 1
+    sheets = os.path.join(os.path.dirname(os.path.abspath(src)), "sheets")
+    os.makedirs(sheets, exist_ok=True)
+    import shutil
+    for t, path, n, anchors in built:
+        shutil.copy(path, os.path.join(sheets, os.path.basename(path)))
+        shutil.copy(path[:-4] + ".layout.json", os.path.join(sheets, t["id"] + ".layout.json"))
+    print(f"Sheets for the app: {len(built)} -> {sheets}")
     print("Coverage OK: missing=0 duplicates=0")
     return 0
 

@@ -64,6 +64,23 @@ def sw(text, font="DV", size=FS_LABEL):
 
 
 # ---------------------------------------------------------------- rich text
+class Rec(list):
+    """Ids drawn (for coverage) plus the writing box of each, for the app's sheet view (layout JSON)."""
+
+    def __init__(self):
+        super().__init__()
+        self.boxes = []
+        self.page = 1
+
+
+def box(rec, rid, kind, x, y, w, h, inst=None):
+    """Record a writing area in PDF points (origin bottom-left) on the current page."""
+    b = getattr(rec, "boxes", None)
+    if b is not None:
+        b.append({"id": rid, "inst": inst, "page": rec.page, "kind": kind,
+                  "x": round(x, 1), "y": round(y, 1), "w": round(w, 1), "h": round(h, 1)})
+
+
 class Rich:
     """Runs of (text, font, size, color) wrapped greedily into lines. U+00A0 keeps words together."""
 
@@ -349,28 +366,35 @@ class FieldRow(Row):
             ly = ybl + 2.6
             if k == "num":
                 hline(c, x0 + iw - NUM_W, x0 + iw, ly)
+                box(rec, self.rid, "num", x0 + iw - NUM_W, ly - 1, NUM_W, ROW_MIN - 1)
             else:
                 c.setFont("DV", 7.5)
                 c.drawString(x0 + iw - 84, ly + 1.3, "_____ /_____ /_________")
+                box(rec, self.rid, "date", x0 + iw - 84, ly - 1, 84, ROW_MIN - 1)
         elif k == "text":
             if self.inline:
                 self.lr.draw(c, x0, yb + 3.0 + LD_LABEL + 0.4)
                 hline(c, x0 + self.lr.w_used + 5, x0 + iw, yb + 2.6)
+                box(rec, self.rid, "text", x0 + self.lr.w_used + 5, yb + 1.6, iw - self.lr.w_used - 5, ROW_MIN - 1)
             else:
                 self.lr.draw(c, x0, y_top - 0.8)
                 if self.hr:
                     self.hr.draw(c, x0, y_top - 0.8 - self.lr.h)
                 hline(c, x0, x0 + iw, yb + 2.6)
+                box(rec, self.rid, "text", x0, yb + 1.6, iw, ROW_MIN - 1)
         elif k == "long":
             self.lr.draw(c, x0, y_top - 0.8)
             y = y_top - 0.8 - self.lr.h
+            ytop_lines = y
             for _ in range(self.nlines):
                 y -= LINE_SP
                 hline(c, x0, x0 + iw, y + 1.5)
+            box(rec, self.rid, "long", x0, y + 0.5, iw, ytop_lines - y - 0.5)
         elif k == "tick":
             self.lr.draw(c, x0, yb + 2.4 + self.lr.h + 0.4)
             ox = x0 + iw - self.ow
             by = yb + 3.3
+            box(rec, self.rid, "tick", ox - 2, yb + 0.5, self.ow + 2, self.h - 1)
             for i, wd in enumerate(self.opts):
                 c.setFont("DV", FS_BOX)
                 c.drawString(ox, by - 0.6, BOX)
@@ -380,6 +404,7 @@ class FieldRow(Row):
                 ox += sw(wd, "DV", FS_OPT) + 7
         else:
             self.lr.draw(c, x0, y_top - 0.6)
+            box(rec, self.rid, "choice", x0, yb + 0.5, iw, self.h - 1)
         rec.append(self.rid)
 
 
@@ -418,6 +443,7 @@ class GroupRow(Row):
         for (rid, tok, tag), r in zip(self.cells, self.toks):
             r.draw(c, cx + 1, y_top - 0.2, align="center", width=self.cw - 2)
             hline(c, cx + (self.cw - NUM_W) / 2, cx + (self.cw + NUM_W) / 2, yb + 2.6)
+            box(rec, rid, "num", cx + 1, yb + 1.6, self.cw - 2, self.h - 2)
             rec.append(rid)
             cx += self.cw
 
@@ -520,6 +546,7 @@ class GridRow(Row):
                 c.drawString(x + 2, y + 3.4, str(i + 1))
                 c.setFillColor(BLACK)
                 hline(c, x + 10, x + w, y + 2.6)
+                box(rec, self.rid, "text", x + 10, y + 1.6, w - 10, ROW_MIN - 1, inst=i + 1)
             rec.append(self.rid)
             return
         ybl = y_top - self.lb
@@ -537,6 +564,7 @@ class GridRow(Row):
         c.line(x, yb, x + w, yb)
         cx = x + self.lw
         for i in range(self.n):
+            box(rec, self.rid, self.kind, cx + 1, ybl + 0.5, self.cw - 2, y_top - ybl - 1, inst=i + 1)
             if self.kind == "num":
                 hline(c, cx + (self.cw - NUM_W) / 2, cx + (self.cw + NUM_W) / 2, ybl + 2.6)
             else:
@@ -597,8 +625,11 @@ class TableBlock(Row):
             c.drawString(x + 3, y + 3.4, str(i + 1))
             c.setFillColor(BLACK)
             cx = x + 16
-            for cw in self.cws:
+            for j, cw in enumerate(self.cws):
                 hline(c, cx + 3, cx + cw - 3, y + 2.6)
+                f = self.fields[j]
+                kind = "text" if f.get("type") in ("text", "longtext") else "num"
+                box(rec, self.rids[j], kind, cx + 2, y + 1.6, cw - 4, ROW_MIN - 1, inst=i + 1)
                 cx += cw
         c.setStrokeColor(RULE)
         cx = x + 16

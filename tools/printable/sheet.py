@@ -13,7 +13,7 @@ from reportlab.pdfgen import canvas as rl_canvas
 import diagrams as D
 from layout import (BLACK, BOT, COLW, DARK, FS_LABEL, FS_NOTE, GREY, GUT, LD_LABEL, LD_NOTE, LIGHT, ML, MR, NCOL,
                     NUM_W, PH, PW, RULE, TOP, DrawRow, FieldRow, Gap, GridHead, GridRow, GroupRow, NoteRow, Rich, Row,
-                    SafetyRow, SecHead, TableBlock, col_x, hline, sw)
+                    Rec, SafetyRow, SecHead, TableBlock, box, col_x, hline, sw)
 from words import SCOPE_FIELD, Ctx, Tags, formula_hint, leaves, strip_scope
 
 CLOSEOUT = ("steps", "findings")
@@ -227,7 +227,7 @@ class Sheet:
         self.tags = Tags(self.ctx)
         self.secs = {s["id"]: s for s in t.get("sections", [])}
         self.comps = {c["role"]: c for c in t.get("components", []) or []}
-        self.rec = []
+        self.rec = Rec()
         self.groups = []      # for the build log
         sfids = set(self.F)
         self.ports, self.port_style = D.static_ports(sfids) if "static" in self.secs else ({}, None)
@@ -547,6 +547,7 @@ class Sheet:
                     c.setFillColor(BLACK)
                 if kind == "ref":
                     self.rec.append("asset:refrigerant")
+                    box(self.rec, "asset:refrigerant", "text", x + lw, yb, line, 11)
                 x += lw + line + gap
             y -= 15
         y -= 2
@@ -730,6 +731,7 @@ class Sheet:
         c.setSubject("Printable field checklist")
         tid = self.t["id"]
         for p in range(1, n + 1):
+            self.rec.page = p
             if p == 1:
                 c.bookmarkPage(f"{tid}_start")
                 c.addOutlineEntry(self.t["title"], f"{tid}_start", level=0)
@@ -751,7 +753,16 @@ class Sheet:
             self.footer(c, p, n)
             c.showPage()
         c.save()
+        self.write_layout(path, n)
         return n, {"start": 1, "troubleshooting": 1, "closeout": self.tail_page}
+
+    def write_layout(self, path, n):
+        """<sheet>.layout.json: every writing box (PDF points, origin bottom-left) for the app's sheet view."""
+        import json as _json
+        out = {"format": "fieldapp.sheet_layout", "version": 1, "template": self.t["id"], "template_version": self.t.get("version", ""),
+               "page_w": PW, "page_h": PH, "pages": n, "boxes": self.rec.boxes}
+        with open(path[:-4] + ".layout.json", "w") as fh:
+            _json.dump(out, fh, separators=(",", ":"))
 
     def footer(self, c, p, n):
         c.setStrokeColor(RULE)
