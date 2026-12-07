@@ -98,6 +98,12 @@ class CheckEngine(
 
     fun instances(group: String): List<Int> = (1..instanceCount(group)).toList()
 
+    fun hasRefrigerant(id: String): Boolean = computer.hasRefrigerant(id)
+
+    /** Plausibility warnings (WF3) and the value keys they hold out of flags and rules until confirmed. */
+    fun suspects(): List<Suspect> = Plausibility.check(this)
+    fun unconfirmed(): Set<String> = Plausibility.unconfirmedKeys(this)
+
     fun key(fid: String, inst: Int?): String = if (fid in repeatOf) "$fid[${inst ?: 1}]" else fid
 
     // ------------------------------------------------------------------ value resolution
@@ -291,11 +297,13 @@ class CheckEngine(
     /** Every evaluated value with a non-ok severity, in template order; readings hidden by a choice are left out. */
     fun flags(): List<Flag> {
         val out = mutableListOf<Flag>()
+        val held = unconfirmed()
         for (s in t.sections) for (fid in s.fields) {
             val f = t.fieldById[fid] ?: continue
             val insts: List<Int?> = s.repeatGroup?.let { instances(it) } ?: listOf(null)
             for (inst in insts) {
                 if (!isShown(fid, inst)) continue
+                if (key(fid, inst) in held) continue
                 if (out.any { it.fieldId == fid && it.instance == inst }) continue
                 val e = evaluate(fid, inst)
                 val v = numberOf(get(fid, inst)) ?: continue
@@ -362,6 +370,15 @@ class CheckEngine(
         }
     }
 
+    private fun fieldsIn(c: JsonElement?, acc: MutableSet<String>): Set<String> {
+        val o = c as? JsonObject ?: return acc
+        o.str("field")?.let { f -> if (f in t.fieldById) acc += f }
+        (o["all"] as? JsonArray)?.forEach { fieldsIn(it, acc) }
+        (o["any"] as? JsonArray)?.forEach { fieldsIn(it, acc) }
+        o["not"]?.let { fieldsIn(it, acc) }
+        return acc
+    }
+
     private fun groupsIn(c: JsonElement?, acc: MutableSet<String>): Set<String> {
         val o = c as? JsonObject ?: return acc
         o.str("field")?.let { f -> repeatOf[f]?.let { acc += it } }
@@ -393,11 +410,17 @@ class CheckEngine(
     // ------------------------------------------------------------------ rules, causes, patterns
     fun matchedRules(): List<MatchedRule> {
         val out = mutableListOf<MatchedRule>()
+        val held = unconfirmed()
         for (r in t.rules) {
             val groups = groupsIn(r.whenCond, mutableSetOf())
             val g = if (groups.size == 1) groups.first() else null
             val insts: List<Int?> = if (g != null) instances(g) else listOf(null)
-            for (inst in insts) if (inGroup(g) { cond(r.whenCond, inst) }) out += MatchedRule(r, if (g != null) inst else null)
+            val refs = fieldsIn(r.whenCond, mutableSetOf())
+            for (inst in insts) {
+                // a rule that reads an unconfirmed suspect value doesn't fire (WF3)
+                if (held.isNotEmpty() && refs.any { f -> if (f in repeatOf && inst == null) instances(repeatOf[f]!!).any { key(f, it) in held } else key(f, inst) in held }) continue
+                if (inGroup(g) { cond(r.whenCond, inst) }) out += MatchedRule(r, if (g != null) inst else null)
+            }
         }
         return out
     }

@@ -60,16 +60,18 @@ object ReportBuilder {
         }
     }
 
-    private fun item(f: Field, v: Any?, eval: Evaluation?, note: String? = null): String? {
+    private fun item(f: Field, v: Any?, eval: Evaluation?, note: String? = null, unconfirmed: Boolean = false): String? {
         val dv = displayValue(f, v) ?: return null
         if (note != null) return "${f.shortLabel ?: f.label}: FAIL ($note)"
         val label = f.shortLabel ?: f.label
         val unit = if (f.isNumeric && !f.unit.isNullOrBlank()) (if (f.unit == "%") "%" else " ${f.unit}") else ""
-        val flag = eval?.severity?.takeIf { it != Severity.OK }?.let { " (${it.word})" } ?: ""
+        // a reading with an open plausibility warning (WF3) is printed as unconfirmed, without a severity
+        val flag = if (unconfirmed) " (unconfirmed)" else eval?.severity?.takeIf { it != Severity.OK }?.let { " (${it.word})" } ?: ""
         return if (f.type == "passfail" || f.type == "boolean") "$label: $dv$flag" else "$label $dv$unit$flag"
     }
 
     fun build(engine: CheckEngine, h: ReportHeader, tg: ReportToggles): String {
+        val held = engine.unconfirmed()
         val t = engine.template
         val out = StringBuilder()
         fun line(s: String) { out.append(s).append('\n') }
@@ -105,7 +107,7 @@ object ReportBuilder {
                         if (f.compute != null && f.compute.args.none { isFieldRef(t, it) }) return@mapNotNull null
                         val v = engine.get(fid, inst)
                         if (!tg.passed && f.type == "passfail" && v?.toString() in setOf("pass", "na")) return@mapNotNull null
-                        item(f, v, if (f.isNumeric) engine.evaluate(fid, inst) else null, engine.failNote(fid, inst))
+                        item(f, v, if (f.isNumeric) engine.evaluate(fid, inst) else null, engine.failNote(fid, inst), engine.key(fid, inst) in held)
                     }
                     if (items.isEmpty()) continue
                     val title = if (inst != null && insts.size > 1) "${s.repeat?.label ?: "Unit"} $inst ${s.title.replaceFirstChar { it.lowercase() }}" else s.title

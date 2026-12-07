@@ -13,3 +13,14 @@ Duet's files are kept as delivered in `docs/handoff*`. These are the changes the
 | T1 Troubleshooting is the biggest sheet | Every section and field in Comprehensive or Operational is also in Troubleshooting (Jake, 2026-12-06: "the troubleshooting should be the biggest sheet, so it should in theory cover all the other bases"; his original spec: Troubleshooting > Comprehensive > Operational). Duet's files had 16-42 Comprehensive-only lines per sheet (ground voltages, OCPD, control transformer VA and similar). | all 12 bases, 7 overlays |
 
 Not done (needs Duet / a source): the gas-odor check (H12), complaint-driven and pass/fail rules (H7), Operational condition section (H13), humidity partners for psych points (H17), chiller suction line temp (H16).
+
+## Plausibility warnings (workflow review WF3), engine, 2026-12-07
+
+No template data changed. `engine/.../Plausibility.kt` finds checks from each template's compute functions:
+superheat/subcooling below -3 °F (the 3 °F gauge/probe allowance is my choice, not from a source), pressure off the
+refrigerant table, suction ≥ high side in the same circuit (discharge superheat skipped), a difference below 0 where
+every target band is ≥ 0, WB > DB, RH outside 0-100, one L-L leg ≈ 1/√3 of the others, negative amps/volts/µF/ohms
+etc., and below -14.7 psig. Until the tech taps "It's right", the suspect readings and computes built on them are left
+out of flags and rule matches, and the report prints them "(unconfirmed)".
+Not done (need a choice or source): amps above N × RLA, liquid above discharge, positive return static, manifold above
+inlet gas pressure, swapped return/supply split in cooling (air_split has no positive-only target to detect it).

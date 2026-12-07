@@ -1,5 +1,9 @@
 package fieldapp.app.ui
 
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.background
+import fieldapp.engine.Suspect
+import fieldapp.engine.Plausibility
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -162,6 +166,9 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
 
     @Suppress("UNUSED_VARIABLE") val recomposeOn = tick
     val flags = remember(tick) { eng.flags() }
+    val suspects = remember(tick) { eng.suspects() }
+    val held = remember(tick) { eng.unconfirmed() }
+    val acked = remember(tick) { Plausibility.acknowledged(eng) }
     val counts = flags.groupingBy { it.eval.severity }.eachCount()
 
     Scaffold(topBar = {
@@ -240,6 +247,9 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                     if (s.fields.containsAll(listOf("sp_unit_in", "sp_unit_out"))) item(key = "sp_${s.id}_$inst") { StaticPressureStrip(eng, inst, tick) }
                     items(fields, key = { "f_${it.id}_$inst" }) { f ->
                         FieldRow(f, inst, eng, tick, oc, onSet = { v -> set(f.id, inst, v) }, onInfo = { info = f to inst },
+                            suspects = suspects.filter { it.fieldId == f.id && it.instance == inst && it.key !in acked },
+                            held = eng.key(f.id, inst) in held,
+                            onAck = { su -> Plausibility.acknowledge(eng, su); tick++; persist() },
                             onNote = { txt ->
                                 val k = eng.noteKey(f.id, inst)
                                 if (txt.isBlank()) eng.entered.remove(k) else eng.entered[k] = txt
@@ -305,6 +315,7 @@ fun seaLevelText(f: Field, inst: Int?, eng: CheckEngine, computer: fieldapp.engi
 
 @Composable
 private fun FieldRow(f: Field, inst: Int?, eng: CheckEngine, tick: Int, oc: OpenCheck, onSet: (Any?) -> Unit, onInfo: () -> Unit,
+                     suspects: List<Suspect>, held: Boolean, onAck: (Suspect) -> Unit,
                      onNote: (String) -> Unit, onUpdateAsset: (Any?) -> Unit) {
     val r = repo()
     val v = eng.get(f.id, inst)
@@ -313,7 +324,8 @@ private fun FieldRow(f: Field, inst: Int?, eng: CheckEngine, tick: Int, oc: Open
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(f.label, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
             // Only out-of-range values carry a chip; a green "ok" on every row hid the ones that matter (review WF11).
-            ev.severity?.takeIf { it != Severity.OK }?.let { SeverityChip(it, ev.capped) }
+            // A value held by a plausibility warning shows no severity until confirmed (WF3).
+            if (!held) ev.severity?.takeIf { it != Severity.OK }?.let { SeverityChip(it, ev.capped) }
             if (ev.target?.status == "unverified" || ev.target?.status == "conflicting") Text(" ⚠", color = Color(0xFFEF6C00))
             SmallInfoButton(onInfo)
         }
@@ -357,8 +369,17 @@ private fun FieldRow(f: Field, inst: Int?, eng: CheckEngine, tick: Int, oc: Open
             "longtext" -> TextInput(v?.toString() ?: "", true, onSet, KeyboardType.Text)
             else -> TextInput(v?.toString() ?: "", false, onSet, KeyboardType.Text)
         }
+        // Soft "check this value?" line: never blocks, never changes the value; "It's right" stores the confirmation (WF3).
+        for (su in suspects) {
+            Row(Modifier.fillMaxWidth().padding(top = 4.dp).background(Color(0x33FFB300), RoundedCornerShape(6.dp)).padding(start = 8.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text("Check this value? " + su.message, fontSize = 13.sp, modifier = Modifier.weight(1f))
+                TextButton(onClick = { onAck(su) }) { Text("It's right") }
+            }
+        }
+        if (held && suspects.isEmpty()) Hint("Not flagged yet: a reading it is built on needs checking.")
         f.help?.let { Hint(it) }
-        ev.target?.let { tg -> if (ev.severity != null && ev.severity != Severity.OK) Hint(ev.bandText ?: tg.text) }
+        ev.target?.let { tg -> if (!held && ev.severity != null && ev.severity != Severity.OK) Hint(ev.bandText ?: tg.text) }
         // Linked field: shows the asset value until the tech types one (review WF2). A typed value is for this check only;
         // "Also fix the asset" writes it to the asset as a new revision.
         f.assetLink?.let { link ->

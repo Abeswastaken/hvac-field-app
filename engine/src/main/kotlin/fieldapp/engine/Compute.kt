@@ -11,6 +11,8 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
         return r.satTempF(GaugeConverter(elevFt, gaugeReadsLocal).toAbs(psig), side)
     }
 
+    fun hasRefrigerant(refId: String): Boolean = refrigerants.get(refId) != null
+
     fun satPressurePsig(tF: Double, side: Side, refId: String, elevFt: Double): Double? {
         val r = refrigerants.get(refId) ?: return null
         return r.satPressurePsia(tF, side)?.let { GaugeConverter(elevFt, gaugeReadsLocal).toGauge(it) }
