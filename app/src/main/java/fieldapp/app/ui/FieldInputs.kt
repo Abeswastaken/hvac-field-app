@@ -102,7 +102,7 @@ fun MultiChoice(options: List<Pair<String, String>>, selected: List<String>, onC
 
 /** Target, status, sources, examples and formula for one field. */
 @Composable
-fun FieldInfoDialog(f: Field, e: Evaluation?, engine: CheckEngine, inst: Int?, seaLevel: String?, onDismiss: () -> Unit) {
+fun FieldInfoDialog(f: Field, e: Evaluation?, engine: CheckEngine, inst: Int?, seaLevel: String?, extra: List<String> = emptyList(), onDismiss: () -> Unit) {
     val r = repo()
     var refShown by remember { mutableStateOf<String?>(null) }
     AlertDialog(onDismissRequest = onDismiss, confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
@@ -110,6 +110,7 @@ fun FieldInfoDialog(f: Field, e: Evaluation?, engine: CheckEngine, inst: Int?, s
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 f.safety?.let { Text("Safety: $it", color = Color(0xFFC62828), fontWeight = FontWeight.Bold, fontSize = 13.sp) }
+                extra.forEach { Text(it, fontSize = 13.sp, color = MaterialTheme.colorScheme.secondary) }
                 f.compute?.let { c ->
                     Text("Calculated: ${c.fn}(${c.args.joinToString(", ") { (it as? JsonPrimitive)?.content ?: it.toString() }})", fontSize = 12.sp)
                     val missing = c.args.mapNotNull { (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content }

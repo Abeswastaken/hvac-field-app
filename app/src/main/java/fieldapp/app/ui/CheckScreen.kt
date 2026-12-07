@@ -1,5 +1,14 @@
 package fieldapp.app.ui
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarHost
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import fieldapp.engine.Suspect
@@ -88,11 +97,24 @@ fun unitHeaderText(t: Template, role: String, asset: Map<String, Any?>): String 
 private fun AssetCard(oc: OpenCheck, collapsed: MutableList<String>, onEdit: () -> Unit, onUseCurrent: () -> Unit) {
     val m = oc.assetMap
     val t = oc.engine.template
-    val open = "asset_card" !in collapsed
-    CollapsibleHeader("Asset", open, { if (open) collapsed.add("asset_card") else collapsed.remove("asset_card") }) {
+    val open = "asset_card_open" in collapsed
+    CollapsibleHeader("Asset", open, { if (open) collapsed.remove("asset_card_open") else collapsed.add("asset_card_open") }) {
         TextButton(onClick = onEdit) { Text("Edit asset", fontSize = 12.sp) }
     }
-    if (!open) return
+    if (!open) {
+        Column(Modifier.fillMaxWidth().padding(start = 40.dp, end = 12.dp, bottom = 8.dp)) {
+            val lines = if (t.components.isEmpty()) listOf(listOfNotNull(m["make"], m["model"]).joinToString(" ") + (m["serial"]?.let { " · s/n $it" } ?: ""))
+                else t.components.map { unitHeaderText(t, it.role, m) }
+            (lines + listOfNotNull(listOfNotNull(m["refrigerant"]?.toString(), oc.asset.location.takeIf { it.isNotBlank() }).joinToString(" · ").ifBlank { null }))
+                .filter { it.isNotBlank() }.forEach { Text(it, fontSize = 13.sp, lineHeight = 20.sp, maxLines = 1, overflow = TextOverflow.Ellipsis, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            if (oc.entity.assetRevision != oc.asset.currentRevision) {
+                Text("This check uses the asset as it was at revision ${oc.entity.assetRevision}; the asset is now revision ${oc.asset.currentRevision}.",
+                    fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary)
+                TextButton(onClick = onUseCurrent) { Text("Use the current nameplate for this check", fontSize = 12.sp) }
+            }
+        }
+        return
+    }
     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
         fun s(k: String) = m[k]?.let { fieldapp.app.data.ReportValue.plain(it) }
         LabelValue("Tag", s("tag"))
@@ -122,6 +144,7 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
     var saveJob by remember { mutableStateOf<Job?>(null) }
     var menu by remember { mutableStateOf(false) }
     var info by remember { mutableStateOf<Pair<Field, Int?>?>(null) }
+    var descShown by remember { mutableStateOf<Pair<String, String>?>(null) }
     var showFaults by remember { mutableStateOf(false) }
     var showOverlays by remember { mutableStateOf(false) }
     var confirmComplete by remember { mutableStateOf(false) }
@@ -171,7 +194,12 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
     val acked = remember(tick) { Plausibility.acknowledged(eng) }
     val counts = flags.groupingBy { it.eval.severity }.eachCount()
 
-    Scaffold(topBar = {
+    val snack = remember { SnackbarHostState() }
+    LaunchedEffect(checkId, hiddenNote) {
+        if (hiddenNote) { snack.showSnackbar("Readings are shared across the three modes. Values hidden in this mode are kept and can still go in the report.", actionLabel = "OK"); hiddenNote = false }
+    }
+    val keyBar = remember { KeyBarState() }
+    Scaffold(snackbarHost = { SnackbarHost(snack) }, bottomBar = { Box(Modifier.imePadding()) { KeyboardBar(keyBar) } }, topBar = {
         Column {
             // Title is the unit's tag, so RTU-2's readings don't go into RTU-3's check (review H9).
             BackBar((oc.assetMap["tag"]?.toString()?.takeIf { it.isNotBlank() } ?: "(no tag)"), { flush(); onBack() },
@@ -195,14 +223,10 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
             }
         }
     }) { pad ->
+        CompositionLocalProvider(LocalKeyBar provides keyBar) {
         LazyColumn(Modifier.padding(pad).fillMaxSize()) {
             item(key = "asset_card") { AssetCard(oc, collapsed, onEdit = { flush(); editingAsset = true; onEditAsset(oc.asset.siteId, oc.asset.id) },
                 onUseCurrent = { scope.launch { flush(); r.useCurrentAsset(e); reload++ } }) }
-            if (hiddenNote) item {
-                Text("Readings are shared across the three modes. Values hidden in this mode are kept and can still go in the report. Tap to hide.",
-                    fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth().clickable { hiddenNote = false }.padding(8.dp))
-            }
             val visible = t.sections.filter { mode in it.modes }
             val shownGroups = mutableSetOf<String>()
             var lastUnit: String? = "\u0000"
@@ -214,7 +238,7 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                     val label = s.component?.let { role -> unitHeaderText(t, role, oc.assetMap) } ?: "System (both units)"
                     item(key = "u_${unitKey}_${s.id}") {
                         CollapsibleHeader(label, unitKey !in collapsed, { if (unitKey in collapsed) collapsed.remove(unitKey) else collapsed.add(unitKey) },
-                            modifier = Modifier.padding(top = 6.dp))
+                            unit = true)
                     }
                 }
                 if (t.components.isNotEmpty() && ("unit_" + (s.component ?: "system")) in collapsed) continue
@@ -232,20 +256,36 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                         val title = if (inst != null) "${s.repeat?.label ?: "Unit"} $inst · ${s.title}" else s.title
                         val filled = fields.count { !CheckEngine.isEmptyValue(eng.get(it.id, inst)) }
                         val worst = fields.filter { eng.isShown(it.id, inst) }.mapNotNull { eng.evaluate(it.id, inst).severity }.maxByOrNull { it.ordinal }
-                        CollapsibleHeader(title, isOpen, { if (isOpen) collapsed.add(secKey) else collapsed.remove(secKey) }) {
-                            if (worst != null && worst != Severity.OK) SeverityChip(worst)
-                            Text(" $filled/${fields.size}", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        CollapsibleHeader(title, isOpen, { if (isOpen) collapsed.add(secKey) else collapsed.remove(secKey) }, progress = filled.toFloat() / fields.size) {
+                            if (worst != null && worst != Severity.OK) SevPill(worst, false)
+                            Text(" $filled/${fields.size}" + (if (filled == fields.size) " ✓" else ""), fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             if (showCtl && g != null) {
                                 val rep = eng.groupRepeat(g)
                                 IconButton(onClick = { if (insts.size > (rep?.min ?: 1)) { eng.repeatCounts[g] = insts.size - 1; eng.recompute(); tick++; persist() } }) { Icon(Icons.Default.Remove, "Remove ${s.repeat?.label}") }
                                 IconButton(onClick = { if (insts.size < (rep?.max ?: 8)) { eng.repeatCounts[g] = insts.size + 1; eng.recompute(); tick++; persist() } }) { Icon(Icons.Default.Add, "Add ${s.repeat?.label}") }
                             }
                         }
-                        if (isOpen) s.description?.let { Hint(it) }
+                        if (isOpen) s.description?.let { Text(it, fontSize = 12.sp, lineHeight = 16.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.fillMaxWidth().clickable { descShown = s.title to it }.padding(start = 44.dp, end = 12.dp, top = 2.dp, bottom = 2.dp)) }
                     }
                     if (!isOpen) continue
                     if (s.fields.containsAll(listOf("sp_unit_in", "sp_unit_out"))) item(key = "sp_${s.id}_$inst") { StaticPressureStrip(eng, inst, tick) }
-                    items(fields, key = { "f_${it.id}_$inst" }) { f ->
+                    for (row in groupRows(fields)) when (row) {
+                        is RowItem.Group -> item(key = "g_${row.members.first().id}_$inst") {
+                            NumberGroupRow(row, eng, inst, tick, onInfo = { info = it to inst }, onSet = { m, v -> set(m.id, inst, v) },
+                                held = { m -> eng.key(m.id, inst) in held })
+                            // plausibility lines for members and the read-out
+                            (row.members + listOfNotNull(row.readout)).forEach { m ->
+                                suspects.filter { it.fieldId == m.id && it.instance == inst && it.key !in acked }.forEach { su ->
+                                    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp).background(Color(0x33FFB300), RoundedCornerShape(6.dp)).padding(start = 8.dp),
+                                        verticalAlignment = Alignment.CenterVertically) {
+                                        Text("Check ${m.shortLabel ?: m.label}? " + su.message, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.weight(1f))
+                                        TextButton(onClick = { Plausibility.acknowledge(eng, su); tick++; persist() }) { Text("It's right") }
+                                    }
+                                }
+                            }
+                        }
+                        is RowItem.Single -> { val f = row.f; item(key = "f_${f.id}_$inst") {
                         FieldRow(f, inst, eng, tick, oc, onSet = { v -> set(f.id, inst, v) }, onInfo = { info = f to inst },
                             suspects = suspects.filter { it.fieldId == f.id && it.instance == inst && it.key !in acked },
                             held = eng.key(f.id, inst) in held,
@@ -265,16 +305,22 @@ fun CheckScreen(checkId: String, onBack: () -> Unit, onReport: () -> Unit, onPh:
                                     }
                                 }
                             })
+                        } }
                     }
                 }
             }
             item(key = "hints") { HintsPanel(eng, tick, mode) }
             item { Spacer(Modifier.height(80.dp)) }
         }
+        }
     }
 
     info?.let { (f, inst) ->
-        FieldInfoDialog(f, eng.evaluate(f.id, inst), eng, inst, seaLevelText(f, inst, eng, r.computer())) { info = null }
+        FieldInfoDialog(f, eng.evaluate(f.id, inst), eng, inst, seaLevelText(f, inst, eng, r.computer()), extra = infoExtras(f, inst, eng, oc)) { info = null }
+    }
+    descShown?.let { (title, text) ->
+        AlertDialog(onDismissRequest = { descShown = null }, title = { Text(title) }, text = { Text(text) },
+            confirmButton = { TextButton(onClick = { descShown = null }) { Text("Close") } })
     }
     if (showFaults) FaultLookupDialog(eng) { showFaults = false }
     if (showOverlays) OverlayDialog(oc, onChange = { list ->
@@ -320,83 +366,131 @@ private fun FieldRow(f: Field, inst: Int?, eng: CheckEngine, tick: Int, oc: Open
     val r = repo()
     val v = eng.get(f.id, inst)
     val ev = remember(tick, f.id, inst) { eng.evaluate(f.id, inst) }
-    Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(f.label, fontSize = 15.sp, fontWeight = FontWeight.Medium, modifier = Modifier.weight(1f))
-            // Only out-of-range values carry a chip; a green "ok" on every row hid the ones that matter (review WF11).
-            // A value held by a plausibility warning shows no severity until confirmed (WF3).
-            if (!held) ev.severity?.takeIf { it != Severity.OK }?.let { SeverityChip(it, ev.capped) }
-            if (ev.target?.status == "unverified" || ev.target?.status == "conflicting") Text(" ⚠", color = Color(0xFFEF6C00))
-            SmallInfoButton(onInfo)
-        }
-        f.safety?.let { Text(it, fontSize = 12.sp, color = Color(0xFFC62828), fontWeight = FontWeight.SemiBold) }
-        when (f.type) {
-            "computed" -> {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(if (CheckEngine.isEmptyValue(v)) "—" else displayValue(f, v) + (f.unit?.let { " $it" } ?: ""), fontSize = 18.sp, fontWeight = FontWeight.Bold)
+    // A value held by a plausibility warning shows no severity until confirmed (WF3).
+    val sev = ev.severity?.takeIf { it != Severity.OK && !held }
+    val warn = ev.target?.status == "unverified" || ev.target?.status == "conflicting"
+    val pill = when { f.autoFrom == null -> null; eng.isAuto(f.id, inst) -> "auto"; v != null -> "manual"; else -> null }
+    val trailing: @Composable () -> Unit = {
+        pill?.let { Pill(it) }
+        sev?.let { SevPill(it, ev.capped) }
+        if (warn) Text(" ⚠", fontSize = 12.sp, color = Color(0xFFEF6C00))
+    }
+    val trailingW = (if (pill != null) 52.dp else 0.dp) + (if (sev != null) 72.dp else 0.dp) + (if (warn) 16.dp else 0.dp)
+    // linked field state (spec 3.12; review WF2)
+    val link = f.assetLink?.removePrefix("asset:")
+    val fromAsset = link != null && eng.isFromAsset(f.id, inst)
+    val av = link?.let { eng.assetValue(it, inst) }
+    val typed = eng.entered.containsKey(eng.key(f.id, inst))
+    val differs = link != null && typed && when {
+        av == null -> true
+        CheckEngine.numberOf(av) != null && CheckEngine.numberOf(v) != null -> CheckEngine.numberOf(av) != CheckEngine.numberOf(v)
+        else -> av.toString() != v.toString()
+    }
+
+    f.safety?.let { SafetyStrip(it) }
+    when (f.type) {
+        "computed" -> {
+            val w = numberWidth(f.unit)
+            DenseRow(f.label, w, onInfo, trailing = trailing, trailingWidth = trailingW) {
+                Column(horizontalAlignment = Alignment.End) {
+                    ComputedBox(if (CheckEngine.isEmptyValue(v)) "—" else displayValue(f, v), f.unit, w, sev)
                     if (f.compute?.fn in SAT_FNS && !CheckEngine.isEmptyValue(v)) {
                         val sl = remember(tick, f.id, inst) { seaLevelValue(f, inst, eng, r.computer()) }
-                        if (sl != null) Text("   sea level ${"%.1f".format(sl)}", fontSize = 13.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        if (sl != null) Text("sea level ${"%.1f".format(sl)}", fontSize = 11.sp, lineHeight = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 }
-                if (CheckEngine.isEmptyValue(v)) Hint("Calculated when its inputs are filled. Tap ⓘ for what it needs.")
             }
-            "number", "integer" -> NumberInput(CheckEngine.numberOf(v), f.unit, f.negativeOk(), { onSet(it) })
-            "choice" -> {
-                val opts = f.choices.map { it.value to it.label }
-                ChipChoice(opts, v?.toString()) { onSet(it) }
-                if (f.autoFrom != null) Hint(if (eng.isAuto(f.id, inst)) "Filled from readings (tap to override)" else if (v != null) "Set by you (tap again to clear and go back to auto)" else "Fills from readings when they have a target")
-            }
-            "multichoice" -> {
-                @Suppress("UNCHECKED_CAST") val sel = (v as? List<*>)?.map { it.toString() } ?: emptyList()
+        }
+        "number", "integer" -> DenseRow(f.label, numberWidth(f.unit), onInfo, trailing = trailing, trailingWidth = trailingW) {
+            DenseNumber(CheckEngine.numberOf(v), f.unit, f.negativeOk(), { onSet(it) }, severity = sev, linked = fromAsset, differs = differs,
+                description = "${f.label}, ${f.unit ?: ""}")
+        }
+        "choice" -> ChoiceRow(f, v?.toString(), onInfo, trailing, trailingW) { onSet(it) }
+        "multichoice" -> {
+            @Suppress("UNCHECKED_CAST") val sel = (v as? List<*>)?.map { it.toString() } ?: emptyList()
+            DenseRow(f.label, null, onInfo, forceStack = true, trailing = trailing, trailingWidth = trailingW) {
                 MultiChoice(f.choices.map { it.value to it.label }, sel) { onSet(it.ifEmpty { null }) }
             }
-            "passfail" -> {
-                ChipChoice(listOf("pass" to "Pass", "fail" to "Fail", "na" to "N/A"), v?.toString()) { onSet(it) }
-                // Optional note when Fail is picked (Jake's R6); blank is handled as before, kept if the value changes back.
-                if (v?.toString() == "fail" && f.failNote) {
-                    val k = eng.noteKey(f.id, inst)
-                    var note by remember(k) { mutableStateOf(eng.entered[k]?.toString() ?: "") }
-                    OutlinedTextField(note, { note = it; onNote(it) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
-                        placeholder = { Text(f.failNoteHint ?: "What failed? (optional)") })
+        }
+        "passfail" -> {
+            DenseRow(f.label, 156.dp, onInfo, trailing = trailing, trailingWidth = trailingW) { PassFail(v?.toString()) { onSet(it) } }
+            // Optional note when Fail is picked (Jake's R6); kept if the value changes back.
+            if (v?.toString() == "fail" && f.failNote) {
+                val k = eng.noteKey(f.id, inst)
+                var note by remember(k) { mutableStateOf(eng.entered[k]?.toString() ?: "") }
+                Box(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp)) {
+                    androidx.compose.foundation.text.BasicTextField(note, { note = it; onNote(it) }, singleLine = true,
+                        textStyle = androidx.compose.ui.text.TextStyle(fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurface),
+                        decorationBox = { inner ->
+                            Box(Modifier.fillMaxWidth().height(40.dp).border(1.dp, Color(0xFFC62828), RoundedCornerShape(4.dp)).padding(horizontal = 8.dp),
+                                contentAlignment = Alignment.CenterStart) {
+                                if (note.isEmpty()) Text(f.failNoteHint ?: "What failed? (optional)", fontSize = 14.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                inner()
+                            }
+                        })
                 }
             }
-            "boolean" -> Row(verticalAlignment = Alignment.CenterVertically) {
-                Switch(checked = v == true, onCheckedChange = { onSet(if (it) true else null) }); Text(if (v == true) "  Yes" else "  No")
-            }
-            "photo" -> PhotoStrip("check", oc.entity.id, fieldId = f.id, caption = f.label)
-            "date" -> TextInput(v?.toString() ?: "", false, onSet, KeyboardType.Text)
-            "longtext" -> TextInput(v?.toString() ?: "", true, onSet, KeyboardType.Text)
-            else -> TextInput(v?.toString() ?: "", false, onSet, KeyboardType.Text)
         }
-        // Soft "check this value?" line: never blocks, never changes the value; "It's right" stores the confirmation (WF3).
-        for (su in suspects) {
-            Row(Modifier.fillMaxWidth().padding(top = 4.dp).background(Color(0x33FFB300), RoundedCornerShape(6.dp)).padding(start = 8.dp),
-                verticalAlignment = Alignment.CenterVertically) {
-                Text("Check this value? " + su.message, fontSize = 13.sp, modifier = Modifier.weight(1f))
-                TextButton(onClick = { onAck(su) }) { Text("It's right") }
+        "boolean" -> DenseRow(f.label, 84.dp, onInfo, trailing = trailing, trailingWidth = trailingW) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(if (v == true) "Yes" else "No", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(24.dp))
+                Spacer(Modifier.width(8.dp))
+                Switch(checked = v == true, onCheckedChange = { onSet(if (it) true else null) })
             }
         }
-        if (held && suspects.isEmpty()) Hint("Not flagged yet: a reading it is built on needs checking.")
-        f.help?.let { Hint(it) }
-        ev.target?.let { tg -> if (!held && ev.severity != null && ev.severity != Severity.OK) Hint(ev.bandText ?: tg.text) }
-        // Linked field: shows the asset value until the tech types one (review WF2). A typed value is for this check only;
-        // "Also fix the asset" writes it to the asset as a new revision.
-        f.assetLink?.let { link ->
-            if (eng.isFromAsset(f.id, inst)) Hint("From the asset nameplate (r${oc.entity.assetRevision}). Type a value to use a different one in this check.")
-            val key = link.removePrefix("asset:")
-            val av = eng.assetValue(key, inst)
-            val typed = eng.entered.containsKey(eng.key(f.id, inst))
-            val differs = typed && when {
-                av == null -> true
-                CheckEngine.numberOf(av) != null && CheckEngine.numberOf(v) != null -> CheckEngine.numberOf(av) != CheckEngine.numberOf(v)
-                else -> av.toString() != v.toString()
-            }
-            if (differs && t(eng).repeatOf[f.id] == null)
-                TextButton(onClick = { onUpdateAsset(v) }) { Text("This check only. Also fix the asset (now ${av?.let { fieldapp.app.data.ReportValue.plain(it) } ?: "empty"})", fontSize = 12.sp) }
+        "photo" -> {
+            DenseRow(f.label, null, onInfo, forceStack = true) { PhotoStrip("check", oc.entity.id, fieldId = f.id, caption = f.label) }
+        }
+        "longtext" -> DenseRow(f.label, null, onInfo, forceStack = true, trailing = trailing, trailingWidth = trailingW) { TextInput(v?.toString() ?: "", true, onSet, KeyboardType.Text) }
+        else -> DenseRow(f.label, 200.dp, onInfo, trailing = trailing, trailingWidth = trailingW) {
+            Box(Modifier.width(200.dp)) { TextInput(v?.toString() ?: "", false, onSet, KeyboardType.Text) }
         }
     }
-    HorizontalDivider(Modifier.padding(horizontal = 12.dp))
+    // Soft "check this value?" line: never blocks, never changes the value; "It's right" stores the confirmation (WF3).
+    for (su in suspects) {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp).background(Color(0x33FFB300), RoundedCornerShape(6.dp)).padding(start = 8.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Text("Check this value? " + su.message, fontSize = 12.sp, lineHeight = 16.sp, modifier = Modifier.weight(1f))
+            TextButton(onClick = { onAck(su) }) { Text("It's right") }
+        }
+    }
+    if (held && suspects.isEmpty()) BandLine("Not flagged yet: a reading it is built on needs checking.", null)
+    if (sev != null) BandLine(ev.bandText ?: ev.target?.text ?: "", sev)
+    if (differs && t(eng).repeatOf[f.id] == null)
+        TextButton(onClick = { onUpdateAsset(v) }, modifier = Modifier.padding(horizontal = 4.dp)) {
+            Text("This check only · Also fix the asset (now ${av?.let { fieldapp.app.data.ReportValue.plain(it) } ?: "empty"})", fontSize = 13.sp, fontWeight = FontWeight.Medium)
+        }
+    RowDivider()
+}
+
+/** Choice per spec 3.5: segments beside the label, segments under it, or a dropdown. */
+@Composable
+private fun ChoiceRow(f: Field, sel: String?, onInfo: () -> Unit, trailing: @Composable () -> Unit, trailingW: androidx.compose.ui.unit.Dp, onSet: (String?) -> Unit) {
+    val opts = f.choices.map { it.value to it.label }
+    BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val content = maxWidth - 24.dp
+        // option width estimate at 13 sp: about 7 dp per character (DejaVu-measured in the spec; Roboto is narrower)
+        val seg = maxOf(48.dp, (opts.maxOfOrNull { it.second.length } ?: 0).let { (it * 7).dp } + 24.dp)
+        when {
+            opts.size <= 3 && seg * opts.size <= content - 140.dp ->
+                DenseRow(f.label, seg * opts.size, onInfo, trailing = trailing, trailingWidth = trailingW) { Segmented(opts, sel, seg, onSet) }
+            opts.size <= 3 && seg <= content / opts.size ->
+                DenseRow(f.label, null, onInfo, forceStack = true, trailing = trailing, trailingWidth = trailingW) { Segmented(opts, sel, null, onSet) }
+            else -> {
+                val w = minOf(content * 0.6f, maxOf(160.dp, ((opts.maxOfOrNull { it.second.length } ?: 0) * 8).dp + 40.dp))
+                DenseRow(f.label, w, onInfo, trailing = trailing, trailingWidth = trailingW) { DropdownChoice(opts, sel, w, onSet) }
+            }
+        }
+    }
+    if (f.autoFrom != null) Unit
+}
+
+/** Lines moved off the row into the info sheet (spec 3.3, 3.11, 3.12). */
+private fun infoExtras(f: Field, inst: Int?, eng: CheckEngine, oc: OpenCheck): List<String> = buildList {
+    val v = eng.get(f.id, inst)
+    if (f.type == "computed" && CheckEngine.isEmptyValue(v)) add("Calculated when its inputs are filled.")
+    if (f.autoFrom != null) add(if (eng.isAuto(f.id, inst)) "Filled from readings (tap to override)" else if (v != null) "Set by you (tap the selected option again to clear and go back to auto)" else "Fills from readings when they have a target")
+    if (f.assetLink != null && eng.isFromAsset(f.id, inst)) add("From the asset nameplate (r${oc.entity.assetRevision}). Type a value to use a different one in this check.")
 }
 
 private fun seaLevelValue(f: Field, inst: Int?, eng: CheckEngine, computer: fieldapp.engine.Computer): Double? {
@@ -409,8 +503,15 @@ private fun seaLevelValue(f: Field, inst: Int?, eng: CheckEngine, computer: fiel
 @Composable
 private fun TextInput(value: String, multi: Boolean, onSet: (Any?) -> Unit, kb: KeyboardType) {
     var text by remember(value.isEmpty()) { mutableStateOf(value) }
-    OutlinedTextField(text, { text = it; onSet(it.ifBlank { null }) }, singleLine = !multi, minLines = if (multi) 2 else 1,
-        keyboardOptions = KeyboardOptions(keyboardType = kb), modifier = Modifier.fillMaxWidth())
+    // compact box (spec 3.8, 3.9): 40 dp single line, long text grows from 64 dp
+    androidx.compose.foundation.text.BasicTextField(text, { text = it; onSet(it.ifBlank { null }) }, singleLine = !multi, minLines = if (multi) 2 else 1,
+        textStyle = androidx.compose.ui.text.TextStyle(fontSize = 14.sp, lineHeight = 20.sp, color = MaterialTheme.colorScheme.onSurface),
+        cursorBrush = androidx.compose.ui.graphics.SolidColor(MaterialTheme.colorScheme.primary),
+        keyboardOptions = KeyboardOptions(keyboardType = kb), modifier = Modifier.fillMaxWidth(),
+        decorationBox = { inner ->
+            Box(Modifier.fillMaxWidth().heightIn(min = if (multi) 64.dp else 40.dp).border(1.dp, D.outline, RoundedCornerShape(4.dp)).padding(8.dp),
+                contentAlignment = if (multi) Alignment.TopStart else Alignment.CenterStart) { inner() }
+        })
 }
 
 @Composable

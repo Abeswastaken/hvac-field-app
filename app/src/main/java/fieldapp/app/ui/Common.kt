@@ -1,5 +1,9 @@
 package fieldapp.app.ui
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material.icons.filled.ExpandMore
 
 import androidx.compose.material.icons.filled.ExpandLess
@@ -108,18 +112,27 @@ fun SectionHeader(text: String, modifier: Modifier = Modifier, trailing: @Compos
     }
 }
 
-/** Header that folds its content away (Jake's R2: all headers collapsible, expanded by default). */
+/** Header that folds its content away (Jake's R2). 48 dp, title one line, optional progress bar (density spec 8.1, 8.3). */
 @Composable
-fun CollapsibleHeader(text: String, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, trailing: @Composable () -> Unit = {}) {
-    Row(
-        modifier.fillMaxWidth().background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)).clickable(onClick = onToggle)
-            .padding(horizontal = 8.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(if (expanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore, if (expanded) "Collapse" else "Expand",
-            tint = MaterialTheme.colorScheme.primary)
-        Text(text, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f).padding(start = 4.dp))
-        trailing()
+fun CollapsibleHeader(text: String, expanded: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier, progress: Float? = null,
+                      unit: Boolean = false, trailing: @Composable () -> Unit = {}) {
+    Column(modifier.fillMaxWidth().background(if (unit) Color(0xFFE1E2E8) else MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)).clickable(onClick = onToggle)) {
+        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.width(40.dp), contentAlignment = Alignment.Center) {
+                Icon(if (expanded) Icons.Default.ExpandMore else Icons.AutoMirrored.Filled.KeyboardArrowRight, if (expanded) "Collapse" else "Expand",
+                    tint = if (unit) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.primary)
+            }
+            if (unit) Text(text.uppercase(), fontSize = 13.sp, fontWeight = FontWeight.Medium, letterSpacing = 0.5.sp, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            else Text(text, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold, color = MaterialTheme.colorScheme.primary,
+                maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+            trailing()
+        }
+        if (progress != null) Row(Modifier.fillMaxWidth().height(2.dp)) {
+            val pr = progress.coerceIn(0f, 1f)
+            if (pr > 0f) Box(Modifier.weight(pr).fillMaxHeight().background(MaterialTheme.colorScheme.primary))
+            if (pr < 1f) Box(Modifier.weight(1f - pr).fillMaxHeight().background(Color(0xFFC4C6D0)))
+        }
     }
 }
 
