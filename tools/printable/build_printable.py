@@ -1,20 +1,61 @@
 #!/usr/bin/env python3
-"""Build the troubleshooting-only printable checklists from data/templates into docs/printable/.
+"""Build the printable field checklists.
 
-Run from the repo root:  python3 tools/printable/build_printable.py
-Needs reportlab and pypdf, and DejaVu fonts in /usr/share/fonts/truetype/dejavu.
+    python3 tools/printable/build_printable.py data/templates docs/printable
+
+Writes one landscape PDF per base template (<id>.pdf), MASTER-field-checklists.pdf and coverage-report.txt.
+Exits non-zero, after writing the report, if any template has a missing, duplicate or unknown id.
+Needs reportlab, pypdf and the DejaVu Sans fonts (DEJAVU_DIR overrides /usr/share/fonts/truetype/dejavu).
+BUILD_DATE overrides today's date on the cover and in the report.
 """
+import datetime
+import json
 import os
 import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(os.path.dirname(HERE))
-sys.path.insert(0, HERE)
-import p3_components  # noqa: E402,F401  (applies the component patches)
-import build_pdfs as bp  # noqa: E402
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import coverage  # noqa: E402
+from master import MASTER_NAME, build_master  # noqa: E402
+from sheet import build_sheet  # noqa: E402
+
+
+def main(argv):
+    if len(argv) != 3:
+        print(__doc__)
+        return 2
+    src, out_dir = argv[1], argv[2]
+    os.makedirs(out_dir, exist_ok=True)
+    index = json.load(open(os.path.join(src, "index.json")))
+    built, results, pages = [], [], {}
+    for e in index.get("templates", []):
+        t = json.load(open(os.path.join(src, e.get("file") or f"{e['id']}.json")))
+        if t.get("template_kind") == "overlay" or e.get("template_kind") == "overlay" or t.get("format") != "fieldapp.template":
+            continue
+        path = os.path.join(out_dir, f"{t['id']}.pdf")
+        sheet, n, anchors = build_sheet(t, path)
+        res = coverage.check(t, sheet.rec)
+        results.append(res)
+        pages[t["id"]] = n
+        built.append((t, path, n, anchors))
+        flag = "" if coverage.ok(res) else "  <-- COVERAGE ERROR"
+        print(f"{t['id']}: {n} pages, {res['printed']}/{res['expected']} ids{flag}")
+    build_date = os.environ.get("BUILD_DATE") or datetime.date.today().isoformat()
+    with tempfile.TemporaryDirectory() as scratch:
+        out, entries, total = build_master(out_dir, built, build_date, scratch)
+    print(f"MASTER: {total} pages -> {out}")
+    rep = coverage.report(results, pages, total, build_date)
+    with open(os.path.join(out_dir, "coverage-report.txt"), "w") as fh:
+        fh.write(rep)
+    bad = [r["id"] for r in results if not coverage.ok(r)]
+    if bad:
+        print("Coverage failed for: " + ", ".join(bad), file=sys.stderr)
+        return 1
+    print("Coverage OK: missing=0 duplicates=0")
+    return 0
+
 
 if __name__ == "__main__":
-    os.environ.setdefault("PDF_SCRATCH", tempfile.mkdtemp(prefix="printable-scratch-"))
-    sys.exit(bp.main(["build_pdfs.py", os.path.join(ROOT, "data", "templates"), os.path.join(ROOT, "docs", "printable")]))
+    sys.exit(main(sys.argv))

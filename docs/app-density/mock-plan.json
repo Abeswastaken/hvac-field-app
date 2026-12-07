@@ -1,0 +1,120 @@
+{
+ "scenario": {
+  "asset:outdoor.type": "condensing_unit",
+  "asset:outdoor.phase": "1",
+  "asset:indoor.phase": "1",
+  "asset:indoor.type": "furnace_gas",
+  "asset:indoor.heat_type": "induced",
+  "asset:metering_device": "txv"
+ },
+ "groups": [
+  {
+   "section": "pw_power",
+   "ids": [
+    "pw_v_l1_g",
+    "pw_v_l2_g"
+   ],
+   "caption": "Voltage",
+   "tails": [
+    "L1-ground",
+    "L2-ground"
+   ],
+   "readout": null
+  },
+  {
+   "section": "pi_power",
+   "ids": [
+    "pi_v_l1_g",
+    "pi_v_l2_g"
+   ],
+   "caption": "Voltage",
+   "tails": [
+    "L1-ground",
+    "L2-ground"
+   ],
+   "readout": null
+  },
+  {
+   "section": "airside",
+   "ids": [
+    "ra_db",
+    "ra_wb"
+   ],
+   "caption": "Return air",
+   "tails": [
+    "dry bulb",
+    "wet bulb"
+   ],
+   "readout": null
+  },
+  {
+   "section": "airside",
+   "ids": [
+    "sa_db",
+    "sa_wb"
+   ],
+   "caption": "Supply air",
+   "tails": [
+    "dry bulb",
+    "wet bulb"
+   ],
+   "readout": null
+  },
+  {
+   "section": "circ_condenser",
+   "ids": [
+    "cc_air_in",
+    "cc_air_out"
+   ],
+   "caption": "Condenser air temperature",
+   "tails": [
+    "entering",
+    "leaving"
+   ],
+   "readout": null
+  },
+  {
+   "section": "circ_liquid",
+   "ids": [
+    "cl_drier_in",
+    "cl_drier_out"
+   ],
+   "caption": "Temperature at drier",
+   "tails": [
+    "inlet",
+    "outlet"
+   ],
+   "readout": "cl_drier_drop"
+  },
+  {
+   "section": "circ_refrig_log",
+   "ids": [
+    "cr_added_lb",
+    "cr_recovered_lb"
+   ],
+   "caption": "Refrigerant this visit",
+   "tails": [
+    "added",
+    "recovered"
+   ],
+   "readout": null
+  },
+  {
+   "section": "compressor",
+   "ids": [
+    "cp_r_cr",
+    "cp_r_cs",
+    "cp_r_sr"
+   ],
+   "caption": "Winding resistance",
+   "tails": [
+    "C-R",
+    "C-S",
+    "S-R"
+   ],
+   "readout": "cp_r_check"
+  }
+ ],
+ "visible_fields": 191,
+ "visible_readings": 115
+}

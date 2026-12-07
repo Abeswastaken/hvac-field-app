@@ -1,0 +1,23 @@
+Printable coverage report, built 2026-12-07
+expected = fields in sections + asset fields; printed = ids the builder recorded as drawn
+
+template                         expected  printed  missing   dups  unknown  pages
+----------------------------------------------------------------------------------
+rtu-gas-electric                      236      236        0      0        0      4
+rtu-heat-pump                         207      207        0      0        0      4
+split-ac-hp                           281      281        0      0        0      4
+furnace-gas                           123      123        0      0        0      2
+boiler-hot-water                      115      115        0      0        0      2
+boiler-steam-low-pressure             100      100        0      0        0      2
+chiller-water-cooled                  164      164        0      0        0      3
+chiller-air-cooled                    122      122        0      0        0      2
+crac-crah                             221      221        0      0        0      4
+ahu                                   146      146        0      0        0      3
+refrigeration-walkin-reachin          210      210        0      0        0      4
+vfd                                    84       84        0      0        0      2
+----------------------------------------------------------------------------------
+TOTAL                                2009     2009        0      0        0     36
+
+MASTER-field-checklists.pdf: 38 pages (cover + contents + sheets)
+
+missing=0 duplicates=0 unknown=0

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Asset screen, compact nameplate cards</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9dbe0;font-family:Roboto,'DejaVu Sans',sans-serif;color:#1b1b1f}
+.page{display:flex;gap:24px;padding:16px;align-items:flex-start;flex-wrap:wrap}
+.phone{background:#fdfbff;display:flex;flex-direction:column;
+ box-shadow:0 2px 12px rgba(0,0,0,.25);overflow:hidden;position:relative}
+.status{height:24px;font-size:12px;line-height:24px;padding:0 16px;background:#fdfbff}
+.appbar{height:64px;display:flex;align-items:center;padding:0 4px;gap:4px}
+.appbar .back,.appbar .act{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#44474e}
+.appbar .ttl{flex:1;min-width:0}.t1{font-size:22px;line-height:28px}.t2{font-size:12px;line-height:16px;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modes{height:48px;display:flex;align-items:center;gap:6px;padding:0 8px;overflow:hidden}
+.mchip{height:32px;line-height:30px;padding:0 12px;border:1px solid #79747e;border-radius:8px;font-size:12px;white-space:nowrap}
+.mchip.on{background:#d3e3fd;border-color:#d3e3fd}
+.list{flex:1;overflow-y:auto;position:relative;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.gesture{height:24px;display:flex;align-items:center;justify-content:center}
+.gesture span{width:108px;height:4px;border-radius:2px;background:#1b1b1f;opacity:.5}
+.note{max-width:420px;font-size:13px;line-height:18px;color:#1b1b1f}
+.note h2{font-size:16px;margin:0 0 6px}.note p{margin:0 0 8px}
+.i{display:inline-block;width:12px;height:12px;line-height:10px;border:1px solid #1F4E79;border-radius:6px;color:#1F4E79;font-size:9px;font-weight:700;text-align:center;margin-left:4px;vertical-align:0}
+
+.sh{height:48px;display:flex;align-items:center;gap:4px;padding:0 4px 0 0;background:#e3e9f1;position:relative}
+.sh .rt{position:absolute;top:0;height:48px;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.sh .chev{width:40px;height:48px;display:flex;align-items:center;justify-content:center;color:#1F4E79;font-size:14px}
+.sh .tt{flex:none;min-width:0;font-weight:600;font-size:15px;line-height:20px;color:#1F4E79;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh .cnt{font-size:12px;color:#44474e;padding:0 4px;white-space:nowrap}
+.sh .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#c4c6d0}
+.sh .bar i{display:block;height:2px;background:#1F4E79}
+.sh .ib{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:#1F4E79;font-size:18px}
+.sdesc{height:20px;padding:2px 12px 2px 44px;font-size:12px;line-height:16px;color:#44474e;white-space:nowrap;overflow:hidden;border-bottom:1px solid #e4e2e6}
+.uh{height:48px;display:flex;align-items:center;gap:4px;padding:0 12px 0 0;background:#e1e2e8;margin-top:0}
+.uh .chev{width:40px;display:flex;justify-content:center;color:#44474e;font-size:14px}
+.uh .tt{flex:1;min-width:0;font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uh .cnt{font-size:12px;color:#44474e}
+.row{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 12px;border-bottom:1px solid #e4e2e6}
+.row.comp{min-height:40px}
+.lab{flex:1;min-width:0;font-size:14px;line-height:18px}
+.lab .pill{display:inline-block;height:16px;line-height:14px;font-size:10px;padding:0 5px;border:1px solid #79747e;border-radius:8px;color:#44474e;margin-left:6px;vertical-align:1px}
+.slot{height:40px;display:flex;align-items:center;justify-content:flex-end;flex:none}
+.num{height:40px;display:flex;align-items:center;border:1px solid #79747e;border-radius:4px;padding:0 8px;gap:4px;background:#fff}
+.num .v{flex:1;text-align:right;font-size:16px}
+.num .u{font-size:12px;color:#44474e;white-space:nowrap}
+.num.link{border-style:dashed}
+.num.link::before{content:'\26AD';font-size:12px;color:#1F4E79}
+.cval{height:32px;display:flex;align-items:center;justify-content:flex-end;gap:4px;padding:0 8px;background:#eef0f5;border-radius:4px;flex:none}
+.cval .v{font-size:16px;font-weight:500}.cval .u{font-size:12px;color:#44474e}
+.seg{display:flex;height:40px;border:1px solid #79747e;border-radius:20px;overflow:hidden;flex:none}
+.seg span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;border-left:1px solid #79747e;padding:0 6px;white-space:nowrap}
+.seg span:first-child{border-left:0}
+.filled .seg span.fon{background:#d3e3fd}
+.filled .seg.pf span.fon{background:#2E7D32;color:#fff}
+.dd{height:40px;display:flex;align-items:center;border:1px solid #79747e;border-radius:4px;padding:0 8px;gap:6px;font-size:14px;background:#fff;flex:none;max-width:100%}
+.dd .v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1b1b1f}
+.dd .v.ph{color:#74777f}.dd .a{color:#44474e;font-size:12px}
+.txt{height:40px;display:flex;align-items:center;border:1px solid #79747e;border-radius:4px;padding:0 8px;font-size:14px;background:#fff;flex:1;min-width:0}
+.row.text .slot{flex:1;min-width:0}
+.area{min-height:64px;border:1px solid #79747e;border-radius:4px;padding:8px;font-size:14px;line-height:20px;background:#fff;width:100%}
+.btn{height:40px;display:flex;align-items:center;padding:0 14px;border:1px solid #79747e;border-radius:20px;font-size:13px;font-weight:500;color:#1F4E79}
+.sw{width:52px;height:32px;border-radius:16px;border:2px solid #79747e;position:relative;background:#e1e2e8;flex:none}
+.sw::after{content:'';position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:8px;background:#79747e}
+.sw.on{background:#1F4E79;border-color:#1F4E79}.sw.on::after{left:auto;right:4px;top:2px;width:24px;height:24px;border-radius:12px;background:#fff}
+.sww{font-size:12px;color:#44474e;width:24px;text-align:right}
+.row.stack{flex-wrap:wrap;padding-top:6px}
+.row.stack .lab{flex-basis:100%}
+.row.stack .slot{margin-left:auto}
+.row.stack.full .slot{flex-basis:100%;justify-content:stretch}
+.row.stack.full .slot>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;column-gap:4px;flex-basis:100%}
+.chips span{height:48px;display:flex;align-items:center}
+.chips b{height:32px;min-width:48px;display:flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid #79747e;border-radius:8px;font-size:13px;font-weight:400}
+.chips b.on{background:#d3e3fd;border-color:#d3e3fd}
+.safe{display:flex;gap:6px;padding:4px 12px 4px 9px;border-left:3px solid #C62828;background:#fdecea;color:#b3261e;font-size:12px;line-height:16px;font-weight:600}
+.grp{padding:2px 12px 4px;border-bottom:1px solid #e4e2e6}
+.grp .cap{display:flex;align-items:center;gap:8px;min-height:24px;font-size:14px;line-height:18px}
+.grp .cap .c{flex:1;min-width:0}
+.grp.stack .cap{display:block;min-height:24px;white-space:nowrap}
+.grp.stack .cap .c{display:inline-block;vertical-align:middle;white-space:normal;padding:3px 0}
+.grp.stack .cap .ro{display:inline-block;vertical-align:middle;text-align:right;margin-left:8px;line-height:18px}
+.grp.stack .cap.rol{min-height:18px}
+.grp.stack .cap.rol .ro{margin-left:0}
+.grp .ro{font-size:12px;color:#44474e;white-space:nowrap}.grp .ro b{font-size:14px;font-weight:500;color:#1b1b1f;margin-left:4px}
+.cells{display:flex;gap:8px}
+.cell{flex:none;height:54px;display:flex;flex-direction:column;justify-content:flex-end}
+.cell .tl{font-size:11px;line-height:14px;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
+.cell .num{height:40px}
+.grp.beside{display:flex;align-items:center;gap:8px}
+.grp.beside .cap{flex:1;min-width:0}
+.grp.beside .cells{flex:none}
+.grp.beside .cell{flex:none}
+.spstrip{height:96px;margin:4px 12px;border:1px dashed #9aa0a6;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5f6368;text-align:center;padding:0 12px}
+.asset{border-bottom:1px solid #e4e2e6}
+.asset .hd{height:48px;display:flex;align-items:center;gap:4px;padding-right:4px}
+.asset .hd .tt{flex:1;font-size:15px;font-weight:600;color:#1F4E79}
+.asset .hd .chev{width:40px;display:flex;justify-content:center;color:#1F4E79;font-size:14px}
+.asset .tb{height:48px;display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:500;color:#1F4E79}
+.asset .ln{padding:0 12px 0 40px;font-size:13px;line-height:20px;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asset .ln:last-child{padding-bottom:8px}
+.steps-h{display:flex;gap:8px;padding:6px 12px 0 44px;font-size:11px;line-height:14px;color:#44474e}
+.steps-h span{flex:1}
+.step{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 12px;border-bottom:1px solid #e4e2e6}
+.step .ix{width:24px;font-size:14px;color:#44474e;text-align:right}
+.addrow{height:48px;display:flex;align-items:center;padding:0 12px}
+.filled .e-only{display:none}.empty .f-only{display:none}
+.endpad{height:80px}
+
+.ucard{margin:8px 12px;border:1px solid #c4c6d0;border-radius:12px;background:#fff;overflow:hidden}
+.ucard .hd{height:48px;display:flex;align-items:center;gap:8px;padding:0 4px 0 12px;background:#f3f4f9}
+.ucard .hd .tt{flex:1;min-width:0;font-size:15px;font-weight:600;color:#1F4E79;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ucard .hd .cnt{font-size:12px;color:#44474e}
+.ucard .hd .ib{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:#1F4E79}
+.kv{display:flex;flex-wrap:wrap;column-gap:12px;padding:4px 12px 8px}
+.kv>div{flex:none;min-height:40px;padding:4px 0;border-bottom:1px solid #eee}
+.kv .k{font-size:12px;line-height:16px;color:#44474e}
+.kv .v{font-size:14px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv .v.ph{color:#9aa0a6}
+.more{height:48px;display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:500;color:#1F4E79}
+.pager{display:flex;gap:8px;overflow-x:auto;padding:0 12px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pager .ucard{margin:8px 0;flex:none;scroll-snap-align:start}
+.dots{display:flex;gap:6px;justify-content:center;padding:4px 0 8px}
+.dots i{width:6px;height:6px;border-radius:3px;background:#c4c6d0}.dots i.on{background:#1F4E79}
+.secl{font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#44474e;padding:12px 12px 0}
+</style></head>
+<body class="empty"><div class="page"><div class="phone" style="width:412px;height:915px"><div class="status">9:41</div><div class="appbar"><span class="back">&#8592;</span><div class="ttl"><div class="t1">Asset</div><div class="t2">Nameplate data, one card per unit</div></div><span class="act">&#10003;</span></div><div class="list" style="height:803px;overflow:hidden"><div class="secl">Split system</div><div class="ucard" style="width:388px"><div class="hd"><span class="tt" style="width:275px">Outdoor unit</span><span class="cnt">0/14</span><span class="ib">&#9998;</span></div><div class="kv"><div style="width:175.0px"><div class="k">Unit tag / number on this unit</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Make</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Model number</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Serial number</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Unit type</div><span class="v ph">&mdash;</span></div><div style="width:362.0px"><div class="k">Minimum operating voltage (from tag; else rated -10%)</div><span class="v ph">&mdash; V</span></div><div style="width:362.0px"><div class="k">Maximum operating voltage (from tag; else upper rating +10%)</div><span class="v ph">&mdash; V</span></div><div style="width:175.0px"><div class="k">Phase</div><span class="v ph">&mdash;</span></div></div><div class="more">Show all 14 fields</div></div><div class="ucard" style="width:388px"><div class="hd"><span class="tt" style="width:275px">Indoor unit</span><span class="cnt">0/22</span><span class="ib">&#9998;</span></div><div class="kv"><div style="width:175.0px"><div class="k">Unit tag / number on this unit</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Make</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Model number</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Serial number</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Unit type</div><span class="v ph">&mdash;</span></div><div style="width:362.0px"><div class="k">Minimum operating voltage (from tag; else rated -10%)</div><span class="v ph">&mdash; V</span></div><div style="width:362.0px"><div class="k">Maximum operating voltage (from tag; else upper rating +10%)</div><span class="v ph">&mdash; V</span></div><div style="width:175.0px"><div class="k">Phase</div><span class="v ph">&mdash;</span></div></div><div class="more">Show all 22 fields</div></div><div class="ucard" style="width:388px"><div class="hd"><span class="tt" style="width:283px">System data</span><span class="cnt">0/5</span><span class="ib">&#9998;</span></div><div class="kv"><div style="width:175.0px"><div class="k">Nominal cooling capacity</div><span class="v ph">&mdash; tons</span></div><div style="width:362.0px"><div class="k">Thermostat / system control model</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Metering device</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Refrigerant</div><span class="v ph">&mdash;</span></div><div style="width:175.0px"><div class="k">Number of refrigerant circuits</div><span class="v ph">&mdash;</span></div></div></div><div class="secl">Repeat units: walk-in evaporators (one card each, swipe)</div><div class="pager"><div class="ucard" style="width:360px"><div class="hd"><span class="tt" style="width:255px">Evaporator 1</span><span class="cnt">0/8</span><span class="ib">&#9998;</span></div><div class="kv"><div style="width:161.0px"><div class="k">Unit tag / number on this unit</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Make</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Model number</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Serial number</div><span class="v ph">&mdash;</span></div><div style="width:334.0px"><div class="k">Minimum operating voltage (from tag; else rated -10%)</div><span class="v ph">&mdash; V</span></div><div style="width:334.0px"><div class="k">Maximum operating voltage (from tag; else upper rating +10%)</div><span class="v ph">&mdash; V</span></div><div style="width:161.0px"><div class="k">Phase</div><span class="v ph">&mdash;</span></div><div style="width:334.0px"><div class="k">Max overcurrent protection (MOCP / max fuse)</div><span class="v ph">&mdash; A</span></div></div></div><div class="ucard" style="width:360px"><div class="hd"><span class="tt" style="width:255px">Evaporator 2</span><span class="cnt">0/8</span><span class="ib">&#9998;</span></div><div class="kv"><div style="width:161.0px"><div class="k">Unit tag / number on this unit</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Make</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Model number</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Serial number</div><span class="v ph">&mdash;</span></div><div style="width:334.0px"><div class="k">Minimum operating voltage (from tag; else rated -10%)</div><span class="v ph">&mdash; V</span></div><div style="width:334.0px"><div class="k">Maximum operating voltage (from tag; else upper rating +10%)</div><span class="v ph">&mdash; V</span></div><div style="width:161.0px"><div class="k">Phase</div><span class="v ph">&mdash;</span></div><div style="width:334.0px"><div class="k">Max overcurrent protection (MOCP / max fuse)</div><span class="v ph">&mdash; A</span></div></div></div><div class="ucard" style="width:360px"><div class="hd"><span class="tt" style="width:255px">Evaporator 3</span><span class="cnt">0/8</span><span class="ib">&#9998;</span></div><div class="kv"><div style="width:161.0px"><div class="k">Unit tag / number on this unit</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Make</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Model number</div><span class="v ph">&mdash;</span></div><div style="width:161.0px"><div class="k">Serial number</div><span class="v ph">&mdash;</span></div><div style="width:334.0px"><div class="k">Minimum operating voltage (from tag; else rated -10%)</div><span class="v ph">&mdash; V</span></div><div style="width:334.0px"><div class="k">Maximum operating voltage (from tag; else upper rating +10%)</div><span class="v ph">&mdash; V</span></div><div style="width:161.0px"><div class="k">Phase</div><span class="v ph">&mdash;</span></div><div style="width:334.0px"><div class="k">Max overcurrent protection (MOCP / max fuse)</div><span class="v ph">&mdash; A</span></div></div></div></div><div class="dots"><i class="on"></i><i></i><i></i></div><div class="endpad"></div></div><div class="gesture"><span></span></div></div><div class="note"><h2>Asset screen: compact per-unit cards</h2><p>Empty fields show a dash; no values are filled in this mock.</p></div></div>
+<script>if(location.hash)document.body.className=location.hash.slice(1);</script>
+</body></html>

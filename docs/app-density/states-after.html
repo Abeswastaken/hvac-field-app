@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Check screen states (illustrative)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#d9dbe0;font-family:Roboto,'DejaVu Sans',sans-serif;color:#1b1b1f}
+.page{display:flex;gap:24px;padding:16px;align-items:flex-start;flex-wrap:wrap}
+.phone{background:#fdfbff;display:flex;flex-direction:column;
+ box-shadow:0 2px 12px rgba(0,0,0,.25);overflow:hidden;position:relative}
+.status{height:24px;font-size:12px;line-height:24px;padding:0 16px;background:#fdfbff}
+.appbar{height:64px;display:flex;align-items:center;padding:0 4px;gap:4px}
+.appbar .back,.appbar .act{width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#44474e}
+.appbar .ttl{flex:1;min-width:0}.t1{font-size:22px;line-height:28px}.t2{font-size:12px;line-height:16px;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.modes{height:48px;display:flex;align-items:center;gap:6px;padding:0 8px;overflow:hidden}
+.mchip{height:32px;line-height:30px;padding:0 12px;border:1px solid #79747e;border-radius:8px;font-size:12px;white-space:nowrap}
+.mchip.on{background:#d3e3fd;border-color:#d3e3fd}
+.list{flex:1;overflow-y:auto;position:relative;scrollbar-width:none}
+.list::-webkit-scrollbar{display:none}
+.gesture{height:24px;display:flex;align-items:center;justify-content:center}
+.gesture span{width:108px;height:4px;border-radius:2px;background:#1b1b1f;opacity:.5}
+.note{max-width:420px;font-size:13px;line-height:18px;color:#1b1b1f}
+.note h2{font-size:16px;margin:0 0 6px}.note p{margin:0 0 8px}
+.i{display:inline-block;width:12px;height:12px;line-height:10px;border:1px solid #1F4E79;border-radius:6px;color:#1F4E79;font-size:9px;font-weight:700;text-align:center;margin-left:4px;vertical-align:0}
+
+.sh{height:48px;display:flex;align-items:center;gap:4px;padding:0 4px 0 0;background:#e3e9f1;position:relative}
+.sh .rt{position:absolute;top:0;height:48px;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.sh .chev{width:40px;height:48px;display:flex;align-items:center;justify-content:center;color:#1F4E79;font-size:14px}
+.sh .tt{flex:none;min-width:0;font-weight:600;font-size:15px;line-height:20px;color:#1F4E79;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh .cnt{font-size:12px;color:#44474e;padding:0 4px;white-space:nowrap}
+.sh .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:#c4c6d0}
+.sh .bar i{display:block;height:2px;background:#1F4E79}
+.sh .ib{width:48px;height:48px;display:flex;align-items:center;justify-content:center;color:#1F4E79;font-size:18px}
+.sdesc{height:20px;padding:2px 12px 2px 44px;font-size:12px;line-height:16px;color:#44474e;white-space:nowrap;overflow:hidden;border-bottom:1px solid #e4e2e6}
+.uh{height:48px;display:flex;align-items:center;gap:4px;padding:0 12px 0 0;background:#e1e2e8;margin-top:0}
+.uh .chev{width:40px;display:flex;justify-content:center;color:#44474e;font-size:14px}
+.uh .tt{flex:1;min-width:0;font-size:13px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.uh .cnt{font-size:12px;color:#44474e}
+.row{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 12px;border-bottom:1px solid #e4e2e6}
+.row.comp{min-height:40px}
+.lab{flex:1;min-width:0;font-size:14px;line-height:18px}
+.lab .pill{display:inline-block;height:16px;line-height:14px;font-size:10px;padding:0 5px;border:1px solid #79747e;border-radius:8px;color:#44474e;margin-left:6px;vertical-align:1px}
+.slot{height:40px;display:flex;align-items:center;justify-content:flex-end;flex:none}
+.num{height:40px;display:flex;align-items:center;border:1px solid #79747e;border-radius:4px;padding:0 8px;gap:4px;background:#fff}
+.num .v{flex:1;text-align:right;font-size:16px}
+.num .u{font-size:12px;color:#44474e;white-space:nowrap}
+.num.link{border-style:dashed}
+.num.link::before{content:'\26AD';font-size:12px;color:#1F4E79}
+.cval{height:32px;display:flex;align-items:center;justify-content:flex-end;gap:4px;padding:0 8px;background:#eef0f5;border-radius:4px;flex:none}
+.cval .v{font-size:16px;font-weight:500}.cval .u{font-size:12px;color:#44474e}
+.seg{display:flex;height:40px;border:1px solid #79747e;border-radius:20px;overflow:hidden;flex:none}
+.seg span{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;border-left:1px solid #79747e;padding:0 6px;white-space:nowrap}
+.seg span:first-child{border-left:0}
+.filled .seg span.fon{background:#d3e3fd}
+.filled .seg.pf span.fon{background:#2E7D32;color:#fff}
+.dd{height:40px;display:flex;align-items:center;border:1px solid #79747e;border-radius:4px;padding:0 8px;gap:6px;font-size:14px;background:#fff;flex:none;max-width:100%}
+.dd .v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#1b1b1f}
+.dd .v.ph{color:#74777f}.dd .a{color:#44474e;font-size:12px}
+.txt{height:40px;display:flex;align-items:center;border:1px solid #79747e;border-radius:4px;padding:0 8px;font-size:14px;background:#fff;flex:1;min-width:0}
+.row.text .slot{flex:1;min-width:0}
+.area{min-height:64px;border:1px solid #79747e;border-radius:4px;padding:8px;font-size:14px;line-height:20px;background:#fff;width:100%}
+.btn{height:40px;display:flex;align-items:center;padding:0 14px;border:1px solid #79747e;border-radius:20px;font-size:13px;font-weight:500;color:#1F4E79}
+.sw{width:52px;height:32px;border-radius:16px;border:2px solid #79747e;position:relative;background:#e1e2e8;flex:none}
+.sw::after{content:'';position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:8px;background:#79747e}
+.sw.on{background:#1F4E79;border-color:#1F4E79}.sw.on::after{left:auto;right:4px;top:2px;width:24px;height:24px;border-radius:12px;background:#fff}
+.sww{font-size:12px;color:#44474e;width:24px;text-align:right}
+.row.stack{flex-wrap:wrap;padding-top:6px}
+.row.stack .lab{flex-basis:100%}
+.row.stack .slot{margin-left:auto}
+.row.stack.full .slot{flex-basis:100%;justify-content:stretch}
+.row.stack.full .slot>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;column-gap:4px;flex-basis:100%}
+.chips span{height:48px;display:flex;align-items:center}
+.chips b{height:32px;min-width:48px;display:flex;align-items:center;justify-content:center;padding:0 12px;border:1px solid #79747e;border-radius:8px;font-size:13px;font-weight:400}
+.chips b.on{background:#d3e3fd;border-color:#d3e3fd}
+.safe{display:flex;gap:6px;padding:4px 12px 4px 9px;border-left:3px solid #C62828;background:#fdecea;color:#b3261e;font-size:12px;line-height:16px;font-weight:600}
+.grp{padding:2px 12px 4px;border-bottom:1px solid #e4e2e6}
+.grp .cap{display:flex;align-items:center;gap:8px;min-height:24px;font-size:14px;line-height:18px}
+.grp .cap .c{flex:1;min-width:0}
+.grp.stack .cap{display:block;min-height:24px;white-space:nowrap}
+.grp.stack .cap .c{display:inline-block;vertical-align:middle;white-space:normal;padding:3px 0}
+.grp.stack .cap .ro{display:inline-block;vertical-align:middle;text-align:right;margin-left:8px;line-height:18px}
+.grp.stack .cap.rol{min-height:18px}
+.grp.stack .cap.rol .ro{margin-left:0}
+.grp .ro{font-size:12px;color:#44474e;white-space:nowrap}.grp .ro b{font-size:14px;font-weight:500;color:#1b1b1f;margin-left:4px}
+.cells{display:flex;gap:8px}
+.cell{flex:none;height:54px;display:flex;flex-direction:column;justify-content:flex-end}
+.cell .tl{font-size:11px;line-height:14px;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:2px}
+.cell .num{height:40px}
+.grp.beside{display:flex;align-items:center;gap:8px}
+.grp.beside .cap{flex:1;min-width:0}
+.grp.beside .cells{flex:none}
+.grp.beside .cell{flex:none}
+.spstrip{height:96px;margin:4px 12px;border:1px dashed #9aa0a6;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#5f6368;text-align:center;padding:0 12px}
+.asset{border-bottom:1px solid #e4e2e6}
+.asset .hd{height:48px;display:flex;align-items:center;gap:4px;padding-right:4px}
+.asset .hd .tt{flex:1;font-size:15px;font-weight:600;color:#1F4E79}
+.asset .hd .chev{width:40px;display:flex;justify-content:center;color:#1F4E79;font-size:14px}
+.asset .tb{height:48px;display:flex;align-items:center;padding:0 12px;font-size:14px;font-weight:500;color:#1F4E79}
+.asset .ln{padding:0 12px 0 40px;font-size:13px;line-height:20px;color:#44474e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.asset .ln:last-child{padding-bottom:8px}
+.steps-h{display:flex;gap:8px;padding:6px 12px 0 44px;font-size:11px;line-height:14px;color:#44474e}
+.steps-h span{flex:1}
+.step{display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 12px;border-bottom:1px solid #e4e2e6}
+.step .ix{width:24px;font-size:14px;color:#44474e;text-align:right}
+.addrow{height:48px;display:flex;align-items:center;padding:0 12px}
+.filled .e-only{display:none}.empty .f-only{display:none}
+.endpad{height:80px}
+
+.stt{font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#5f6368;padding:12px 12px 4px;background:#fdfbff}
+.sev{display:inline-block;height:20px;line-height:20px;padding:0 6px;border-radius:10px;color:#fff;font-size:11px;font-weight:700;margin-right:4px}
+.num.flag{border:2px solid #EF6C00}
+.band{font-size:12px;line-height:16px;color:#b05300;padding:0 12px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;width:100%}
+.seg.pf span.bad{background:#C62828;color:#fff}
+.failbox{margin:0 12px 6px;height:40px;border:1px solid #C62828;border-radius:4px;display:flex;align-items:center;padding:0 8px;font-size:14px;color:#74777f;background:#fff}
+.num.differs{border:2px solid #B8860B}
+.fixasset{height:48px;display:flex;align-items:center;padding:0 12px;font-size:13px;font-weight:500;color:#1F4E79;border-bottom:1px solid #e4e2e6}
+.tabs{display:flex;height:48px;border-bottom:1px solid #c4c6d0;background:#fdfbff}
+.tabs span{display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;color:#44474e;height:48px}
+.tabs span.on{color:#1F4E79;border-bottom:3px solid #1F4E79}
+.tabs span.tbtn{font-size:20px;color:#1F4E79}
+.dot{display:inline-block;width:8px;height:8px;border-radius:4px;margin-left:6px}
+.cg{border-collapse:collapse;font-size:12px;table-layout:fixed}
+.cg th{font-size:12px;font-weight:600;color:#44474e;height:32px;text-align:right;padding:0 6px}
+.cg th:first-child{text-align:left;padding-left:12px}
+.cg td{height:48px;border-top:1px solid #e4e2e6;padding:4px 6px;text-align:right}
+.cg td:first-child{text-align:left;padding-left:12px;font-size:12px;line-height:16px}
+.cg .num{height:40px;padding:0 4px}.cg .num .v,.cg .cval .v{font-size:14px}.cg .num .u,.cg .cval .u{font-size:11px}
+.cg .cval{padding:0 4px}
+.cg .cval{height:32px}
+.sh.col{background:#e3e9f1}
+</style></head>
+<body class="filled"><div class="page"><div class="phone" style="width:412px;height:1280px"><div class="list" style="height:1280px;overflow:hidden"><div class="stt">Expanded header with severity and count</div><div class="sh" style="position:relative"><span class="chev">&#9660;</span><span class="tt" style="width:252px">Readings at compressor suction</span><span class="rt" style="left:300px;width:108px"><span class="sev" style="background:#EF6C00">ALERT 1</span><span class="cnt">3/4</span></span><span class="bar"><i style="width:75%"></i></span></div><div class="stt">Collapsed header</div><div class="sh col" style="position:relative"><span class="chev">&#9654;</span><span class="tt" style="width:312px">Readings at condenser (air-cooled)</span><span class="rt" style="left:368px;width:40px"><span class="cnt">2/3</span></span><span class="bar"><i style="width:66%"></i></span></div><div class="stt">Reading out of range: pill, outline and one band line</div><div class="row" style="border-bottom:0"><div class="lab" style="width:276px;flex:none">Suction pressure (at compressor / service valve)<span class="i">i</span> <span class="sev" style="background:#EF6C00">ALERT</span></div><div class="slot" style="width:104px"><div class="num flag" style="width:104px"><span class="v">00.0</span><span class="u">psig</span></div></div></div><div class="band" style="border-bottom:1px solid #e4e2e6">Band text from the reference data, one line</div><div class="stt">Pass/fail set to Fail: the note box appears</div><div class="row" style="border-bottom:0"><div class="lab" style="width:224px;flex:none">Disconnect, fuses and lugs: no heat damage, tight</div><div class="slot" style="width:156px"><div class="seg pf" style="width:156px"><span style="width:52px">Pass</span><span class="bad" style="width:52px">Fail</span><span style="width:52px">N/A</span></div></div></div><div class="failbox" style="width:388px">What failed? (optional)</div><div style="height:1px;background:#e4e2e6"></div><div class="stt">Linked to the nameplate; then a typed value that differs</div><div class="row"><div class="lab" style="width:276px;flex:none">Control transformer VA<span class="i">i</span></div><div class="slot" style="width:104px"><div class="num link" style="width:104px"><span class="v">00.0</span><span class="u">VA</span></div></div></div><div class="row" style="border-bottom:0"><div class="lab" style="width:276px;flex:none">Control transformer VA<span class="i">i</span></div><div class="slot" style="width:104px"><div class="num differs" style="width:104px"><span class="v">00.0</span><span class="u">VA</span></div></div></div><div class="fixasset">This check only &middot; Also fix the asset (now 00.0)</div><div class="stt">Choice filled from readings (auto), with override</div><div class="row"><div class="lab" style="width:188px;flex:none">Superheat is<span class="i">i</span><span class="pill">auto</span></div><div class="slot" style="width:192px"><div class="seg" style="width:192px"><span style="width:64px">High</span><span style="width:64px;background:#d3e3fd">Normal</span><span style="width:64px">Low</span></div></div></div><div class="stt">Three-phase group with its computed read-out</div><div class="grp stack"><div class="cap"><span class="c" style="width:210px">Voltage (running)<span class="i">i</span></span><span class="ro" style="width:170px">Voltage imbalance<b>00.0 %</b></span></div><div class="cells"><div class="cell" style="width:124.0px"><span class="tl">L1-L2</span><div class="num" style="width:124.0px"><span class="v">00.0</span><span class="u">V</span></div></div><div class="cell" style="width:124.0px"><span class="tl">L2-L3</span><div class="num" style="width:124.0px"><span class="v">00.0</span><span class="u">V</span></div></div><div class="cell" style="width:124.0px"><span class="tl">L1-L3</span><div class="num" style="width:124.0px"><span class="v">00.0</span><span class="u">V</span></div></div></div></div><div class="stt">Two or more circuits: tabs, or the compare grid</div><div class="tabs"><span class="on" style="width:105.3px">Circuit 1</span><span style="width:105.3px">Circuit 2<i class="dot" style="background:#EF6C00"></i></span><span style="width:105.3px">Circuit 3</span><span class="tbtn" style="width:48px">+</span><span class="tbtn" style="width:48px">&#8942;</span></div><table class="cg" style="width:412px"><colgroup><col style="width:172px"><col style="width:80px"><col style="width:80px"><col style="width:80px"></colgroup><tr><th>Grid view</th><th>Circuit 1</th><th>Circuit 2</th><th>Circuit 3</th></tr><tr><td style="width:172px">Suct</td><td style="width:80px;padding:4px 5px"><div class="num" style="width:70px"><span class="v">00.0</span><span class="u">psig</span></div></td><td style="width:80px;padding:4px 5px"><div class="num" style="width:70px"><span class="v">00.0</span><span class="u">psig</span></div></td><td style="width:80px;padding:4px 5px"><div class="num" style="width:70px"><span class="v">00.0</span><span class="u">psig</span></div></td></tr><tr><td style="width:172px">SST</td><td style="width:80px;padding:4px 5px"><div class="cval" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td><td style="width:80px;padding:4px 5px"><div class="cval" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td><td style="width:80px;padding:4px 5px"><div class="cval" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td></tr><tr><td style="width:172px">Suct line</td><td style="width:80px;padding:4px 5px"><div class="num" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td><td style="width:80px;padding:4px 5px"><div class="num" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td><td style="width:80px;padding:4px 5px"><div class="num" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td></tr><tr><td style="width:172px">SH</td><td style="width:80px;padding:4px 5px"><div class="cval" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td><td style="width:80px;padding:4px 5px"><div class="cval" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td><td style="width:80px;padding:4px 5px"><div class="cval" style="width:70px"><span class="v">00.0</span><span class="u">F</span></div></td></tr></table></div></div><div class="note"><h2>States and patterns</h2><p>Illustrative only. 00.0 marks where a value goes; it is not a reading, target or limit.</p></div></div>
+<script>if(location.hash)document.body.className=location.hash.slice(1);</script>
+</body></html>
