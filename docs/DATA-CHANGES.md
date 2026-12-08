@@ -24,3 +24,7 @@ etc., and below -14.7 psig. Until the tech taps "It's right", the suspect readin
 out of flags and rule matches, and the report prints them "(unconfirmed)".
 Not done (need a choice or source): amps above N × RLA, liquid above discharge, positive return static, manifold above
 inlet gas pressure, swapped return/supply split in cooling (air_split has no positive-only target to detect it).
+
+## Wall-mount packaged AC (2026-12-08)
+- New base `wall-mount-ac` 1.0.0 (tools/wall-mount/build_wall_mount.py): rtu-heat-pump minus heat-pump and JADE economizer sections; adds Wall-mount unit and Ventilation sections, electric heat rise, airflow by heat-rise method (new compute `heat_strip_cfm`, elevation-corrected), limits/TCO. Electric heat section hides when asset heat kW = 0.
+- Overlays `wall-mount-ac--bard` (2100-789C, W18-36 AY/LY) and `wall-mount-ac--marvair` (P/N 01655 Rev. 22). References WM-*. Read 2026-12-08 via automated PDF extraction; two partial reads marked secondary.

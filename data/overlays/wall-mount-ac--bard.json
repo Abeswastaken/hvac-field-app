@@ -1,0 +1,404 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "wall-mount-ac--bard",
+ "version": "1.0.0",
+ "title": "Bard add-on: Wall-mount packaged AC",
+ "extends": "wall-mount-ac@1.0.0",
+ "equipment_types": [
+  "wall_mount_ac"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Bard",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Bard Manufacturing",
+   "Bard HVAC"
+  ],
+  "scope_note": "Research covered the Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (installation instructions 2100-789C, 5-7-24). Other Bard wall-mount families (W**AB, I-TEC, Q-TEC, heat pumps) were not read for this overlay; each entry applies only to the models its source covers."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / lead-lag",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "bard_mfg_checks",
+   "title": "Bard: manufacturer checks",
+   "description": "Checks from Bard documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "bard_wm_001",
+    "bard_wm_002",
+    "bard_wm_003",
+    "bard_wm_004"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "bard_wm_001",
+   "label": "Charge: recover, evacuate, weigh in the serial-plate charge (pressure charts on the inner control panel cover are a guide only)",
+   "type": "passfail",
+   "source_refs": [
+    "WM-BARD-789C-005"
+   ],
+   "tags": [
+    "manufacturer",
+    "bard"
+   ],
+   "help": "Source: 2100-789C p. 29. Applies to: W18-W36 AY/LY, 2100-789C.",
+   "target": {
+    "kind": "info",
+    "text": "Charge: recover, evacuate, weigh in the serial-plate charge (pressure charts on the inner control panel cover are a guide only)",
+    "status": "verified",
+    "refs": [
+     "WM-BARD-789C-005"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "W18AY*",
+       "W24AY*",
+       "W30AY*",
+       "W36AY*",
+       "W18LY*",
+       "W24LY*",
+       "W30LY*",
+       "W36LY*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bard_wm_002",
+   "label": "3-phase: phase monitor green; suction drops and discharge rises at compressor start",
+   "type": "passfail",
+   "source_refs": [
+    "WM-BARD-789C-006"
+   ],
+   "tags": [
+    "manufacturer",
+    "bard"
+   ],
+   "help": "Source: 2100-789C p. 30. Three-phase models. Applies to: W18-W36 AY/LY, 2100-789C.",
+   "target": {
+    "kind": "info",
+    "text": "3-phase: phase monitor green; suction drops and discharge rises at compressor start",
+    "status": "verified",
+    "refs": [
+     "WM-BARD-789C-006"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "W18AY*",
+       "W24AY*",
+       "W30AY*",
+       "W36AY*",
+       "W18LY*",
+       "W24LY*",
+       "W30LY*",
+       "W36LY*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bard_wm_003",
+   "label": "Voltage tap matches supply: 240 V tap 216-253 V, 208 V tap 197-215 V",
+   "type": "passfail",
+   "source_refs": [
+    "WM-BARD-789C-002"
+   ],
+   "tags": [
+    "manufacturer",
+    "bard"
+   ],
+   "help": "Source: 2100-789C p. 23. Ships on the 240 V tap. Applies to: W18-W36 AY/LY, 2100-789C.",
+   "target": {
+    "kind": "info",
+    "text": "Voltage tap matches supply: 240 V tap 216-253 V, 208 V tap 197-215 V",
+    "status": "verified",
+    "refs": [
+     "WM-BARD-789C-002"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "W18AY*",
+       "W24AY*",
+       "W30AY*",
+       "W36AY*",
+       "W18LY*",
+       "W24LY*",
+       "W30LY*",
+       "W36LY*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "bard_wm_004",
+   "label": "Condensate hose 3/4 in. ID, open end 1-2 in. below the base",
+   "type": "passfail",
+   "source_refs": [
+    "WM-BARD-789C-007"
+   ],
+   "tags": [
+    "manufacturer",
+    "bard"
+   ],
+   "help": "Source: 2100-789C p. 13. Applies to: W18-W36 AY/LY, 2100-789C.",
+   "target": {
+    "kind": "info",
+    "text": "Condensate hose 3/4 in. ID, open end 1-2 in. below the base",
+    "status": "verified",
+    "refs": [
+     "WM-BARD-789C-007"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "W18AY*",
+       "W24AY*",
+       "W30AY*",
+       "W36AY*",
+       "W18LY*",
+       "W24LY*",
+       "W30LY*",
+       "W36LY*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Bard",
+   "id": "bard-wm-hps",
+   "kind": "setpoint",
+   "title": "High pressure switch: opens 650 +/-15 psig, closes 520 +/-15 psig",
+   "value": "650 / 520 psig",
+   "models": [
+    "W18AY*",
+    "W24AY*",
+    "W30AY*",
+    "W36AY*",
+    "W18LY*",
+    "W24LY*",
+    "W30LY*",
+    "W36LY*"
+   ],
+   "applies_to_text": "W18-W36 AY/LY (R-410A) per 2100-789C.",
+   "page": "p. 29",
+   "text": "'Opens 650 +/- 15 PSI, Closes 520 +/- 15 PSI'.",
+   "refs": [
+    "WM-BARD-789C-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bard",
+   "id": "bard-wm-ccm",
+   "kind": "setpoint",
+   "title": "CCM: LP open > 2 min stops compressor; 2nd trip in same call = lockout. Delay-on-break 30 s-5 min (default 2 min); delay-on-make 2 min + 10% of DOB",
+   "value": "LP 2 min; DOB 0.5-5 min (2 default); DOM 2 min + 10% DOB",
+   "models": [
+    "W18AY*",
+    "W24AY*",
+    "W30AY*",
+    "W36AY*",
+    "W18LY*",
+    "W24LY*",
+    "W30LY*",
+    "W36LY*"
+   ],
+   "applies_to_text": "W18-W36 AY/LY (R-410A) per 2100-789C.",
+   "page": "pp. 31-32",
+   "text": "A short-cycle complaint can be the CCM timers; a lockout clears by removing the Y call. Other Bard series (e.g. W18-36AB, 2100-766) use different CCM timings.",
+   "refs": [
+    "WM-BARD-789C-004"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bard",
+   "id": "bard-wm-heat",
+   "kind": "spec",
+   "title": "Electric heat options 4, 5, 6, 8, 9, 10, 12, 15 kW",
+   "value": "04-15 kW",
+   "models": [
+    "W18AY*",
+    "W24AY*",
+    "W30AY*",
+    "W36AY*",
+    "W18LY*",
+    "W24LY*",
+    "W30LY*",
+    "W36LY*"
+   ],
+   "applies_to_text": "W18-W36 AY/LY (R-410A) per 2100-789C.",
+   "page": "p. 11",
+   "text": "Model code heat options; 00 / 0Z = no electric heat.",
+   "refs": [
+    "WM-BARD-789C-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bard",
+   "id": "bard-wm-filter",
+   "kind": "spec",
+   "title": "Filter: 1 in. throwaway standard; 2 in. MERV 8/11/13 optional",
+   "value": "1 in. std",
+   "models": [
+    "W18AY*",
+    "W24AY*",
+    "W30AY*",
+    "W36AY*",
+    "W18LY*",
+    "W24LY*",
+    "W30LY*",
+    "W36LY*"
+   ],
+   "applies_to_text": "W18-W36 AY/LY (R-410A) per 2100-789C.",
+   "page": "pp. 11-12",
+   "text": "",
+   "refs": [
+    "WM-BARD-789C-008"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bard",
+   "id": "bard-wm-bc",
+   "kind": "setpoint",
+   "title": "Balanced Climate on ducted units: 0.20 in. w.c. total ESP limit",
+   "value": "0.20 in. w.c.",
+   "models": [
+    "W18AY*",
+    "W24AY*",
+    "W30AY*",
+    "W36AY*",
+    "W18LY*",
+    "W24LY*",
+    "W30LY*",
+    "W36LY*"
+   ],
+   "applies_to_text": "W18-W36 AY/LY (R-410A) per 2100-789C. Balanced Climate option.",
+   "page": "p. 30",
+   "text": "Total of supply and return static.",
+   "refs": [
+    "WM-BARD-789C-009"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Bard",
+   "id": "bard-wm-coil",
+   "kind": "procedure",
+   "title": "Keep filters clean; periodic outdoor coil cleaning is essential",
+   "value": "",
+   "models": [
+    "W18AY*",
+    "W24AY*",
+    "W30AY*",
+    "W36AY*",
+    "W18LY*",
+    "W24LY*",
+    "W30LY*",
+    "W36LY*"
+   ],
+   "applies_to_text": "W18-W36 AY/LY (R-410A) per 2100-789C.",
+   "page": "p. 30",
+   "text": "",
+   "refs": [
+    "WM-BARD-789C-010"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "WM-BARD-789C-001",
+  "WM-BARD-789C-002",
+  "WM-BARD-789C-003",
+  "WM-BARD-789C-004",
+  "WM-BARD-789C-005",
+  "WM-BARD-789C-006",
+  "WM-BARD-789C-007",
+  "WM-BARD-789C-008",
+  "WM-BARD-789C-009",
+  "WM-BARD-789C-010"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 10
+  },
+  "documents_read": [
+   {
+    "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+    "publisher": "Bard Manufacturing Company, Inc.",
+    "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+    "doc_number": "2100-789C",
+    "revision": "C (supersedes 2100-789B)",
+    "date": "2024-05-07",
+    "hosted_by": "bardwallmount.com (Bard)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 10 items from 1 document read 2026-12-08."
+  ],
+  "missing": [],
+  "blocked": []
+ },
+ "description": "Bard add-on for wall-mount packaged AC: 10 entries read in Bard documents.",
+ "status_note": "Entry statuses: verified 10. 'verified' = read in the manufacturer's own document; 'secondary' = single read, partial extraction or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

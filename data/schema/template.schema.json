@@ -608,6 +608,7 @@
       "tesp",
       "cfm_per_ton",
       "expected_amps_resistive",
+      "heat_strip_cfm",
       "transformer_load_pct",
       "hydronic_fill_psig",
       "max_operating_psig_for_relief",

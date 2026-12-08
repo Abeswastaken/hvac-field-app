@@ -1,4 +1,4 @@
-Printable coverage report, built 2026-12-07
+Printable coverage report, built 2026-12-08
 expected = fields in sections + asset fields; printed = ids the builder recorded as drawn
 
 template                         expected  printed  missing   dups  unknown  pages
@@ -15,9 +15,10 @@ crac-crah                             221      221        0      0        0     
 ahu                                   146      146        0      0        0      3
 refrigeration-walkin-reachin          210      210        0      0        0      4
 vfd                                    84       84        0      0        0      2
+wall-mount-ac                         210      210        0      0        0      4
 ----------------------------------------------------------------------------------
-TOTAL                                2009     2009        0      0        0     36
+TOTAL                                2219     2219        0      0        0     40
 
-MASTER-field-checklists.pdf: 38 pages (cover + contents + sheets)
+MASTER-field-checklists.pdf: 42 pages (cover + contents + sheets)
 
 missing=0 duplicates=0 unknown=0

@@ -27211,6 +27211,508 @@
     }
    ],
    "origin": "app project review fix H11, fetched 2026-12-06"
+  },
+  {
+   "id": "WM-SENS-HEAT",
+   "topic": "Airflow by electric heat temperature rise (sensible heat equation)",
+   "value": "CFM = watts x 3.412 / (1.08 x density ratio x temperature rise F). 1.08 = 60 min/h x 0.075 lb/ft3 x 0.24 Btu/lb-F (standard air); density ratio = local barometric pressure / 14.696 psia.",
+   "unit": "CFM",
+   "conditions": "Only the heater's heat is counted: measure V and total A with only the heaters and blower running; blower motor heat adds a little rise (reads slightly low CFM). Standard-air constant corrected for site elevation.",
+   "status": "practice",
+   "notes": "Physics relation, no single source read. The app corrects the 1.08 constant for elevation with the same barometric formula it uses for gauges (ICAO standard atmosphere).",
+   "sources": [
+    {
+     "title": "Standard air sensible heat relation (60 x 0.075 x 0.24 = 1.08)",
+     "publisher": "derived (physics; no single document)",
+     "url": "",
+     "page": "",
+     "quote": ""
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-001",
+   "topic": "Bard WA series electric heat options",
+   "value": "04, 05, 06, 08, 09, 10, 12, 15 kW (00 / 0Z = no heat)",
+   "unit": "kW",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "p. 11",
+     "quote": "'04 - 4KW Electric Heat' through '15 - 15KW Electric Heat'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-002",
+   "topic": "Bard WA series 208/230 V transformer taps",
+   "value": "240 V tap: 253-216 V; 208 V tap: 215-197 V; ships on the 240 V tap",
+   "unit": "V",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "p. 23",
+     "quote": "'Tap: 240 Range: 253 - 216' and 'Tap: 208 Range: 215 - 197'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-003",
+   "topic": "Bard WA series high pressure switch",
+   "value": "Opens 650 +/-15 psig, closes 520 +/-15 psig",
+   "unit": "psig",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "p. 29",
+     "quote": "'Opens 650 +/- 15 PSI, Closes 520 +/- 15 PSI'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-004",
+   "topic": "Bard WA series compressor control module: low pressure, delay-on-make, delay-on-break",
+   "value": "Low pressure switch open > 2 min de-energizes the compressor for the delay-on-break time, second trip in the same Y call locks out with alarm; delay-on-break adjustable 30 s-5 min (default 2 min); delay-on-make 2 min plus 10% of delay-on-break.",
+   "unit": "min",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "pp. 31-32",
+     "quote": "'If the low pressure switch remains open for more than 2 minutes, the CCM will de-energize the compressor'; delay-on-make '2 minutes plus 10% of the delay-onbreak time period'; delay-on-break 'adjustable from 30 seconds to 5 minutes'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-005",
+   "topic": "Bard WA series charging",
+   "value": "Recover, evacuate and weigh in the serial-plate charge; pressure charts on the inner control panel cover are a guideline; R-410A charged as liquid",
+   "unit": "",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "p. 29",
+     "quote": "'This unit was charged at the factory with the quantity of refrigerant listed on the serial plate'; 'utilizing the pressure charts on the inner control panel cover as a guideline'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-006",
+   "topic": "Bard WA series three-phase rotation and phase monitor",
+   "value": "Correct rotation: suction drops and discharge rises when the compressor starts. Phase monitor: green LED = correct phasing; red fault LED = reversed / fault, compressor inhibited.",
+   "unit": "",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ. Three-phase models only.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "p. 30",
+     "quote": "'suction pressure drops and discharge pressure rises when the compressor is energized'; 'the green LED will light'; 'the red fault LED will be lit and compressor operation is inhibited'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-007",
+   "topic": "Bard WA series condensate drain",
+   "value": "Clear flexible PVC hose 3/4 in. ID / 1 in. OD, extends 1-2 in. below the unit base",
+   "unit": "in.",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "p. 13",
+     "quote": "'A clear, flexible PVC drain hose (3/4\" ID, 1\" OD)'; extends '1\" to 2\" below the unit base'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-008",
+   "topic": "Bard WA series filters",
+   "value": "1 in. throwaway standard; optional 2 in. MERV 8, 11, 13",
+   "unit": "",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "pp. 11-12",
+     "quote": "'X - 1\" Throwaway (Standard)'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-009",
+   "topic": "Bard Balanced Climate ducted static limit",
+   "value": "0.20 in. w.c. ESP total (supply + return) when Balanced Climate is applied to ducted units",
+   "unit": "in. w.c.",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ. Balanced Climate option only.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "p. 30",
+     "quote": "'limited static of 0.20\" ESP (total including both supply and return statics)'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-BARD-789C-010",
+   "topic": "Bard WA series service hints",
+   "value": "Keep filters clean; periodic outdoor coil cleaning for unrestricted airflow is essential",
+   "unit": "",
+   "conditions": "Bard 11EER WA series W18AY-W36AY / W18LY-W36LY (R-410A) per 2100-789C. Other Bard wall-mount series and revisions differ.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "Installation Instructions, 11EER WA Series Wall Mount Air Conditioner (W18AY-W36AY, W18LY-W36LY)",
+     "publisher": "Bard Manufacturing Company, Inc.",
+     "url": "https://www.bardwallmount.com/files/2100-789.pdf",
+     "doc_number": "2100-789C",
+     "revision": "C (supersedes 2100-789B)",
+     "date": "2024-05-07",
+     "hosted_by": "bardwallmount.com (Bard)",
+     "page": "p. 30",
+     "quote": "'Periodic cleaning of the outdoor coil to permit full and unrestricted airflow circulation is essential.'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-001",
+   "topic": "Marvair ComPac electric heat options",
+   "value": "Field heat 2.2-6 kW; heater kits 8-15 kW (by model code)",
+   "unit": "kW",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 5",
+     "quote": "'022 = 2.2 kW' through '060 = 6 kW'; heater kits '080 = 8 kW' through '150 = 15 kW'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-002",
+   "topic": "Marvair ComPac operating voltage",
+   "value": "208/230 V: 197-253 V; 460 V: 414-506 V",
+   "unit": "V",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 24 (Table 6)",
+     "quote": "Minimum 197 / maximum 253 (208/230 V); minimum 414 / maximum 506 (460 V)"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-003",
+   "topic": "Marvair ComPac pressure controls",
+   "value": "High pressure lockout at 650 psig, manual reset (contacts reclose near 450 psig); low pressure opens 40 psig, resets 60 psig, 3 min start bypass; low ambient fan control: fan on 400 psig, off 290 psig",
+   "unit": "psig",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "pp. 7-8",
+     "quote": "high pressure lockout when pressure 'rises to 650 PSIG'; manual reset required"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-004",
+   "topic": "Marvair ComPac compressor time delays",
+   "value": "Delay on break 3 min; delay on make adjustable 0.03-10 min, factory recommended 3 min",
+   "unit": "min",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 8",
+     "quote": "delay on make '0.03 to 10 minutes', factory recommended 3 minutes"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-005",
+   "topic": "Marvair ComPac maximum external static",
+   "value": "Table 7, by model: e.g. 0.25 in. (AVPA/AVHA12), 0.40 in. (AVPA/AVHA30/36), 0.50 in. (most larger models)",
+   "unit": "in. w.c.",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "secondary",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit. Only three of the table's rows were extracted; read the full table for other models.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 28 (Table 7)",
+     "quote": "e.g. '.25' AVPA/AVHA12, '.40' AVPA/AVHA30/36, '.50' most larger models"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-006",
+   "topic": "Marvair ComPac filters",
+   "value": "2 in. filters, size by model (Table 2); MERV 8 standard, MERV 11/13/14 optional",
+   "unit": "",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 6 (Table 2), p. 11",
+     "quote": "e.g. '36 1/2 x 22 x 2' for AVPA/AVHA42/48/60 and HVEA30/36/42"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-007",
+   "topic": "Marvair ComPac outdoor air / economizer",
+   "value": "Manual outdoor air damper 0-15% standard; economizer minimum position potentiometer 0-100%, factory set 50%",
+   "unit": "%",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "pp. 5, 20, 29",
+     "quote": "manual outdoor air damper '0-15%'; minimum position potentiometer '0% to 100%', factory set to 50%"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-008",
+   "topic": "Marvair crankcase heater before start",
+   "value": "Apply power at least 24 h before starting the compressor",
+   "unit": "h",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 32",
+     "quote": "power must be applied 'for at least 24 hours' before starting the compressor"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-009",
+   "topic": "Marvair ComPac maintenance",
+   "value": "Service a minimum of twice a year (before heating and cooling seasons); check primary and secondary condensate drains",
+   "unit": "",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 40",
+     "quote": "service 'a minimum of twice a year'"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-010",
+   "topic": "Marvair lead/lag controllers",
+   "value": "CommStat Touch, CommStat 4, CommStat 3",
+   "unit": "",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "verified",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 25",
+     "quote": "CommStat Touch, CommStat 4, and CommStat 3 HVAC Controllers"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "WM-MARV-01655-011",
+   "topic": "Marvair heater thermal limit (troubleshooting)",
+   "value": "No heat: check continuity across the thermal limit switch (normally closed)",
+   "unit": "",
+   "conditions": "Marvair ComPac AVPA / AVHA / HVEA / HVESA / AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "status": "secondary",
+   "notes": "Read 2026-12-08 through an automated text extraction of the manufacturer PDF; quote is as extracted. Confirm on the unit's own label / manual revision before treating as a hard limit. Limit temperature is in Appendix A, which was not extracted (unverified). Older P/81024 (9/04) p. 37 also says the TCO 'is normally closed'.",
+   "sources": [
+    {
+     "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+     "publisher": "Marvair (Airxcel)",
+     "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+     "doc_number": "P/N 01655",
+     "revision": "Rev. 22",
+     "date": "2019-03",
+     "hosted_by": "marvair.com (Marvair)",
+     "page": "p. 38",
+     "quote": "troubleshooting cause 'Thermal limit open'; remedy: check continuity across the thermal limit switch"
+    }
+   ],
+   "origin": "wall-mount-ac build, fetched 2026-12-08"
   }
  ]
 }

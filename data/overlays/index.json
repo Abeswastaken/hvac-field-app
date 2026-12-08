@@ -2210,6 +2210,60 @@
    "shipped_in": "phase3",
    "replaces": "crac-crah--schneider-electric@1.0.0",
    "derived_from": null
+  },
+  {
+   "id": "wall-mount-ac--bard",
+   "version": "1.0.0",
+   "base": "wall-mount-ac",
+   "extends": "wall-mount-ac@1.0.0",
+   "make": "Bard",
+   "aliases": [
+    "Bard Manufacturing",
+    "Bard HVAC"
+   ],
+   "file": "wall-mount-ac--bard.json",
+   "items": 10,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 6,
+    "fields": 4,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 10
+   },
+   "stub": false,
+   "shipped_in": "wall-mount-2026-12-08"
+  },
+  {
+   "id": "wall-mount-ac--marvair",
+   "version": "1.0.0",
+   "base": "wall-mount-ac",
+   "extends": "wall-mount-ac@1.0.0",
+   "make": "Marvair",
+   "aliases": [
+    "Marvair ComPac",
+    "Airxcel Marvair",
+    "ComPac"
+   ],
+   "file": "wall-mount-ac--marvair.json",
+   "items": 13,
+   "counts": {
+    "fault_codes": 0,
+    "data_tables": 0,
+    "known_issues": 0,
+    "manufacturer_notes": 9,
+    "fields": 4,
+    "target_overrides": 0
+   },
+   "items_by_status": {
+    "verified": 11,
+    "secondary": 2
+   },
+   "stub": false,
+   "shipped_in": "wall-mount-2026-12-08"
   }
  ]
 }

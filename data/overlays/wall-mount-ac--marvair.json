@@ -1,0 +1,440 @@
+{
+ "format": "fieldapp.template",
+ "schema_version": "1.1.0",
+ "template_kind": "overlay",
+ "id": "wall-mount-ac--marvair",
+ "version": "1.0.0",
+ "title": "Marvair add-on: Wall-mount packaged AC",
+ "extends": "wall-mount-ac@1.0.0",
+ "equipment_types": [
+  "wall_mount_ac"
+ ],
+ "units_system": "IP",
+ "manufacturer": {
+  "make": "Marvair",
+  "models": [
+   "*"
+  ],
+  "aliases": [
+   "Marvair ComPac",
+   "Airxcel Marvair",
+   "ComPac"
+  ],
+  "scope_note": "Research covered the Marvair ComPac I/II manual P/N 01655 Rev. 22 (03/2019): AVPA (AC), AVHA (heat pump), HVEA/HVESA, AVHSA72. AVHA heat-pump heating mode is not on this sheet. Older R-22 ComPac units (P/81024, AVP models) have different pressure settings."
+ },
+ "asset_fields": [
+  {
+   "key": "controller",
+   "label": "Controller / lead-lag",
+   "type": "text"
+  }
+ ],
+ "modes": [],
+ "sections": [
+  {
+   "id": "marvair_mfg_checks",
+   "title": "Marvair: manufacturer checks",
+   "description": "Checks from Marvair documents. Each shows only for the models its source covers (or when the model is not entered).",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "fields": [
+    "marvair_wm_001",
+    "marvair_wm_002",
+    "marvair_wm_003",
+    "marvair_wm_004"
+   ]
+  }
+ ],
+ "fields": [
+  {
+   "id": "marvair_wm_001",
+   "label": "Crankcase heater powered at least 24 h before starting the compressor",
+   "type": "passfail",
+   "source_refs": [
+    "WM-MARV-01655-008"
+   ],
+   "tags": [
+    "manufacturer",
+    "marvair"
+   ],
+   "help": "Source: P/N 01655 Rev. 22 p. 32. Applies to: ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72, P/N 01655 Rev. 22.",
+   "target": {
+    "kind": "info",
+    "text": "Crankcase heater powered at least 24 h before starting the compressor",
+    "status": "verified",
+    "refs": [
+     "WM-MARV-01655-008"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "AVPA*",
+       "AVHA*",
+       "HVEA*",
+       "HVESA*",
+       "AVHSA*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "marvair_wm_002",
+   "label": "High pressure lockout reset (manual) and cause found before restart",
+   "type": "passfail",
+   "source_refs": [
+    "WM-MARV-01655-003"
+   ],
+   "tags": [
+    "manufacturer",
+    "marvair"
+   ],
+   "help": "Source: P/N 01655 Rev. 22 p. 8: lockout at 650 psig, manual reset. Applies to: ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72, P/N 01655 Rev. 22.",
+   "target": {
+    "kind": "info",
+    "text": "High pressure lockout reset (manual) and cause found before restart",
+    "status": "verified",
+    "refs": [
+     "WM-MARV-01655-003"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "AVPA*",
+       "AVHA*",
+       "HVEA*",
+       "HVESA*",
+       "AVHSA*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "marvair_wm_003",
+   "label": "Primary and secondary condensate drains clear",
+   "type": "passfail",
+   "source_refs": [
+    "WM-MARV-01655-009"
+   ],
+   "tags": [
+    "manufacturer",
+    "marvair"
+   ],
+   "help": "Source: P/N 01655 Rev. 22 p. 40. Applies to: ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72, P/N 01655 Rev. 22.",
+   "target": {
+    "kind": "info",
+    "text": "Primary and secondary condensate drains clear",
+    "status": "verified",
+    "refs": [
+     "WM-MARV-01655-009"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "AVPA*",
+       "AVHA*",
+       "HVEA*",
+       "HVESA*",
+       "AVHSA*"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "marvair_wm_004",
+   "label": "Heater thermal limit continuity (normally closed) on a no-heat call",
+   "type": "passfail",
+   "source_refs": [
+    "WM-MARV-01655-011"
+   ],
+   "tags": [
+    "manufacturer",
+    "marvair"
+   ],
+   "help": "Source: P/N 01655 Rev. 22 p. 38. Limit temperature not read (unverified). Applies to: ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72, P/N 01655 Rev. 22.",
+   "target": {
+    "kind": "info",
+    "text": "Heater thermal limit continuity (normally closed) on a no-heat call",
+    "status": "secondary",
+    "refs": [
+     "WM-MARV-01655-011"
+    ]
+   },
+   "show_if": {
+    "any": [
+     {
+      "field": "asset:model",
+      "op": "empty"
+     },
+     {
+      "field": "asset:model",
+      "op": "glob",
+      "value": [
+       "AVPA*",
+       "AVHA*",
+       "HVEA*",
+       "HVESA*",
+       "AVHSA*"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "manufacturer_notes": [
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-press",
+   "kind": "setpoint",
+   "title": "HP lockout 650 psig (manual reset); LP opens 40 / resets 60 psig with 3 min start bypass; low-ambient fan on 400 / off 290 psig",
+   "value": "650; 40/60; 400/290 psig",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "pp. 7-8",
+   "text": "",
+   "refs": [
+    "WM-MARV-01655-003"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-delay",
+   "kind": "setpoint",
+   "title": "Delay on break 3 min; delay on make 0.03-10 min (factory recommended 3 min)",
+   "value": "3 min / 0.03-10 min",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "p. 8",
+   "text": "Lead/lag sites often stagger the delay-on-make between units.",
+   "refs": [
+    "WM-MARV-01655-004"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-volt",
+   "kind": "spec",
+   "title": "Operating voltage: 197-253 V (208/230), 414-506 V (460)",
+   "value": "197-253 / 414-506 V",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "p. 24 (Table 6)",
+   "text": "",
+   "refs": [
+    "WM-MARV-01655-002"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-esp",
+   "kind": "spec",
+   "title": "Maximum external static by model, e.g. 0.25 (AVPA/AVHA12), 0.40 (AVPA/AVHA30/36), 0.50 in. (most larger)",
+   "value": "0.25-0.50 in. w.c.",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "p. 28 (Table 7)",
+   "text": "Only three rows were extracted; read the table for other models.",
+   "refs": [
+    "WM-MARV-01655-005"
+   ],
+   "status": "secondary"
+  },
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-filter",
+   "kind": "spec",
+   "title": "2 in. filters (size by model, Table 2); MERV 8 standard, 11/13/14 optional",
+   "value": "2 in.",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "p. 6, p. 11",
+   "text": "",
+   "refs": [
+    "WM-MARV-01655-006"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-oa",
+   "kind": "setpoint",
+   "title": "Manual OA damper 0-15%; economizer min position pot 0-100%, factory 50%",
+   "value": "0-15%; 50%",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "pp. 5, 20, 29",
+   "text": "",
+   "refs": [
+    "WM-MARV-01655-007"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-heat",
+   "kind": "spec",
+   "title": "Electric heat: field heat 2.2-6 kW, heater kits 8-15 kW",
+   "value": "2.2-15 kW",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "p. 5",
+   "text": "",
+   "refs": [
+    "WM-MARV-01655-001"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-ll",
+   "kind": "spec",
+   "title": "Lead/lag controllers: CommStat Touch, CommStat 4, CommStat 3",
+   "value": "",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "p. 25",
+   "text": "",
+   "refs": [
+    "WM-MARV-01655-010"
+   ],
+   "status": "verified"
+  },
+  {
+   "make": "Marvair",
+   "id": "marvair-wm-pm",
+   "kind": "procedure",
+   "title": "Service at least twice a year, before heating and cooling seasons",
+   "value": "2x / year",
+   "models": [
+    "AVPA*",
+    "AVHA*",
+    "HVEA*",
+    "HVESA*",
+    "AVHSA*"
+   ],
+   "applies_to_text": "ComPac AVPA/AVHA/HVEA/HVESA/AVHSA72 (R-410A) per P/N 01655 Rev. 22.",
+   "page": "p. 40",
+   "text": "",
+   "refs": [
+    "WM-MARV-01655-009"
+   ],
+   "status": "verified"
+  }
+ ],
+ "references": [
+  "WM-MARV-01655-001",
+  "WM-MARV-01655-002",
+  "WM-MARV-01655-003",
+  "WM-MARV-01655-004",
+  "WM-MARV-01655-005",
+  "WM-MARV-01655-006",
+  "WM-MARV-01655-007",
+  "WM-MARV-01655-008",
+  "WM-MARV-01655-009",
+  "WM-MARV-01655-010",
+  "WM-MARV-01655-011"
+ ],
+ "coverage": {
+  "items_by_status": {
+   "verified": 11,
+   "secondary": 2
+  },
+  "documents_read": [
+   {
+    "title": "ComPac Installation & Operation Manual (AVPA 12-72, HVEA 24-60, AVHA 12-60, HVESA 36-60, AVHSA72)",
+    "publisher": "Marvair (Airxcel)",
+    "url": "https://marvair.com/doc/73/ComPac%20AVPAAVHAHVEAHVESAAVHSA%20Manual%20Rev.22",
+    "doc_number": "P/N 01655",
+    "revision": "Rev. 22",
+    "date": "2019-03",
+    "hosted_by": "marvair.com (Marvair)"
+   }
+  ],
+  "sourced": [
+   "This overlay: 13 items from 1 document read 2026-12-08."
+  ],
+  "missing": [],
+  "blocked": []
+ },
+ "description": "Marvair add-on for wall-mount packaged AC: 13 entries read in Marvair documents.",
+ "status_note": "Entry statuses: secondary 2, verified 11. 'verified' = read in the manufacturer's own document; 'secondary' = single read, partial extraction or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+}

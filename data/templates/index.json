@@ -314,6 +314,27 @@
     "conflicting": 0
    },
    "shipped_in": "phase2"
+  },
+  {
+   "id": "wall-mount-ac",
+   "version": "1.0.0",
+   "title": "Wall-mount packaged AC (optional electric heat)",
+   "equipment_types": [
+    "wall_mount_ac"
+   ],
+   "file": "wall-mount-ac.json",
+   "fields": 192,
+   "sections": 23,
+   "rules": 17,
+   "target_status_counts": {
+    "verified": 32,
+    "secondary": 13,
+    "training_sheet": 1,
+    "practice": 14,
+    "unverified": 6,
+    "conflicting": 0
+   },
+   "shipped_in": "wall-mount-2026-12-08"
   }
  ]
 }

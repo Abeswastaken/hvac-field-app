@@ -312,6 +312,7 @@ def formula_hint(ctx, f, names=None):
         "tesp": lambda: f"= |{g(0)}| + |{g(1)}|",
         "cfm_per_ton": lambda: f"= {g(0)} ÷ {g(1)}",
         "expected_amps_resistive": lambda: f"= {g(0)} ÷ {g(1)} (1-ph), ÷ (1.732 × V) (3-ph)",
+        "heat_strip_cfm": lambda: f"= {g(0)} × {g(1)} (× 1.732 3-ph) × 3.412 ÷ (1.08 × density ratio × {g(3)})",
         "transformer_load_pct": lambda: f"= {g(0)} × {g(1)} ÷ {g(2)} × 100",
         "hydronic_fill_psig": lambda: f"= {g(0)} ÷ 2.31 + 4",
         "max_operating_psig_for_relief": lambda: f"= {g(0)} − 10% (at least 5 psi)",

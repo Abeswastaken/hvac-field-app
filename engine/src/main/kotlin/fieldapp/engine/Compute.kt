@@ -41,6 +41,7 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
                 "tesp" -> abs(d(0)) + abs(d(1))
                 "cfm_per_ton" -> if (d(1) == 0.0) null else d(0) / d(1)
                 "expected_amps_resistive" -> expectedAmpsResistive(d(0), d(1), d(2), s(3))
+                "heat_strip_cfm" -> heatStripCfm(d(0), d(1), d(2), d(3), d(4))
                 "transformer_load_pct" -> if (d(2) == 0.0) null else 100.0 * d(0) * d(1) / d(2)
                 "hydronic_fill_psig" -> d(0) / 2.31 + 4.0
                 "max_operating_psig_for_relief" -> d(0) - maxOf(0.10 * d(0), 5.0)
@@ -64,7 +65,7 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
     companion object {
         val KNOWN_FUNCTIONS = setOf(
             "difference", "abs_difference", "sum", "ratio_pct", "deviation_pct", "abs_deviation_pct", "sat_temp",
-            "superheat", "subcooling", "imbalance_pct", "tesp", "cfm_per_ton", "expected_amps_resistive",
+            "superheat", "subcooling", "imbalance_pct", "tesp", "cfm_per_ton", "expected_amps_resistive", "heat_strip_cfm",
             "transformer_load_pct", "hydronic_fill_psig", "max_operating_psig_for_relief", "dc_bus_expected",
             "bpi_min_draft_pa", "psy_dewpoint", "psy_rh_from_wb", "psy_enthalpy", "scale", "abs_plus", "table_lookup_2d",
         )
@@ -82,6 +83,18 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
             if (volts == 0.0) return null
             val watts = if (unit == "kW") power * 1000.0 else power
             return if (phase.toInt() == 3) watts / (sqrt(3.0) * volts) else watts / volts
+        }
+
+        /**
+         * Airflow from a resistance-heat test: measured watts (V x A, x 1.732 for 3-phase) x 3.412 Btu/W
+         * / (1.08 x density ratio x temperature rise). 1.08 = 60 min/h x 0.075 lb/ft3 x 0.24 Btu/lb-F at
+         * sea level; density ratio = local barometric / sea-level pressure (same temperature).
+         */
+        fun heatStripCfm(volts: Double, amps: Double, phase: Double, riseF: Double, elevFt: Double): Double? {
+            if (riseF <= 0.0 || volts <= 0.0 || amps <= 0.0) return null
+            val watts = if (phase.toInt() == 3) sqrt(3.0) * volts * amps else volts * amps
+            val ratio = Altitude.pAtmPsia(elevFt) / Altitude.SEA_LEVEL_PSIA
+            return watts * 3.412 / (1.08 * ratio * riseF)
         }
 
         fun bpiMinDraftPa(tOutF: Double): Double = when {
