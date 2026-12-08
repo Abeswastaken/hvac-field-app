@@ -351,7 +351,11 @@ class Sheet:
         names = None
         if sec["id"] == "static" and self.ports:
             names = dict(self.ports)
-            rows.append(DrawRow(D.STATIC_H + 2, lambda c, x, y, w: D.static_diagram(c, x, y, w, self.ports, self.port_style)))
+            block = [DrawRow(D.static_h(self.port_style), lambda c, x, y, w: D.static_diagram(c, x, y, w, self.ports, self.port_style)),
+                     NoteRow(D.STATIC_HOOKUP, color=BLACK), NoteRow(D.STATIC_STEPS), NoteRow(D.STATIC_READ)]
+            for r in block:
+                r.keep_next = True     # drawing, hookup, steps and the first reading stay in one column
+            rows += block
         return rows + self.plain_rows(sec, fids, names)
 
     # ------------------------------------------------ nameplates

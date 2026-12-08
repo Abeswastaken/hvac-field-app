@@ -28,3 +28,6 @@ inlet gas pressure, swapped return/supply split in cooling (air_split has no pos
 ## Wall-mount packaged AC (2026-12-08)
 - New base `wall-mount-ac` 1.0.0 (tools/wall-mount/build_wall_mount.py): rtu-heat-pump minus heat-pump and JADE economizer sections; adds Wall-mount unit and Ventilation sections, electric heat rise, airflow by heat-rise method (new compute `heat_strip_cfm`, elevation-corrected), limits/TCO. Electric heat section hides when asset heat kW = 0.
 - Overlays `wall-mount-ac--bard` (2100-789C, W18-36 AY/LY) and `wall-mount-ac--marvair` (P/N 01655 Rev. 22). References WM-*. Read 2026-12-08 via automated PDF extraction; two partial reads marked secondary.
+
+## Static pressure drawing (2026-12-08, printable only)
+- Bigger port drawing (one number per hole, return (−) / supply (+), TESP bracket "add", drop brackets "subtract"), manometer hookup note, 4 steps, and "over rated?" reading with budgets: training sheet (filter 20 / coil 40 / ducts 40%) and NCI commercial article (filter 20 / coil 30%). Sources: NCI "Measure and Interpret Static Pressures" (2012), NCI/Falke "How to Measure Static Pressures on Commercial Systems" (2014, crescentparts.com copy), measureQuick TESP article. No data or field changes.

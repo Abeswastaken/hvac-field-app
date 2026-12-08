@@ -134,7 +134,6 @@ def circuit_diagram(c, x, ytop, w, names=None):
 
 
 # ---------------------------------------------------------------- static pressure ports
-STATIC_H = 50
 
 
 def static_ports(fids):
@@ -153,7 +152,8 @@ def static_ports(fids):
     return ports, style
 
 
-def _dot_badge(c, px, y_strip_top, label):
+def _dot_badge(c, px, y_strip_top, label, sign=None):
+    """Port: dot on the duct top, stem, black disc with the port number; sign (+/-) under the disc."""
     c.setFillColor(BLACK)
     c.circle(px, y_strip_top, 2.2, stroke=0, fill=1)
     c.setStrokeColor(RULE)
@@ -165,69 +165,154 @@ def _dot_badge(c, px, y_strip_top, label):
     c.setFont("DVB", 7)
     c.drawCentredString(px, y_strip_top + 8.2, label)
     c.setFillColor(BLACK)
+    if sign:
+        _txt(c, px + 8.5, y_strip_top + 8.0, sign, 6.0, anchor="start", color=RED if sign.startswith("+") else BLUE, font="DVB")
+
+
+def _bracket(c, a, b, yb, text, bold=False, up=False):
+    c.setStrokeColor(BLACK if bold else GREY)
+    c.setLineWidth(0.9 if bold else 0.6)
+    d = -3 if up else 3
+    p = c.beginPath()
+    p.moveTo(a, yb + d)
+    p.lineTo(a, yb)
+    p.lineTo(b, yb)
+    p.lineTo(b, yb + d)
+    c.drawPath(p, stroke=1, fill=0)
+    _txt(c, (a + b) / 2, yb - 7.5, text, 6.2, color=BLACK if bold else GREY, font="DVB" if bold else "DV")
+
+
+def _flow(c, x0, x1, y):
+    c.setStrokeColor(colors.HexColor("#7F9FBF"))
+    c.setLineWidth(0.8)
+    c.line(x0, y, x1 - 3, y)
+    _arrow(c, x1, y, "right", colors.HexColor("#7F9FBF"), 2.6)
 
 
 def static_diagram(c, x, ytop, w, ports, style):
-    h = STATIC_H
-    st = ytop - 17          # strip top
-    sh = 15                 # strip height
+    """Side view, air left to right: return duct, equipment, supply duct. Each port has its own number and the sign
+    a single-hose reading shows (return -, supply +). Brackets say which readings add (TESP) and which subtract
+    (filter / coil drop). Below: how to hook up the manometer."""
+    st = ytop - 19          # duct top
+    sh = 18                 # duct height
     sb = st - sh
-    box = lambda x0, x1, fill=colors.white: (c.setFillColor(fill), c.setStrokeColor(BLACK), c.setLineWidth(0.7),  # noqa: E731
-                                             c.rect(x + x0 * w, sb, (x1 - x0) * w, sh, stroke=1, fill=1))
     X = lambda f: x + f * w  # noqa: E731
 
-    def bracket(a, b, text):
-        yb = sb - 6
-        c.setStrokeColor(GREY)
-        c.setLineWidth(0.6)
-        p = c.beginPath()
-        p.moveTo(a, yb + 3)
-        p.lineTo(a, yb)
-        p.lineTo(b, yb)
-        p.lineTo(b, yb + 3)
-        c.drawPath(p, stroke=1, fill=0)
-        _txt(c, (a + b) / 2, yb - 7, text, 6.0)
+    def box(x0, x1, fill=colors.white, lw=0.7):
+        c.setFillColor(fill)
+        c.setStrokeColor(BLACK)
+        c.setLineWidth(lw)
+        c.rect(X(x0), sb, (x1 - x0) * w, sh, stroke=1, fill=1)
 
-    if style == "split":
-        box(0.0, 0.20)
-        box(0.20, 0.245, colors.HexColor("#D6DCE5"))
-        box(0.245, 0.60)
-        box(0.60, 0.74, colors.HexColor("#F2F2F2"))
-        box(0.74, 1.0)
-        _txt(c, X(0.10), sb + 4.5, "Return duct", 7)
-        _txt(c, X(0.4225), sb + 4.5, "Equipment (blower)", 7)
-        _txt(c, X(0.87), sb + 4.5, "Supply plenum", 7)
-        _zigzag(c, X(0.61), X(0.73), sb + 7.5, 3.5, 3.5, BLACK, 0.5)
-        pos = {"sp_return_duct": 0.08, "sp_after_filter": 0.255, "sp_unit_in": 0.32, "sp_unit_out": 0.585, "sp_after_coil": 0.80}
-        for fid, lab in ports.items():
-            _dot_badge(c, X(pos[fid]), st, lab)
-        _txt(c, X(0.196), st + 2.5, "filter", 6.0, anchor="end")
-        _txt(c, X(0.67), st + 3, "coil", 6.0)
-        if {"sp_return_duct", "sp_after_filter"} <= set(ports):
-            bracket(X(0.08), X(0.255), "filter drop")
-        if {"sp_unit_in", "sp_unit_out"} <= set(ports):
-            bracket(X(0.32), X(0.585), "TESP (add, ignore signs)")
-        if {"sp_unit_out", "sp_after_coil"} <= set(ports):
-            bracket(X(0.585), X(0.80), "coil drop")
-    else:
-        box(0.0, 0.17)
-        c.setFillColor(colors.HexColor("#FAFAFA"))
+    def filt(x0, x1):
+        box(x0, x1, colors.HexColor("#D6DCE5"))
+        c.setStrokeColor(GREY)
+        c.setLineWidth(0.4)
+        for k in range(1, 4):
+            xx = X(x0) + k * (x1 - x0) * w / 4
+            c.line(xx, sb + 1, xx, st - 1)
+
+    def coil(x0, x1):
+        box(x0, x1, colors.HexColor("#F2F2F2"))
+        _zigzag(c, X(x0) + 2, X(x1) - 2, sb + sh / 2, 5, 2.6, BLACK, 0.5)
+
+    def fan(cx):
+        c.setFillColor(colors.white)
         c.setStrokeColor(BLACK)
         c.setLineWidth(0.7)
-        c.rect(X(0.20), sb - 4, 0.58 * w, sh + 8, stroke=1, fill=1)
-        box(0.25, 0.30, colors.HexColor("#D6DCE5"))
-        box(0.41, 0.50, colors.HexColor("#F2F2F2"))
-        _zigzag(c, X(0.415), X(0.495), sb + 7.5, 3.5, 3.0, BLACK, 0.5)
-        c.setFillColor(colors.white)
-        c.circle(X(0.66), sb + sh / 2, 6, stroke=1, fill=1)
-        box(0.81, 1.0)
-        _txt(c, X(0.085), sb + 4.5, "Return duct", 7)
-        _txt(c, X(0.905), sb + 4.5, "Supply duct", 7)
-        _txt(c, X(0.275), sb - 12, "filters", 6.0)
-        _txt(c, X(0.455), sb - 12, "coil", 6.0)
-        _txt(c, X(0.66), sb - 12, "supply fan", 6.0)
-        _txt(c, X(0.49), sb - 19, "Packaged unit / air handler (unit inlet P1, outlet last P)", 6.0)
-        pos = {"sp_unit_in": [0.185], "sp_filter_drop": [0.235, 0.315], "sp_coil_drop": [0.395, 0.515], "sp_unit_out": [0.795]}
-        for fid, lab in ports.items():
-            for p in pos[fid]:
-                _dot_badge(c, X(p), st, lab)
+        c.circle(X(cx), sb + sh / 2, 6.5, stroke=1, fill=1)
+        c.circle(X(cx), sb + sh / 2, 2.0, stroke=1, fill=0)
+
+    under = sb - 7          # labels under the duct
+    if style == "split":
+        box(0.0, 0.22)
+        filt(0.22, 0.26)
+        box(0.26, 0.60, colors.HexColor("#FAFAFA"), 1.0)
+        fan(0.43)
+        coil(0.60, 0.74)
+        box(0.74, 1.0)
+        _txt(c, X(0.11), sb + 4, "Return duct (−)", 6.5)
+        _txt(c, X(0.87), sb + 4, "Supply duct (+)", 6.5)
+        _txt(c, X(0.24), under, "filter", 6.0)
+        _txt(c, X(0.43), under, "furnace / air handler", 6.0)
+        _txt(c, X(0.67), under, "coil", 6.0)
+        pos = {"sp_return_duct": 0.10, "sp_after_filter": 0.29, "sp_unit_in": 0.36, "sp_unit_out": 0.565, "sp_after_coil": 0.80}
+        sign = {"sp_return_duct": "-", "sp_after_filter": "-", "sp_unit_in": "-", "sp_unit_out": "+", "sp_after_coil": "+"}
+        y1, y2 = under - 6, under - 22
+        if {"sp_unit_in", "sp_unit_out"} <= set(ports):
+            _bracket(c, X(pos["sp_unit_in"]), X(pos["sp_unit_out"]), y1,
+                     f"TESP = {ports['sp_unit_in']} + {ports['sp_unit_out']} (ADD, ignore signs)", bold=True)
+        if {"sp_return_duct", "sp_after_filter"} <= set(ports):
+            _bracket(c, X(pos["sp_return_duct"]), X(pos["sp_after_filter"]), y2,
+                     f"filter drop = {ports['sp_return_duct']} − {ports['sp_after_filter']}")
+        if {"sp_unit_out", "sp_after_coil"} <= set(ports):
+            _bracket(c, X(pos["sp_unit_out"]), X(pos["sp_after_coil"]), y2,
+                     f"coil drop = {ports['sp_unit_out']} − {ports['sp_after_coil']}")
+    else:
+        box(0.0, 0.16)
+        c.setFillColor(colors.HexColor("#FAFAFA"))
+        c.setStrokeColor(BLACK)
+        c.setLineWidth(1.0)
+        c.rect(X(0.19), sb - 4, 0.61 * w, sh + 8, stroke=1, fill=1)   # unit cabinet
+        filt(0.24, 0.28)
+        coil(0.40, 0.50)
+        fan(0.66)
+        box(0.83, 1.0)
+        _txt(c, X(0.08), sb + 4, "Return (−)", 6.5)
+        _txt(c, X(0.915), sb + 4, "Supply (+)", 6.5)
+        _txt(c, X(0.26), sb - 11, "filters", 6.0)
+        _txt(c, X(0.45), sb - 11, "coil", 6.0)
+        _txt(c, X(0.66), sb - 11, "fan", 6.0)
+        _txt(c, X(0.495), sb - 18, "packaged / wall-mount unit, AHU (cabinet)", 6.0)
+        pos = {"sp_unit_in": 0.175, "sp_unit_out": 0.815}
+        sign = {"sp_unit_in": "-", "sp_unit_out": "+"}
+        pairs = {"sp_filter_drop": (0.225, 0.295, "filters"), "sp_coil_drop": (0.385, 0.515, "coil")}
+        for fid, (a, b, what) in pairs.items():
+            if fid not in ports:
+                continue
+            for q in (a, b):
+                c.setFillColor(BLACK)
+                c.circle(X(q), st, 1.8, stroke=0, fill=1)
+                c.setStrokeColor(RULE)
+                c.setLineWidth(0.5)
+                c.line(X(q), st, X(q), st + 4)
+            c.setStrokeColor(BLACK)
+            c.setLineWidth(0.6)
+            c.line(X(a), st + 4, X(b), st + 4)
+            m = (X(a) + X(b)) / 2
+            c.line(m, st + 4, m, st + 5)
+            c.setFillColor(BLACK)
+            c.circle(m, st + 10.5, 5.8, stroke=0, fill=1)
+            c.setFillColor(colors.white)
+            c.setFont("DVB", 7)
+            c.drawCentredString(m, st + 8.2, ports[fid])
+            c.setFillColor(BLACK)
+        y1 = sb - 27
+        if {"sp_unit_in", "sp_unit_out"} <= set(ports):
+            _bracket(c, X(pos["sp_unit_in"]), X(pos["sp_unit_out"]), y1,
+                     f"TESP = {ports['sp_unit_in']} + {ports['sp_unit_out']} (ADD, ignore signs)", bold=True)
+        drops = [ports[f] for f in ("sp_filter_drop", "sp_coil_drop") if f in ports]
+        if drops:
+            _txt(c, X(0.5), y1 - 16, f"{' and '.join(drops)}: two tips, one each side of the part = its pressure drop", 6.0)
+        ports = {k: v for k, v in ports.items() if k in pos}
+    rx = 0.15 if style == "packaged" else 0.20
+    _flow(c, X(0.02), X(rx) - 4, st - 5)          # air direction, inside the ducts
+    _flow(c, X(0.84 if style == "packaged" else 0.76), X(0.985), st - 5)
+    for fid, lab in ports.items():
+        _dot_badge(c, X(pos[fid]), st, lab)
+
+
+STATIC_HOOKUP = ("Manometer: zero it first. One hose = one port: hose on the + port, tip facing INTO the air; return reads −, "
+                 "supply +. Across a part (filter, coil): upstream tip on +, downstream on −; the reading is the drop.")
+
+
+STATIC_STEPS = ("Steps: 1) Fan at the speed you are checking; filters in, panels on. 2) 3/8 in. ports in the duct just "
+                "outside the unit (rooftop: above the curb); never near heat strips or into the coil / drain pan. "
+                "3) Zero, read each port, write it with its sign. 4) Plug the holes.")
+STATIC_READ = ("Over rated? The biggest share is the problem: compare filter and coil drop with the budget (training sheet: "
+               "filter 20%, coil 40%, ducts 40% of rated; NCI commercial: filter 20%, coil 30%), then P(return) vs "
+               "P(supply) for the restricted side.")
+
+
+def static_h(style):
+    return 84 if style == "packaged" else 78
