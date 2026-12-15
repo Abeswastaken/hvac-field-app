@@ -1006,13 +1006,19 @@
    "unit": "deg C / % RH",
    "conditions": "ASHRAE Thermal Guidelines for Data Processing Environments, 5th edition (2021), reference card Table 2.1/2.2.",
    "status": "verified",
-   "notes": "Read from ASHRAE's own Spanish-translation reference card (English card not retrieved). At ~1,524 m (5,000 ft) the guideline's altitude derating of the allowable upper dry-bulb limit may apply - the derating rule was not verified here; check the book.",
+   "notes": "Read from ASHRAE's own Spanish-translation reference card (English card not retrieved). At ~1,524 m (5,000 ft) the guideline's altitude derating of the allowable upper dry-bulb limit may apply - the derating rule was read 2026-12-15 in IBM's reproduction of the ASHRAE table (secondary): 1 C (1.8 F) per 300 m (984 ft) above 900 m (2,953 ft), so about 29.9 C (85.9 F) at 1,524 m (5,000 ft). The ASHRAE book itself not read.",
    "sources": [
     {
      "title": "2021 ASHRAE Thermal Guidelines for Data Processing Environments, 5th Ed. - Reference Card (Spanish translation)",
      "publisher": "ASHRAE",
      "url": "https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/00-reference-card---spanish-translation.pdf",
      "quote": "Recommended: \"–9°C DP a 15°C DP y 70% hrn o 50% hrn\", 18 a 27 °C. A1: \"A1 15 a 32\", \"–12°C DP y 8% hr\", \"a 17°C DP y 80% hrk\"; \"20°C en una hora y no más de 5°C en cualquier período de tiempo de 15 minutos.\""
+    },
+    {
+     "title": "Environmental design criteria (ASHRAE classes, Tables 1 and 2)",
+     "publisher": "IBM Documentation (reproduces the ASHRAE thermal guideline tables)",
+     "url": "https://www.ibm.com/docs/P9ESS/p9ebe/p9ebe_tempandhumiditydesign.htm",
+     "quote": "A1 allowable '15°C - 32°C (59°F - 90°F)'. Table 2, Note 1: 'derate maximum allowable dry-bulb temperature 1°C (1.8°F) per 300 m (984 ft) above 900 m (2953 ft)'."
     }
    ],
    "origin": "research pass 2026-12 (web sources read by fetch tool; quotes as captured)"
@@ -2449,7 +2455,7 @@
   {
    "id": "D13",
    "topic": "EPA refrigerant leak repair: Section 608 (ODS) and AIM Act ER&R (HFC) as of late 2026",
-   "value": "(a) Section 608, 40 CFR 82.157: applies to appliances with a full charge of 50 lb or more of ODS (Class I/II) refrigerant (50-lb applicability as of April 10, 2020). Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling and other appliances 10%. Repair within 30 days of adding refrigerant (120 days if an industrial process shutdown is required). (b) AIM Act ER&R, 40 CFR 84.106: applies as of January 1, 2026, to appliances with a full charge of 15 lb or more of an HFC, or of a substitute with GWP greater than 53. Excludes the residential and light commercial AC/heat pump subsector and appliances containing only ODS. Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling, refrigerated transport and other appliances 10%. Repair within 30 days (120 days with an industrial process shutdown). Leak inspections: commercial and IPR 500 lb or more quarterly; commercial and IPR 15 to under 500 lb annually; comfort cooling and other annually. Full-charge determination and recordkeeping by January 1, 2026 (or at installation). Chronically leaking appliance reports due March 1 of the following year. Automatic leak detection: commercial refrigeration and IPR with 1,500 lb or more. Installed on or after Jan 1, 2026: ALD at installation or within 30 days. Installed Jan 1, 2017 through Dec 31, 2025: ALD by January 1, 2027. Annual audit/calibration. Direct systems detect 10 ppm and alert at 100 ppm. Indirect systems alert at a loss of 50 lb or 10% of full charge, whichever is less.",
+   "value": "(a) Section 608, 40 CFR 82.157: applies to appliances with a full charge of 50 lb or more of ODS (Class I/II) refrigerant (50-lb applicability as of April 10, 2020). Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling and other appliances 10%. Repair within 30 days of adding refrigerant (120 days if an industrial process shutdown is required). (b) AIM Act ER&R, 40 CFR 84.106: applies as of January 1, 2026, to appliances with a full charge of 15 lb or more of an HFC, or of a substitute with GWP greater than 53. Excludes the residential and light commercial AC/heat pump subsector and appliances containing only ODS. Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling, refrigerated transport and other appliances 10%. Repair within 30 days (120 days with an industrial process shutdown). Leak inspections (84.106(g)), only after an appliance exceeds its leak-rate threshold: commercial and IPR 500 lb or more quarterly until four quarters in a row without excess leakage; commercial and IPR 15 to under 500 lb, and comfort cooling and other, annually until one year without it; not required where an automatic leak detection system audited or calibrated annually monitors the appliance. Full-charge determination and recordkeeping by January 1, 2026 (or at installation). Chronically leaking appliance reports due March 1 of the following year. Automatic leak detection: commercial refrigeration and IPR with 1,500 lb or more. Installed on or after Jan 1, 2026: ALD at installation or within 30 days. Installed Jan 1, 2017 through Dec 31, 2025: ALD by January 1, 2027. Annual audit/calibration. Direct systems detect 10 ppm and alert at 100 ppm. Indirect systems alert at a loss of 50 lb or 10% of full charge, whichever is less.",
    "unit": "% annual leak rate; lb; dates",
    "conditions": "Federal rules only; state rules (e.g., Colorado Regulation 22 or similar) not researched. ER&R final rule published Oct 11, 2024 (89 FR 82682).",
    "status": "verified",
@@ -2519,8 +2525,18 @@
    "unit": "V AC (phase-to-phase)",
    "conditions": "ACH580 family (flyer, Rev D 2023). ACS580 flyer gives 380-480 V +10%/-15% only. 525-600 V not in the sources read.",
    "status": "verified",
-   "notes": "This is a flyer, not the hardware manual's 'Electrical power network specification' table, which I couldn't reach (manualslib blocked the session; ABB library PDFs were cut off at about page 60). Arithmetic, not quoted: 208 V -15% = 176.8 V, 240 V +10% = 264 V, 380 V -15% = 323 V, 480 V +10% = 528 V.",
+   "notes": "The ACH580-01 hardware manual's table now read (2026-12-15, manualslib copy p. 286) and agrees with the flyer; it also lists 525-600 V (-6 drives) +10%/-15%. This is a flyer, not the hardware manual's 'Electrical power network specification' table, which I couldn't reach (manualslib blocked the session; ABB library PDFs were cut off at about page 60). Arithmetic, not quoted: 208 V -15% = 176.8 V, 240 V +10% = 264 V, 380 V -15% = 323 V, 480 V +10% = 528 V.",
    "sources": [
+    {
+     "title": "ACH580-01 Hardware Manual (manualslib copy)",
+     "publisher": "ABB",
+     "url": "https://www.manualslib.com/manual/2936072/Abb-Ach580-01.html?page=287",
+     "doc_number": "not visible",
+     "revision": "not visible",
+     "hosted_by": "manualslib.com (stored copy)",
+     "page": "Technical data, Electrical power network specification (manualslib pp. 286-287)",
+     "quote": "ACH580-01-xxxx-2 drives: Input voltage range 3~ 208...240 V AC +10%...-15%. ACH580-01-xxxx-4 drives: Input voltage range 3~ 380...480 V AC +10%...-15%. ACH580-01-xxxx-6 drives: Input voltage range 3~ 525...600 V AC +10%...-15%."
+    },
     {
      "title": "ABB drives for HVACR ACH580, 0.75 to 500 kW (flyer), 3AUA0000212776 Rev D, 12.9.2023",
      "publisher": "ABB",
@@ -2543,8 +2559,18 @@
    "unit": "Hz",
    "conditions": "Brochure/product-page level; the hardware manual's table was not read",
    "status": "conflicting",
-   "notes": "Phase 2: the 47-63 Hz figure phase 1 recalled is now read in the ACS580-01 hardware manual (manualslib copy). The ACH580-01 hardware manual itself was not read. Still conflicting between ABB documents; irrelevant on a utility 60 Hz supply, matters only on generator power. Phase 1 note: The three ABB documents give slightly different lower limits (47.5 or 48 Hz). All cover a 60 Hz US supply with margin. The hardware manual figure, possibly 47-63 Hz from memory, is NOT verified.",
+   "notes": "2026-12-15: the ACH580-01 hardware manual (manualslib copy p. 287) gives 47 to 63 Hz, the same as the ACS580-01 manual. Phase 2: the 47-63 Hz figure phase 1 recalled is now read in the ACS580-01 hardware manual (manualslib copy). The ACH580-01 hardware manual itself was not read. Still conflicting between ABB documents; irrelevant on a utility 60 Hz supply, matters only on generator power. Phase 1 note: The three ABB documents give slightly different lower limits (47.5 or 48 Hz). All cover a 60 Hz US supply with margin. The hardware manual figure, possibly 47-63 Hz from memory, is NOT verified.",
    "sources": [
+    {
+     "title": "ACH580-01 Hardware Manual (manualslib copy)",
+     "publisher": "ABB",
+     "url": "https://www.manualslib.com/manual/2936072/Abb-Ach580-01.html?page=287",
+     "doc_number": "not visible",
+     "revision": "not visible",
+     "hosted_by": "manualslib.com (stored copy)",
+     "page": "Technical data, Electrical power network specification (manualslib pp. 286-287)",
+     "quote": "47 to 63 Hz. This is indicated in the type designation label as typical input frequency level f1 (50/60 Hz)."
+    },
     {
      "title": "ACH580 flyer 3AUA0000212776 Rev D",
      "publisher": "ABB",
@@ -2612,10 +2638,20 @@
    "topic": "ABB ACH580/ACS580 allowed input voltage imbalance",
    "value": "ABB: max +/-3% of nominal phase-to-phase input voltage.",
    "unit": "% of nominal phase-to-phase input voltage",
-   "conditions": "Read in the ACH580-31 / ACQ580-31 208/230 V ULH hardware manual supplement, Electrical power network specification; the research also lists ACS580-01. The ACH580-01 hardware manual itself was not read for this figure.",
+   "conditions": "Read in the ACH580-01 hardware manual and the ACH580-31 / ACQ580-31 208/230 V ULH hardware manual supplement, Electrical power network specification; the research also lists ACS580-01.",
    "status": "verified",
-   "notes": "Phase 2: confirms the figure phase 1 expected. Phase 1 note: The figure is in the hardware manual's Technical data > Electrical power network specification, which I couldn't reach: manualslib blocked the session, manualshive returned a bot-check page, and ABB-hosted PDFs were cut off at about page 56-60. Neither flyer nor the QISGs give it. Check the manual (ACH580-01 HW manual 3AXD50000044839, ACS580-01 HW manual 3AXD50000044794) before using it.",
+   "notes": "2026-12-15: now read in the ACH580-01 hardware manual itself (manualslib copy p. 287), same figure. Phase 2: confirms the figure phase 1 expected. Phase 1 note: The figure is in the hardware manual's Technical data > Electrical power network specification, which I couldn't reach: manualslib blocked the session, manualshive returned a bot-check page, and ABB-hosted PDFs were cut off at about page 56-60. Neither flyer nor the QISGs give it. Check the manual (ACH580-01 HW manual 3AXD50000044839, ACS580-01 HW manual 3AXD50000044794) before using it.",
    "sources": [
+    {
+     "title": "ACH580-01 Hardware Manual (manualslib copy)",
+     "publisher": "ABB",
+     "url": "https://www.manualslib.com/manual/2936072/Abb-Ach580-01.html?page=287",
+     "doc_number": "not visible",
+     "revision": "not visible",
+     "hosted_by": "manualslib.com (stored copy)",
+     "page": "Technical data, Electrical power network specification (manualslib pp. 286-287)",
+     "quote": "Imbalance: Max. ± 3% of nominal phase to phase input voltage"
+    },
     {
      "title": "ACH580-31 and ACQ580-31 Hardware Manual Supplement, 580-31 Series 208/230 V ULH Drive",
      "publisher": "ABB",
@@ -27719,6 +27755,42 @@
     }
    ],
    "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "D10b",
+   "topic": "Net oil pressure, Copeland semi-hermetic compressors (oil pressure safety control)",
+   "value": "Normal net oil pressure 1.05-4.2 bar (15.2-60.9 psi) above crankcase pressure. The oil pressure switch trips when the differential stays below 0.63 bar (9.1 psi) for 120 s. OPS1 cut-out 0.63 +/- 0.15 bar, cut-in 0.95 +/- 0.15 bar (about 14 psi); electro-mechanical switch cut-out 0.63 +/- 0.14 bar, cut-in 0.90 +/- 0.1 bar; SENTRONIC+ cut-out 0.55 +/- 0.1 bar, cut-in 0.9 +/- 0.1 bar, delay 120 +/- 15 s.",
+   "unit": "bar / psi (net oil pressure)",
+   "conditions": "Copeland semi-hermetic reciprocating compressors with oil pumps (DLH, D2-D8 in the document's tables); Application Engineering Europe. 1 bar = 14.504 psi. Other makes (Bitzer, Carlyle) not checked.",
+   "status": "verified",
+   "notes": "Read 2026-12-15 through a fetch tool on Copeland's own media site (accuracy audit ELEC-1, Duet sweep). Its normal band replaces the 1970 Refrigeration Manual's '30 to 40 psi' (D10); both put the floor at about 9-10 psi.",
+   "sources": [
+    {
+     "title": "Oil Pressure Safety Control for Semi-Hermetics, Technical Information D7.8.1/0704-0705/E (Jul-05)",
+     "publisher": "Copeland (Application Engineering Europe)",
+     "url": "https://media.copeland.com/af2a4d25-e3a9-4834-ae22-b16b01043bc8/EN_TI_D070801_OilPressureSafety.pdf",
+     "quote": "'Normal oil pressure is between 1.05 and 4.2 bar higher than crankcase pressure.' 'If the differential is lower than 0.63 Bar, the oil pressure switch should trip.' '...the compressor will be stopped after a 120 seconds delay.' OPS1: 'Cut-in pressure (fixed) 0,95 bar +/- 0,15 bar'; 'Cut-out pressure (fixed) 0,63 bar +/- 0,15 bar'."
+    }
+   ],
+   "origin": "accuracy audit 2026-12-15 (Duet finding ELEC-1, re-read by Claude)"
+  },
+  {
+   "id": "VA-16VAC25-50-440",
+   "topic": "Automatic low-water fuel cutoffs on steam boilers (a state rule)",
+   "value": "Automatically fired, unattended steam or vapor system boilers shall be equipped with at least two automatic low-water fuel cutoffs; the lower one causes safety shutdown and lockout (its manual reset may be built in). Miniature boilers excepted. Paragraph A sets no input threshold.",
+   "unit": null,
+   "conditions": "Virginia boiler and pressure vessel rules. Other states differ; many exempt private residences. Colorado's rules not checked; ASME CSD-1 not read (paywalled).",
+   "status": "verified",
+   "notes": "Read 2026-12-15 through a fetch tool (accuracy audit BOIL-1), which summarized paragraph A instead of quoting it whole; Duet's read of the same paragraph agrees. The 400,000 Btu/h figure in this section is in paragraph D (forced-circulation coil or water-tube boilers).",
+   "sources": [
+    {
+     "title": "16VAC25-50-440. Automatic low-water fuel cutoff and/or water-feeding device.",
+     "publisher": "Virginia Administrative Code (Safety and Health Codes Board)",
+     "url": "https://law.lis.virginia.gov/admincode/title16/agency25/chapter50/section440/",
+     "quote": "Paragraph A (as read): automatically fired, unattended steam or vapor system boilers 'shall be equipped with at least two automatic low-water fuel cutoffs'; miniature boilers excepted; the lower cutoff causes safety shutdown and lockout."
+    }
+   ],
+   "origin": "accuracy audit 2026-12-15 (Duet finding BOIL-1, re-read by Claude)"
   }
  ]
 }

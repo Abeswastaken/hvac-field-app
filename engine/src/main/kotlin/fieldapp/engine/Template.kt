@@ -61,9 +61,13 @@ data class Band(
     @SerialName("min_exclusive") val minExclusive: Boolean = false,
     /** Edge belongs to the next band (review C3): x < max instead of x <= max. */
     @SerialName("max_exclusive") val maxExclusive: Boolean = false,
+    /** Edge taken from a field / asset / setting value when it has one, else [min] (audit M23: altitude-derated limits). */
+    @SerialName("min_from") val minFrom: String? = null,
+    /** Edge taken from a field / asset / setting value when it has one, else [max]. */
+    @SerialName("max_from") val maxFrom: String? = null,
 ) {
-    fun contains(x: Double): Boolean =
-        (min == null || (if (minExclusive) x > min else x >= min)) && (max == null || (if (maxExclusive) x < max else x <= max))
+    fun contains(x: Double, lo: Double? = min, hi: Double? = max): Boolean =
+        (lo == null || (if (minExclusive) x > lo else x >= lo)) && (hi == null || (if (maxExclusive) x < hi else x <= hi))
 }
 
 @Serializable

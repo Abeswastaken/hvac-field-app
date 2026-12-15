@@ -113,7 +113,11 @@ object Validator {
                 if (tg.kind !in TARGET_KINDS) e += "$tp: unknown kind ${tg.kind}"
                 if (tg.status !in STATUSES) e += "$tp: unknown status ${tg.status}"
                 if (tg.severityWhenOut !in SEVERITIES) e += "$tp: unknown severity ${tg.severityWhenOut}"
-                tg.bands.forEach { b -> if (b.severity !in SEVERITIES) e += "$tp.bands: unknown severity ${b.severity}" }
+                tg.bands.forEach { b ->
+                    if (b.severity !in SEVERITIES) e += "$tp.bands: unknown severity ${b.severity}"
+                    b.minFrom?.let { checkRef("$tp.bands.min_from", it) }
+                    b.maxFrom?.let { checkRef("$tp.bands.max_from", it) }
+                }
                 checkCond("$tp.when", tg.whenCond)
                 tg.relativeTo?.let { checkRef("$tp.relative_to", it) }
                 tg.minFrom?.let { checkRef("$tp.min_from", it) }

@@ -159,6 +159,14 @@
    "component": "outdoor"
   },
   {
+   "key": "outdoor.crankcase_heater_v",
+   "label": "Crankcase heater rated voltage",
+   "type": "number",
+   "unit": "V",
+   "per_instance_of": "compressor",
+   "component": "outdoor"
+  },
+  {
    "key": "outdoor.cfm_fla",
    "label": "Outdoor fan FLA",
    "type": "number",
@@ -1018,7 +1026,7 @@
     "cr_leak_found",
     "cr_leak_repaired"
    ],
-   "description": "EPA: Section 608 leak repair applies to 50 lb+ ODS appliances; AIM Act 40 CFR 84.106 applies from Jan 1, 2026 to 15 lb+ HFC (or GWP > 53 substitute) appliances. Thresholds 20% commercial refrigeration / 30% industrial process / 10% comfort cooling; repair within 30 days. The app records adds so a leak rate can be calculated.",
+   "description": "EPA: Section 608 leak repair applies to 50 lb+ ODS appliances; AIM Act 40 CFR 84.106 applies from Jan 1, 2026 to 15 lb+ HFC (or GWP > 53 substitute) appliances, except the residential and light commercial AC and heat pump subsector (84.106(a)(3)(ii)); check whether this unit falls in it. Thresholds 20% commercial refrigeration / 30% industrial process / 10% comfort cooling; repair within 30 days. The app records adds so a leak rate can be calculated.",
    "group": "Refrigerant circuit",
    "repeat": {
     "label": "Circuit",
@@ -1315,6 +1323,7 @@
    ],
    "fields": [
     "eh_kw",
+    "eh_rated_v",
     "eh_v",
     "eh_a_total",
     "eh_a_expected",
@@ -2927,17 +2936,75 @@
      "air_target_split|air_target_split_t24"
     ]
    },
-   "target": {
-    "kind": "range",
-    "text": "Within +/-3 F of target passes (Title 24 installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. 3 F or more below target after remeasuring: airflow passes but capacity is likely low from another fault.",
-    "status": "secondary",
-    "refs": [
-     "B3",
-     "P2-O2-O2-002"
-    ],
-    "min": -3,
-    "max": 3
-   }
+   "target": [
+    {
+     "when": {
+      "field": "setting:site_elevation_ft",
+      "op": "gte",
+      "value": 2000
+     },
+     "kind": "range",
+     "min": -3,
+     "max": 3,
+     "status": "secondary",
+     "refs": [
+      "B3",
+      "P2-O2-O2-002"
+     ],
+     "text": "Title 24 RA3.2 (2008): within +/-3 F of the target split passes (installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. More than 3 F below target after remeasuring: airflow passes, but capacity is likely low from another fault (charge, etc.). The table has no altitude correction. At the same temperature, air at 2,000 ft is about 7% thinner (about 17% at 5,000 ft), so the same airflow moves less air by weight and the split runs higher, by up to about 4 F on a 20 F split at 5,000 ft. A deviation here is a prompt to check airflow, not a verdict.",
+     "bands": [
+      {
+       "severity": "watch",
+       "text": "More than 3 F below target: airflow passes; check capacity (charge, etc.)",
+       "max": -3,
+       "max_exclusive": true
+      },
+      {
+       "severity": "ok",
+       "text": "Within +/-3 F of target",
+       "min": -3,
+       "max": 3
+      },
+      {
+       "severity": "watch",
+       "text": "More than 3 F above target: low airflow likely (sea-level table; confirm airflow)",
+       "min": 3,
+       "min_exclusive": true
+      }
+     ]
+    },
+    {
+     "kind": "range",
+     "min": -3,
+     "max": 3,
+     "status": "secondary",
+     "refs": [
+      "B3",
+      "P2-O2-O2-002"
+     ],
+     "text": "Title 24 RA3.2 (2008): within +/-3 F of the target split passes (installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. More than 3 F below target after remeasuring: airflow passes, but capacity is likely low from another fault (charge, etc.).",
+     "bands": [
+      {
+       "severity": "watch",
+       "text": "More than 3 F below target: airflow passes; check capacity (charge, etc.)",
+       "max": -3,
+       "max_exclusive": true
+      },
+      {
+       "severity": "ok",
+       "text": "Within +/-3 F of target",
+       "min": -3,
+       "max": 3
+      },
+      {
+       "severity": "alert",
+       "text": "More than 3 F above target: low airflow",
+       "min": 3,
+       "min_exclusive": true
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "ra_rh",
@@ -3884,14 +3951,16 @@
   },
   {
    "id": "cp_a_pct_rla",
-   "label": "Compressor amps, % of RLA",
+   "label": "Compressor amps, % of RLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "cp_a_l1",
+     "cp_a_l2",
+     "cp_a_l3",
      "cp_rla"
     ]
    },
@@ -4240,7 +4309,7 @@
   },
   {
    "id": "cp_cc_expected",
-   "label": "Expected heater amps (watts / volts)",
+   "label": "Expected heater amps (at the supply voltage)",
    "type": "computed",
    "unit": "A",
    "decimals": 2,
@@ -4254,12 +4323,13 @@
      "asset:outdoor.crankcase_heater_w",
      "pw_v_l1_l2",
      1,
-     "W"
+     "W",
+     "asset:outdoor.crankcase_heater_v|pw_v_l1_l2"
     ]
    },
    "target": {
     "kind": "info",
-    "text": "Ohm's law estimate using the unit supply voltage (enter the heater's own voltage if it differs). Example (unverified arithmetic): 90 W at 240 V is about 0.38 A. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
+    "text": "Ohm's law at the supply voltage, scaled from the heater's rated voltage (power goes with voltage squared): 90 W rated at 240 V is about 0.38 A on 240 V and 0.33 A on 208 V. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
     "status": "unverified",
     "refs": [
      "A10"
@@ -4525,7 +4595,8 @@
     "field": "cfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "cfm_cap_dev",
@@ -4686,14 +4757,16 @@
   },
   {
    "id": "blw_a_pct",
-   "label": "Indoor blower amps, % of FLA",
+   "label": "Indoor blower amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "blw_a_l1",
+     "blw_a_l2",
+     "blw_a_l3",
      "blw_fla"
     ]
    },
@@ -4758,7 +4831,8 @@
     "field": "blw_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "blw_cap_dev",
@@ -5029,7 +5103,17 @@
        "max": 14.0,
        "ref": "C13"
       }
-     ]
+     ],
+     "when": {
+      "field": "asset:indoor.fuel",
+      "op": "eq",
+      "value": "lp"
+     }
+    },
+    {
+     "kind": "info",
+     "status": "practice",
+     "text": "Set the fuel (asset) to see natural gas or LP examples; the rating plate governs."
     }
    ],
    "safety": "Isolate the gas valve from test pressures at or above 1/2 psig (Lennox); above 13 in. w.c. can damage the valve (Goodman)."
@@ -5122,7 +5206,17 @@
        "max": 14.0,
        "ref": "C13"
       }
-     ]
+     ],
+     "when": {
+      "field": "asset:indoor.fuel",
+      "op": "eq",
+      "value": "lp"
+     }
+    },
+    {
+     "kind": "info",
+     "status": "practice",
+     "text": "Set the fuel (asset) to see natural gas or LP examples; the rating plate governs."
     }
    ]
   },
@@ -5392,20 +5486,20 @@
      "bands": [
       {
        "severity": "critical",
-       "text": "At or below 0.4 uA: drop-out",
-       "max": 0.4,
-       "max_exclusive": true
+       "text": "0.4 uA or less: drop-out",
+       "max": 0.4
       },
       {
        "severity": "watch",
-       "text": "Low (0.5-1.4 uA)",
+       "text": "Low (above 0.4, below 1.5 uA; Lennox low 0.5-1.4)",
        "min": 0.4,
+       "min_exclusive": true,
        "max": 1.5,
        "max_exclusive": true
       },
       {
        "severity": "ok",
-       "text": "Normal (1.5 uA)",
+       "text": "Normal (1.5 uA or more)",
        "min": 1.5
       }
      ]
@@ -5827,7 +5921,7 @@
    ],
    "target": {
     "kind": "max",
-    "text": "Lennox EL180UHE: should not exceed 100 ppm; Testo typical under 100 ppm. BPI 2012 (as measured): 0-25 proceed; 26-100 recommend repair; above 100 requires clean and tune; 100-400 with draft failure = stop work; above 400 = stop work. ANSI Z21.47's 400 ppm air-free is a lab certification limit, not a field OK value.",
+    "text": "Lennox EL180UHE: should not exceed 100 ppm; Testo typical under 100 ppm. BPI 2012 (as measured): 0-25 proceed; 26-100 recommend repair; above 100 = stop work until the appliance is serviced and the CO corrected, whatever the draft result (clean and tune required); above 400 with a draft or spillage failure = emergency: shut off the fuel to the appliance. ANSI Z21.47's 400 ppm air-free is a lab certification limit, not a field OK value.",
     "status": "secondary",
     "refs": [
      "C6b",
@@ -5848,14 +5942,14 @@
       "max": 100
      },
      {
-      "severity": "alert",
-      "text": "Above 100 ppm: clean and tune required (BPI); Lennox maximum exceeded",
+      "severity": "critical",
+      "text": "Above 100 ppm: BPI stop work until the appliance is serviced (clean and tune); Lennox maximum exceeded",
       "min": 100,
       "max": 400
      },
      {
       "severity": "critical",
-      "text": "Above 400 ppm: BPI stop work",
+      "text": "Above 400 ppm: BPI stop work; if draft or spillage also fails: emergency, shut off the fuel to the appliance",
       "min": 400
      }
     ]
@@ -6052,17 +6146,37 @@
      }
     ]
    },
-   "target": {
-    "kind": "range",
-    "text": "Testo typical for atmospheric and induced-draft furnaces: -0.02 to -0.04 in. w.c.",
-    "status": "verified",
-    "refs": [
-     "C7a"
-    ],
-    "min": -0.04,
-    "max": -0.02,
-    "severity_when_out": "watch"
-   }
+   "target": [
+    {
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     "kind": "info",
+     "status": "verified",
+     "refs": [
+      "C7a"
+     ],
+     "text": "Testo typical for atmospheric burners: -0.02 to -0.04 in. w.c., not a pass/fail limit. On a draft-hood appliance BPI's minimum draft for the outdoor temperature (the Pa reading) governs: at 50 F it is -1.5 Pa (-0.006 in. w.c.). 1 in. w.c. = 249 Pa."
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical for induced-draft (Category I fan-assisted) furnaces: -0.02 to -0.04 in. w.c.",
+     "status": "verified",
+     "refs": [
+      "C7a"
+     ],
+     "min": -0.04,
+     "max": -0.02,
+     "severity_when_out": "watch",
+     "when": {
+      "field": "asset:indoor.heat_type",
+      "op": "eq",
+      "value": "induced"
+     }
+    }
+   ]
   },
   {
    "id": "cb_spillage_ok",
@@ -6095,7 +6209,7 @@
    "decimals": 0,
    "target": {
     "kind": "max",
-    "text": "BPI (ANSI/BPI-1200): 9-35 ppm advise occupant, check sources, ventilate; 36-69 ppm elevated, ventilate; 70+ terminate, evacuate, call emergency services from outside. OSHA PEL 50 ppm 8-h; NIOSH REL 35 ppm.",
+    "text": "BPI (ANSI/BPI-1200): 9-35 ppm advise occupant, check sources, ventilate; 36-69 ppm open windows and doors, turn off all possible CO sources; 70+ terminate, evacuate, call emergency services from outside. OSHA PEL 50 ppm 8-h; NIOSH REL 35 ppm.",
     "status": "verified",
     "refs": [
      "C6c"
@@ -6117,7 +6231,7 @@
      },
      {
       "severity": "alert",
-      "text": "36-69 ppm: elevated CO, ventilate",
+      "text": "36-69 ppm: open windows and doors, turn off suspected CO sources (BPI); find the source before continuing",
       "min": 36,
       "max": 70,
       "max_exclusive": true
@@ -6318,13 +6432,15 @@
    "label": "Electric heat rating",
    "type": "number",
    "unit": "kW",
-   "asset_link": "indoor.aux_heat_kw"
+   "asset_link": "indoor.aux_heat_kw",
+   "short_label": "Heater kW"
   },
   {
    "id": "eh_v",
    "label": "Voltage at heater (energized)",
    "type": "number",
-   "unit": "V"
+   "unit": "V",
+   "short_label": "Heater V"
   },
   {
    "id": "eh_a_total",
@@ -6336,7 +6452,7 @@
   },
   {
    "id": "eh_a_expected",
-   "label": "Expected amps (kW x 1000 / V; three-phase: / (V x 1.732))",
+   "label": "Expected heater amps (at the measured voltage)",
    "type": "computed",
    "unit": "A",
    "decimals": 1,
@@ -6346,12 +6462,13 @@
      "eh_kw",
      "eh_v",
      "asset:indoor.phase",
-     "kW"
+     "kW",
+     "eh_rated_v|eh_v"
     ]
    },
    "target": {
     "kind": "info",
-    "text": "Ohm's law. Three-phase: kW x 1000 / (V x 1.732). Rated kW is usually at a stated voltage; amps scale with voltage.",
+    "text": "Resistive heater: power goes with voltage squared, so amps = rated kW x 1000 x (V / V rated)^2 / V (three phase: / (V x 1.732)). Example: 10 kW rated at 240 V draws about 36 A on 208 V, not 48 A. Without a rated voltage the kW is taken at the measured voltage.",
     "status": "practice"
    }
   },
@@ -6577,6 +6694,15 @@
     "comprehensive",
     "operational"
    ]
+  },
+  {
+   "id": "eh_rated_v",
+   "label": "Heater rated voltage (the voltage of the kW rating)",
+   "short_label": "Heater rated V",
+   "type": "number",
+   "unit": "V",
+   "decimals": 0,
+   "help": "Heater kits list kW at a voltage, often 240 V (and again at 208 V). Leave blank if the kW is rated at the measured voltage."
   }
  ],
  "rules": [
@@ -7285,6 +7411,7 @@
    },
    "status": "secondary",
    "suggest_checks": [
+    "Stop work until the appliance is serviced and the CO is corrected (BPI 2012); above 400 ppm with a draft or spillage failure: shut off the fuel (emergency)",
     "Clean and tune per BPI; check manifold pressure, orifices, burner condition, combustion air and venting"
    ],
    "possible_causes": [

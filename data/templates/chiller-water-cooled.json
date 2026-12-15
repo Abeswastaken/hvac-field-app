@@ -1632,14 +1632,16 @@
   },
   {
    "id": "chcp_a_pct",
-   "label": "Motor amps, % of RLA",
+   "label": "Motor amps, % of RLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "chcp_a_l1",
+     "chcp_a_l2",
+     "chcp_a_l3",
      "chcp_rla"
     ]
    },
@@ -2135,14 +2137,16 @@
   },
   {
    "id": "chwp_a_pct",
-   "label": "Chilled water pump amps, % of FLA",
+   "label": "Chilled water pump amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "chwp_a_l1",
+     "chwp_a_l2",
+     "chwp_a_l3",
      "chwp_fla"
     ]
    },
@@ -2207,7 +2211,8 @@
     "field": "chwp_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "chwp_cap_dev",
@@ -2368,14 +2373,16 @@
   },
   {
    "id": "cwp_a_pct",
-   "label": "Condenser water pump amps, % of FLA",
+   "label": "Condenser water pump amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "cwp_a_l1",
+     "cwp_a_l2",
+     "cwp_a_l3",
      "cwp_fla"
     ]
    },
@@ -2440,7 +2447,8 @@
     "field": "cwp_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "cwp_cap_dev",
@@ -2601,14 +2609,16 @@
   },
   {
    "id": "tfm_a_pct",
-   "label": "Tower fan amps, % of FLA",
+   "label": "Tower fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "tfm_a_l1",
+     "tfm_a_l2",
+     "tfm_a_l3",
      "tfm_fla"
     ]
    },
@@ -2673,7 +2683,8 @@
     "field": "tfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "tfm_cap_dev",
@@ -2858,7 +2869,7 @@
    ],
    "target": {
     "kind": "info",
-    "text": "AIM Act 40 CFR 84.106 (15 lb+ HFC): commercial and industrial process refrigeration 500 lb+ quarterly, 15 to under 500 lb annually; comfort cooling annually. Section 608 (50 lb+ ODS) has its own rules.",
+    "text": "AIM Act 40 CFR 84.106(g) (15 lb+ HFC): leak inspections are required after an appliance exceeds its leak-rate threshold: commercial and industrial process refrigeration 500 lb+ quarterly until four quarters in a row without excess leakage; 15 to under 500 lb, and comfort cooling, annually until one year without it. Not required where an automatic leak detection system (audited or calibrated annually) monitors the appliance. Section 608 (50 lb+ ODS) has its own rules.",
     "status": "verified",
     "refs": [
      "D13"

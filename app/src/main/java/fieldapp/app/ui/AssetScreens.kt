@@ -72,6 +72,7 @@ import fieldapp.app.data.newId
 import fieldapp.app.data.now
 import fieldapp.engine.AssetField
 import fieldapp.engine.CheckEngine
+import fieldapp.engine.Nameplate
 import fieldapp.engine.OcrMatcher
 import fieldapp.engine.OcrProposal
 import fieldapp.engine.Template
@@ -270,7 +271,7 @@ fun AssetEditScreen(siteId: String, assetId: String?, onBack: () -> Unit, onSave
                 c.description?.let { Text(it, fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                 PhotoStrip("asset", tempOwner, fieldId = "unit:${c.role}", caption = "${c.label} data tag") { p, f -> ocrPhoto(t, c.role, p, f) }
                 val volts = t.assetFields.any { it.key == "${c.role}.nameplate_volts_min" }
-                if (volts && c.repeat == null) VoltsPrefill { lo, hi -> setAttr("${c.role}.nameplate_volts_min", fmtNum(lo)); setAttr("${c.role}.nameplate_volts_max", fmtNum(hi)) }
+                if (volts && c.repeat == null) VoltsPrefill { lo, hi, _ -> setAttr("${c.role}.nameplate_volts_min", fmtNum(lo)); setAttr("${c.role}.nameplate_volts_max", fmtNum(hi)) }
                 for (f in t.assetFields.filter { it.component == c.role }) AssetFieldInput(f, attrs[f.key] ?: "", picker(f.key, c.role)) { setAttr(f.key, it) }
             }
 
@@ -279,7 +280,7 @@ fun AssetEditScreen(siteId: String, assetId: String?, onBack: () -> Unit, onSave
             CollapsibleHeader(if (t.components.isEmpty()) "Nameplate and setup" else "System (both units)", so, { if (so) collapsed.add("system") else collapsed.remove("system") })
             if (so) {
                 val volts = t.assetFields.any { it.key == "nameplate_volts_min" }
-                if (volts) VoltsPrefill { lo, hi -> setAttr("nameplate_volts_min", fmtNum(lo)); setAttr("nameplate_volts_max", fmtNum(hi)); setAttr("volts_range_prefilled", "rated -10% / +10% (NEMA MG 1); edit if the tag says otherwise") }
+                if (volts) VoltsPrefill { lo, hi, note -> setAttr("nameplate_volts_min", fmtNum(lo)); setAttr("nameplate_volts_max", fmtNum(hi)); setAttr("volts_range_prefilled", note) }
                 for (f in sys) AssetFieldInput(f, attrs[f.key] ?: "", picker(f.key, null)) { setAttr(f.key, it) }
                 attrs["volts_range_prefilled"]?.let { Text("Est. voltage range: $it", fontSize = 12.sp, color = MaterialTheme.colorScheme.secondary) }
             }
@@ -369,17 +370,21 @@ fun TagTextPicker(label: String, lines: List<String>, numeric: Boolean, onPick: 
         dismissButton = { Row { TextButton(onClick = { picked = "" }) { Text("Clear") }; TextButton(onClick = onDismiss) { Text("Cancel") } } })
 }
 
+/** Fills nameplate min/max from the rated volts on the tag (engine Nameplate.voltRange; audit M2: phase and Hz digits ignored). */
 @Composable
-private fun VoltsPrefill(onFill: (Double, Double) -> Unit) {
+private fun VoltsPrefill(onFill: (Double, Double, String) -> Unit) {
     var rated by remember { mutableStateOf("") }
+    var msg by remember { mutableStateOf<Pair<String, Boolean>?>(null) }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        OutlinedTextField(rated, { rated = it }, label = { Text("Rated volts on tag (e.g. 208-230 or 460)") }, singleLine = true, modifier = Modifier.weight(1f))
+        OutlinedTextField(rated, { rated = it; msg = null }, label = { Text("Rated volts on tag (e.g. 208-230 or 460)") }, singleLine = true, modifier = Modifier.weight(1f))
         Spacer(Modifier.width(6.dp))
         TextButton(onClick = {
-            val nums = Regex("""\d+(\.\d+)?""").findAll(rated).map { it.value.toDouble() }.toList()
-            if (nums.isNotEmpty()) onFill(nums.min() * 0.9, nums.max() * 1.1)
+            val r = Nameplate.voltRange(rated)
+            r.range?.let { onFill(it.min, it.max, it.note); msg = "Filled ${fmtNum(it.min)}-${fmtNum(it.max)} V: ${it.note}" to false }
+            r.problem?.let { msg = it to true }
         }) { Text("Fill min/max") }
     }
+    msg?.let { (m, bad) -> Text(m, fontSize = 12.sp, color = if (bad) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.secondary) }
     Text("Use only if the tag prints no min/max operating voltage.", fontSize = 12.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 

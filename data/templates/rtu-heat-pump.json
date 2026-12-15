@@ -152,6 +152,13 @@
    "per_instance_of": "compressor"
   },
   {
+   "key": "crankcase_heater_v",
+   "label": "Crankcase heater rated voltage",
+   "type": "number",
+   "unit": "V",
+   "per_instance_of": "compressor"
+  },
+  {
    "key": "cfm_fla",
    "label": "Outdoor fan FLA",
    "type": "number",
@@ -495,7 +502,7 @@
     "cr_leak_found",
     "cr_leak_repaired"
    ],
-   "description": "EPA: Section 608 leak repair applies to 50 lb+ ODS appliances; AIM Act 40 CFR 84.106 applies from Jan 1, 2026 to 15 lb+ HFC (or GWP > 53 substitute) appliances. Thresholds 20% commercial refrigeration / 30% industrial process / 10% comfort cooling; repair within 30 days. The app records adds so a leak rate can be calculated.",
+   "description": "EPA: Section 608 leak repair applies to 50 lb+ ODS appliances; AIM Act 40 CFR 84.106 applies from Jan 1, 2026 to 15 lb+ HFC (or GWP > 53 substitute) appliances, except the residential and light commercial AC and heat pump subsector (84.106(a)(3)(ii)); check whether this unit falls in it. Thresholds 20% commercial refrigeration / 30% industrial process / 10% comfort cooling; repair within 30 days. The app records adds so a leak rate can be calculated.",
    "group": "Refrigerant circuit",
    "repeat": {
     "label": "Circuit",
@@ -644,6 +651,7 @@
    ],
    "fields": [
     "eh_kw",
+    "eh_rated_v",
     "eh_v",
     "eh_a_total",
     "eh_a_expected",
@@ -1690,17 +1698,75 @@
      "air_target_split"
     ]
    },
-   "target": {
-    "kind": "range",
-    "text": "Within +/-3 F of target passes (Title 24 installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. 3 F or more below target after remeasuring: airflow passes but capacity is likely low from another fault.",
-    "status": "secondary",
-    "refs": [
-     "B3",
-     "P2-O2-O2-002"
-    ],
-    "min": -3,
-    "max": 3
-   }
+   "target": [
+    {
+     "when": {
+      "field": "setting:site_elevation_ft",
+      "op": "gte",
+      "value": 2000
+     },
+     "kind": "range",
+     "min": -3,
+     "max": 3,
+     "status": "secondary",
+     "refs": [
+      "B3",
+      "P2-O2-O2-002"
+     ],
+     "text": "Title 24 RA3.2 (2008): within +/-3 F of the target split passes (installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. More than 3 F below target after remeasuring: airflow passes, but capacity is likely low from another fault (charge, etc.). The table has no altitude correction. At the same temperature, air at 2,000 ft is about 7% thinner (about 17% at 5,000 ft), so the same airflow moves less air by weight and the split runs higher, by up to about 4 F on a 20 F split at 5,000 ft. A deviation here is a prompt to check airflow, not a verdict.",
+     "bands": [
+      {
+       "severity": "watch",
+       "text": "More than 3 F below target: airflow passes; check capacity (charge, etc.)",
+       "max": -3,
+       "max_exclusive": true
+      },
+      {
+       "severity": "ok",
+       "text": "Within +/-3 F of target",
+       "min": -3,
+       "max": 3
+      },
+      {
+       "severity": "watch",
+       "text": "More than 3 F above target: low airflow likely (sea-level table; confirm airflow)",
+       "min": 3,
+       "min_exclusive": true
+      }
+     ]
+    },
+    {
+     "kind": "range",
+     "min": -3,
+     "max": 3,
+     "status": "secondary",
+     "refs": [
+      "B3",
+      "P2-O2-O2-002"
+     ],
+     "text": "Title 24 RA3.2 (2008): within +/-3 F of the target split passes (installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. More than 3 F below target after remeasuring: airflow passes, but capacity is likely low from another fault (charge, etc.).",
+     "bands": [
+      {
+       "severity": "watch",
+       "text": "More than 3 F below target: airflow passes; check capacity (charge, etc.)",
+       "max": -3,
+       "max_exclusive": true
+      },
+      {
+       "severity": "ok",
+       "text": "Within +/-3 F of target",
+       "min": -3,
+       "max": 3
+      },
+      {
+       "severity": "alert",
+       "text": "More than 3 F above target: low airflow",
+       "min": 3,
+       "min_exclusive": true
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "ra_rh",
@@ -2532,14 +2598,16 @@
   },
   {
    "id": "cp_a_pct_rla",
-   "label": "Compressor amps, % of RLA",
+   "label": "Compressor amps, % of RLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "cp_a_l1",
+     "cp_a_l2",
+     "cp_a_l3",
      "cp_rla"
     ]
    },
@@ -2888,7 +2956,7 @@
   },
   {
    "id": "cp_cc_expected",
-   "label": "Expected heater amps (watts / volts)",
+   "label": "Expected heater amps (at the supply voltage)",
    "type": "computed",
    "unit": "A",
    "decimals": 2,
@@ -2902,12 +2970,13 @@
      "asset:crankcase_heater_w",
      "pw_v_l1_l2",
      1,
-     "W"
+     "W",
+     "asset:crankcase_heater_v|pw_v_l1_l2"
     ]
    },
    "target": {
     "kind": "info",
-    "text": "Ohm's law estimate using the unit supply voltage (enter the heater's own voltage if it differs). Example (unverified arithmetic): 90 W at 240 V is about 0.38 A. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
+    "text": "Ohm's law at the supply voltage, scaled from the heater's rated voltage (power goes with voltage squared): 90 W rated at 240 V is about 0.38 A on 240 V and 0.33 A on 208 V. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
     "status": "unverified",
     "refs": [
      "A10"
@@ -3152,14 +3221,16 @@
   },
   {
    "id": "cfm_a_pct",
-   "label": "Outdoor fan amps, % of FLA",
+   "label": "Outdoor fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "cfm_a_l1",
+     "cfm_a_l2",
+     "cfm_a_l3",
      "cfm_fla"
     ]
    },
@@ -3224,7 +3295,8 @@
     "field": "cfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "cfm_cap_dev",
@@ -3385,14 +3457,16 @@
   },
   {
    "id": "sfm_a_pct",
-   "label": "Supply fan amps, % of FLA",
+   "label": "Supply fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "sfm_a_l1",
+     "sfm_a_l2",
+     "sfm_a_l3",
      "sfm_fla"
     ]
    },
@@ -3457,7 +3531,8 @@
     "field": "sfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "sfm_cap_dev",
@@ -3704,13 +3779,15 @@
    "label": "Electric heat rating",
    "type": "number",
    "unit": "kW",
-   "asset_link": "aux_heat_kw"
+   "asset_link": "aux_heat_kw",
+   "short_label": "Heater kW"
   },
   {
    "id": "eh_v",
    "label": "Voltage at heater (energized)",
    "type": "number",
-   "unit": "V"
+   "unit": "V",
+   "short_label": "Heater V"
   },
   {
    "id": "eh_a_total",
@@ -3722,7 +3799,7 @@
   },
   {
    "id": "eh_a_expected",
-   "label": "Expected amps (kW x 1000 / V, single phase)",
+   "label": "Expected heater amps (at the measured voltage)",
    "type": "computed",
    "unit": "A",
    "decimals": 1,
@@ -3732,12 +3809,13 @@
      "eh_kw",
      "eh_v",
      "asset:phase",
-     "kW"
+     "kW",
+     "eh_rated_v|eh_v"
     ]
    },
    "target": {
     "kind": "info",
-    "text": "Ohm's law. Three-phase: kW x 1000 / (V x 1.732). Rated kW is usually at a stated voltage; amps scale with voltage.",
+    "text": "Resistive heater: power goes with voltage squared, so amps = rated kW x 1000 x (V / V rated)^2 / V (three phase: / (V x 1.732)). Example: 10 kW rated at 240 V draws about 36 A on 208 V, not 48 A. Without a rated voltage the kW is taken at the measured voltage.",
     "status": "practice"
    }
   },
@@ -4157,6 +4235,15 @@
     "comprehensive",
     "operational"
    ]
+  },
+  {
+   "id": "eh_rated_v",
+   "label": "Heater rated voltage (the voltage of the kW rating)",
+   "short_label": "Heater rated V",
+   "type": "number",
+   "unit": "V",
+   "decimals": 0,
+   "help": "Heater kits list kW at a voltage, often 240 V (and again at 208 V). Leave blank if the kW is rated at the measured voltage."
   }
  ],
  "rules": [

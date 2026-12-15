@@ -22,6 +22,21 @@
    ]
   },
   {
+   "key": "drive_supply_class",
+   "label": "Drive supply voltage class (from the drive tag)",
+   "type": "choice",
+   "choices": [
+    {
+     "value": "208_240",
+     "label": "208-240 V"
+    },
+    {
+     "value": "380_480",
+     "label": "380-480 V"
+    }
+   ]
+  },
+  {
    "key": "phase",
    "label": "Phase",
    "type": "choice",
@@ -184,6 +199,7 @@
    "fields": [
     "drv_model",
     "drv_rated_a",
+    "drv_out_limit_pct",
     "drv_motor_data_ok",
     "drv_id_run",
     "drv_dc_bus",
@@ -403,8 +419,38 @@
    "decimals": 0,
    "target": [
     {
+     "when": {
+      "field": "asset:drive_supply_class",
+      "op": "eq",
+      "value": "208_240"
+     },
+     "kind": "range",
+     "min": 176.8,
+     "max": 264,
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "text": "ABB ACH580 208-240 V drive: +10/-15% of the rated range, 176.8-264 V (208 -15% to 240 +10%). Other makes: check the drive manual."
+    },
+    {
+     "when": {
+      "field": "asset:drive_supply_class",
+      "op": "eq",
+      "value": "380_480"
+     },
+     "kind": "range",
+     "min": 323,
+     "max": 528,
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "text": "ABB ACH580/ACS580 380-480 V drive: +10/-15% of the rated range, 323-528 V (380 -15% to 480 +10%). Other makes: check the drive manual."
+    },
+    {
      "kind": "relative",
-     "text": "ABB ACH580/ACS580: 208-240 V or 380-480 V supply, +10% / -15% of nominal. Enter the drive's nominal supply voltage as rated voltage.",
+     "text": "ABB ACH580/ACS580: +10% / -15% of the rated supply voltage. For a 208-240 or 380-480 V drive pick the supply class on the asset; otherwise enter the drive's one rated voltage as rated voltage.",
      "status": "verified",
      "refs": [
       "E1a"
@@ -431,8 +477,38 @@
    },
    "target": [
     {
+     "when": {
+      "field": "asset:drive_supply_class",
+      "op": "eq",
+      "value": "208_240"
+     },
+     "kind": "range",
+     "min": 176.8,
+     "max": 264,
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "text": "ABB ACH580 208-240 V drive: +10/-15% of the rated range, 176.8-264 V (208 -15% to 240 +10%). Other makes: check the drive manual."
+    },
+    {
+     "when": {
+      "field": "asset:drive_supply_class",
+      "op": "eq",
+      "value": "380_480"
+     },
+     "kind": "range",
+     "min": 323,
+     "max": 528,
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "text": "ABB ACH580/ACS580 380-480 V drive: +10/-15% of the rated range, 323-528 V (380 -15% to 480 +10%). Other makes: check the drive manual."
+    },
+    {
      "kind": "relative",
-     "text": "ABB ACH580/ACS580: 208-240 V or 380-480 V supply, +10% / -15% of nominal. Enter the drive's nominal supply voltage as rated voltage.",
+     "text": "ABB ACH580/ACS580: +10% / -15% of the rated supply voltage. For a 208-240 or 380-480 V drive pick the supply class on the asset; otherwise enter the drive's one rated voltage as rated voltage.",
      "status": "verified",
      "refs": [
       "E1a"
@@ -457,8 +533,38 @@
    },
    "target": [
     {
+     "when": {
+      "field": "asset:drive_supply_class",
+      "op": "eq",
+      "value": "208_240"
+     },
+     "kind": "range",
+     "min": 176.8,
+     "max": 264,
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "text": "ABB ACH580 208-240 V drive: +10/-15% of the rated range, 176.8-264 V (208 -15% to 240 +10%). Other makes: check the drive manual."
+    },
+    {
+     "when": {
+      "field": "asset:drive_supply_class",
+      "op": "eq",
+      "value": "380_480"
+     },
+     "kind": "range",
+     "min": 323,
+     "max": 528,
+     "status": "verified",
+     "refs": [
+      "E1a"
+     ],
+     "text": "ABB ACH580/ACS580 380-480 V drive: +10/-15% of the rated range, 323-528 V (380 -15% to 480 +10%). Other makes: check the drive manual."
+    },
+    {
      "kind": "relative",
-     "text": "ABB ACH580/ACS580: 208-240 V or 380-480 V supply, +10% / -15% of nominal. Enter the drive's nominal supply voltage as rated voltage.",
+     "text": "ABB ACH580/ACS580: +10% / -15% of the rated supply voltage. For a 208-240 or 380-480 V drive pick the supply class on the asset; otherwise enter the drive's one rated voltage as rated voltage.",
      "status": "verified",
      "refs": [
       "E1a"
@@ -491,12 +597,13 @@
    },
    "target": {
     "kind": "max",
-    "text": "NEMA: % unbalance = max deviation from average / average x 100; above 1% motors need derating; do not operate above 5%. Trane Foundation RTU limit 2%. Use the equipment IOM limit where given.",
+    "max": 3,
     "status": "verified",
     "refs": [
-     "A3"
+     "A3",
+     "E1c"
     ],
-    "max": 2,
+    "text": "Drive input: the drive maker's limit governs (ABB: max +/-3% of nominal phase-to-phase voltage; other makes: see the drive manual). NEMA % unbalance = max deviation from average / average x 100. The drive feeds the motor its own balanced output, so NEMA motor derating (above 1%) applies only when the motor runs across the line in bypass; NEMA: do not run a motor above 5%.",
     "bands": [
      {
       "severity": "ok",
@@ -505,19 +612,19 @@
      },
      {
       "severity": "watch",
-      "text": "Above 1%: NEMA motor derating applies",
+      "text": "Above 1%: a motor run in bypass needs derating (NEMA); within ABB's 3% drive limit",
       "min": 1,
-      "max": 2
+      "max": 3
      },
      {
       "severity": "alert",
-      "text": "Above 2% (Trane RTU limit); check supply and connections",
-      "min": 2,
+      "text": "Above 3%: over ABB's drive input limit; check supply and connections",
+      "min": 3,
       "max": 5
      },
      {
       "severity": "critical",
-      "text": "Above 5%: NEMA does not recommend operating",
+      "text": "Above 5%: NEMA: do not run a motor in bypass; far over drive input limits",
       "min": 5
      }
     ]
@@ -879,14 +986,16 @@
   },
   {
    "id": "drv_out_pct_motor",
-   "label": "Output current, % of motor FLA",
+   "label": "Output current, % of motor FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "drv_out_a_l1",
+     "drv_out_a_l2",
+     "drv_out_a_l3",
      "asset:motor_fla"
     ]
    },
@@ -900,27 +1009,30 @@
   },
   {
    "id": "drv_out_pct_drive",
-   "label": "Output current, % of drive rating",
+   "label": "Output current, % of drive rating (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "drv_out_a_l1",
+     "drv_out_a_l2",
+     "drv_out_a_l3",
      "drv_rated_a"
     ]
    },
    "target": {
-    "kind": "manufacturer",
-    "text": "ABB ACS580: derate 1% per 100 m above 1000 m (about 95% at 5,000 ft) and 1% per C (1.8 F) above 104 F ambient. Soft flag above 95% assumes about 5,000 ft and 104 F or less; recompute for other sites. How the two deratings combine was not confirmed.",
+    "kind": "max",
+    "max": 95,
+    "max_from": "drv_out_limit_pct",
+    "severity_when_out": "watch",
     "status": "verified",
     "refs": [
      "E7a",
      "E7b"
     ],
-    "max": 95,
-    "severity_when_out": "watch"
+    "text": "At or below the drive's rated output current derated for this site's elevation (ABB ACS580: 1% per 100 m above 1000 m; limit shown above). Above 104 F ambient ABB derates a further 1% per C (1.8 F); how the two combine was not confirmed."
    }
   },
   {
@@ -1233,7 +1345,11 @@
     "refs": [
      "E3b"
     ]
-   }
+   },
+   "safety": "Disconnect input power and wait the drive's discharge time (ABB: 5 minutes), then verify with a meter that L1, L2, L3 and UDC+, UDC- to PE are near 0 V before putting a tool on the power terminals.",
+   "source_refs": [
+    "E4"
+   ]
   },
   {
    "id": "dm_environment_ok",
@@ -1503,6 +1619,35 @@
     "comprehensive",
     "operational"
    ]
+  },
+  {
+   "id": "drv_out_limit_pct",
+   "label": "Output current limit at this elevation",
+   "short_label": "Limit at elev.",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 1,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "linear_derate",
+    "args": [
+     100,
+     "setting:site_elevation_ft",
+     3281,
+     0.003048
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "status": "verified",
+    "refs": [
+     "E7a"
+    ],
+    "text": "ABB ACS580: rated output current derates 1% per 100 m (328 ft) above 1000 m (3,281 ft): about 94.8% at 5,000 ft, 88.7% at 7,000 ft, 82.6% at 9,000 ft. Above 104 F ambient ABB derates a further 1% per C (1.8 F), not included here."
+   }
   }
  ],
  "rules": [
@@ -1544,11 +1689,11 @@
   },
   {
    "id": "pw_r_v_imb",
-   "title": "Voltage imbalance above 2%",
+   "title": "Voltage imbalance above 3% (drive input limit)",
    "when": {
     "field": "pw_v_imbalance",
     "op": "gt",
-    "value": 2
+    "value": 3
    },
    "status": "verified",
    "suggest_checks": [
@@ -1563,7 +1708,8 @@
    ],
    "refs": [
     "A3",
-    "A4"
+    "A4",
+    "E1c"
    ],
    "notes": "Current imbalance on motors typically runs several times the voltage imbalance (Trane: 2% voltage can mean up to 20% current)."
   },

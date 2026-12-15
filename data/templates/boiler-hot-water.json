@@ -1119,7 +1119,17 @@
        "max": 14.0,
        "ref": "C13"
       }
-     ]
+     ],
+     "when": {
+      "field": "asset:fuel",
+      "op": "eq",
+      "value": "lp"
+     }
+    },
+    {
+     "kind": "info",
+     "status": "practice",
+     "text": "Set the fuel (asset) to see natural gas or LP examples; the rating plate governs."
     }
    ],
    "safety": "Isolate the gas valve from test pressures at or above 1/2 psig (Lennox); above 13 in. w.c. can damage the valve (Goodman)."
@@ -1212,7 +1222,17 @@
        "max": 14.0,
        "ref": "C13"
       }
-     ]
+     ],
+     "when": {
+      "field": "asset:fuel",
+      "op": "eq",
+      "value": "lp"
+     }
+    },
+    {
+     "kind": "info",
+     "status": "practice",
+     "text": "Set the fuel (asset) to see natural gas or LP examples; the rating plate governs."
     }
    ]
   },
@@ -1418,20 +1438,20 @@
      "bands": [
       {
        "severity": "critical",
-       "text": "At or below 0.4 uA: drop-out",
-       "max": 0.4,
-       "max_exclusive": true
+       "text": "0.4 uA or less: drop-out",
+       "max": 0.4
       },
       {
        "severity": "watch",
-       "text": "Low (0.5-1.4 uA)",
+       "text": "Low (above 0.4, below 1.5 uA; Lennox low 0.5-1.4)",
        "min": 0.4,
+       "min_exclusive": true,
        "max": 1.5,
        "max_exclusive": true
       },
       {
        "severity": "ok",
-       "text": "Normal (1.5 uA)",
+       "text": "Normal (1.5 uA or more)",
        "min": 1.5
       }
      ]
@@ -1821,7 +1841,7 @@
    ],
    "target": {
     "kind": "max",
-    "text": "Lennox EL180UHE: should not exceed 100 ppm; Testo typical under 100 ppm. BPI 2012 (as measured): 0-25 proceed; 26-100 recommend repair; above 100 requires clean and tune; 100-400 with draft failure = stop work; above 400 = stop work. ANSI Z21.47's 400 ppm air-free is a lab certification limit, not a field OK value.",
+    "text": "Lennox EL180UHE: should not exceed 100 ppm; Testo typical under 100 ppm. BPI 2012 (as measured): 0-25 proceed; 26-100 recommend repair; above 100 = stop work until the appliance is serviced and the CO corrected, whatever the draft result (clean and tune required); above 400 with a draft or spillage failure = emergency: shut off the fuel to the appliance. ANSI Z21.47's 400 ppm air-free is a lab certification limit, not a field OK value.",
     "status": "secondary",
     "refs": [
      "C6b",
@@ -1842,14 +1862,14 @@
       "max": 100
      },
      {
-      "severity": "alert",
-      "text": "Above 100 ppm: clean and tune required (BPI); Lennox maximum exceeded",
+      "severity": "critical",
+      "text": "Above 100 ppm: BPI stop work until the appliance is serviced (clean and tune); Lennox maximum exceeded",
       "min": 100,
       "max": 400
      },
      {
       "severity": "critical",
-      "text": "Above 400 ppm: BPI stop work",
+      "text": "Above 400 ppm: BPI stop work; if draft or spillage also fails: emergency, shut off the fuel to the appliance",
       "min": 400
      }
     ]
@@ -2046,17 +2066,37 @@
      }
     ]
    },
-   "target": {
-    "kind": "range",
-    "text": "Testo typical for atmospheric and induced-draft furnaces: -0.02 to -0.04 in. w.c.",
-    "status": "verified",
-    "refs": [
-     "C7a"
-    ],
-    "min": -0.04,
-    "max": -0.02,
-    "severity_when_out": "watch"
-   }
+   "target": [
+    {
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "atmospheric"
+     },
+     "kind": "info",
+     "status": "verified",
+     "refs": [
+      "C7a"
+     ],
+     "text": "Testo typical for atmospheric burners: -0.02 to -0.04 in. w.c., not a pass/fail limit. On a draft-hood appliance BPI's minimum draft for the outdoor temperature (the Pa reading) governs: at 50 F it is -1.5 Pa (-0.006 in. w.c.). 1 in. w.c. = 249 Pa."
+    },
+    {
+     "kind": "range",
+     "text": "Testo typical for induced-draft (Category I fan-assisted) furnaces: -0.02 to -0.04 in. w.c.",
+     "status": "verified",
+     "refs": [
+      "C7a"
+     ],
+     "min": -0.04,
+     "max": -0.02,
+     "severity_when_out": "watch",
+     "when": {
+      "field": "asset:heat_type",
+      "op": "eq",
+      "value": "induced"
+     }
+    }
+   ]
   },
   {
    "id": "cb_spillage_ok",
@@ -2089,7 +2129,7 @@
    "decimals": 0,
    "target": {
     "kind": "max",
-    "text": "BPI (ANSI/BPI-1200): 9-35 ppm advise occupant, check sources, ventilate; 36-69 ppm elevated, ventilate; 70+ terminate, evacuate, call emergency services from outside. OSHA PEL 50 ppm 8-h; NIOSH REL 35 ppm.",
+    "text": "BPI (ANSI/BPI-1200): 9-35 ppm advise occupant, check sources, ventilate; 36-69 ppm open windows and doors, turn off all possible CO sources; 70+ terminate, evacuate, call emergency services from outside. OSHA PEL 50 ppm 8-h; NIOSH REL 35 ppm.",
     "status": "verified",
     "refs": [
      "C6c"
@@ -2111,7 +2151,7 @@
      },
      {
       "severity": "alert",
-      "text": "36-69 ppm: elevated CO, ventilate",
+      "text": "36-69 ppm: open windows and doors, turn off suspected CO sources (BPI); find the source before continuing",
       "min": 36,
       "max": 70,
       "max_exclusive": true
@@ -2346,7 +2386,7 @@
    "target": [
     {
      "kind": "info",
-     "text": "Condensing begins only with return water below the flue gas dew point: about 127 F at 5% O2 on natural gas (Cleaver-Brooks; 117 F at 10% O2). Above it the boiler runs but does not condense; that is not a fault by itself.",
+     "text": "Condensing begins only with return water below the flue gas dew point: about 127 F at 5% O2 on natural gas (Cleaver-Brooks; 117 F at 10% O2). Above it the boiler runs but does not condense; that is not a fault by itself. At about 5,000 ft the flue gas dew point is about 7 F lower (calculated: roughly 120 F at 5% O2, 110 F at 10% O2).",
      "status": "verified",
      "refs": [
       "C9d"
@@ -2635,14 +2675,16 @@
   },
   {
    "id": "pmp_a_pct",
-   "label": "Circulator amps, % of FLA",
+   "label": "Circulator amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "pmp_a_l1",
+     "pmp_a_l2",
+     "pmp_a_l3",
      "pmp_fla"
     ]
    },
@@ -2707,7 +2749,8 @@
     "field": "pmp_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "pmp_cap_dev",
@@ -3027,6 +3070,7 @@
    },
    "status": "secondary",
    "suggest_checks": [
+    "Stop work until the appliance is serviced and the CO is corrected (BPI 2012); above 400 ppm with a draft or spillage failure: shut off the fuel (emergency)",
     "Clean and tune per BPI; check manifold pressure, orifices, burner condition, combustion air and venting"
    ],
    "possible_causes": [

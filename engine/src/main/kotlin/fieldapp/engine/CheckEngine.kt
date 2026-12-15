@@ -178,7 +178,8 @@ class CheckEngine(
                 val c = f.compute ?: continue
                 for (inst in instancesFor(f.id)) {
                     val args = inGroup(repeatOf[f.id]) { c.args.map { get(it, inst) } }
-                    val v = if (args.any { isEmptyValue(it) }) null
+                    val v = if (c.fn == "max_ratio_pct") maxRatioArgs(f, c, args, inst)?.let { computer.call(c.fn, it) }
+                        else if (args.any { isEmptyValue(it) }) null
                         else if (c.fn == "table_lookup_2d") tableLookup(args)
                         else computer.call(c.fn, args)
                     val k = key(f.id, inst)
@@ -193,6 +194,24 @@ class CheckEngine(
             if (!changed) return
         }
     }
+
+    /**
+     * max_ratio_pct(L1, L2, ..., rating) (audit ELEC-3): the highest leg against the rating. L1 and the rating are
+     * required; other legs count only when they have a value and are shown (L2 / L3 are hidden on single phase).
+     */
+    private fun maxRatioArgs(f: Field, c: ComputeSpec, args: List<Any?>, inst: Int?): List<Any?>? {
+        if (args.size < 2 || isEmptyValue(args.first()) || isEmptyValue(args.last())) return null
+        val legs = args.dropLast(1).filterIndexed { i, v ->
+            if (i == 0) return@filterIndexed true
+            if (isEmptyValue(v)) return@filterIndexed false
+            val ref = (c.args[i] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            ref == null || ref !in t.fieldById || inGroup(repeatOf[f.id]) { isShown(ref, inst) }
+        }
+        return legs + args.last()
+    }
+
+    /** Gauge reading at a perfect vacuum at this site (minus the atmosphere the gauge is zeroed to; audit DX-2). */
+    fun perfectVacuumPsig(): Double = computer.perfectVacuumPsig(numberOf(settings["site_elevation_ft"]) ?: 0.0)
 
     private fun tableLookup(args: List<Any?>): Double? {
         val id = args.getOrNull(0)?.toString()?.removePrefix("table:") ?: return null
@@ -270,7 +289,9 @@ class CheckEngine(
         }
         var sev: Severity? = null; var text: String? = null
         for (b in tg.bands) {
-            if (b.contains(x)) {
+            val bLo = b.minFrom?.let { numberOf(get(it, inst)) } ?: b.min
+            val bHi = b.maxFrom?.let { numberOf(get(it, inst)) } ?: b.max
+            if (b.contains(x, bLo, bHi)) {
                 sev = Severity.of(b.severity); text = b.text; break
             }
         }

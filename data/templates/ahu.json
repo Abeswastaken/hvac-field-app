@@ -1385,14 +1385,16 @@
   },
   {
    "id": "sfm_a_pct",
-   "label": "Supply fan amps, % of FLA",
+   "label": "Supply fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "sfm_a_l1",
+     "sfm_a_l2",
+     "sfm_a_l3",
      "sfm_fla"
     ]
    },
@@ -1457,7 +1459,8 @@
     "field": "sfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "sfm_cap_dev",
@@ -1720,14 +1723,16 @@
   },
   {
    "id": "rfm_a_pct",
-   "label": "Return / exhaust fan amps, % of FLA",
+   "label": "Return / exhaust fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "rfm_a_l1",
+     "rfm_a_l2",
+     "rfm_a_l3",
      "rfm_fla"
     ]
    },
@@ -1792,7 +1797,8 @@
     "field": "rfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "rfm_cap_dev",

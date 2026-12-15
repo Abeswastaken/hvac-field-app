@@ -13,6 +13,9 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
 
     fun hasRefrigerant(refId: String): Boolean = refrigerants.get(refId) != null
 
+    /** Gauge reading at a perfect vacuum: minus the atmosphere the gauge is zeroed to (audit DX-2). */
+    fun perfectVacuumPsig(elevFt: Double): Double = GaugeConverter(elevFt, gaugeReadsLocal).toGauge(0.0)
+
     fun satPressurePsig(tF: Double, side: Side, refId: String, elevFt: Double): Double? {
         val r = refrigerants.get(refId) ?: return null
         return r.satPressurePsia(tF, side)?.let { GaugeConverter(elevFt, gaugeReadsLocal).toGauge(it) }
@@ -32,6 +35,11 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
                 "abs_difference" -> abs(d(0) - d(1))
                 "sum" -> a.indices.sumOf { d(it) }
                 "ratio_pct" -> if (d(1) == 0.0) null else 100.0 * abs(d(0)) / abs(d(1))
+                // Highest leg vs the rating (audit ELEC-3); CheckEngine passes only the legs that have a value and are shown.
+                "max_ratio_pct" -> if (a.size < 2 || d(a.size - 1) == 0.0) null
+                    else 100.0 * (0 until a.size - 1).maxOf { abs(d(it)) } / abs(d(a.size - 1))
+                // base - slope x (x - start) above start (audit M23, VFD-2: altitude derates).
+                "linear_derate" -> d(0) - d(3) * maxOf(0.0, d(1) - d(2))
                 "deviation_pct" -> if (d(1) == 0.0) null else 100.0 * (d(0) - d(1)) / d(1)
                 "abs_deviation_pct" -> if (d(1) == 0.0) null else abs(100.0 * (d(0) - d(1)) / d(1))
                 "sat_temp" -> satTemp(d(0), side(s(1)), s(2), d(3))
@@ -40,7 +48,7 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
                 "imbalance_pct" -> imbalancePct(a.indices.map { d(it) })
                 "tesp" -> abs(d(0)) + abs(d(1))
                 "cfm_per_ton" -> if (d(1) == 0.0) null else d(0) / d(1)
-                "expected_amps_resistive" -> expectedAmpsResistive(d(0), d(1), d(2), s(3))
+                "expected_amps_resistive" -> expectedAmpsResistive(d(0), d(1), d(2), s(3), if (a.size > 4) d(4) else null)
                 "heat_strip_cfm" -> heatStripCfm(d(0), d(1), d(2), d(3), d(4))
                 "transformer_load_pct" -> if (d(2) == 0.0) null else 100.0 * d(0) * d(1) / d(2)
                 "hydronic_fill_psig" -> d(0) / 2.31 + 4.0
@@ -68,6 +76,7 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
             "superheat", "subcooling", "imbalance_pct", "tesp", "cfm_per_ton", "expected_amps_resistive", "heat_strip_cfm",
             "transformer_load_pct", "hydronic_fill_psig", "max_operating_psig_for_relief", "dc_bus_expected",
             "bpi_min_draft_pa", "psy_dewpoint", "psy_rh_from_wb", "psy_enthalpy", "scale", "abs_plus", "table_lookup_2d",
+            "max_ratio_pct", "linear_derate",
         )
 
         fun side(s: String) = if (s.equals("bubble", true)) Side.BUBBLE else Side.DEW
@@ -79,9 +88,15 @@ class Computer(private val refrigerants: RefrigerantProvider, private val gaugeR
             return 100.0 * v.maxOf { abs(it - avg) } / avg
         }
 
-        fun expectedAmpsResistive(power: Double, volts: Double, phase: Double, unit: String): Double? {
-            if (volts == 0.0) return null
-            val watts = if (unit == "kW") power * 1000.0 else power
+        /**
+         * Current of a resistive heater at [volts]. Rated power holds only at its rated voltage: a resistor's power
+         * scales with V squared, so with [ratedVolts] the watts are rated x (V / V rated)^2 (audit M4: a 10 kW, 240 V
+         * heater on 208 V draws about 36 A, not 48 A). Without it the heater is taken as rated at [volts].
+         */
+        fun expectedAmpsResistive(power: Double, volts: Double, phase: Double, unit: String, ratedVolts: Double? = null): Double? {
+            if (volts <= 0.0) return null
+            val ratedW = if (unit == "kW") power * 1000.0 else power
+            val watts = if (ratedVolts != null && ratedVolts > 0.0) ratedW * (volts / ratedVolts) * (volts / ratedVolts) else ratedW
             return if (phase.toInt() == 3) watts / (sqrt(3.0) * volts) else watts / volts
         }
 

@@ -292,7 +292,7 @@
     "HIGHHEADPRESSURE"
    ],
    "title": "High Head Pressure",
-   "meaning": "Head pressure switch opens the compressor contactor above 360 psig and signals the control.",
+   "meaning": "Head pressure switch opened the compressor contactor and signalled the control. The setting depends on the model: Challenger 3000 / ITR (R-407C) 360 psig; current Liebert DS 400 psig nominal (note vertiv-vrt-021); others: the unit tag or manual.",
    "checks": [
     "Air-cooled: power to condenser off?",
     "Condenser fans not working",
