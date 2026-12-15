@@ -1,8 +1,16 @@
 package fieldapp.engine
 
+import java.io.File
+import kotlin.math.abs
+import kotlin.math.ln
 import kotlin.test.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 
 /** Fixes from the 2026-12-15 accuracy audit (docs/DATA-CHANGES.md): one test per finding. */
 class AuditFixesTest {
@@ -61,5 +69,31 @@ class AuditFixesTest {
     /** DX-2: the bundled templates still validate with the new row condition. */
     @Test fun templatesValidate() {
         for (t in circuitTemplates) assertEquals(emptyList(), Validator.integrity(TestData.template(t), TestData.refIds), t)
+    }
+
+    /** PROPS-1: every superheated-grid label is its row's dew temperature, in unbroken 5 F steps. */
+    @Test fun refrigerantGridLabelsMatchPressures() {
+        for (f in File(TestData.dir, "refrigerants").listFiles()!!.filter { it.name.startsWith("r-") }) {
+            val o = FieldAppJson.parseToJsonElement(f.readText()).jsonObject
+            val rows = o["saturation"]!!.jsonObject["rows"]!!.jsonArray.map { r -> r.jsonArray.map { it.jsonPrimitive.double } }
+            val sv = o["superheated_vapor"]!!.jsonObject
+            val labels = sv["tsat_F"]!!.jsonArray.map { it.jsonPrimitive.double }
+            val ps = sv["pressures_psia"]!!.jsonArray.map { it.jsonPrimitive.double }
+            assertEquals(ps.size, labels.size, f.name)
+            for (i in 1 until labels.size) assertEquals(5.0, labels[i] - labels[i - 1], "${f.name} label step at $i")
+            ps.forEachIndexed { i, p ->
+                val k = (0 until rows.size - 1).firstOrNull { rows[it][2] <= p && p <= rows[it + 1][2] } ?: return@forEachIndexed
+                val td = rows[k][0] + (rows[k + 1][0] - rows[k][0]) * (ln(p) - ln(rows[k][2])) / (ln(rows[k + 1][2]) - ln(rows[k][2]))
+                assertTrue(abs(td - labels[i]) < 0.05, "${f.name} row $i: label ${labels[i]} F, dew at $p psia is $td F")
+            }
+        }
+    }
+
+    /** PROPS-1: the filled rows are used (R-410A 110 F and R-507A 135 F saturation, superheated). */
+    @Test fun filledGridRowsUsed() {
+        val r410 = assertNotNull(TestData.refrigerants.get("R-410A"))
+        assertTrue(abs(r410.hVaporAt(380.072, 130.0)!! - 129.436) < 0.001)
+        val r507 = assertNotNull(TestData.refrigerants.get("R-507A"))
+        assertTrue(abs(r507.hVaporAt(402.168, 150.0)!! - 104.85) < 0.001)
     }
 }

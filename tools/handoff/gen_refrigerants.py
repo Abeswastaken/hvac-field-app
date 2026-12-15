@@ -76,11 +76,14 @@ for rid, fluid, rtype, comp, tmin, tmax, note in REFS:
     glide = max(abs(r[1]-r[2]) for r in rows) > 0.05
     # superheated vapor grid
     grid_tsat = list(range(-40, min(141, int(tmax_eff)-4), 5))
-    pressures = []
+    pressures, grid_labels = [], []
     for ts in grid_tsat:
         try:
-            pressures.append(PropsSI('P','T',F2K(ts),'Q',1,fluid))
+            pressures.append(PropsSI('P','T',F2K(ts),'Q',1,fluid)); grid_labels.append(ts)
         except Exception:
+            # Row left out; keep each label with its own pressure (audit PROPS-1: cutting the label list from the
+            # end shifted every label after a gap). tools/review-fixes/fill_refrigerant_grid_gaps.py adds the row
+            # after fill_gaps.py has filled the saturation table.
             pass
     temps = list(range(-40, 301, 5))
     H, S = [], []
@@ -125,7 +128,7 @@ for rid, fluid, rtype, comp, tmin, tmax, note in REFS:
       },
       "superheated_vapor": {
         "note": "h and s of superheated vapor on a grid. pressures_psia are the dew-point pressures at saturation temps tsat_F. null = not superheated (inside dome or liquid). Interpolate bilinearly in (log P, T). Subcooled liquid enthalpy can be taken as h_liquid at the liquid temperature (standard approximation).",
-        "tsat_F": grid_tsat[:len(pressures)],
+        "tsat_F": grid_labels,
         "pressures_psia": [round(psia(p),3) for p in pressures],
         "temps_F": temps,
         "h_btu_lb": H,
