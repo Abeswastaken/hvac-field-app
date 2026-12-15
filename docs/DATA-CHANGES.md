@@ -31,3 +31,12 @@ inlet gas pressure, swapped return/supply split in cooling (air_split has no pos
 
 ## Static pressure drawing (2026-12-08, printable only)
 - Bigger port drawing (one number per hole, return (−) / supply (+), TESP bracket "add", drop brackets "subtract"), manometer hookup note, 4 steps, and "over rated?" reading with budgets: training sheet (filter 20 / coil 40 / ducts 40%) and NCI commercial article (filter 20 / coil 30%). Sources: NCI "Measure and Interpret Static Pressures" (2012), NCI/Falke "How to Measure Static Pressures on Commercial Systems" (2014, crescentparts.com copy), measureQuick TESP article. No data or field changes.
+
+## 2026-12-15, accuracy audit (first findings)
+Script: `tools/review-fixes/apply_audit_fixes.py` (idempotent; rerun after a Duet import, after `apply_review_fixes.py`). Tests: `engine/src/test/kotlin/fieldapp/engine/AuditFixesTest.kt`.
+
+| Finding | Change | Files |
+|---|---|---|
+| ELEC-1 compressor megger | `cp_megger` was "readings as low as 0.5 Mohm are acceptable" (min 0.5, secondary, from an HVAC School paraphrase). Copeland AE4-1294 R1 (June 2024, read on Copeland's site) makes 0.5 Mohm the condemn limit and, for an installed compressor, 0.5-20 Mohm "Clean System (Filter, Oil Change, Etc.)" and 20-50 Mohm OK. Now bands: alert < 0.5, watch 0.5-<20, ok >= 20; status verified. Reference `A7-compressor` quotes the bulletin. | crac-crah, refrigeration-walkin-reachin, rtu-gas-electric, rtu-heat-pump, split-ac-hp, wall-mount-ac, references.json |
+| DX-1 pattern ranking | Engine only. `patternScores` ranked by raw matching cells, so on a classic dirty-condenser reading (all five high) "Overcharged 4 of 5" came above "Dirty condenser 3 of 3". Now: rows with nothing observed last, then fewest contradicting cells, then most matches, then table order. All earlier golden pattern cases give the same result. | engine CheckEngine.kt |
+| DX-2 TXV-bulb rows | The three TXV-bulb rows of `emerson_2018ect3` carry a row `when`: scored only when the circuit's metering device is a TXV or not entered (a piston, capillary tube, EEV or AXV has no bulb). New optional row key `when` in the schema, Template.kt and the validator. | same six templates, template.schema.json, engine |

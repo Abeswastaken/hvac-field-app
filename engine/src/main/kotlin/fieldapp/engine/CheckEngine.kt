@@ -433,8 +433,14 @@ class CheckEngine(
             .sortedWith(compareBy({ -it.second }, { it.third })).map { it.first to it.second }
     }
 
+    /**
+     * Rows ranked by evidence: rows with no observed cell last, then fewest contradicting cells, then most matching
+     * cells, then table order (audit DX-1: a row that matches every scored cell is never placed below a row that
+     * contradicts one). Rows whose `when` fails (e.g. TXV-bulb rows on a piston system, audit DX-2) are left out.
+     */
     fun patternScores(table: PatternTable, inst: Int? = 1): List<PatternScore> {
-        return table.rows.map { row ->
+        val group = table.columns.firstNotNullOfOrNull { repeatOf[it.field] }
+        return table.rows.filter { row -> row.whenCond == null || inGroup(group) { cond(row.whenCond, inst) } }.map { row ->
             var hits = 0; var n = 0
             for (col in table.columns) {
                 val cell = row.cells[col.field] ?: "any"
@@ -450,7 +456,7 @@ class CheckEngine(
                 if (hit) hits++
             }
             PatternScore(row, hits, n)
-        }.sortedWith(compareBy({ -it.hits }, { it.compared }))
+        }.sortedWith(compareBy({ if (it.compared == 0) 1 else 0 }, { it.compared - it.hits }, { -it.hits }))
     }
 
     fun patternApplies(table: PatternTable, inst: Int?): Boolean = cond(table.appliesWhen, inst)

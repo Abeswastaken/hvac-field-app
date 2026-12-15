@@ -336,12 +336,18 @@
   {
    "id": "A7-compressor",
    "topic": "Hermetic compressor megohm guidance",
-   "value": "Copeland (AE4-1294, as quoted by HVAC School): readings as low as 0.5 megohm to ground are acceptable. Never hipot/megger or start a compressor under vacuum (Copeland). Fluke uses 500 VDC test voltage for compressor IR tests.",
+   "value": "Copeland AE4-1294 R1: 1,000 ohms per volt is probably acceptable; Copeland sets 0.5 megohm as the limit before a compressor is condemned. Installed compressor: 0.5-20 megohm = clean the system (filter, oil change); 20-50 megohm = OK, trend if desired; below 0.5 megohm = condemn. A single reading cannot condemn a compressor. Never hipot/megger or start a compressor under vacuum (Copeland AE4-1303, Fluke). Fluke uses 500 VDC test voltage for compressor IR tests.",
    "unit": "megohm",
    "conditions": "Hermetic/semi-hermetic compressors, terminals clean and above dewpoint; refrigerant and oil in the shell lower readings versus dry motors. Trend readings over time rather than relying on one value.",
-   "status": "secondary",
-   "notes": "AE4-1294 itself could not be read (only on Scribd), so the 0.5 megohm figure is secondary. Fluke's article applies the generic IEEE '1 megohm + 1 megohm per kV' rule and notes submerged motors 'may need to use lower values as recommended by the manufacturer' - i.e., hermetic compressors can legitimately read below generic motor minimums. Danfoss/Bitzer guidance not checked.",
+   "status": "verified",
+   "notes": "AE4-1294 R1 read on Copeland's site 2026-12-15 (accuracy audit ELEC-1). The earlier paraphrase 'readings as low as 0.5 megohm are acceptable' (HVAC School) overstates it: 0.5 megohm is the condemn line. Figure 1's arrows did not survive text extraction; 0.5-20 and 20-50 megohm are read as the installed-compressor outcomes because the bulletin says a new compressor needs no clean-up 'so long as the megohm reading is above 0.5'. The bulletin gives no test voltage. Fluke's article applies the generic IEEE '1 megohm + 1 megohm per kV' rule and notes submerged motors 'may need to use lower values as recommended by the manufacturer'. Danfoss/Bitzer guidance not checked.",
    "sources": [
+    {
+     "title": "AE4-1294 R1: Megohm Values of Copeland Compressors (June 2024)",
+     "publisher": "Copeland",
+     "url": "https://webapps.copeland.com/online-product-information/Publication/LaunchPDF?Index=aeb&PDF=AE4-1294_R1.pdf",
+     "quote": "'Megohm values equal to or greater than 1000 ohms per volt are probably acceptable.' 'for simplicity, Copeland has set the limit at 0.5 megohms before a compressor is condemned.' 'a single megohm reading cannot be used to condemn a compressor' Figure 1: '0.5-20 Megohm Clean System (Filter, Oil Change, Etc.)'; '20-50 Megohm O.K.'; '< 0.5 Megohm Condemn'."
+    },
     {
      "title": "Scroll Compressor Pump Down, Megohm Test & Fusite Terminals (Oct 2, 2023)",
      "publisher": "HVAC School (Bryan Orr)",

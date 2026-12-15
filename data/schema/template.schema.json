@@ -987,6 +987,10 @@
        },
        "notes": {
         "type": "string"
+       },
+       "when": {
+        "$ref": "#/$defs/condition",
+        "description": "Row is scored only when this holds (e.g. TXV-bulb rows need asset metering_device txv or not entered). Added by the 2026-12-15 accuracy audit (DX-2)."
        }
       }
      }

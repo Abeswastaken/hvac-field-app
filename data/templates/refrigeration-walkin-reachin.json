@@ -3425,13 +3425,33 @@
    ],
    "target": {
     "kind": "min",
-    "text": "Copeland (AE4-1294, as quoted): readings as low as 0.5 Mohm to ground are acceptable on hermetic compressors. Generic motor rules (IEEE 43: 5 Mohm, random-wound < 1 kV) do not fit refrigerant-cooled motors.",
-    "status": "secondary",
+    "min": 0.5,
+    "status": "verified",
     "refs": [
      "A7-compressor",
      "A7-IEEE43"
     ],
-    "min": 0.5
+    "text": "Copeland AE4-1294 R1: 0.5 Mohm is the limit before a compressor is condemned (rounded up from 1,000 ohms per volt). Installed compressor: 0.5-20 Mohm = clean the system (filter-drier, oil change); 20-50 Mohm = OK, trend the readings. One reading alone does not condemn a compressor. Generic motor rules (IEEE 43: 5 Mohm, random-wound < 1 kV) do not fit refrigerant-cooled motors.",
+    "bands": [
+     {
+      "severity": "alert",
+      "max": 0.5,
+      "max_exclusive": true,
+      "text": "Below 0.5 Mohm: Copeland's condemn limit. Remove the terminal bars, check terminal torque, clean the terminals and re-test (never under vacuum) before condemning"
+     },
+     {
+      "severity": "watch",
+      "min": 0.5,
+      "max": 20,
+      "max_exclusive": true,
+      "text": "0.5-20 Mohm on an installed compressor: Copeland says clean the system (filter-drier, oil change); trend the readings"
+     },
+     {
+      "severity": "ok",
+      "min": 20,
+      "text": "20 Mohm or more"
+     }
+    ]
    },
    "help": "Fluke tests compressors at 500 VDC.",
    "safety": "Never megger (or start) a compressor while the system is under vacuum (Copeland)."
@@ -5108,7 +5128,22 @@
       "pt_amps": "high"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     },
     {
      "label": "TXV bulb lost charge",
@@ -5120,7 +5155,22 @@
       "pt_amps": "low"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     },
     {
      "label": "Poorly insulated TXV bulb",
@@ -5132,7 +5182,22 @@
       "pt_amps": "high"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     }
    ],
    "refs": [

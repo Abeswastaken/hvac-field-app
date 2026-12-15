@@ -151,6 +151,8 @@ data class PatternRow(
     val cells: Map<String, String>,
     val status: String? = null,
     val notes: String? = null,
+    /** Row is scored only when this holds (audit DX-2: TXV-bulb rows need a TXV). */
+    @SerialName("when") val whenCond: JsonElement? = null,
 )
 
 @Serializable

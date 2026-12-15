@@ -131,6 +131,7 @@ object Validator {
             val p = "pattern_tables.${pt.id}"
             pt.columns.forEach { if (it.field !in fidSet) e += "$p: unknown column field ${it.field}" }
             checkCond("$p.applies_when", pt.appliesWhen); checkRefs("$p.refs", pt.refs)
+            pt.rows.forEach { r -> checkCond("$p.rows[${r.label}].when", r.whenCond) }
         }
         t.knownIssues.forEach { k ->
             if (k.status !in STATUSES) e += "known_issues.${k.id}: unknown status ${k.status}"
