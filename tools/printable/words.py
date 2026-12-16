@@ -260,7 +260,7 @@ def _arg_name(ctx, a, names):
         return " (or ".join(_arg_name(ctx, p, names) for p in a.split("|")) + ")" * a.count("|")
     if "+" in a:
         return "(" + " + ".join(_arg_name(ctx, p, names) for p in a.split("+")) + ")"
-    if a in ("dew", "bubble", "W", "kW"):
+    if a in ("dew", "bubble", "mid", "W", "kW"):
         return a
     if a.startswith("setting:"):
         return ctx.short(a)
@@ -305,13 +305,18 @@ def formula_hint(ctx, f, names=None):
         "ratio_pct": lambda: f"= |{g(0)}| ÷ |{g(1)}| × 100",
         "deviation_pct": lambda: f"= ({g(0)} − {g(1)}) ÷ {g(1)} × 100",
         "abs_deviation_pct": lambda: f"= |{g(0)} − {g(1)}| ÷ {g(1)} × 100",
-        "sat_temp": lambda: f"= sat. temp of {g(0)} ({g(1)}), P-T at site elev.",
+        "sat_temp": lambda: (f"= midpoint of dew and bubble temps of {g(0)}, P-T at site elev." if g(1) == "mid"
+                             else f"= sat. temp of {g(0)} ({g(1)}), P-T at site elev."),
         "superheat": lambda: f"= {g(1)} − sat. temp of {g(0)} (dew)",
         "subcooling": lambda: f"= sat. temp of {g(0)} (bubble) − {g(1)}",
         "imbalance_pct": lambda: "= max deviation from avg of the 3 ÷ avg × 100",
-        "tesp": lambda: f"= |{g(0)}| + |{g(1)}|",
+        "tesp": lambda: f"= {g(0)} − {g(1)} (inlet reads −: add, ignore signs; both +: subtract)",
         "cfm_per_ton": lambda: f"= {g(0)} ÷ {g(1)}",
-        "expected_amps_resistive": lambda: f"= {g(0)} ÷ {g(1)} (1-ph), ÷ (1.732 × V) (3-ph)",
+        "expected_amps_resistive": lambda: (f"= {g(0)} × ({g(1)} ÷ {g(4)})² ÷ {g(1)} (1-ph), ÷ (1.732 × V) (3-ph)"
+                                            if len(w) > 4 else f"= {g(0)} ÷ {g(1)} (1-ph), ÷ (1.732 × V) (3-ph)"),
+        "max_ratio_pct": lambda: f"= highest of {', '.join(w[:-1])} ÷ {g(len(w) - 1)} × 100",
+        "gas_input_clocked": lambda: f"= 3,600 × {g(0)} × {g(2)} ÷ {g(1)}",
+        "linear_derate": lambda: f"= {g(0)} − {g(3)} × ({g(1)} − {g(2)}), when {g(1)} > {g(2)}",
         "heat_strip_cfm": lambda: f"= {g(0)} × {g(1)} (× 1.732 3-ph) × 3.412 ÷ (1.08 × density ratio × {g(3)})",
         "transformer_load_pct": lambda: f"= {g(0)} × {g(1)} ÷ {g(2)} × 100",
         "hydronic_fill_psig": lambda: f"= {g(0)} ÷ 2.31 + 4",

@@ -22,10 +22,11 @@ import kotlin.math.sqrt
  *  - a pressure that is outside the refrigerant's saturation table;
  *  - a low-side (superheat) pressure at or above the high-side (subcooling) pressure of the same circuit;
  *  - a difference below 0 where every target band for it is at or above 0 (readings likely swapped);
+ *  - a total external static below 0 (outlet reads lower than inlet: ports or hoses swapped);
  *  - wet bulb above dry bulb; RH outside 0-100 %;
  *  - one of three line-to-line voltages about 1/sqrt(3) of the others (a line-to-ground reading);
  *  - a negative entry for a quantity that can't be negative (amps, volts, uF, ohms, ...);
- *  - a gauge pressure below -14.7 psig (more than a perfect vacuum at sea level).
+ *  - a gauge pressure below minus the site atmosphere (more than a perfect vacuum: -12.2 psig at 5,000 ft; audit DX-2).
  */
 data class Suspect(
     /** Field the warning shows under. */
@@ -41,6 +42,7 @@ data class Suspect(
 object Plausibility {
     const val ACK_KEY = "__plausibility_ack"
     const val SH_SC_TOLERANCE_F = 3.0
+    const val VACUUM_TOLERANCE_PSI = 0.3
     private val NON_NEGATIVE_UNITS = setOf("A", "V", "VAC", "VDC", "uF", "ohm", "Mohm", "ppm", "lb", "VA", "CFM", "CFM/ton",
         "gpm", "rpm", "Hz", "kW", "hp", "s", "min", "h", "uS/cm")
     private val SQRT3 = sqrt(3.0)
@@ -100,6 +102,8 @@ object Plausibility {
                     "sat_temp" -> if (v == null) outsideTable(e, f.id, inst, args, ::add)
                     "difference" -> if (v != null && v < 0 && expectsNonNegative(e, f, inst))
                         add(f.id, inst, "neg_diff", "Below 0, but this difference is normally positive. Are the two readings swapped?", fieldArgs(args))
+                    "tesp" -> if (v != null && v < 0)
+                        add(f.id, inst, "neg_tesp", "Below 0: the outlet (supply side) should read higher than the inlet (return side). Are the ports or hoses swapped?", fieldArgs(args))
                     "psy_rh_from_wb" -> {
                         val db = num(args.getOrNull(0), inst); val wb = num(args.getOrNull(1), inst)
                         if (db != null && wb != null && wb > db + 0.5)
@@ -124,14 +128,17 @@ object Plausibility {
                 }
             }
         }
+        // A gauge zeroed at local air pressure reads no lower than minus the local atmosphere: -12.23 psig at
+        // 5,000 ft, not -14.7 (audit DX-2). 0.3 psi allows for gauge error.
+        val vacuum = e.perfectVacuumPsig()
         for (f in t.fields) {
             if (f.type != "number" && f.type != "integer") continue
             for (inst in insts(f.id)) {
                 val v = numberOf(e.entered[e.key(f.id, inst)]) ?: continue
                 if (f.unit in NON_NEGATIVE_UNITS && v < 0)
                     add(f.id, inst, "negative", "${f.unit} can't be negative here.", listOf(f.id))
-                if (f.unit == "psig" && v < -14.7)
-                    add(f.id, inst, "below_vacuum", "Below -14.7 psig is more than a perfect vacuum. Check the value.", listOf(f.id))
+                if (f.unit == "psig" && v < vacuum - VACUUM_TOLERANCE_PSI)
+                    add(f.id, inst, "below_vacuum", "Below ${"%.1f".format(vacuum)} psig is more than a perfect vacuum at this site's elevation. Check the value.", listOf(f.id))
             }
         }
         return out.distinctBy { it.key }

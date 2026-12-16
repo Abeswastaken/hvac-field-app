@@ -308,7 +308,8 @@ STATIC_HOOKUP = ("Manometer: zero it first. One hose = one port: hose on the + p
 
 STATIC_STEPS = ("Steps: 1) Fan at the speed you are checking; filters in, panels on. 2) 3/8 in. ports in the duct just "
                 "outside the unit (rooftop: above the curb); never near heat strips or into the coil / drain pan. "
-                "3) Zero, read each port, write it with its sign. 4) Plug the holes.")
+                "3) Zero, read each port, write it with its sign. If both unit ports read the same sign, TESP is the "
+                "difference, not the sum. 4) Plug the holes.")
 STATIC_READ = ("Over rated? The biggest share is the problem: compare filter and coil drop with the budget (training sheet: "
                "filter 20%, coil 40%, ducts 40% of rated; NCI commercial: filter 20%, coil 30%), then P(return) vs "
                "P(supply) for the restricted side.")

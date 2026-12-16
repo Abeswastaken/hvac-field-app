@@ -336,12 +336,18 @@
   {
    "id": "A7-compressor",
    "topic": "Hermetic compressor megohm guidance",
-   "value": "Copeland (AE4-1294, as quoted by HVAC School): readings as low as 0.5 megohm to ground are acceptable. Never hipot/megger or start a compressor under vacuum (Copeland). Fluke uses 500 VDC test voltage for compressor IR tests.",
+   "value": "Copeland AE4-1294 R1: 1,000 ohms per volt is probably acceptable; Copeland sets 0.5 megohm as the limit before a compressor is condemned. Installed compressor: 0.5-20 megohm = clean the system (filter, oil change); 20-50 megohm = OK, trend if desired; below 0.5 megohm = condemn. A single reading cannot condemn a compressor. Never hipot/megger or start a compressor under vacuum (Copeland AE4-1303, Fluke). Fluke uses 500 VDC test voltage for compressor IR tests.",
    "unit": "megohm",
    "conditions": "Hermetic/semi-hermetic compressors, terminals clean and above dewpoint; refrigerant and oil in the shell lower readings versus dry motors. Trend readings over time rather than relying on one value.",
-   "status": "secondary",
-   "notes": "AE4-1294 itself could not be read (only on Scribd), so the 0.5 megohm figure is secondary. Fluke's article applies the generic IEEE '1 megohm + 1 megohm per kV' rule and notes submerged motors 'may need to use lower values as recommended by the manufacturer' - i.e., hermetic compressors can legitimately read below generic motor minimums. Danfoss/Bitzer guidance not checked.",
+   "status": "verified",
+   "notes": "AE4-1294 R1 read on Copeland's site 2026-12-15 (accuracy audit ELEC-1). The earlier paraphrase 'readings as low as 0.5 megohm are acceptable' (HVAC School) overstates it: 0.5 megohm is the condemn line. Figure 1's arrows did not survive text extraction; 0.5-20 and 20-50 megohm are read as the installed-compressor outcomes because the bulletin says a new compressor needs no clean-up 'so long as the megohm reading is above 0.5'. The bulletin gives no test voltage. Fluke's article applies the generic IEEE '1 megohm + 1 megohm per kV' rule and notes submerged motors 'may need to use lower values as recommended by the manufacturer'. Danfoss/Bitzer guidance not checked.",
    "sources": [
+    {
+     "title": "AE4-1294 R1: Megohm Values of Copeland Compressors (June 2024)",
+     "publisher": "Copeland",
+     "url": "https://webapps.copeland.com/online-product-information/Publication/LaunchPDF?Index=aeb&PDF=AE4-1294_R1.pdf",
+     "quote": "'Megohm values equal to or greater than 1000 ohms per volt are probably acceptable.' 'for simplicity, Copeland has set the limit at 0.5 megohms before a compressor is condemned.' 'a single megohm reading cannot be used to condemn a compressor' Figure 1: '0.5-20 Megohm Clean System (Filter, Oil Change, Etc.)'; '20-50 Megohm O.K.'; '< 0.5 Megohm Condemn'."
+    },
     {
      "title": "Scroll Compressor Pump Down, Megohm Test & Fusite Terminals (Oct 2, 2023)",
      "publisher": "HVAC School (Bryan Orr)",
@@ -1000,13 +1006,19 @@
    "unit": "deg C / % RH",
    "conditions": "ASHRAE Thermal Guidelines for Data Processing Environments, 5th edition (2021), reference card Table 2.1/2.2.",
    "status": "verified",
-   "notes": "Read from ASHRAE's own Spanish-translation reference card (English card not retrieved). At ~1,524 m (5,000 ft) the guideline's altitude derating of the allowable upper dry-bulb limit may apply - the derating rule was not verified here; check the book.",
+   "notes": "Read from ASHRAE's own Spanish-translation reference card (English card not retrieved). At ~1,524 m (5,000 ft) the guideline's altitude derating of the allowable upper dry-bulb limit may apply - the derating rule was read 2026-12-15 in IBM's reproduction of the ASHRAE table (secondary): 1 C (1.8 F) per 300 m (984 ft) above 900 m (2,953 ft), so about 29.9 C (85.9 F) at 1,524 m (5,000 ft). The ASHRAE book itself not read.",
    "sources": [
     {
      "title": "2021 ASHRAE Thermal Guidelines for Data Processing Environments, 5th Ed. - Reference Card (Spanish translation)",
      "publisher": "ASHRAE",
      "url": "https://www.ashrae.org/file%20library/technical%20resources/bookstore/supplemental%20files/00-reference-card---spanish-translation.pdf",
      "quote": "Recommended: \"–9°C DP a 15°C DP y 70% hrn o 50% hrn\", 18 a 27 °C. A1: \"A1 15 a 32\", \"–12°C DP y 8% hr\", \"a 17°C DP y 80% hrk\"; \"20°C en una hora y no más de 5°C en cualquier período de tiempo de 15 minutos.\""
+    },
+    {
+     "title": "Environmental design criteria (ASHRAE classes, Tables 1 and 2)",
+     "publisher": "IBM Documentation (reproduces the ASHRAE thermal guideline tables)",
+     "url": "https://www.ibm.com/docs/P9ESS/p9ebe/p9ebe_tempandhumiditydesign.htm",
+     "quote": "A1 allowable '15°C - 32°C (59°F - 90°F)'. Table 2, Note 1: 'derate maximum allowable dry-bulb temperature 1°C (1.8°F) per 300 m (984 ft) above 900 m (2953 ft)'."
     }
    ],
    "origin": "research pass 2026-12 (web sources read by fetch tool; quotes as captured)"
@@ -2443,7 +2455,7 @@
   {
    "id": "D13",
    "topic": "EPA refrigerant leak repair: Section 608 (ODS) and AIM Act ER&R (HFC) as of late 2026",
-   "value": "(a) Section 608, 40 CFR 82.157: applies to appliances with a full charge of 50 lb or more of ODS (Class I/II) refrigerant (50-lb applicability as of April 10, 2020). Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling and other appliances 10%. Repair within 30 days of adding refrigerant (120 days if an industrial process shutdown is required). (b) AIM Act ER&R, 40 CFR 84.106: applies as of January 1, 2026, to appliances with a full charge of 15 lb or more of an HFC, or of a substitute with GWP greater than 53. Excludes the residential and light commercial AC/heat pump subsector and appliances containing only ODS. Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling, refrigerated transport and other appliances 10%. Repair within 30 days (120 days with an industrial process shutdown). Leak inspections: commercial and IPR 500 lb or more quarterly; commercial and IPR 15 to under 500 lb annually; comfort cooling and other annually. Full-charge determination and recordkeeping by January 1, 2026 (or at installation). Chronically leaking appliance reports due March 1 of the following year. Automatic leak detection: commercial refrigeration and IPR with 1,500 lb or more. Installed on or after Jan 1, 2026: ALD at installation or within 30 days. Installed Jan 1, 2017 through Dec 31, 2025: ALD by January 1, 2027. Annual audit/calibration. Direct systems detect 10 ppm and alert at 100 ppm. Indirect systems alert at a loss of 50 lb or 10% of full charge, whichever is less.",
+   "value": "(a) Section 608, 40 CFR 82.157: applies to appliances with a full charge of 50 lb or more of ODS (Class I/II) refrigerant (50-lb applicability as of April 10, 2020). Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling and other appliances 10%. Repair within 30 days of adding refrigerant (120 days if an industrial process shutdown is required). (b) AIM Act ER&R, 40 CFR 84.106: applies as of January 1, 2026, to appliances with a full charge of 15 lb or more of an HFC, or of a substitute with GWP greater than 53. Excludes the residential and light commercial AC/heat pump subsector and appliances containing only ODS. Thresholds: commercial refrigeration 20%, industrial process refrigeration 30%, comfort cooling, refrigerated transport and other appliances 10%. Repair within 30 days (120 days with an industrial process shutdown). Leak inspections (84.106(g)), only after an appliance exceeds its leak-rate threshold: commercial and IPR 500 lb or more quarterly until four quarters in a row without excess leakage; commercial and IPR 15 to under 500 lb, and comfort cooling and other, annually until one year without it; not required where an automatic leak detection system audited or calibrated annually monitors the appliance. Full-charge determination and recordkeeping by January 1, 2026 (or at installation). Chronically leaking appliance reports due March 1 of the following year. Automatic leak detection: commercial refrigeration and IPR with 1,500 lb or more. Installed on or after Jan 1, 2026: ALD at installation or within 30 days. Installed Jan 1, 2017 through Dec 31, 2025: ALD by January 1, 2027. Annual audit/calibration. Direct systems detect 10 ppm and alert at 100 ppm. Indirect systems alert at a loss of 50 lb or 10% of full charge, whichever is less.",
    "unit": "% annual leak rate; lb; dates",
    "conditions": "Federal rules only; state rules (e.g., Colorado Regulation 22 or similar) not researched. ER&R final rule published Oct 11, 2024 (89 FR 82682).",
    "status": "verified",
@@ -2513,8 +2525,18 @@
    "unit": "V AC (phase-to-phase)",
    "conditions": "ACH580 family (flyer, Rev D 2023). ACS580 flyer gives 380-480 V +10%/-15% only. 525-600 V not in the sources read.",
    "status": "verified",
-   "notes": "This is a flyer, not the hardware manual's 'Electrical power network specification' table, which I couldn't reach (manualslib blocked the session; ABB library PDFs were cut off at about page 60). Arithmetic, not quoted: 208 V -15% = 176.8 V, 240 V +10% = 264 V, 380 V -15% = 323 V, 480 V +10% = 528 V.",
+   "notes": "The ACH580-01 hardware manual's table now read (2026-12-15, manualslib copy p. 286) and agrees with the flyer; it also lists 525-600 V (-6 drives) +10%/-15%. This is a flyer, not the hardware manual's 'Electrical power network specification' table, which I couldn't reach (manualslib blocked the session; ABB library PDFs were cut off at about page 60). Arithmetic, not quoted: 208 V -15% = 176.8 V, 240 V +10% = 264 V, 380 V -15% = 323 V, 480 V +10% = 528 V.",
    "sources": [
+    {
+     "title": "ACH580-01 Hardware Manual (manualslib copy)",
+     "publisher": "ABB",
+     "url": "https://www.manualslib.com/manual/2936072/Abb-Ach580-01.html?page=287",
+     "doc_number": "not visible",
+     "revision": "not visible",
+     "hosted_by": "manualslib.com (stored copy)",
+     "page": "Technical data, Electrical power network specification (manualslib pp. 286-287)",
+     "quote": "ACH580-01-xxxx-2 drives: Input voltage range 3~ 208...240 V AC +10%...-15%. ACH580-01-xxxx-4 drives: Input voltage range 3~ 380...480 V AC +10%...-15%. ACH580-01-xxxx-6 drives: Input voltage range 3~ 525...600 V AC +10%...-15%."
+    },
     {
      "title": "ABB drives for HVACR ACH580, 0.75 to 500 kW (flyer), 3AUA0000212776 Rev D, 12.9.2023",
      "publisher": "ABB",
@@ -2537,8 +2559,18 @@
    "unit": "Hz",
    "conditions": "Brochure/product-page level; the hardware manual's table was not read",
    "status": "conflicting",
-   "notes": "Phase 2: the 47-63 Hz figure phase 1 recalled is now read in the ACS580-01 hardware manual (manualslib copy). The ACH580-01 hardware manual itself was not read. Still conflicting between ABB documents; irrelevant on a utility 60 Hz supply, matters only on generator power. Phase 1 note: The three ABB documents give slightly different lower limits (47.5 or 48 Hz). All cover a 60 Hz US supply with margin. The hardware manual figure, possibly 47-63 Hz from memory, is NOT verified.",
+   "notes": "2026-12-15: the ACH580-01 hardware manual (manualslib copy p. 287) gives 47 to 63 Hz, the same as the ACS580-01 manual. Phase 2: the 47-63 Hz figure phase 1 recalled is now read in the ACS580-01 hardware manual (manualslib copy). The ACH580-01 hardware manual itself was not read. Still conflicting between ABB documents; irrelevant on a utility 60 Hz supply, matters only on generator power. Phase 1 note: The three ABB documents give slightly different lower limits (47.5 or 48 Hz). All cover a 60 Hz US supply with margin. The hardware manual figure, possibly 47-63 Hz from memory, is NOT verified.",
    "sources": [
+    {
+     "title": "ACH580-01 Hardware Manual (manualslib copy)",
+     "publisher": "ABB",
+     "url": "https://www.manualslib.com/manual/2936072/Abb-Ach580-01.html?page=287",
+     "doc_number": "not visible",
+     "revision": "not visible",
+     "hosted_by": "manualslib.com (stored copy)",
+     "page": "Technical data, Electrical power network specification (manualslib pp. 286-287)",
+     "quote": "47 to 63 Hz. This is indicated in the type designation label as typical input frequency level f1 (50/60 Hz)."
+    },
     {
      "title": "ACH580 flyer 3AUA0000212776 Rev D",
      "publisher": "ABB",
@@ -2606,10 +2638,20 @@
    "topic": "ABB ACH580/ACS580 allowed input voltage imbalance",
    "value": "ABB: max +/-3% of nominal phase-to-phase input voltage.",
    "unit": "% of nominal phase-to-phase input voltage",
-   "conditions": "Read in the ACH580-31 / ACQ580-31 208/230 V ULH hardware manual supplement, Electrical power network specification; the research also lists ACS580-01. The ACH580-01 hardware manual itself was not read for this figure.",
+   "conditions": "Read in the ACH580-01 hardware manual and the ACH580-31 / ACQ580-31 208/230 V ULH hardware manual supplement, Electrical power network specification; the research also lists ACS580-01.",
    "status": "verified",
-   "notes": "Phase 2: confirms the figure phase 1 expected. Phase 1 note: The figure is in the hardware manual's Technical data > Electrical power network specification, which I couldn't reach: manualslib blocked the session, manualshive returned a bot-check page, and ABB-hosted PDFs were cut off at about page 56-60. Neither flyer nor the QISGs give it. Check the manual (ACH580-01 HW manual 3AXD50000044839, ACS580-01 HW manual 3AXD50000044794) before using it.",
+   "notes": "2026-12-15: now read in the ACH580-01 hardware manual itself (manualslib copy p. 287), same figure. Phase 2: confirms the figure phase 1 expected. Phase 1 note: The figure is in the hardware manual's Technical data > Electrical power network specification, which I couldn't reach: manualslib blocked the session, manualshive returned a bot-check page, and ABB-hosted PDFs were cut off at about page 56-60. Neither flyer nor the QISGs give it. Check the manual (ACH580-01 HW manual 3AXD50000044839, ACS580-01 HW manual 3AXD50000044794) before using it.",
    "sources": [
+    {
+     "title": "ACH580-01 Hardware Manual (manualslib copy)",
+     "publisher": "ABB",
+     "url": "https://www.manualslib.com/manual/2936072/Abb-Ach580-01.html?page=287",
+     "doc_number": "not visible",
+     "revision": "not visible",
+     "hosted_by": "manualslib.com (stored copy)",
+     "page": "Technical data, Electrical power network specification (manualslib pp. 286-287)",
+     "quote": "Imbalance: Max. ± 3% of nominal phase to phase input voltage"
+    },
     {
      "title": "ACH580-31 and ACQ580-31 Hardware Manual Supplement, 580-31 Series 208/230 V ULH Drive",
      "publisher": "ABB",
@@ -27713,6 +27755,156 @@
     }
    ],
    "origin": "wall-mount-ac build, fetched 2026-12-08"
+  },
+  {
+   "id": "D10b",
+   "topic": "Net oil pressure, Copeland semi-hermetic compressors (oil pressure safety control)",
+   "value": "Normal net oil pressure 1.05-4.2 bar (15.2-60.9 psi) above crankcase pressure. The oil pressure switch trips when the differential stays below 0.63 bar (9.1 psi) for 120 s. OPS1 cut-out 0.63 +/- 0.15 bar, cut-in 0.95 +/- 0.15 bar (about 14 psi); electro-mechanical switch cut-out 0.63 +/- 0.14 bar, cut-in 0.90 +/- 0.1 bar; SENTRONIC+ cut-out 0.55 +/- 0.1 bar, cut-in 0.9 +/- 0.1 bar, delay 120 +/- 15 s.",
+   "unit": "bar / psi (net oil pressure)",
+   "conditions": "Copeland semi-hermetic reciprocating compressors with oil pumps (DLH, D2-D8 in the document's tables); Application Engineering Europe. 1 bar = 14.504 psi. Other makes (Bitzer, Carlyle) not checked.",
+   "status": "verified",
+   "notes": "Read 2026-12-15 through a fetch tool on Copeland's own media site (accuracy audit ELEC-1, Duet sweep). Its normal band replaces the 1970 Refrigeration Manual's '30 to 40 psi' (D10); both put the floor at about 9-10 psi.",
+   "sources": [
+    {
+     "title": "Oil Pressure Safety Control for Semi-Hermetics, Technical Information D7.8.1/0704-0705/E (Jul-05)",
+     "publisher": "Copeland (Application Engineering Europe)",
+     "url": "https://media.copeland.com/af2a4d25-e3a9-4834-ae22-b16b01043bc8/EN_TI_D070801_OilPressureSafety.pdf",
+     "quote": "'Normal oil pressure is between 1.05 and 4.2 bar higher than crankcase pressure.' 'If the differential is lower than 0.63 Bar, the oil pressure switch should trip.' '...the compressor will be stopped after a 120 seconds delay.' OPS1: 'Cut-in pressure (fixed) 0,95 bar +/- 0,15 bar'; 'Cut-out pressure (fixed) 0,63 bar +/- 0,15 bar'."
+    }
+   ],
+   "origin": "accuracy audit 2026-12-15 (Duet finding ELEC-1, re-read by Claude)"
+  },
+  {
+   "id": "VA-16VAC25-50-440",
+   "topic": "Automatic low-water fuel cutoffs on steam boilers (a state rule)",
+   "value": "Automatically fired, unattended steam or vapor system boilers shall be equipped with at least two automatic low-water fuel cutoffs; the lower one causes safety shutdown and lockout (its manual reset may be built in). Miniature boilers excepted. Paragraph A sets no input threshold.",
+   "unit": null,
+   "conditions": "Virginia boiler and pressure vessel rules. Other states differ; many exempt private residences. Colorado's rules not checked; ASME CSD-1 not read (paywalled).",
+   "status": "verified",
+   "notes": "Read 2026-12-15 through a fetch tool (accuracy audit BOIL-1), which summarized paragraph A instead of quoting it whole; Duet's read of the same paragraph agrees. The 400,000 Btu/h figure in this section is in paragraph D (forced-circulation coil or water-tube boilers).",
+   "sources": [
+    {
+     "title": "16VAC25-50-440. Automatic low-water fuel cutoff and/or water-feeding device.",
+     "publisher": "Virginia Administrative Code (Safety and Health Codes Board)",
+     "url": "https://law.lis.virginia.gov/admincode/title16/agency25/chapter50/section440/",
+     "quote": "Paragraph A (as read): automatically fired, unattended steam or vapor system boilers 'shall be equipped with at least two automatic low-water fuel cutoffs'; miniature boilers excepted; the lower cutoff causes safety shutdown and lockout."
+    }
+   ],
+   "origin": "accuracy audit 2026-12-15 (Duet finding BOIL-1, re-read by Claude)"
+  },
+  {
+   "id": "B7-glide",
+   "topic": "Which saturation temperature to use with a glide (zeotropic) blend",
+   "value": "Reference condensing temperature: the mean of bubble and dew. Superheat from the dew temperature; subcooling from the bubble temperature.",
+   "unit": "F",
+   "status": "verified",
+   "conditions": "Honeywell implementation guidelines for Solstice L40X (R-455A), Commercial Refrigeration Europe, (c) 2020; stated for condenser design and controller settings. The app applies the mean to the field condenser split and approach.",
+   "notes": "Read 2026-12-16 (open item M1). The guide warns that sizing on the dew point leads to oversized condensers. Glide at 250 psig and 5,000 ft from the app's tables: R-407C 8.7 F, R-448A 9.1 F, R-449A 8.5 F, R-454B 2.7 F, R-404A 0.6 F, R-410A 0.2 F.",
+   "sources": [
+    {
+     "title": "Solstice L40X (R-455A) Implementation Guidelines",
+     "publisher": "Honeywell",
+     "url": "https://pages2.honeywell.com/rs/828-DHL-685/images/How-To-Manage-and-Take-Advantage-of-Refrigerant-Glide.pdf",
+     "quote": "'Reference condensing temperature should be the mean of bubble and dew temperature.' Superheat 'should be evaluated based on the dew temperature'; subcooling 'should be evaluated based on the bubble temperature.'"
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M1)"
+  },
+  {
+   "id": "C8-co2",
+   "topic": "CO2 and O2 in flue gas are tied by the fuel",
+   "value": "CO2 = CO2max x (20.9 - O2) / 20.9 (complete combustion, dry basis). CO2max, calculated for stoichiometric burning in dry air: methane (natural gas) 11.7%, propane 13.7%.",
+   "unit": "% (dry)",
+   "status": "verified",
+   "conditions": "CO2max values are calculated, not quoted; real natural gas with ethane runs slightly higher than methane.",
+   "notes": "Read 2026-12-16 (open item M3). The Testo 310 brochure lists CO2 as 'calculated', range 0 to CO2max, with natural gas, propane and oil among its fuels: the CO2 shown depends on the fuel set on the analyzer. Testo's typical natural gas table (C8) gives O2 and CO2 ranges that don't fully agree for sealed combustion 90+ (O2 5-7% is CO2 7.8-8.9%).",
+   "sources": [
+    {
+     "title": "testo 310 Residential Combustion Analyzer (brochure)",
+     "publisher": "Testo",
+     "url": "https://www.cochranesupply.com/media/assets/product/documents/Testo/0563 3110 01.pdf",
+     "quote": "CO2: range 0 - CO2 max, 'calculated'. Fuels: natural gas, propane, fuel oil 2, bio heat 5, wood."
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M3)"
+  },
+  {
+   "id": "C2-gas-value",
+   "topic": "Gas heating value at altitude and clocking the meter",
+   "value": "Get the gas heating value from the supplier; some suppliers derate their gas at altitude, and orifices are then chosen from that Btu content and the altitude. Input (Btu/h) = heating value (Btu/cu ft) x 3,600 / seconds per cu ft. Carrier 58CVA: input within +/-2% of the rating plate input.",
+   "unit": "Btu/h",
+   "status": "verified",
+   "conditions": "Goodman GMS8 and Carrier 58CVA installation instructions (manualslib copies). Other makers not checked.",
+   "notes": "Read 2026-12-16 (open item M24). The Front Range utility's own heating value was not looked up.",
+   "sources": [
+    {
+     "title": "Goodman GMS8 Installation & Operating Instructions (manualslib copy), p. 18",
+     "publisher": "Goodman",
+     "url": "https://www.manualslib.com/manual/738470/Goodman-Gms8.html?page=18",
+     "quote": "'Contact your local gas utility for the heating value of the gas.' Some suppliers derate their gas at altitude; then select the orifice from the derated Btu content and the altitude. Input = heating value x 3,600 / seconds per cu ft; 90,000 Btu/h at 6,000 ft corrects to 68,400."
+    },
+    {
+     "title": "Carrier 58CVA Installation, Start-Up, Operating and Service Instructions (manualslib copy), p. 29",
+     "publisher": "Carrier",
+     "url": "https://www.manualslib.com/manual/1185525/Carrier-58cva.html?page=29",
+     "quote": "'Obtain average yearly gas heat value (at installed altitude) from local gas supplier.' 'Furnace input rate must be within +/-2 percent of furnace rating plate input.'"
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M24)"
+  },
+  {
+   "id": "MR-detector",
+   "topic": "Refrigerant detector in a refrigeration machinery room",
+   "value": "Machinery rooms shall contain a refrigerant detector with an audible and visual alarm, placed (or its sampling tube placed) where leaked refrigerant would concentrate; the alarm acts at no more than the refrigerant's TLV-TWA (OEL) from the mechanical code.",
+   "unit": "ppm",
+   "status": "secondary",
+   "conditions": "IBC 908.6 text as adopted in Massachusetts 780 CMR 908.6 (justia copy). IMC chapter 11 and ASHRAE 15 were not read; the jurisdiction's adopted mechanical code governs.",
+   "notes": "Read 2026-12-16 (open item M29). Testing interval: University of Washington EH&S design standard (August 2026), a facility policy, not code: 'Gas detection systems are critical life safety controls and shall be tested annually'; sensors calibrated at the maker's recommended frequency at a minimum.",
+   "sources": [
+    {
+     "title": "780 CMR 908.6 (Massachusetts State Building Code)",
+     "publisher": "Commonwealth of Massachusetts (justia copy)",
+     "url": "https://regulations.justia.com/states/massachusetts/780-cmr/chapter-9/section-908/subsection-908-6",
+     "quote": "'Machinery rooms shall contain a refrigerant detector with an audible and visual alarm.'"
+    },
+    {
+     "title": "Refrigeration Machinery Room Design and Construction (EH&S design standard), August 2026",
+     "publisher": "University of Washington Facilities",
+     "url": "https://facilities.uw.edu/files/media/uwf-ds-eh-and-s-refrigeration-machinery-room-design-and-construction.pdf",
+     "quote": "'Gas detection systems are critical life safety controls and shall be tested annually.'"
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M29)"
+  },
+  {
+   "id": "B5-tesp-sign",
+   "topic": "Total external static pressure: adding vs subtracting the port readings",
+   "value": "TESP is the pressure difference across the unit: outlet (supply side) minus inlet (return side). With the inlet negative and the outlet positive, as normal, that equals adding the two readings and ignoring signs.",
+   "unit": "in. w.c.",
+   "status": "conflicting",
+   "conditions": "Fieldpiece and measureQuick add the absolute values; HVAC School finds the difference. They agree whenever the inlet reads negative; only the difference stays right when both read positive.",
+   "notes": "Read 2026-12-16 (open item M36). The app computes outlet minus inlet and flags a negative TESP (hoses or ports swapped).",
+   "sources": [
+    {
+     "title": "Measuring HVAC Total External Static Pressure with a Digital Manometer",
+     "publisher": "Fieldpiece",
+     "url": "https://www.fieldpiece.com/?p=118130",
+     "quote": "Take the absolute value of each port reading and add them."
+    },
+    {
+     "title": "Total External Static Pressure (TESP)",
+     "publisher": "measureQuick",
+     "url": "https://support.measurequick.com/portal/en/kb/articles/total-external-static-pressure",
+     "quote": "Absolute value of the return static plus absolute value of the supply static; return normally negative."
+    },
+    {
+     "title": "Total External Static Pressure (TESP): A Basic Review (2021)",
+     "publisher": "HVAC School",
+     "url": "https://hvacrschool.com/total-external-static-pressure-tesp-a-basic-review/",
+     "quote": "'find the difference between the positive static pressure and negative static pressure'"
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M36)"
   }
  ]
 }

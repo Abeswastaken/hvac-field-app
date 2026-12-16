@@ -152,6 +152,13 @@
    "per_instance_of": "compressor"
   },
   {
+   "key": "crankcase_heater_v",
+   "label": "Crankcase heater rated voltage",
+   "type": "number",
+   "unit": "V",
+   "per_instance_of": "compressor"
+  },
+  {
    "key": "cfm_fla",
    "label": "Outdoor fan FLA",
    "type": "number",
@@ -440,6 +447,7 @@
     "cl_drier_drop",
     "cl_psig",
     "cl_sat",
+    "cl_sat_mid",
     "cl_temp",
     "cl_sc",
     "cl_target_sc",
@@ -514,7 +522,7 @@
     "cr_leak_found",
     "cr_leak_repaired"
    ],
-   "description": "EPA: Section 608 leak repair applies to 50 lb+ ODS appliances; AIM Act 40 CFR 84.106 applies from Jan 1, 2026 to 15 lb+ HFC (or GWP > 53 substitute) appliances. Thresholds 20% commercial refrigeration / 30% industrial process / 10% comfort cooling; repair within 30 days. The app records adds so a leak rate can be calculated.",
+   "description": "EPA: Section 608 leak repair applies to 50 lb+ ODS appliances; AIM Act 40 CFR 84.106 applies from Jan 1, 2026 to 15 lb+ HFC (or GWP > 53 substitute) appliances, except the residential and light commercial AC and heat pump subsector (84.106(a)(3)(ii)); check whether this unit falls in it. Thresholds 20% commercial refrigeration / 30% industrial process / 10% comfort cooling; repair within 30 days. The app records adds so a leak rate can be calculated.",
    "group": "Refrigerant circuit",
    "repeat": {
     "label": "Circuit",
@@ -643,6 +651,7 @@
    ],
    "fields": [
     "eh_kw",
+    "eh_rated_v",
     "eh_v",
     "eh_a_total",
     "eh_a_expected",
@@ -1401,10 +1410,13 @@
    },
    "target": {
     "kind": "relative",
-    "text": "At or below the design ESP from the fan schedule / nameplate. Check whether the fan table already includes filter and accessory (economizer, heat section) drops.",
+    "text": "At or below the design ESP from the fan schedule / nameplate. Check whether the fan table already includes filter and accessory (economizer, heat section) drops. TESP = outlet (supply side) minus inlet (return side). With the inlet negative, as normal, that is the two numbers added, ignoring signs (Fieldpiece, measureQuick, the training sheet). If both read positive, subtract: +0.10 in and +1.20 out is 1.10, not 1.30.",
     "status": "practice",
     "relative_to": "sp_rated",
-    "max_pct": 0
+    "max_pct": 0,
+    "refs": [
+     "B5-tesp-sign"
+    ]
    }
   },
   {
@@ -1707,17 +1719,75 @@
      "air_target_split"
     ]
    },
-   "target": {
-    "kind": "range",
-    "text": "Within +/-3 F of target passes (Title 24 installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. 3 F or more below target after remeasuring: airflow passes but capacity is likely low from another fault.",
-    "status": "secondary",
-    "refs": [
-     "B3",
-     "P2-O2-O2-002"
-    ],
-    "min": -3,
-    "max": 3
-   }
+   "target": [
+    {
+     "when": {
+      "field": "setting:site_elevation_ft",
+      "op": "gte",
+      "value": 2000
+     },
+     "kind": "range",
+     "min": -3,
+     "max": 3,
+     "status": "secondary",
+     "refs": [
+      "B3",
+      "P2-O2-O2-002"
+     ],
+     "text": "Title 24 RA3.2 (2008): within +/-3 F of the target split passes (installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. More than 3 F below target after remeasuring: airflow passes, but capacity is likely low from another fault (charge, etc.). The table has no altitude correction. At the same temperature, air at 2,000 ft is about 7% thinner (about 17% at 5,000 ft), so the same airflow moves less air by weight and the split runs higher, by up to about 4 F on a 20 F split at 5,000 ft. A deviation here is a prompt to check airflow, not a verdict.",
+     "bands": [
+      {
+       "severity": "watch",
+       "text": "More than 3 F below target: airflow passes; check capacity (charge, etc.)",
+       "max": -3,
+       "max_exclusive": true
+      },
+      {
+       "severity": "ok",
+       "text": "Within +/-3 F of target",
+       "min": -3,
+       "max": 3
+      },
+      {
+       "severity": "watch",
+       "text": "More than 3 F above target: low airflow likely (sea-level table; confirm airflow)",
+       "min": 3,
+       "min_exclusive": true
+      }
+     ]
+    },
+    {
+     "kind": "range",
+     "min": -3,
+     "max": 3,
+     "status": "secondary",
+     "refs": [
+      "B3",
+      "P2-O2-O2-002"
+     ],
+     "text": "Title 24 RA3.2 (2008): within +/-3 F of the target split passes (installer tolerance; HERS raters use +/-4 F). More than 3 F above target: low airflow. More than 3 F below target after remeasuring: airflow passes, but capacity is likely low from another fault (charge, etc.).",
+     "bands": [
+      {
+       "severity": "watch",
+       "text": "More than 3 F below target: airflow passes; check capacity (charge, etc.)",
+       "max": -3,
+       "max_exclusive": true
+      },
+      {
+       "severity": "ok",
+       "text": "Within +/-3 F of target",
+       "min": -3,
+       "max": 3
+      },
+      {
+       "severity": "alert",
+       "text": "More than 3 F above target: low airflow",
+       "min": 3,
+       "min_exclusive": true
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "ra_rh",
@@ -2179,7 +2249,7 @@
   },
   {
    "id": "cc_split",
-   "label": "Condenser split (SCT - entering air)",
+   "label": "Condenser split (SCT midpoint - entering air)",
    "type": "computed",
    "unit": "F",
    "short_label": "Cond split",
@@ -2191,16 +2261,17 @@
    "compute": {
     "fn": "difference",
     "args": [
-     "cl_sat",
+     "cl_sat_mid",
      "cc_air_in"
     ]
    },
    "target": {
     "kind": "manufacturer",
-    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F.",
+    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F. SCT here is the midpoint of the dew and bubble temperatures at the liquid line pressure (Honeywell: a glide blend's reference condensing temperature is the mean of bubble and dew). It matches bubble within 0.3 F on R-410A, R-404A, R-32 and R-22; at 250 psig and 5,000 ft it is about 4 F above bubble on R-407C, R-448A and R-449A (glide 8.5-9.1 F) and 1.4 F on R-454B. Subcooling still uses bubble.",
     "status": "secondary",
     "refs": [
-     "B7"
+     "B7",
+     "B7-glide"
     ],
     "min": 10,
     "max": 30,
@@ -2549,14 +2620,16 @@
   },
   {
    "id": "cp_a_pct_rla",
-   "label": "Compressor amps, % of RLA",
+   "label": "Compressor amps, % of RLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "cp_a_l1",
+     "cp_a_l2",
+     "cp_a_l3",
      "cp_rla"
     ]
    },
@@ -2797,13 +2870,33 @@
    ],
    "target": {
     "kind": "min",
-    "text": "Copeland (AE4-1294, as quoted): readings as low as 0.5 Mohm to ground are acceptable on hermetic compressors. Generic motor rules (IEEE 43: 5 Mohm, random-wound < 1 kV) do not fit refrigerant-cooled motors.",
-    "status": "secondary",
+    "min": 0.5,
+    "status": "verified",
     "refs": [
      "A7-compressor",
      "A7-IEEE43"
     ],
-    "min": 0.5
+    "text": "Copeland AE4-1294 R1: 0.5 Mohm is the limit before a compressor is condemned (rounded up from 1,000 ohms per volt). Installed compressor: 0.5-20 Mohm = clean the system (filter-drier, oil change); 20-50 Mohm = OK, trend the readings. One reading alone does not condemn a compressor. Generic motor rules (IEEE 43: 5 Mohm, random-wound < 1 kV) do not fit refrigerant-cooled motors.",
+    "bands": [
+     {
+      "severity": "alert",
+      "max": 0.5,
+      "max_exclusive": true,
+      "text": "Below 0.5 Mohm: Copeland's condemn limit. Remove the terminal bars, check terminal torque, clean the terminals and re-test (never under vacuum) before condemning"
+     },
+     {
+      "severity": "watch",
+      "min": 0.5,
+      "max": 20,
+      "max_exclusive": true,
+      "text": "0.5-20 Mohm on an installed compressor: Copeland says clean the system (filter-drier, oil change); trend the readings"
+     },
+     {
+      "severity": "ok",
+      "min": 20,
+      "text": "20 Mohm or more"
+     }
+    ]
    },
    "help": "Fluke tests compressors at 500 VDC.",
    "safety": "Never megger (or start) a compressor while the system is under vacuum (Copeland)."
@@ -2885,7 +2978,7 @@
   },
   {
    "id": "cp_cc_expected",
-   "label": "Expected heater amps (watts / volts)",
+   "label": "Expected heater amps (at the supply voltage)",
    "type": "computed",
    "unit": "A",
    "decimals": 2,
@@ -2899,12 +2992,13 @@
      "asset:crankcase_heater_w",
      "pw_v_l1_l2",
      1,
-     "W"
+     "W",
+     "asset:crankcase_heater_v|pw_v_l1_l2"
     ]
    },
    "target": {
     "kind": "info",
-    "text": "Ohm's law estimate using the unit supply voltage (enter the heater's own voltage if it differs). Example (unverified arithmetic): 90 W at 240 V is about 0.38 A. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
+    "text": "Ohm's law at the supply voltage, scaled from the heater's rated voltage (power goes with voltage squared): 90 W rated at 240 V is about 0.38 A on 240 V and 0.33 A on 208 V. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
     "status": "unverified",
     "refs": [
      "A10"
@@ -3149,14 +3243,16 @@
   },
   {
    "id": "cfm_a_pct",
-   "label": "Outdoor fan amps, % of FLA",
+   "label": "Outdoor fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "cfm_a_l1",
+     "cfm_a_l2",
+     "cfm_a_l3",
      "cfm_fla"
     ]
    },
@@ -3221,7 +3317,8 @@
     "field": "cfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "cfm_cap_dev",
@@ -3382,14 +3479,16 @@
   },
   {
    "id": "sfm_a_pct",
-   "label": "Supply fan amps, % of FLA",
+   "label": "Supply fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "sfm_a_l1",
+     "sfm_a_l2",
+     "sfm_a_l3",
      "sfm_fla"
     ]
    },
@@ -3454,7 +3553,8 @@
     "field": "sfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "sfm_cap_dev",
@@ -3623,13 +3723,15 @@
    "label": "Electric heat rating",
    "type": "number",
    "unit": "kW",
-   "asset_link": "aux_heat_kw"
+   "asset_link": "aux_heat_kw",
+   "short_label": "Heater kW"
   },
   {
    "id": "eh_v",
    "label": "Voltage at heater (energized)",
    "type": "number",
-   "unit": "V"
+   "unit": "V",
+   "short_label": "Heater V"
   },
   {
    "id": "eh_a_total",
@@ -3641,7 +3743,7 @@
   },
   {
    "id": "eh_a_expected",
-   "label": "Expected amps (kW x 1000 / V, single phase)",
+   "label": "Expected heater amps (at the measured voltage)",
    "type": "computed",
    "unit": "A",
    "decimals": 1,
@@ -3651,12 +3753,13 @@
      "eh_kw",
      "eh_v",
      "asset:phase",
-     "kW"
+     "kW",
+     "eh_rated_v|eh_v"
     ]
    },
    "target": {
     "kind": "info",
-    "text": "Ohm's law. Three-phase: kW x 1000 / (V x 1.732). Rated kW is usually at a stated voltage; amps scale with voltage.",
+    "text": "Resistive heater: power goes with voltage squared, so amps = rated kW x 1000 x (V / V rated)^2 / V (three phase: / (V x 1.732)). Example: 10 kW rated at 240 V draws about 36 A on 208 V, not 48 A. Without a rated voltage the kW is taken at the measured voltage.",
     "status": "practice"
    }
   },
@@ -4195,6 +4298,32 @@
    "show_if": {
     "field": "wm_lead_lag",
     "op": "not_empty"
+   }
+  },
+  {
+   "id": "eh_rated_v",
+   "label": "Heater rated voltage (the voltage of the kW rating)",
+   "short_label": "Heater rated V",
+   "type": "number",
+   "unit": "V",
+   "decimals": 0,
+   "help": "Heater kits list kW at a voltage, often 240 V (and again at 208 V). Leave blank if the kW is rated at the measured voltage."
+  },
+  {
+   "id": "cl_sat_mid",
+   "label": "Saturated condensing temp (midpoint, for the split)",
+   "short_label": "SCT mid",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "cl_psig",
+     "mid",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
    }
   }
  ],
@@ -4782,7 +4911,22 @@
       "pt_amps": "high"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     },
     {
      "label": "TXV bulb lost charge",
@@ -4794,7 +4938,22 @@
       "pt_amps": "low"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     },
     {
      "label": "Poorly insulated TXV bulb",
@@ -4806,7 +4965,22 @@
       "pt_amps": "high"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     }
    ],
    "refs": [
@@ -4949,7 +5123,9 @@
   "WM-BARD-789C-010",
   "WM-MARV-01655-009",
   "WM-MARV-01655-011",
-  "WM-SENS-HEAT"
+  "WM-SENS-HEAT",
+  "B7-glide",
+  "B5-tesp-sign"
  ],
  "status_note": "Normal values by status: verified 32, secondary 13, training_sheet 1, practice 14, unverified 6. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

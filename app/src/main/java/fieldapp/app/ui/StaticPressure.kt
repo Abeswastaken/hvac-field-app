@@ -59,7 +59,7 @@ fun StaticPressureStrip(eng: CheckEngine, inst: Int?, @Suppress("UNUSED_PARAMETE
             tesp?.let { "TESP %.2f in.".format(it) + (pct?.let { p -> " (%.0f%% of rated)".format(p) } ?: "") },
             fd?.let { "filter drop %.2f".format(it) }, cd?.let { "coil drop %.2f".format(it) },
         )
-        Text(if (items.isEmpty()) "Enter the port readings below (supply side +, return side −). TESP = |out| + |in|." else items.joinToString(" · "),
+        Text(if (items.isEmpty()) "Enter the port readings below (supply side +, return side −). TESP = out − in: with in reading −, add the two and ignore signs; if both read +, subtract." else items.joinToString(" · "),
             fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
         Text("Budget of rated TESP (NCI, matches the training sheet): filter 20%, coil 40%, supply 20%, return 20%.", fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

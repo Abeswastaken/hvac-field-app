@@ -191,7 +191,13 @@
     "P2-REFR-CP-005"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-006",
@@ -217,7 +223,13 @@
     "P2-REFR-CP-006"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-007",
@@ -242,7 +254,13 @@
     "P2-REFR-CP-007"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-008",
@@ -268,7 +286,13 @@
     "P2-REFR-CP-008"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-009",
@@ -296,7 +320,13 @@
     "P2-REFR-CP-009"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-010",
@@ -321,7 +351,13 @@
     "P2-REFR-CP-010"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-011",
@@ -345,7 +381,13 @@
     "P2-REFR-CP-011"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-012",
@@ -369,7 +411,13 @@
     "P2-REFR-CP-012"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-013",
@@ -393,7 +441,13 @@
     "P2-REFR-CP-013"
    ],
    "status": "verified",
-   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low."
+   "notes": "Code names read twice, consistent; causes summarized by fetch tool (read once). TRIP (red) = Y demand present but compressor not running; TRIP+ALERT flashing together = control voltage too low.",
+   "models": [
+    "Z*"
+   ],
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-014",
@@ -419,7 +473,10 @@
     "P2-REFR-CP-014"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-015",
@@ -445,7 +502,10 @@
     "P2-REFR-CP-015"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-016",
@@ -471,7 +531,10 @@
     "P2-REFR-CP-016"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-017",
@@ -497,7 +560,10 @@
     "P2-REFR-CP-017"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-018",
@@ -523,7 +589,10 @@
     "P2-REFR-CP-018"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-019",
@@ -549,7 +618,10 @@
     "P2-REFR-CP-019"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-020",
@@ -575,7 +647,10 @@
     "P2-REFR-CP-020"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-021",
@@ -601,7 +676,10 @@
     "P2-REFR-CP-021"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-022",
@@ -624,7 +702,10 @@
     "P2-REFR-CP-022"
    ],
    "status": "secondary",
-   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5."
+   "notes": "Distributor-hosted copy of Emerson bulletin; tables paraphrased by fetch tool on both reads (verbatim refused), consistent between reads. Unused flash counts: green 2, yellow 1/4/5, red 2/4/5.",
+   "scope_keys": [
+    "condensing_unit.compressor_model"
+   ]
   },
   {
    "id": "copeland-cp-025",

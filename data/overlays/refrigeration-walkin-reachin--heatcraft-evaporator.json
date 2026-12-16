@@ -1820,5 +1820,51 @@
   ]
  },
  "description": "Heatcraft unit cooler (evaporator) entries, moved out of refrigeration-walkin-reachin--heatcraft in phase 3 with their text, scope and sources unchanged. Applies when any evaporator's make is Heatcraft; its checks repeat per evaporator. hc-006 and the Beacon II / intelliGen controller entries are also in the condensing unit file (same ids, same text).",
- "status_note": "Entry statuses: verified 70, secondary 8, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the evaporator (unit cooler) only; make, model and controller are read from that unit's data tag (evaporator.make / evaporator.model)."
+ "status_note": "Entry statuses: verified 70, secondary 8, conflicting 1. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch. Phase 3: entries of the evaporator (unit cooler) only; make, model and controller are read from that unit's data tag (evaporator.make / evaporator.model).",
+ "target_overrides": [
+  {
+   "field": "ce_sh",
+   "targets": [
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:application",
+        "op": "in",
+        "value": [
+         "medium_temp",
+         "low_temp"
+        ]
+       },
+       {
+        "any": [
+         {
+          "field": "asset:metering_device",
+          "op": "empty"
+         },
+         {
+          "field": "asset:metering_device",
+          "op": "in",
+          "value": [
+           "txv",
+           "eev"
+          ]
+         }
+        ]
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 6,
+     "max": 10,
+     "severity_when_out": "watch",
+     "status": "verified",
+     "refs": [
+      "P2-REFR-HC-019"
+     ],
+     "text": "Heatcraft unit coolers (H-IM-UC-0626 p. 6): 6-10 F superheat at a 10 F design TD; at higher TDs 12-15 F as required. A minimum compressor suction superheat of 20 F may override this on systems with short line runs."
+    }
+   ]
+  }
+ ]
 }

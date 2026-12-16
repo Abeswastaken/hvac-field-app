@@ -24,7 +24,12 @@ def save(p, d, ea, nl):
 EXCL = {"cb_ambient_co": 3, "gh_flame_ua": 2, "it_inlet_db": 2, "it_inlet_dp": 2, "cp_net_oil": 2, "drv_ambient": 1}
 log = []
 
+# targets C3 must not touch: Lennox SureLight's 0.4 uA is itself the drop-out value (audit GAS-3, apply_audit_fixes.py)
+EXCL_SKIP = {"gh_flame_ua": lambda tg: "lennox_surelight" in json.dumps(tg.get("when"))}
+
 def fix_bands(tid, fid, tg):
+    if fid in EXCL_SKIP and EXCL_SKIP[fid](tg):
+        return
     n = EXCL[fid]
     for b in tg.get("bands", [])[:n]:
         if b.get("max") is not None and not b.get("max_exclusive"):

@@ -150,6 +150,14 @@
    "component": "condensing_unit"
   },
   {
+   "key": "condensing_unit.crankcase_heater_v",
+   "label": "Crankcase heater rated voltage",
+   "type": "number",
+   "unit": "V",
+   "per_instance_of": "compressor",
+   "component": "condensing_unit"
+  },
+  {
    "key": "condensing_unit.cfm_fla",
    "label": "Condenser fan FLA",
    "type": "number",
@@ -752,6 +760,8 @@
     "cl_drier_drop",
     "cl_psig",
     "cl_sat",
+    "cl_sat_mid",
+    "cl_hpc_margin",
     "cl_temp",
     "cl_sc",
     "cl_target_sc",
@@ -1068,6 +1078,7 @@
    "fields": [
     "hpc_type",
     "hpc_setting",
+    "hpc_setting_psig",
     "hpc_receiver",
     "hpc_flood_charge_ok"
    ],
@@ -2491,8 +2502,8 @@
    "target": [
     {
      "kind": "relative",
-     "text": "Fixed orifice / piston: charge to the manufacturer's target superheat for the measured indoor wet bulb and outdoor dry bulb (enter it below). Flag: more than 5 F from that target (California Title 24 RA3.2 installer tolerance; the IOM's tolerance governs).",
-     "status": "verified",
+     "text": "Fixed orifice / capillary tube: charge to the equipment maker's spec; if it gives a target suction superheat, enter it below. Flag: more than 5 F from that target (a soft flag borrowed from the California Title 24 RA3.2 AC installer tolerance; the maker's tolerance governs).",
+     "status": "practice",
      "refs": [
       "B1",
       "B1b"
@@ -2756,7 +2767,7 @@
   },
   {
    "id": "cc_split",
-   "label": "Condenser split (SCT - entering air)",
+   "label": "Condenser split (SCT midpoint - entering air)",
    "type": "computed",
    "unit": "F",
    "short_label": "Cond split",
@@ -2768,16 +2779,17 @@
    "compute": {
     "fn": "difference",
     "args": [
-     "cl_sat",
+     "cl_sat_mid",
      "cc_air_in"
     ]
    },
    "target": {
     "kind": "manufacturer",
-    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F.",
+    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F. SCT here is the midpoint of the dew and bubble temperatures at the liquid line pressure (Honeywell: a glide blend's reference condensing temperature is the mean of bubble and dew). It matches bubble within 0.3 F on R-410A, R-404A, R-32 and R-22; at 250 psig and 5,000 ft it is about 4 F above bubble on R-407C, R-448A and R-449A (glide 8.5-9.1 F) and 1.4 F on R-454B. Subcooling still uses bubble.",
     "status": "secondary",
     "refs": [
-     "B7"
+     "B7",
+     "B7-glide"
     ],
     "min": 10,
     "max": 30,
@@ -2889,9 +2901,29 @@
      "min": 6,
      "max": 8,
      "when": {
-      "field": "asset:application",
-      "op": "eq",
-      "value": "medium_temp"
+      "all": [
+       {
+        "field": "asset:application",
+        "op": "eq",
+        "value": "medium_temp"
+       },
+       {
+        "any": [
+         {
+          "field": "asset:metering_device",
+          "op": "empty"
+         },
+         {
+          "field": "asset:metering_device",
+          "op": "in",
+          "value": [
+           "txv",
+           "eev"
+          ]
+         }
+        ]
+       }
+      ]
      },
      "severity_when_out": "watch"
     },
@@ -2905,9 +2937,29 @@
      "min": 4,
      "max": 6,
      "when": {
-      "field": "asset:application",
-      "op": "eq",
-      "value": "low_temp"
+      "all": [
+       {
+        "field": "asset:application",
+        "op": "eq",
+        "value": "low_temp"
+       },
+       {
+        "any": [
+         {
+          "field": "asset:metering_device",
+          "op": "empty"
+         },
+         {
+          "field": "asset:metering_device",
+          "op": "in",
+          "value": [
+           "txv",
+           "eev"
+          ]
+         }
+        ]
+       }
+      ]
      },
      "severity_when_out": "watch"
     },
@@ -2920,7 +2972,57 @@
      ],
      "min": 8,
      "max": 12,
-     "severity_when_out": "watch"
+     "severity_when_out": "watch",
+     "when": {
+      "all": [
+       {
+        "field": "asset:application",
+        "op": "eq",
+        "value": "ac"
+       },
+       {
+        "any": [
+         {
+          "field": "asset:metering_device",
+          "op": "empty"
+         },
+         {
+          "field": "asset:metering_device",
+          "op": "in",
+          "value": [
+           "txv",
+           "eev"
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "when": {
+      "field": "asset:metering_device",
+      "op": "in",
+      "value": [
+       "fixed",
+       "captube",
+       "axv"
+      ]
+     },
+     "kind": "info",
+     "status": "verified",
+     "refs": [
+      "D9"
+     ],
+     "text": "Sporlan's superheat figures are TXV settings. Capillary tube, fixed orifice or AXV: use the equipment maker's charging spec."
+    },
+    {
+     "kind": "info",
+     "status": "verified",
+     "refs": [
+      "D9"
+     ],
+     "text": "Pick the refrigeration application (asset) to see Sporlan's suggested superheat; the unit cooler maker's value governs where it gives one."
     }
    ],
    "help": "'ce_psig|cs_psig' means: use evaporator outlet pressure if entered, else compressor suction pressure."
@@ -3177,14 +3279,16 @@
   },
   {
    "id": "cp_a_pct_rla",
-   "label": "Compressor amps, % of RLA",
+   "label": "Compressor amps, % of RLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "cp_a_l1",
+     "cp_a_l2",
+     "cp_a_l3",
      "cp_rla"
     ]
    },
@@ -3425,13 +3529,33 @@
    ],
    "target": {
     "kind": "min",
-    "text": "Copeland (AE4-1294, as quoted): readings as low as 0.5 Mohm to ground are acceptable on hermetic compressors. Generic motor rules (IEEE 43: 5 Mohm, random-wound < 1 kV) do not fit refrigerant-cooled motors.",
-    "status": "secondary",
+    "min": 0.5,
+    "status": "verified",
     "refs": [
      "A7-compressor",
      "A7-IEEE43"
     ],
-    "min": 0.5
+    "text": "Copeland AE4-1294 R1: 0.5 Mohm is the limit before a compressor is condemned (rounded up from 1,000 ohms per volt). Installed compressor: 0.5-20 Mohm = clean the system (filter-drier, oil change); 20-50 Mohm = OK, trend the readings. One reading alone does not condemn a compressor. Generic motor rules (IEEE 43: 5 Mohm, random-wound < 1 kV) do not fit refrigerant-cooled motors.",
+    "bands": [
+     {
+      "severity": "alert",
+      "max": 0.5,
+      "max_exclusive": true,
+      "text": "Below 0.5 Mohm: Copeland's condemn limit. Remove the terminal bars, check terminal torque, clean the terminals and re-test (never under vacuum) before condemning"
+     },
+     {
+      "severity": "watch",
+      "min": 0.5,
+      "max": 20,
+      "max_exclusive": true,
+      "text": "0.5-20 Mohm on an installed compressor: Copeland says clean the system (filter-drier, oil change); trend the readings"
+     },
+     {
+      "severity": "ok",
+      "min": 20,
+      "text": "20 Mohm or more"
+     }
+    ]
    },
    "help": "Fluke tests compressors at 500 VDC.",
    "safety": "Never megger (or start) a compressor while the system is under vacuum (Copeland)."
@@ -3523,31 +3647,40 @@
     ]
    },
    "target": {
-    "kind": "min",
-    "text": "Copeland (older service manual): 30-40 psi normal; adequate lubrication down to about 10 psi.",
-    "status": "secondary",
+    "kind": "range",
+    "min": 15,
+    "max": 61,
+    "status": "verified",
     "refs": [
+     "D10b",
      "D10"
     ],
-    "min": 10,
+    "text": "Copeland semi-hermetics (TI D7.8.1, 2005): normal net oil pressure 1.05-4.2 bar (15-61 psi) above crankcase; the oil pressure switch cuts out below 0.63 bar (9 psi) after 120 s and cuts back in at 0.95 bar (14 psi). Copeland's 1970 Refrigeration Manual gave 30-40 psi as normal, adequate down to 10 psi. Other makes: use their manual.",
     "bands": [
      {
       "severity": "critical",
-      "text": "Below about 10 psi (Copeland minimum)",
-      "max": 10,
+      "text": "Below 9 psi: under the oil switch cut-out (0.63 bar); it trips after 120 s",
+      "max": 9,
       "max_exclusive": true
      },
      {
       "severity": "watch",
-      "text": "Below Copeland's quoted normal of 30-40 psi",
-      "min": 10,
-      "max": 30,
+      "text": "9-15 psi: below Copeland's normal (1.05 bar), near the switch cut-in (0.95 bar)",
+      "min": 9,
+      "max": 15,
       "max_exclusive": true
      },
      {
       "severity": "ok",
-      "text": "Copeland quoted normal 30-40 psi",
-      "min": 30
+      "text": "15-61 psi: Copeland normal (1.05-4.2 bar)",
+      "min": 15,
+      "max": 61
+     },
+     {
+      "severity": "watch",
+      "text": "Above 61 psi: above Copeland's normal (4.2 bar); check the gauges and the oil pump",
+      "min": 61,
+      "min_exclusive": true
      }
     ]
    }
@@ -3582,7 +3715,7 @@
   },
   {
    "id": "cp_cc_expected",
-   "label": "Expected heater amps (watts / volts)",
+   "label": "Expected heater amps (at the supply voltage)",
    "type": "computed",
    "unit": "A",
    "decimals": 2,
@@ -3596,12 +3729,13 @@
      "asset:condensing_unit.crankcase_heater_w",
      "pw_v_l1_l2",
      1,
-     "W"
+     "W",
+     "asset:condensing_unit.crankcase_heater_v|pw_v_l1_l2"
     ]
    },
    "target": {
     "kind": "info",
-    "text": "Ohm's law estimate using the unit supply voltage (enter the heater's own voltage if it differs). Example (unverified arithmetic): 90 W at 240 V is about 0.38 A. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
+    "text": "Ohm's law at the supply voltage, scaled from the heater's rated voltage (power goes with voltage squared): 90 W rated at 240 V is about 0.38 A on 240 V and 0.33 A on 208 V. Self-regulating heaters vary with temperature; some heaters are cycled by a thermostat or the board, so 0 A is not always a failure.",
     "status": "unverified",
     "refs": [
      "A10"
@@ -3846,14 +3980,16 @@
   },
   {
    "id": "cfm_a_pct",
-   "label": "Condenser fan amps, % of FLA",
+   "label": "Condenser fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "cfm_a_l1",
+     "cfm_a_l2",
+     "cfm_a_l3",
      "cfm_fla"
     ]
    },
@@ -3918,7 +4054,8 @@
     "field": "cfm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "cfm_cap_dev",
@@ -4079,14 +4216,16 @@
   },
   {
    "id": "efm_a_pct",
-   "label": "Evaporator fan amps, % of FLA",
+   "label": "Evaporator fan amps, % of FLA (highest leg)",
    "type": "computed",
    "unit": "%",
    "decimals": 0,
    "compute": {
-    "fn": "ratio_pct",
+    "fn": "max_ratio_pct",
     "args": [
      "efm_a_l1",
+     "efm_a_l2",
+     "efm_a_l3",
      "efm_fla"
     ]
    },
@@ -4151,7 +4290,8 @@
     "field": "efm_type",
     "op": "eq",
     "value": "psc"
-   }
+   },
+   "safety": "Power off, discharge through a resistor, remove a lead, test each section of a dual capacitor separately."
   },
   {
    "id": "efm_cap_dev",
@@ -4550,6 +4690,82 @@
     "comprehensive",
     "operational"
    ]
+  },
+  {
+   "id": "hpc_setting_psig",
+   "label": "Control holding pressure (psig)",
+   "short_label": "HPC setting",
+   "type": "number",
+   "unit": "psig",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "show_if": {
+    "not": {
+     "field": "hpc_type",
+     "op": "eq",
+     "value": "none"
+    }
+   },
+   "help": "The head pressure the control is set to hold, from the valve, the control or the unit IOM. Fan cycling set in F: leave blank.",
+   "target": {
+    "kind": "info",
+    "status": "verified",
+    "refs": [
+     "P2-REFR-HC-009",
+     "D12"
+    ],
+    "text": "Heatcraft condensing units (H-IM-CU-0926 p. 6): dual valve 150 psig medium temp, 100 psig low temp; single valve about 145 psig (low temp 100 or 145 by model); fan cycling off at about 70 F condensing. Sporlan sizes flooding charge for about 90 F condensing."
+   }
+  },
+  {
+   "id": "cl_hpc_margin",
+   "label": "Head pressure minus control setting",
+   "short_label": "vs HPC setting",
+   "type": "computed",
+   "unit": "psi",
+   "decimals": 0,
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "compute": {
+    "fn": "difference",
+    "args": [
+     "cl_psig",
+     "hpc_setting_psig"
+    ]
+   },
+   "target": {
+    "kind": "min",
+    "min": -25,
+    "severity_when_out": "watch",
+    "status": "practice",
+    "refs": [
+     "D12",
+     "P2-REFR-HC-009"
+    ],
+    "text": "In cold weather a working control holds the head near its setting. More than about 25 psi below it: the control is not holding or the flooding charge is short. A liquid-line reading sits somewhat under the discharge setting while the bypass valve is open; 25 psi is a practice allowance, not a published figure."
+   }
+  },
+  {
+   "id": "cl_sat_mid",
+   "label": "Saturated condensing temp (midpoint, for the split)",
+   "short_label": "SCT mid",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "cl_psig",
+     "mid",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   }
   }
  ],
  "rules": [
@@ -4911,7 +5127,7 @@
   },
   {
    "id": "dx_r_head_low",
-   "title": "Condensing temperature below 90 F on a TXV system",
+   "title": "Condensing below 90 F on a TXV system: head control setting not entered",
    "when": {
     "all": [
      {
@@ -4926,22 +5142,55 @@
        "txv",
        "eev"
       ]
+     },
+     {
+      "field": "hpc_setting_psig",
+      "op": "empty"
+     },
+     {
+      "not": {
+       "field": "hpc_type",
+       "op": "eq",
+       "value": "none"
+      }
      }
     ]
    },
-   "status": "verified",
+   "status": "practice",
    "suggest_checks": [
-    "Check head pressure control (flooding valve / fan cycling) and its setting",
-    "Check receiver liquid seal and flooding charge"
+    "Read the head pressure control's set pressure (valve, control or unit IOM) and enter it under Head pressure control",
+    "Below 90 F can be normal: Heatcraft units hold 100-150 psig (about 46-69 F condensing on R-404A at 5,000 ft)"
+   ],
+   "possible_causes": [
+    "Head pressure control not holding (only if the head is below the control's own setting)"
+   ],
+   "refs": [
+    "D12",
+    "P2-REFR-HC-009"
+   ],
+   "notes": "Sporlan's 90 F is the condensing temperature its flooding-charge method designs for, not a minimum for every unit (D12). Heatcraft H-IM-CU-0926 p. 6: dual valve 150 psig MT / 100 psig LT; single valve about 145 psig; fan cycling off near 70 F condensing. Audit XCHECK-1: the old rule blamed the head control on units holding their designed head."
+  },
+  {
+   "id": "dx_r_head_below_setting",
+   "title": "Head pressure more than 25 psi below the head control setting",
+   "when": {
+    "field": "cl_hpc_margin",
+    "op": "lt",
+    "value": -25
+   },
+   "status": "practice",
+   "suggest_checks": [
+    "Check the head pressure control valve or fan control and its setting",
+    "Flooding valve: check the receiver liquid seal and the winter flooding charge"
    ],
    "possible_causes": [
     "Head pressure control not holding",
-    "Low charge for winter flooding"
+    "Short winter flooding charge (flooding valve)"
    ],
    "refs": [
-    "D12"
-   ],
-   "notes": "Sporlan targets about 90 F condensing temperature for TXV feed; not a universal minimum."
+    "D12",
+    "P2-REFR-HC-009"
+   ]
   },
   {
    "id": "cp_r_megger",
@@ -5108,7 +5357,22 @@
       "pt_amps": "high"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     },
     {
      "label": "TXV bulb lost charge",
@@ -5120,7 +5384,22 @@
       "pt_amps": "low"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     },
     {
      "label": "Poorly insulated TXV bulb",
@@ -5132,7 +5411,22 @@
       "pt_amps": "high"
      },
      "status": "training_sheet",
-     "notes": "TruTech TXV table identical."
+     "notes": "TruTech TXV table identical.",
+     "when": {
+      "any": [
+       {
+        "field": "asset:metering_device",
+        "op": "empty"
+       },
+       {
+        "field": "asset:metering_device",
+        "op": "in",
+        "value": [
+         "txv"
+        ]
+       }
+      ]
+     }
     }
    ],
    "refs": [
@@ -5269,7 +5563,10 @@
   "P2-O1-O1-207",
   "P2-O1-O1-210",
   "TS-EMERSON-CHECKLIST",
-  "TS-EMERSON-TABLE"
+  "TS-EMERSON-TABLE",
+  "D10b",
+  "P2-REFR-HC-009",
+  "B7-glide"
  ],
  "status_note": "Normal values by status: verified 27, secondary 14, training_sheet 1, practice 15, unverified 9. Hints by status: verified 6, secondary 3, practice 5. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

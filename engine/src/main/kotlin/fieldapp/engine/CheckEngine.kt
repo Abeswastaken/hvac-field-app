@@ -178,7 +178,8 @@ class CheckEngine(
                 val c = f.compute ?: continue
                 for (inst in instancesFor(f.id)) {
                     val args = inGroup(repeatOf[f.id]) { c.args.map { get(it, inst) } }
-                    val v = if (args.any { isEmptyValue(it) }) null
+                    val v = if (c.fn == "max_ratio_pct") maxRatioArgs(f, c, args, inst)?.let { computer.call(c.fn, it) }
+                        else if (args.any { isEmptyValue(it) }) null
                         else if (c.fn == "table_lookup_2d") tableLookup(args)
                         else computer.call(c.fn, args)
                     val k = key(f.id, inst)
@@ -193,6 +194,24 @@ class CheckEngine(
             if (!changed) return
         }
     }
+
+    /**
+     * max_ratio_pct(L1, L2, ..., rating) (audit ELEC-3): the highest leg against the rating. L1 and the rating are
+     * required; other legs count only when they have a value and are shown (L2 / L3 are hidden on single phase).
+     */
+    private fun maxRatioArgs(f: Field, c: ComputeSpec, args: List<Any?>, inst: Int?): List<Any?>? {
+        if (args.size < 2 || isEmptyValue(args.first()) || isEmptyValue(args.last())) return null
+        val legs = args.dropLast(1).filterIndexed { i, v ->
+            if (i == 0) return@filterIndexed true
+            if (isEmptyValue(v)) return@filterIndexed false
+            val ref = (c.args[i] as? JsonPrimitive)?.takeIf { it.isString }?.content
+            ref == null || ref !in t.fieldById || inGroup(repeatOf[f.id]) { isShown(ref, inst) }
+        }
+        return legs + args.last()
+    }
+
+    /** Gauge reading at a perfect vacuum at this site (minus the atmosphere the gauge is zeroed to; audit DX-2). */
+    fun perfectVacuumPsig(): Double = computer.perfectVacuumPsig(numberOf(settings["site_elevation_ft"]) ?: 0.0)
 
     private fun tableLookup(args: List<Any?>): Double? {
         val id = args.getOrNull(0)?.toString()?.removePrefix("table:") ?: return null
@@ -270,7 +289,9 @@ class CheckEngine(
         }
         var sev: Severity? = null; var text: String? = null
         for (b in tg.bands) {
-            if (b.contains(x)) {
+            val bLo = b.minFrom?.let { numberOf(get(it, inst)) } ?: b.min
+            val bHi = b.maxFrom?.let { numberOf(get(it, inst)) } ?: b.max
+            if (b.contains(x, bLo, bHi)) {
                 sev = Severity.of(b.severity); text = b.text; break
             }
         }
@@ -433,8 +454,14 @@ class CheckEngine(
             .sortedWith(compareBy({ -it.second }, { it.third })).map { it.first to it.second }
     }
 
+    /**
+     * Rows ranked by evidence: rows with no observed cell last, then fewest contradicting cells, then most matching
+     * cells, then table order (audit DX-1: a row that matches every scored cell is never placed below a row that
+     * contradicts one). Rows whose `when` fails (e.g. TXV-bulb rows on a piston system, audit DX-2) are left out.
+     */
     fun patternScores(table: PatternTable, inst: Int? = 1): List<PatternScore> {
-        return table.rows.map { row ->
+        val group = table.columns.firstNotNullOfOrNull { repeatOf[it.field] }
+        return table.rows.filter { row -> row.whenCond == null || inGroup(group) { cond(row.whenCond, inst) } }.map { row ->
             var hits = 0; var n = 0
             for (col in table.columns) {
                 val cell = row.cells[col.field] ?: "any"
@@ -450,7 +477,7 @@ class CheckEngine(
                 if (hit) hits++
             }
             PatternScore(row, hits, n)
-        }.sortedWith(compareBy({ -it.hits }, { it.compared }))
+        }.sortedWith(compareBy({ if (it.compared == 0) 1 else 0 }, { it.compared - it.hits }, { -it.hits }))
     }
 
     fun patternApplies(table: PatternTable, inst: Int?): Boolean = cond(table.appliesWhen, inst)
@@ -557,7 +584,7 @@ class CheckEngine(
     }
 
     companion object {
-        val LITERALS = setOf("dew", "bubble", "W", "kW")
+        val LITERALS = setOf("dew", "bubble", "mid", "W", "kW")
         val CAPPED_STATUS = setOf("unverified", "conflicting")
         val NEGATIVE_OPS = setOf("ne", "not_in", "not_glob")
         const val SHOW = "show"

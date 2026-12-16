@@ -317,9 +317,9 @@
    },
    "field": "air_split_dev",
    "report_value": "air_split_dev",
-   "why": "split 24 vs table 19.3: 4.7 F above target, out of +/-3 F",
+   "why": "split 24 vs table 19.3: 4.7 F above target, out of +/-3 F. Audit 2026-12-15 (AIR-1): the table has no altitude correction, so at 2,000 ft or more (these cases run at 5,000 ft) a high split is watch, not alert",
    "expected": {
-    "severity": "alert",
+    "severity": "watch",
     "position": "above",
     "target_kind": "range",
     "target_status": "secondary",
@@ -455,10 +455,10 @@
     "pw_v_imbalance": 2.5
    },
    "field": "pw_v_imbalance",
-   "why": "ACH580-01 hardware manual not read: base target (alert above 2 %)",
+   "why": "Audit 2026-12-15 (VFD-3): base target is ABB's drive input limit, max +/-3% of nominal phase-to-phase voltage (ACH580-01 hardware manual, technical data); 2.5% is inside it but above 1% (watch)",
    "expected": {
-    "severity": "alert",
-    "position": "above",
+    "severity": "watch",
+    "position": "in",
     "target_kind": "max",
     "target_status": "verified"
    }

@@ -7,3 +7,4 @@ local.properties
 *.jks
 captures/
 .DS_Store
+.kotlin/
