@@ -584,7 +584,7 @@ class CheckEngine(
     }
 
     companion object {
-        val LITERALS = setOf("dew", "bubble", "W", "kW")
+        val LITERALS = setOf("dew", "bubble", "mid", "W", "kW")
         val CAPPED_STATUS = setOf("unverified", "conflicting")
         val NEGATIVE_OPS = setOf("ne", "not_in", "not_glob")
         const val SHOW = "show"

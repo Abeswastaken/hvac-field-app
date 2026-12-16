@@ -713,9 +713,325 @@ def fix_references_03():
 FIXES_03 = [gas1, gas2, gas3, gas4, gas5, elec1, elec3, xcheck1, xcheck2, vfd1, vfd2, vfd3, boil1, boil2, dx1, air1, chil, refcrac1, m23, m25, m26, m4]
 
 
+# ================================================================ open items M1, M3, M5, M24, M29, M36 (Jake chose "research them here", 2026-12-15)
+
+# ---------------------------------------------------------------- M1 condenser split / approach on glide blends: midpoint SCT
+SPLIT_MID_TEXT = (" SCT here is the midpoint of the dew and bubble temperatures at the liquid line pressure (Honeywell: a glide blend's "
+                  "reference condensing temperature is the mean of bubble and dew). It matches bubble within 0.3 F on R-410A, R-404A, "
+                  "R-32 and R-22; at 250 psig and 5,000 ft it is about 4 F above bubble on R-407C, R-448A and R-449A (glide 8.5-9.1 F) "
+                  "and 1.4 F on R-454B. Subcooling still uses bubble.")
+def m1(tid, d):
+    cl = _f(d, "cl_sat")
+    cs = _f(d, "cc_split")
+    if cl and cs and not _f(d, "cl_sat_mid"):
+        new = {"id": "cl_sat_mid", "label": "Saturated condensing temp (midpoint, for the split)", "short_label": "SCT mid",
+               "type": "computed", "unit": cl.get("unit", "F"), "decimals": cl.get("decimals", 1),
+               "compute": {"fn": "sat_temp", "args": ["mid" if a == "bubble" else a for a in cl["compute"]["args"]]}}
+        for k in ("modes", "show_if"):
+            if k in cl:
+                new[k] = json.loads(json.dumps(cl[k]))
+        _insert_after(d, new, "cl_sat", tid)
+    if cs and cs["compute"]["args"][0] == "cl_sat":
+        cs["compute"]["args"][0] = "cl_sat_mid"
+        cs["label"] = "Condenser split (SCT midpoint - entering air)"
+        for t in _tl(cs):
+            t["text"] = t.get("text", "") + SPLIT_MID_TEXT
+            t["refs"] = list(dict.fromkeys(t.get("refs", []) + ["B7-glide"]))
+        _add_refs(d, ["B7-glide"])
+        log.append(f"{tid}: cc_split uses the midpoint of dew and bubble (M1)")
+    sct = _f(d, "chc_sct")
+    if sct and "bubble" in sct["compute"]["args"]:
+        sct["compute"]["args"] = ["mid" if a == "bubble" else a for a in sct["compute"]["args"]]
+        sct["label"] = "Saturated condensing temperature (midpoint of dew and bubble)"
+        _add_refs(d, ["B7-glide"])
+        log.append(f"{tid}: chc_sct is the dew/bubble midpoint; it feeds only the condenser approach / split (M1)")
+
+# ---------------------------------------------------------------- M3 combustion CO2 consistent with O2, by fuel; Lochinvar spec
+O2_TYP = {"atmospheric": (7.0, 9.0, "atmospheric"), "induced": (7.0, 9.0, "induced draft 80%"),
+          "condensing": (5.0, 7.0, "sealed combustion 90+"), "power": (3.0, 6.0, "gas power burner")}
+TESTO_CO2 = {"atmospheric": "6.5-8.0", "induced": "6.5-8.0", "condensing": "7.0-8.5", "power": "8.5-11.0"}
+CO2MAX = {"ng": 11.7, "lp": 13.7}
+FUEL_WORD = {"ng": "natural gas", "lp": "LP (propane)"}
+def _co2(o2, fuel):
+    return round(CO2MAX[fuel] * (20.9 - o2) / 20.9, 1)
+def _co2_targets(prefix):
+    out = []
+    for ht, (lo, hi, word) in O2_TYP.items():
+        for fuel in ("ng", "lp"):
+            note = ""
+            if ht == "condensing" and fuel == "ng":
+                note = (" Testo prints 7.0-8.5% here, which flags readings at 5.0-5.7% O2 that its own O2 range passes. "
+                        "Lochinvar Knight 81-286: 8.0-10% (applied when the model is entered).")
+            elif fuel == "ng":
+                note = f" Testo prints {TESTO_CO2[ht]}% for natural gas."
+            out.append({"when": {"all": [{"field": f"asset:{prefix}heat_type", "op": "eq", "value": ht},
+                                         {"field": f"asset:{prefix}fuel", "op": "eq", "value": fuel}]},
+                        "kind": "range", "min": _co2(hi, fuel), "max": _co2(lo, fuel), "severity_when_out": "watch",
+                        "status": "secondary", "refs": ["C8", "C8-co2"],
+                        "text": (f"Calculated from Testo's typical O2 for {word} ({lo:g}-{hi:g}%) on {FUEL_WORD[fuel]} (CO2max "
+                                 f"{CO2MAX[fuel]:g}%): CO2 = CO2max x (20.9 - O2) / 20.9.{note} The analyzer calculates CO2 for the "
+                                 f"fuel set on it, so set it to this fuel.")})
+        out.append({"when": {"field": f"asset:{prefix}heat_type", "op": "eq", "value": ht}, "kind": "info", "status": "secondary",
+                    "refs": ["C8", "C8-co2"],
+                    "text": (f"Set the fuel: CO2 depends on it. For {word} (Testo O2 {lo:g}-{hi:g}%) it is about "
+                             f"{_co2(hi, 'ng'):g}-{_co2(lo, 'ng'):g}% on natural gas and {_co2(hi, 'lp'):g}-{_co2(lo, 'lp'):g}% on LP.")})
+    out.append({"kind": "info", "status": "verified", "refs": ["C8"], "text": "Set burner / venting type for a typical range."})
+    return out
+BOILER_STACK_TEXT = ("Testo's 'below 125 F' is for 90+ furnaces. A condensing boiler's flue gas follows its return water temperature, "
+                     "so it reads above 125 F whenever the return water is hot; the boiler then isn't condensing, which is not a "
+                     "fault by itself. Use the boiler maker's figure.")
+KNIGHT = {"field": "asset:model", "op": "glob", "value": ["KBN081*", "KBN106*", "KBN151*", "KBN211*", "KBN286*", "KBL*"]}
+def _knight(field, ng, lp):
+    out = []
+    for fuel, (lo, hi) in (("ng", ng), ("lp", lp)):
+        out.append({"when": {"all": [KNIGHT, {"field": "asset:fuel", "op": "eq", "value": fuel}]}, "kind": "range", "min": lo, "max": hi,
+                    "severity_when_out": "watch", "status": "verified", "refs": ["C8"],
+                    "text": (f"Lochinvar Knight 81-286 on {FUEL_WORD[fuel]}, measured once the boiler has modulated up to full fire: "
+                             f"{field} {lo:g}-{hi:g}% (Service Manual Table 3-5).")})
+    return {"field": {"O2": "cb_o2", "CO2": "cb_co2"}[field], "targets": out}
+def m3(tid, d):
+    f = _f(d, "cb_co2")
+    if f and not any("CO2max" in (t.get("text") or "") for t in _tl(f)):
+        w = next(t["when"] for t in _tl(f) if t.get("when"))
+        prefix = w["field"].removeprefix("asset:").removesuffix("heat_type")
+        f["target"] = _co2_targets(prefix)
+        _add_refs(d, ["C8-co2"])
+        log.append(f"{tid}: cb_co2 bands follow Testo's O2 bands for the fuel set (CO2max 11.7% NG, 13.7% LP); fuel blank = info (M3)")
+    st = _f(d, "cb_stack")
+    if st and tid.startswith("boiler-"):
+        for t in _tl(st):
+            if (t.get("when") or {}).get("value") == "condensing" and t.get("kind") == "max":
+                for k in ("max", "severity_when_out"):
+                    t.pop(k, None)
+                t.update({"kind": "info", "status": "practice", "text": BOILER_STACK_TEXT})
+                log.append(f"{tid}: cb_stack condensing is info on a boiler (furnace 125 F max doesn't apply) (M3)")
+    if tid == "boiler-hot-water--lochinvar":
+        ov = d.setdefault("target_overrides", [])
+        if not any(o["field"] in ("cb_o2", "cb_co2") for o in ov):
+            ov.append(_knight("O2", (3.0, 6.5), (4.1, 6.9)))
+            ov.append(_knight("CO2", (8.0, 10.0), (9.0, 11.0)))
+            log.append(f"{tid}: target_overrides cb_o2 / cb_co2 for Knight 81-286 by fuel (M3)")
+
+# ---------------------------------------------------------------- M5 chiller evaporator approach: panel saturated temperature first
+SST_PANEL = {"id": "chc_sst_panel", "label": "Saturated evaporator temp shown on the chiller panel (if it shows one)",
+             "short_label": "Panel SST", "type": "number", "unit": "F", "decimals": 1,
+             "help": "Use it when the panel shows it: the approach then skips the gauge-to-temperature conversion. Don't type a panel "
+                     "pressure in psia into a psig field."}
+M5_TEXT = (" Low-pressure refrigerants run the evaporator in a vacuum, where a little pressure is a lot of temperature: R-123 at 40 F "
+           "changes 0.14 psi per F, so each 1,000 ft of elevation error is about 3 F (R-1233zd(E): 0.20 psi per F, about 2 F). "
+           "Enter the panel's saturated evaporator temperature when it shows one; the approach then uses it instead of the gauge reading.")
+def m5(tid, d):
+    f = _f(d, "chc_evap_approach")
+    if not f or "chc_sst_panel|chc_sst" in f["compute"]["args"]:
+        return
+    _insert_after(d, SST_PANEL, "chc_sst", tid)
+    f["compute"]["args"] = ["chc_sst_panel|chc_sst" if a == "chc_sst" else a for a in f["compute"]["args"]]
+    for t in _tl(f):
+        t["text"] = t.get("text", "") + M5_TEXT
+    log.append(f"{tid}: chc_evap_approach uses the panel's saturated evaporator temp when entered (M5)")
+
+# ---------------------------------------------------------------- M24 gas heating value at altitude; clock the meter
+GH_ALT_ADD = (" Some gas suppliers deliver gas already derated at altitude (fewer Btu per cubic foot), and orifices are then picked "
+              "from that heating value and the altitude: get the heating value from the supplier (Goodman GMS8; Carrier 58CVA: average "
+              "yearly heat value at the installed altitude), then clock the meter to check the input.")
+CLOCK_FIELDS = [
+    {"id": "gh_meter_cf", "label": "Gas meter test dial (cu ft per revolution)", "short_label": "Dial cu ft", "type": "number",
+     "unit": "cu ft", "decimals": 1, "help": "Residential meters usually have a 1/2, 1 or 2 cu ft test dial."},
+    {"id": "gh_meter_s", "label": "Seconds for one revolution (high fire, all other gas appliances off)", "short_label": "Dial s",
+     "type": "number", "unit": "s", "decimals": 1},
+    {"id": "gh_heat_value", "label": "Gas heating value from the supplier (at this altitude)", "short_label": "Heating value",
+     "type": "number", "unit": "Btu/cu ft", "decimals": 0},
+]
+def _clock_computed(prefix):
+    return [
+        {"id": "gh_input_clocked", "label": "Clocked input", "short_label": "Clocked input", "type": "computed", "unit": "Btu/h",
+         "decimals": 0, "compute": {"fn": "gas_input_clocked", "args": ["gh_meter_cf", "gh_meter_s", "gh_heat_value"]},
+         "target": {"kind": "info", "status": "verified", "refs": ["C2-gas-value"],
+                    "text": ("Input = 3,600 x cu ft per revolution x heating value / seconds (Goodman GMS8). Time the test dial at "
+                             "high fire with every other gas appliance on the meter off.")}},
+        {"id": "gh_input_pct", "label": "Clocked input, % of rating plate", "short_label": "Input % of plate", "type": "computed",
+         "unit": "%", "decimals": 0, "compute": {"fn": "ratio_pct", "args": ["gh_input_clocked", f"asset:{prefix}input_btuh"]},
+         "target": {"kind": "info", "status": "secondary", "refs": ["C2-gas-value", "C2"],
+                    "text": ("Compare with the input required at this altitude. US rule quoted by makers: above 2,000 ft, 4% less per "
+                             "1,000 ft above sea level, about 80% of the plate at 5,000 ft (Goodman's example: 90,000 Btu/h at 6,000 ft "
+                             "is 68,400). Follow the maker's high-altitude table where it differs (Rheem R97V/R98V: 2% per 1,000 ft). "
+                             "Carrier 58CVA: within +/-2% of the required input.")}},
+    ]
+def m24(tid, d):
+    alt = _f(d, "gh_altitude_ok")
+    if not alt:
+        return
+    if GH_ALT_ADD.strip() not in (alt.get("help") or ""):
+        alt["help"] = (alt.get("help") or "") + GH_ALT_ADD
+        log.append(f"{tid}: gh_altitude_ok help: supplier heating value at altitude, clock the meter (M24)")
+    for ki in d.get("known_issues", []):
+        if ki["id"] == "gh_ki_altitude" and GH_ALT_ADD.strip() not in ki["text"]:
+            ki["text"] += GH_ALT_ADD
+            ki["refs"] = list(dict.fromkeys(ki.get("refs", []) + ["C2-gas-value"]))
+            log.append(f"{tid}: gh_ki_altitude: supplier heating value at altitude (M24)")
+    ht = next(a for a in d["asset_fields"] if a["key"].endswith("heat_type"))
+    prefix = ht["key"].removesuffix("heat_type")
+    if not any(a["key"] == f"{prefix}input_btuh" for a in d["asset_fields"]):
+        a = {"key": f"{prefix}input_btuh", "label": "Rating plate input (Btu/h, high fire)", "type": "number", "unit": "Btu/h"}
+        if "component" in ht:
+            a["component"] = ht["component"]
+        d["asset_fields"].insert(d["asset_fields"].index(ht) + 1, a)
+        log.append(f"{tid}: asset {prefix}input_btuh (M24)")
+    after = "gh_altitude_ok"
+    for nf in CLOCK_FIELDS + _clock_computed(prefix):
+        _insert_after(d, nf, after, tid)
+        after = nf["id"]
+    _add_refs(d, ["C2-gas-value"])
+
+# ---------------------------------------------------------------- M29 machinery room (indoor chillers)
+MR_FIELDS = [
+    {"id": "mr_detector_ok", "label": "Refrigerant detector present, powered, no fault (audible and visual alarm)", "type": "passfail",
+     "target": {"kind": "info", "status": "secondary", "refs": ["MR-detector"],
+                "text": ("Building code (IBC 908.6, read as adopted in Massachusetts 780 CMR 908.6): machinery rooms shall contain a "
+                         "refrigerant detector with an audible and visual alarm; the detector, or its sampling tube, sits where leaked "
+                         "refrigerant would concentrate, and the alarm acts at no more than the refrigerant's TLV-TWA (OEL) listed in "
+                         "the mechanical code. The adopted mechanical code (IMC chapter 11, ASHRAE 15) governs the details.")}},
+    {"id": "mr_ppm", "label": "Detector reading now", "short_label": "Detector ppm", "type": "number", "unit": "ppm", "decimals": 0,
+     "target": {"kind": "info", "status": "practice",
+                "text": "Normally near 0. A steady reading above background means a leak to find, or a sensor due for calibration."}},
+    {"id": "mr_alarm_ppm", "label": "Alarm set point", "short_label": "Alarm ppm", "type": "number", "unit": "ppm", "decimals": 0,
+     "target": {"kind": "info", "status": "secondary", "refs": ["MR-detector"],
+                "text": ("At or below this refrigerant's OEL (TLV-TWA) in the mechanical code's refrigerant table (IMC Table 1103.1). "
+                         "Look the value up for this refrigerant; it differs a lot between refrigerants.")}},
+    {"id": "mr_alarm_test_ok", "label": "Alarm test: horn and light work, room ventilation starts (where the detector controls it)",
+     "type": "passfail", "target": {"kind": "info", "status": "practice",
+                                    "text": "Test the way the detector maker says (test button or test gas)."}},
+    {"id": "mr_vent_ok", "label": "Machinery room ventilation runs (fan turns, dampers open)", "type": "passfail"},
+    {"id": "mr_cal_date", "label": "Detector last tested / calibrated", "type": "date",
+     "target": {"kind": "info", "status": "secondary", "refs": ["MR-detector"],
+                "text": ("Test and calibrate at the detector maker's interval. One facility standard (University of Washington EH&S) "
+                         "tests gas detection every year and calibrates at least at the maker's interval.")}},
+]
+def m29(tid, d):
+    if tid != "chiller-water-cooled" or any(s["id"] == "machinery_room" for s in d["sections"]):
+        return
+    sec = {"id": "machinery_room", "title": "Machinery room (chiller indoors)", "modes": ["troubleshooting", "comprehensive"],
+           "description": "For a chiller in a refrigeration machinery room. Skip when the chiller is outdoors.",
+           "fields": [f["id"] for f in MR_FIELDS]}
+    i = next(i for i, s in enumerate(d["sections"]) if s["id"] == "chiller_maint")
+    d["sections"].insert(i, sec)
+    d["fields"].extend(json.loads(json.dumps(MR_FIELDS)))
+    _add_refs(d, ["MR-detector"])
+    log.append(f"{tid}: new section machinery_room (detector, reading, alarm set point and test, ventilation, calibration date) (M29)")
+
+# ---------------------------------------------------------------- M36 TESP signed
+TESP_ADD = (" TESP = outlet (supply side) minus inlet (return side). With the inlet negative, as normal, that is the two numbers "
+            "added, ignoring signs (Fieldpiece, measureQuick, the training sheet). If both read positive, subtract: +0.10 in and "
+            "+1.20 out is 1.10, not 1.30.")
+def m36(tid, d):
+    f = _f(d, "sp_tesp")
+    if f and f["compute"]["fn"] == "tesp" and TESP_ADD.strip() not in (_tl(f)[0].get("text") or ""):
+        for t in _tl(f):
+            t["text"] = t.get("text", "") + TESP_ADD
+            t["refs"] = list(dict.fromkeys(t.get("refs", []) + ["B5-tesp-sign"]))
+        _add_refs(d, ["B5-tesp-sign"])
+        log.append(f"{tid}: sp_tesp is outlet minus inlet, signed (M36)")
+
+FIXES_04 = [m1, m3, m5, m24, m29, m36]
+
+# ---------------------------------------------------------------- references for the open items
+REFS_04 = [
+    {"id": "B7-glide", "topic": "Which saturation temperature to use with a glide (zeotropic) blend",
+     "value": ("Reference condensing temperature: the mean of bubble and dew. Superheat from the dew temperature; subcooling from the "
+               "bubble temperature."),
+     "unit": "F", "status": "verified",
+     "conditions": ("Honeywell implementation guidelines for Solstice L40X (R-455A), Commercial Refrigeration Europe, (c) 2020; stated "
+                    "for condenser design and controller settings. The app applies the mean to the field condenser split and approach."),
+     "notes": ("Read 2026-12-16 (open item M1). The guide warns that sizing on the dew point leads to oversized condensers. Glide at "
+               "250 psig and 5,000 ft from the app's tables: R-407C 8.7 F, R-448A 9.1 F, R-449A 8.5 F, R-454B 2.7 F, R-404A 0.6 F, "
+               "R-410A 0.2 F."),
+     "sources": [{"title": "Solstice L40X (R-455A) Implementation Guidelines", "publisher": "Honeywell",
+                  "url": "https://pages2.honeywell.com/rs/828-DHL-685/images/How-To-Manage-and-Take-Advantage-of-Refrigerant-Glide.pdf",
+                  "quote": ("'Reference condensing temperature should be the mean of bubble and dew temperature.' Superheat 'should be "
+                            "evaluated based on the dew temperature'; subcooling 'should be evaluated based on the bubble temperature.'")}],
+     "origin": "accuracy audit open items 2026-12-16 (M1)"},
+    {"id": "C8-co2", "topic": "CO2 and O2 in flue gas are tied by the fuel",
+     "value": ("CO2 = CO2max x (20.9 - O2) / 20.9 (complete combustion, dry basis). CO2max, calculated for stoichiometric burning in "
+               "dry air: methane (natural gas) 11.7%, propane 13.7%."),
+     "unit": "% (dry)", "status": "verified",
+     "conditions": "CO2max values are calculated, not quoted; real natural gas with ethane runs slightly higher than methane.",
+     "notes": ("Read 2026-12-16 (open item M3). The Testo 310 brochure lists CO2 as 'calculated', range 0 to CO2max, with natural gas, "
+               "propane and oil among its fuels: the CO2 shown depends on the fuel set on the analyzer. Testo's typical natural gas "
+               "table (C8) gives O2 and CO2 ranges that don't fully agree for sealed combustion 90+ (O2 5-7% is CO2 7.8-8.9%)."),
+     "sources": [{"title": "testo 310 Residential Combustion Analyzer (brochure)", "publisher": "Testo",
+                  "url": "https://www.cochranesupply.com/media/assets/product/documents/Testo/0563 3110 01.pdf",
+                  "quote": "CO2: range 0 - CO2 max, 'calculated'. Fuels: natural gas, propane, fuel oil 2, bio heat 5, wood."}],
+     "origin": "accuracy audit open items 2026-12-16 (M3)"},
+    {"id": "C2-gas-value", "topic": "Gas heating value at altitude and clocking the meter",
+     "value": ("Get the gas heating value from the supplier; some suppliers derate their gas at altitude, and orifices are then chosen "
+               "from that Btu content and the altitude. Input (Btu/h) = heating value (Btu/cu ft) x 3,600 / seconds per cu ft. "
+               "Carrier 58CVA: input within +/-2% of the rating plate input."),
+     "unit": "Btu/h", "status": "verified",
+     "conditions": "Goodman GMS8 and Carrier 58CVA installation instructions (manualslib copies). Other makers not checked.",
+     "notes": "Read 2026-12-16 (open item M24). The Front Range utility's own heating value was not looked up.",
+     "sources": [{"title": "Goodman GMS8 Installation & Operating Instructions (manualslib copy), p. 18", "publisher": "Goodman",
+                  "url": "https://www.manualslib.com/manual/738470/Goodman-Gms8.html?page=18",
+                  "quote": ("'Contact your local gas utility for the heating value of the gas.' Some suppliers derate their gas at altitude; "
+                            "then select the orifice from the derated Btu content and the altitude. Input = heating value x 3,600 / "
+                            "seconds per cu ft; 90,000 Btu/h at 6,000 ft corrects to 68,400.")},
+                 {"title": "Carrier 58CVA Installation, Start-Up, Operating and Service Instructions (manualslib copy), p. 29",
+                  "publisher": "Carrier", "url": "https://www.manualslib.com/manual/1185525/Carrier-58cva.html?page=29",
+                  "quote": ("'Obtain average yearly gas heat value (at installed altitude) from local gas supplier.' 'Furnace input rate "
+                            "must be within +/-2 percent of furnace rating plate input.'")}],
+     "origin": "accuracy audit open items 2026-12-16 (M24)"},
+    {"id": "MR-detector", "topic": "Refrigerant detector in a refrigeration machinery room",
+     "value": ("Machinery rooms shall contain a refrigerant detector with an audible and visual alarm, placed (or its sampling tube "
+               "placed) where leaked refrigerant would concentrate; the alarm acts at no more than the refrigerant's TLV-TWA (OEL) "
+               "from the mechanical code."),
+     "unit": "ppm", "status": "secondary",
+     "conditions": ("IBC 908.6 text as adopted in Massachusetts 780 CMR 908.6 (justia copy). IMC chapter 11 and ASHRAE 15 were not read; "
+                    "the jurisdiction's adopted mechanical code governs."),
+     "notes": ("Read 2026-12-16 (open item M29). Testing interval: University of Washington EH&S design standard (August 2026), a facility "
+               "policy, not code: 'Gas detection systems are critical life safety controls and shall be tested annually'; sensors "
+               "calibrated at the maker's recommended frequency at a minimum."),
+     "sources": [{"title": "780 CMR 908.6 (Massachusetts State Building Code)", "publisher": "Commonwealth of Massachusetts (justia copy)",
+                  "url": "https://regulations.justia.com/states/massachusetts/780-cmr/chapter-9/section-908/subsection-908-6",
+                  "quote": "'Machinery rooms shall contain a refrigerant detector with an audible and visual alarm.'"},
+                 {"title": "Refrigeration Machinery Room Design and Construction (EH&S design standard), August 2026",
+                  "publisher": "University of Washington Facilities",
+                  "url": "https://facilities.uw.edu/files/media/uwf-ds-eh-and-s-refrigeration-machinery-room-design-and-construction.pdf",
+                  "quote": "'Gas detection systems are critical life safety controls and shall be tested annually.'"}],
+     "origin": "accuracy audit open items 2026-12-16 (M29)"},
+    {"id": "B5-tesp-sign", "topic": "Total external static pressure: adding vs subtracting the port readings",
+     "value": ("TESP is the pressure difference across the unit: outlet (supply side) minus inlet (return side). With the inlet negative "
+               "and the outlet positive, as normal, that equals adding the two readings and ignoring signs."),
+     "unit": "in. w.c.", "status": "conflicting",
+     "conditions": ("Fieldpiece and measureQuick add the absolute values; HVAC School finds the difference. They agree whenever the "
+                    "inlet reads negative; only the difference stays right when both read positive."),
+     "notes": "Read 2026-12-16 (open item M36). The app computes outlet minus inlet and flags a negative TESP (hoses or ports swapped).",
+     "sources": [{"title": "Measuring HVAC Total External Static Pressure with a Digital Manometer", "publisher": "Fieldpiece",
+                  "url": "https://www.fieldpiece.com/?p=118130", "quote": "Take the absolute value of each port reading and add them."},
+                 {"title": "Total External Static Pressure (TESP)", "publisher": "measureQuick",
+                  "url": "https://support.measurequick.com/portal/en/kb/articles/total-external-static-pressure",
+                  "quote": "Absolute value of the return static plus absolute value of the supply static; return normally negative."},
+                 {"title": "Total External Static Pressure (TESP): A Basic Review (2021)", "publisher": "HVAC School",
+                  "url": "https://hvacrschool.com/total-external-static-pressure-tesp-a-basic-review/",
+                  "quote": "'find the difference between the positive static pressure and negative static pressure'"}],
+     "origin": "accuracy audit open items 2026-12-16 (M36)"},
+]
+def fix_references_04():
+    p = os.path.join(ROOT, "references.json")
+    d, ea, nl = load(p)
+    ids = {r["id"] for r in d["references"]}
+    added = False
+    for r in REFS_04:
+        if r["id"] not in ids:
+            d["references"].append(json.loads(json.dumps(r)))
+            log.append(f"references.json: added {r['id']}")
+            added = True
+    if added:
+        save(p, d, ea, nl)
+
+
 def main():
     fix_reference()
     fix_references_03()
+    fix_references_04()
     for p in sorted(glob.glob(os.path.join(ROOT, "templates", "*.json")) + glob.glob(os.path.join(ROOT, "overlays", "*.json"))):
         if p.endswith("index.json"):
             continue
@@ -738,7 +1054,7 @@ def main():
                         continue
                     row["when"] = json.loads(json.dumps(TXV_WHEN))
                     log.append(f"{tid}: {pt['id']} row '{row['label']}' scored only for a TXV (or metering device not entered)")
-        for fix in FIXES_03:
+        for fix in FIXES_03 + FIXES_04:
             fix(tid, d)
         if json.dumps(d) != before:
             save(p, d, ea, nl)

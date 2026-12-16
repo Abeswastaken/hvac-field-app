@@ -292,6 +292,7 @@
    "fields": [
     "chc_suct_psig",
     "chc_sst",
+    "chc_sst_panel",
     "chc_evap_approach",
     "chc_disch_psig",
     "chc_sct",
@@ -485,6 +486,23 @@
     "min": 1,
     "max": 4
    }
+  },
+  {
+   "id": "machinery_room",
+   "title": "Machinery room (chiller indoors)",
+   "modes": [
+    "troubleshooting",
+    "comprehensive"
+   ],
+   "description": "For a chiller in a refrigeration machinery room. Skip when the chiller is outdoors.",
+   "fields": [
+    "mr_detector_ok",
+    "mr_ppm",
+    "mr_alarm_ppm",
+    "mr_alarm_test_ok",
+    "mr_vent_ok",
+    "mr_cal_date"
+   ]
   },
   {
    "id": "chiller_maint",
@@ -1433,12 +1451,12 @@
     "fn": "difference",
     "args": [
      "chw_lwt",
-     "chc_sst"
+     "chc_sst_panel|chc_sst"
     ]
    },
    "target": {
     "kind": "manufacturer",
-    "text": "Manufacturer- and model-specific. Trane water-cooled screw (RTHA/RTHB/RTHD/RTWA/RTWD, no glycol): 1-2 F expected; above 5 F warrants tube cleaning. Rising approach means worse heat transfer: check water flow at design first. Soft flag above 5 F.",
+    "text": "Manufacturer- and model-specific. Trane water-cooled screw (RTHA/RTHB/RTHD/RTWA/RTWD, no glycol): 1-2 F expected; above 5 F warrants tube cleaning. Rising approach means worse heat transfer: check water flow at design first. Soft flag above 5 F. Low-pressure refrigerants run the evaporator in a vacuum, where a little pressure is a lot of temperature: R-123 at 40 F changes 0.14 psi per F, so each 1,000 ft of elevation error is about 3 F (R-1233zd(E): 0.20 psi per F, about 2 F). Enter the panel's saturated evaporator temperature when it shows one; the approach then uses it instead of the gauge reading.",
     "status": "verified",
     "refs": [
      "D2"
@@ -1465,7 +1483,7 @@
   },
   {
    "id": "chc_sct",
-   "label": "Saturated condensing temperature",
+   "label": "Saturated condensing temperature (midpoint of dew and bubble)",
    "type": "computed",
    "unit": "F",
    "short_label": "SCT",
@@ -1474,7 +1492,7 @@
     "fn": "sat_temp",
     "args": [
      "chc_disch_psig",
-     "bubble",
+     "mid",
      "asset:refrigerant",
      "setting:site_elevation_ft"
     ]
@@ -3046,6 +3064,85 @@
     "comprehensive",
     "operational"
    ]
+  },
+  {
+   "id": "chc_sst_panel",
+   "label": "Saturated evaporator temp shown on the chiller panel (if it shows one)",
+   "short_label": "Panel SST",
+   "type": "number",
+   "unit": "F",
+   "decimals": 1,
+   "help": "Use it when the panel shows it: the approach then skips the gauge-to-temperature conversion. Don't type a panel pressure in psia into a psig field."
+  },
+  {
+   "id": "mr_detector_ok",
+   "label": "Refrigerant detector present, powered, no fault (audible and visual alarm)",
+   "type": "passfail",
+   "target": {
+    "kind": "info",
+    "status": "secondary",
+    "refs": [
+     "MR-detector"
+    ],
+    "text": "Building code (IBC 908.6, read as adopted in Massachusetts 780 CMR 908.6): machinery rooms shall contain a refrigerant detector with an audible and visual alarm; the detector, or its sampling tube, sits where leaked refrigerant would concentrate, and the alarm acts at no more than the refrigerant's TLV-TWA (OEL) listed in the mechanical code. The adopted mechanical code (IMC chapter 11, ASHRAE 15) governs the details."
+   }
+  },
+  {
+   "id": "mr_ppm",
+   "label": "Detector reading now",
+   "short_label": "Detector ppm",
+   "type": "number",
+   "unit": "ppm",
+   "decimals": 0,
+   "target": {
+    "kind": "info",
+    "status": "practice",
+    "text": "Normally near 0. A steady reading above background means a leak to find, or a sensor due for calibration."
+   }
+  },
+  {
+   "id": "mr_alarm_ppm",
+   "label": "Alarm set point",
+   "short_label": "Alarm ppm",
+   "type": "number",
+   "unit": "ppm",
+   "decimals": 0,
+   "target": {
+    "kind": "info",
+    "status": "secondary",
+    "refs": [
+     "MR-detector"
+    ],
+    "text": "At or below this refrigerant's OEL (TLV-TWA) in the mechanical code's refrigerant table (IMC Table 1103.1). Look the value up for this refrigerant; it differs a lot between refrigerants."
+   }
+  },
+  {
+   "id": "mr_alarm_test_ok",
+   "label": "Alarm test: horn and light work, room ventilation starts (where the detector controls it)",
+   "type": "passfail",
+   "target": {
+    "kind": "info",
+    "status": "practice",
+    "text": "Test the way the detector maker says (test button or test gas)."
+   }
+  },
+  {
+   "id": "mr_vent_ok",
+   "label": "Machinery room ventilation runs (fan turns, dampers open)",
+   "type": "passfail"
+  },
+  {
+   "id": "mr_cal_date",
+   "label": "Detector last tested / calibrated",
+   "type": "date",
+   "target": {
+    "kind": "info",
+    "status": "secondary",
+    "refs": [
+     "MR-detector"
+    ],
+    "text": "Test and calibrate at the detector maker's interval. One facility standard (University of Washington EH&S) tests gas detection every year and calibrates at least at the maker's interval."
+   }
   }
  ],
  "rules": [
@@ -3255,7 +3352,9 @@
   "D3",
   "D4",
   "D5",
-  "D6"
+  "D6",
+  "B7-glide",
+  "MR-detector"
  ],
  "status_note": "Normal values by status: verified 29, secondary 8, practice 14, unverified 4. Hints by status: verified 5, practice 1. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

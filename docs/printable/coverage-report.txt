@@ -1,23 +1,23 @@
-Printable coverage report, built 2026-12-15
+Printable coverage report, built 2026-12-16
 expected = fields in sections + asset fields; printed = ids the builder recorded as drawn
 
 template                         expected  printed  missing   dups  unknown  pages
 ----------------------------------------------------------------------------------
-rtu-gas-electric                      237      237        0      0        0      4
-rtu-heat-pump                         209      209        0      0        0      4
-split-ac-hp                           283      283        0      0        0      5
-furnace-gas                           123      123        0      0        0      2
-boiler-hot-water                      115      115        0      0        0      2
-boiler-steam-low-pressure             100      100        0      0        0      2
-chiller-water-cooled                  164      164        0      0        0      3
-chiller-air-cooled                    122      122        0      0        0      2
-crac-crah                             223      223        0      0        0      4
+rtu-gas-electric                      244      244        0      0        0      4
+rtu-heat-pump                         210      210        0      0        0      4
+split-ac-hp                           290      290        0      0        0      5
+furnace-gas                           129      129        0      0        0      2
+boiler-hot-water                      121      121        0      0        0      2
+boiler-steam-low-pressure             106      106        0      0        0      2
+chiller-water-cooled                  171      171        0      0        0      3
+chiller-air-cooled                    123      123        0      0        0      2
+crac-crah                             224      224        0      0        0      4
 ahu                                   146      146        0      0        0      3
-refrigeration-walkin-reachin          213      213        0      0        0      4
+refrigeration-walkin-reachin          214      214        0      0        0      4
 vfd                                    86       86        0      0        0      2
-wall-mount-ac                         212      212        0      0        0      4
+wall-mount-ac                         213      213        0      0        0      4
 ----------------------------------------------------------------------------------
-TOTAL                                2233     2233        0      0        0     41
+TOTAL                                2277     2277        0      0        0     41
 
 MASTER-field-checklists.pdf: 43 pages (cover + contents + sheets)
 

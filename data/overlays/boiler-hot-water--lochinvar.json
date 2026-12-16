@@ -1870,5 +1870,145 @@
   ]
  },
  "description": "Lochinvar add-on for Hot water boiler (closed loop): 60 entries read in Lochinvar documents (42 verified, 18 secondary). Known issues apply only to the models named in their scope.",
- "status_note": "Entry statuses: verified 42, secondary 18. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch."
+ "status_note": "Entry statuses: verified 42, secondary 18. 'verified' = read in the manufacturer's own document; 'secondary' = single read, distributor copy or inferred scope; 'unverified' / 'conflicting' are never flagged above watch.",
+ "target_overrides": [
+  {
+   "field": "cb_o2",
+   "targets": [
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:model",
+        "op": "glob",
+        "value": [
+         "KBN081*",
+         "KBN106*",
+         "KBN151*",
+         "KBN211*",
+         "KBN286*",
+         "KBL*"
+        ]
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "ng"
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 3.0,
+     "max": 6.5,
+     "severity_when_out": "watch",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "text": "Lochinvar Knight 81-286 on natural gas, measured once the boiler has modulated up to full fire: O2 3-6.5% (Service Manual Table 3-5)."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:model",
+        "op": "glob",
+        "value": [
+         "KBN081*",
+         "KBN106*",
+         "KBN151*",
+         "KBN211*",
+         "KBN286*",
+         "KBL*"
+        ]
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "lp"
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 4.1,
+     "max": 6.9,
+     "severity_when_out": "watch",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "text": "Lochinvar Knight 81-286 on LP (propane), measured once the boiler has modulated up to full fire: O2 4.1-6.9% (Service Manual Table 3-5)."
+    }
+   ]
+  },
+  {
+   "field": "cb_co2",
+   "targets": [
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:model",
+        "op": "glob",
+        "value": [
+         "KBN081*",
+         "KBN106*",
+         "KBN151*",
+         "KBN211*",
+         "KBN286*",
+         "KBL*"
+        ]
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "ng"
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 8.0,
+     "max": 10.0,
+     "severity_when_out": "watch",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "text": "Lochinvar Knight 81-286 on natural gas, measured once the boiler has modulated up to full fire: CO2 8-10% (Service Manual Table 3-5)."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:model",
+        "op": "glob",
+        "value": [
+         "KBN081*",
+         "KBN106*",
+         "KBN151*",
+         "KBN211*",
+         "KBN286*",
+         "KBL*"
+        ]
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "lp"
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 9.0,
+     "max": 11.0,
+     "severity_when_out": "watch",
+     "status": "verified",
+     "refs": [
+      "C8"
+     ],
+     "text": "Lochinvar Knight 81-286 on LP (propane), measured once the boiler has modulated up to full fire: CO2 9-11% (Service Manual Table 3-5)."
+    }
+   ]
+  }
+ ]
 }

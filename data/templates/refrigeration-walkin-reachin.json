@@ -760,6 +760,7 @@
     "cl_drier_drop",
     "cl_psig",
     "cl_sat",
+    "cl_sat_mid",
     "cl_hpc_margin",
     "cl_temp",
     "cl_sc",
@@ -2766,7 +2767,7 @@
   },
   {
    "id": "cc_split",
-   "label": "Condenser split (SCT - entering air)",
+   "label": "Condenser split (SCT midpoint - entering air)",
    "type": "computed",
    "unit": "F",
    "short_label": "Cond split",
@@ -2778,16 +2779,17 @@
    "compute": {
     "fn": "difference",
     "args": [
-     "cl_sat",
+     "cl_sat_mid",
      "cc_air_in"
     ]
    },
    "target": {
     "kind": "manufacturer",
-    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F.",
+    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F. SCT here is the midpoint of the dew and bubble temperatures at the liquid line pressure (Honeywell: a glide blend's reference condensing temperature is the mean of bubble and dew). It matches bubble within 0.3 F on R-410A, R-404A, R-32 and R-22; at 250 psig and 5,000 ft it is about 4 F above bubble on R-407C, R-448A and R-449A (glide 8.5-9.1 F) and 1.4 F on R-454B. Subcooling still uses bubble.",
     "status": "secondary",
     "refs": [
-     "B7"
+     "B7",
+     "B7-glide"
     ],
     "min": 10,
     "max": 30,
@@ -4747,6 +4749,23 @@
     ],
     "text": "In cold weather a working control holds the head near its setting. More than about 25 psi below it: the control is not holding or the flooding charge is short. A liquid-line reading sits somewhat under the discharge setting while the bypass valve is open; 25 psi is a practice allowance, not a published figure."
    }
+  },
+  {
+   "id": "cl_sat_mid",
+   "label": "Saturated condensing temp (midpoint, for the split)",
+   "short_label": "SCT mid",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "cl_psig",
+     "mid",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   }
   }
  ],
  "rules": [
@@ -5546,7 +5565,8 @@
   "TS-EMERSON-CHECKLIST",
   "TS-EMERSON-TABLE",
   "D10b",
-  "P2-REFR-HC-009"
+  "P2-REFR-HC-009",
+  "B7-glide"
  ],
  "status_note": "Normal values by status: verified 27, secondary 14, training_sheet 1, practice 15, unverified 9. Hints by status: verified 6, secondary 3, practice 5. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

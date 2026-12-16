@@ -27791,6 +27791,120 @@
     }
    ],
    "origin": "accuracy audit 2026-12-15 (Duet finding BOIL-1, re-read by Claude)"
+  },
+  {
+   "id": "B7-glide",
+   "topic": "Which saturation temperature to use with a glide (zeotropic) blend",
+   "value": "Reference condensing temperature: the mean of bubble and dew. Superheat from the dew temperature; subcooling from the bubble temperature.",
+   "unit": "F",
+   "status": "verified",
+   "conditions": "Honeywell implementation guidelines for Solstice L40X (R-455A), Commercial Refrigeration Europe, (c) 2020; stated for condenser design and controller settings. The app applies the mean to the field condenser split and approach.",
+   "notes": "Read 2026-12-16 (open item M1). The guide warns that sizing on the dew point leads to oversized condensers. Glide at 250 psig and 5,000 ft from the app's tables: R-407C 8.7 F, R-448A 9.1 F, R-449A 8.5 F, R-454B 2.7 F, R-404A 0.6 F, R-410A 0.2 F.",
+   "sources": [
+    {
+     "title": "Solstice L40X (R-455A) Implementation Guidelines",
+     "publisher": "Honeywell",
+     "url": "https://pages2.honeywell.com/rs/828-DHL-685/images/How-To-Manage-and-Take-Advantage-of-Refrigerant-Glide.pdf",
+     "quote": "'Reference condensing temperature should be the mean of bubble and dew temperature.' Superheat 'should be evaluated based on the dew temperature'; subcooling 'should be evaluated based on the bubble temperature.'"
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M1)"
+  },
+  {
+   "id": "C8-co2",
+   "topic": "CO2 and O2 in flue gas are tied by the fuel",
+   "value": "CO2 = CO2max x (20.9 - O2) / 20.9 (complete combustion, dry basis). CO2max, calculated for stoichiometric burning in dry air: methane (natural gas) 11.7%, propane 13.7%.",
+   "unit": "% (dry)",
+   "status": "verified",
+   "conditions": "CO2max values are calculated, not quoted; real natural gas with ethane runs slightly higher than methane.",
+   "notes": "Read 2026-12-16 (open item M3). The Testo 310 brochure lists CO2 as 'calculated', range 0 to CO2max, with natural gas, propane and oil among its fuels: the CO2 shown depends on the fuel set on the analyzer. Testo's typical natural gas table (C8) gives O2 and CO2 ranges that don't fully agree for sealed combustion 90+ (O2 5-7% is CO2 7.8-8.9%).",
+   "sources": [
+    {
+     "title": "testo 310 Residential Combustion Analyzer (brochure)",
+     "publisher": "Testo",
+     "url": "https://www.cochranesupply.com/media/assets/product/documents/Testo/0563 3110 01.pdf",
+     "quote": "CO2: range 0 - CO2 max, 'calculated'. Fuels: natural gas, propane, fuel oil 2, bio heat 5, wood."
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M3)"
+  },
+  {
+   "id": "C2-gas-value",
+   "topic": "Gas heating value at altitude and clocking the meter",
+   "value": "Get the gas heating value from the supplier; some suppliers derate their gas at altitude, and orifices are then chosen from that Btu content and the altitude. Input (Btu/h) = heating value (Btu/cu ft) x 3,600 / seconds per cu ft. Carrier 58CVA: input within +/-2% of the rating plate input.",
+   "unit": "Btu/h",
+   "status": "verified",
+   "conditions": "Goodman GMS8 and Carrier 58CVA installation instructions (manualslib copies). Other makers not checked.",
+   "notes": "Read 2026-12-16 (open item M24). The Front Range utility's own heating value was not looked up.",
+   "sources": [
+    {
+     "title": "Goodman GMS8 Installation & Operating Instructions (manualslib copy), p. 18",
+     "publisher": "Goodman",
+     "url": "https://www.manualslib.com/manual/738470/Goodman-Gms8.html?page=18",
+     "quote": "'Contact your local gas utility for the heating value of the gas.' Some suppliers derate their gas at altitude; then select the orifice from the derated Btu content and the altitude. Input = heating value x 3,600 / seconds per cu ft; 90,000 Btu/h at 6,000 ft corrects to 68,400."
+    },
+    {
+     "title": "Carrier 58CVA Installation, Start-Up, Operating and Service Instructions (manualslib copy), p. 29",
+     "publisher": "Carrier",
+     "url": "https://www.manualslib.com/manual/1185525/Carrier-58cva.html?page=29",
+     "quote": "'Obtain average yearly gas heat value (at installed altitude) from local gas supplier.' 'Furnace input rate must be within +/-2 percent of furnace rating plate input.'"
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M24)"
+  },
+  {
+   "id": "MR-detector",
+   "topic": "Refrigerant detector in a refrigeration machinery room",
+   "value": "Machinery rooms shall contain a refrigerant detector with an audible and visual alarm, placed (or its sampling tube placed) where leaked refrigerant would concentrate; the alarm acts at no more than the refrigerant's TLV-TWA (OEL) from the mechanical code.",
+   "unit": "ppm",
+   "status": "secondary",
+   "conditions": "IBC 908.6 text as adopted in Massachusetts 780 CMR 908.6 (justia copy). IMC chapter 11 and ASHRAE 15 were not read; the jurisdiction's adopted mechanical code governs.",
+   "notes": "Read 2026-12-16 (open item M29). Testing interval: University of Washington EH&S design standard (August 2026), a facility policy, not code: 'Gas detection systems are critical life safety controls and shall be tested annually'; sensors calibrated at the maker's recommended frequency at a minimum.",
+   "sources": [
+    {
+     "title": "780 CMR 908.6 (Massachusetts State Building Code)",
+     "publisher": "Commonwealth of Massachusetts (justia copy)",
+     "url": "https://regulations.justia.com/states/massachusetts/780-cmr/chapter-9/section-908/subsection-908-6",
+     "quote": "'Machinery rooms shall contain a refrigerant detector with an audible and visual alarm.'"
+    },
+    {
+     "title": "Refrigeration Machinery Room Design and Construction (EH&S design standard), August 2026",
+     "publisher": "University of Washington Facilities",
+     "url": "https://facilities.uw.edu/files/media/uwf-ds-eh-and-s-refrigeration-machinery-room-design-and-construction.pdf",
+     "quote": "'Gas detection systems are critical life safety controls and shall be tested annually.'"
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M29)"
+  },
+  {
+   "id": "B5-tesp-sign",
+   "topic": "Total external static pressure: adding vs subtracting the port readings",
+   "value": "TESP is the pressure difference across the unit: outlet (supply side) minus inlet (return side). With the inlet negative and the outlet positive, as normal, that equals adding the two readings and ignoring signs.",
+   "unit": "in. w.c.",
+   "status": "conflicting",
+   "conditions": "Fieldpiece and measureQuick add the absolute values; HVAC School finds the difference. They agree whenever the inlet reads negative; only the difference stays right when both read positive.",
+   "notes": "Read 2026-12-16 (open item M36). The app computes outlet minus inlet and flags a negative TESP (hoses or ports swapped).",
+   "sources": [
+    {
+     "title": "Measuring HVAC Total External Static Pressure with a Digital Manometer",
+     "publisher": "Fieldpiece",
+     "url": "https://www.fieldpiece.com/?p=118130",
+     "quote": "Take the absolute value of each port reading and add them."
+    },
+    {
+     "title": "Total External Static Pressure (TESP)",
+     "publisher": "measureQuick",
+     "url": "https://support.measurequick.com/portal/en/kb/articles/total-external-static-pressure",
+     "quote": "Absolute value of the return static plus absolute value of the supply static; return normally negative."
+    },
+    {
+     "title": "Total External Static Pressure (TESP): A Basic Review (2021)",
+     "publisher": "HVAC School",
+     "url": "https://hvacrschool.com/total-external-static-pressure-tesp-a-basic-review/",
+     "quote": "'find the difference between the positive static pressure and negative static pressure'"
+    }
+   ],
+   "origin": "accuracy audit open items 2026-12-16 (M36)"
   }
  ]
 }

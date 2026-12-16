@@ -22,6 +22,7 @@ import kotlin.math.sqrt
  *  - a pressure that is outside the refrigerant's saturation table;
  *  - a low-side (superheat) pressure at or above the high-side (subcooling) pressure of the same circuit;
  *  - a difference below 0 where every target band for it is at or above 0 (readings likely swapped);
+ *  - a total external static below 0 (outlet reads lower than inlet: ports or hoses swapped);
  *  - wet bulb above dry bulb; RH outside 0-100 %;
  *  - one of three line-to-line voltages about 1/sqrt(3) of the others (a line-to-ground reading);
  *  - a negative entry for a quantity that can't be negative (amps, volts, uF, ohms, ...);
@@ -101,6 +102,8 @@ object Plausibility {
                     "sat_temp" -> if (v == null) outsideTable(e, f.id, inst, args, ::add)
                     "difference" -> if (v != null && v < 0 && expectsNonNegative(e, f, inst))
                         add(f.id, inst, "neg_diff", "Below 0, but this difference is normally positive. Are the two readings swapped?", fieldArgs(args))
+                    "tesp" -> if (v != null && v < 0)
+                        add(f.id, inst, "neg_tesp", "Below 0: the outlet (supply side) should read higher than the inlet (return side). Are the ports or hoses swapped?", fieldArgs(args))
                     "psy_rh_from_wb" -> {
                         val db = num(args.getOrNull(0), inst); val wb = num(args.getOrNull(1), inst)
                         if (db != null && wb != null && wb > db + 0.5)

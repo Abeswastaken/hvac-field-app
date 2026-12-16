@@ -288,6 +288,12 @@
    ]
   },
   {
+   "key": "input_btuh",
+   "label": "Rating plate input (Btu/h, high fire)",
+   "type": "number",
+   "unit": "Btu/h"
+  },
+  {
    "key": "climate_zone",
    "label": "ASHRAE climate zone",
    "type": "text"
@@ -528,6 +534,7 @@
     "cl_drier_drop",
     "cl_psig",
     "cl_sat",
+    "cl_sat_mid",
     "cl_temp",
     "cl_sc",
     "cl_target_sc",
@@ -737,6 +744,11 @@
     "gh_manifold_high",
     "gh_manifold_low",
     "gh_altitude_ok",
+    "gh_meter_cf",
+    "gh_meter_s",
+    "gh_heat_value",
+    "gh_input_clocked",
+    "gh_input_pct",
     "gh_ra_temp",
     "gh_sa_temp",
     "gh_rise",
@@ -1501,10 +1513,13 @@
    },
    "target": {
     "kind": "relative",
-    "text": "At or below the design ESP from the fan schedule / nameplate. Check whether the fan table already includes filter and accessory (economizer, heat section) drops.",
+    "text": "At or below the design ESP from the fan schedule / nameplate. Check whether the fan table already includes filter and accessory (economizer, heat section) drops. TESP = outlet (supply side) minus inlet (return side). With the inlet negative, as normal, that is the two numbers added, ignoring signs (Fieldpiece, measureQuick, the training sheet). If both read positive, subtract: +0.10 in and +1.20 out is 1.10, not 1.30.",
     "status": "practice",
     "relative_to": "sp_rated",
-    "max_pct": 0
+    "max_pct": 0,
+    "refs": [
+     "B5-tesp-sign"
+    ]
    }
   },
   {
@@ -2331,7 +2346,7 @@
   },
   {
    "id": "cc_split",
-   "label": "Condenser split (SCT - entering air)",
+   "label": "Condenser split (SCT midpoint - entering air)",
    "type": "computed",
    "unit": "F",
    "short_label": "Cond split",
@@ -2343,16 +2358,17 @@
    "compute": {
     "fn": "difference",
     "args": [
-     "cl_sat",
+     "cl_sat_mid",
      "cc_air_in"
     ]
    },
    "target": {
     "kind": "manufacturer",
-    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F.",
+    "text": "Splits run about 10-30 F; standard-efficiency air-cooled condensers normally 20-30 F, higher efficiency lower. Manufacturer expanded performance data is the real check. Soft flag 10-30 F. SCT here is the midpoint of the dew and bubble temperatures at the liquid line pressure (Honeywell: a glide blend's reference condensing temperature is the mean of bubble and dew). It matches bubble within 0.3 F on R-410A, R-404A, R-32 and R-22; at 250 psig and 5,000 ft it is about 4 F above bubble on R-407C, R-448A and R-449A (glide 8.5-9.1 F) and 1.4 F on R-454B. Subcooling still uses bubble.",
     "status": "secondary",
     "refs": [
-     "B7"
+     "B7",
+     "B7-glide"
     ],
     "min": 10,
     "max": 30,
@@ -4123,7 +4139,7 @@
      "C2"
     ]
    },
-   "help": "Code rule as quoted by manufacturers: above 2,000 ft reduce input 4% per 1,000 ft above sea level (about 20% at 5,000 ft) unless the manufacturer says otherwise."
+   "help": "Code rule as quoted by manufacturers: above 2,000 ft reduce input 4% per 1,000 ft above sea level (about 20% at 5,000 ft) unless the manufacturer says otherwise. Some gas suppliers deliver gas already derated at altitude (fewer Btu per cubic foot), and orifices are then picked from that heating value and the altitude: get the heating value from the supplier (Goodman GMS8; Carrier 58CVA: average yearly heat value at the installed altitude), then clock the meter to check the input."
   },
   {
    "id": "gh_ra_temp",
@@ -4638,76 +4654,276 @@
    ],
    "target": [
     {
+     "when": {
+      "all": [
+       {
+        "field": "asset:heat_type",
+        "op": "eq",
+        "value": "atmospheric"
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "ng"
+       }
+      ]
+     },
      "kind": "range",
-     "text": "Testo typical, atmospheric: 6.5-8.0%.",
-     "status": "verified",
+     "min": 6.7,
+     "max": 7.8,
+     "severity_when_out": "watch",
+     "status": "secondary",
      "refs": [
-      "C8"
+      "C8",
+      "C8-co2"
      ],
-     "min": 6.5,
-     "max": 8.0,
+     "text": "Calculated from Testo's typical O2 for atmospheric (7-9%) on natural gas (CO2max 11.7%): CO2 = CO2max x (20.9 - O2) / 20.9. Testo prints 6.5-8.0% for natural gas. The analyzer calculates CO2 for the fuel set on it, so set it to this fuel."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:heat_type",
+        "op": "eq",
+        "value": "atmospheric"
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "lp"
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 7.8,
+     "max": 9.1,
+     "severity_when_out": "watch",
+     "status": "secondary",
+     "refs": [
+      "C8",
+      "C8-co2"
+     ],
+     "text": "Calculated from Testo's typical O2 for atmospheric (7-9%) on LP (propane) (CO2max 13.7%): CO2 = CO2max x (20.9 - O2) / 20.9. The analyzer calculates CO2 for the fuel set on it, so set it to this fuel."
+    },
+    {
      "when": {
       "field": "asset:heat_type",
       "op": "eq",
       "value": "atmospheric"
      },
-     "severity_when_out": "watch"
+     "kind": "info",
+     "status": "secondary",
+     "refs": [
+      "C8",
+      "C8-co2"
+     ],
+     "text": "Set the fuel: CO2 depends on it. For atmospheric (Testo O2 7-9%) it is about 6.7-7.8% on natural gas and 7.8-9.1% on LP."
     },
     {
+     "when": {
+      "all": [
+       {
+        "field": "asset:heat_type",
+        "op": "eq",
+        "value": "induced"
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "ng"
+       }
+      ]
+     },
      "kind": "range",
-     "text": "Testo typical, induced draft 80%: 6.5-8.0%.",
-     "status": "verified",
+     "min": 6.7,
+     "max": 7.8,
+     "severity_when_out": "watch",
+     "status": "secondary",
      "refs": [
-      "C8"
+      "C8",
+      "C8-co2"
      ],
-     "min": 6.5,
-     "max": 8.0,
+     "text": "Calculated from Testo's typical O2 for induced draft 80% (7-9%) on natural gas (CO2max 11.7%): CO2 = CO2max x (20.9 - O2) / 20.9. Testo prints 6.5-8.0% for natural gas. The analyzer calculates CO2 for the fuel set on it, so set it to this fuel."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:heat_type",
+        "op": "eq",
+        "value": "induced"
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "lp"
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 7.8,
+     "max": 9.1,
+     "severity_when_out": "watch",
+     "status": "secondary",
+     "refs": [
+      "C8",
+      "C8-co2"
+     ],
+     "text": "Calculated from Testo's typical O2 for induced draft 80% (7-9%) on LP (propane) (CO2max 13.7%): CO2 = CO2max x (20.9 - O2) / 20.9. The analyzer calculates CO2 for the fuel set on it, so set it to this fuel."
+    },
+    {
      "when": {
       "field": "asset:heat_type",
       "op": "eq",
       "value": "induced"
      },
-     "severity_when_out": "watch"
+     "kind": "info",
+     "status": "secondary",
+     "refs": [
+      "C8",
+      "C8-co2"
+     ],
+     "text": "Set the fuel: CO2 depends on it. For induced draft 80% (Testo O2 7-9%) it is about 6.7-7.8% on natural gas and 7.8-9.1% on LP."
     },
     {
+     "when": {
+      "all": [
+       {
+        "field": "asset:heat_type",
+        "op": "eq",
+        "value": "condensing"
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "ng"
+       }
+      ]
+     },
      "kind": "range",
-     "text": "Testo typical, sealed combustion 90+: 7.0-8.5%. Lochinvar Knight boiler NG 8.0-10%, LP 9.0-11%.",
-     "status": "verified",
+     "min": 7.8,
+     "max": 8.9,
+     "severity_when_out": "watch",
+     "status": "secondary",
      "refs": [
-      "C8"
+      "C8",
+      "C8-co2"
      ],
-     "min": 7.0,
-     "max": 8.5,
+     "text": "Calculated from Testo's typical O2 for sealed combustion 90+ (5-7%) on natural gas (CO2max 11.7%): CO2 = CO2max x (20.9 - O2) / 20.9. Testo prints 7.0-8.5% here, which flags readings at 5.0-5.7% O2 that its own O2 range passes. Lochinvar Knight 81-286: 8.0-10% (applied when the model is entered). The analyzer calculates CO2 for the fuel set on it, so set it to this fuel."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:heat_type",
+        "op": "eq",
+        "value": "condensing"
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "lp"
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 9.1,
+     "max": 10.4,
+     "severity_when_out": "watch",
+     "status": "secondary",
+     "refs": [
+      "C8",
+      "C8-co2"
+     ],
+     "text": "Calculated from Testo's typical O2 for sealed combustion 90+ (5-7%) on LP (propane) (CO2max 13.7%): CO2 = CO2max x (20.9 - O2) / 20.9. The analyzer calculates CO2 for the fuel set on it, so set it to this fuel."
+    },
+    {
      "when": {
       "field": "asset:heat_type",
       "op": "eq",
       "value": "condensing"
      },
-     "severity_when_out": "watch"
+     "kind": "info",
+     "status": "secondary",
+     "refs": [
+      "C8",
+      "C8-co2"
+     ],
+     "text": "Set the fuel: CO2 depends on it. For sealed combustion 90+ (Testo O2 5-7%) it is about 7.8-8.9% on natural gas and 9.1-10.4% on LP."
     },
     {
+     "when": {
+      "all": [
+       {
+        "field": "asset:heat_type",
+        "op": "eq",
+        "value": "power"
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "ng"
+       }
+      ]
+     },
      "kind": "range",
-     "text": "Testo typical, gas power burner: 8.5-11.0%.",
-     "status": "verified",
+     "min": 8.3,
+     "max": 10.0,
+     "severity_when_out": "watch",
+     "status": "secondary",
      "refs": [
-      "C8"
+      "C8",
+      "C8-co2"
      ],
-     "min": 8.5,
-     "max": 11.0,
+     "text": "Calculated from Testo's typical O2 for gas power burner (3-6%) on natural gas (CO2max 11.7%): CO2 = CO2max x (20.9 - O2) / 20.9. Testo prints 8.5-11.0% for natural gas. The analyzer calculates CO2 for the fuel set on it, so set it to this fuel."
+    },
+    {
+     "when": {
+      "all": [
+       {
+        "field": "asset:heat_type",
+        "op": "eq",
+        "value": "power"
+       },
+       {
+        "field": "asset:fuel",
+        "op": "eq",
+        "value": "lp"
+       }
+      ]
+     },
+     "kind": "range",
+     "min": 9.8,
+     "max": 11.7,
+     "severity_when_out": "watch",
+     "status": "secondary",
+     "refs": [
+      "C8",
+      "C8-co2"
+     ],
+     "text": "Calculated from Testo's typical O2 for gas power burner (3-6%) on LP (propane) (CO2max 13.7%): CO2 = CO2max x (20.9 - O2) / 20.9. The analyzer calculates CO2 for the fuel set on it, so set it to this fuel."
+    },
+    {
      "when": {
       "field": "asset:heat_type",
       "op": "eq",
       "value": "power"
      },
-     "severity_when_out": "watch"
+     "kind": "info",
+     "status": "secondary",
+     "refs": [
+      "C8",
+      "C8-co2"
+     ],
+     "text": "Set the fuel: CO2 depends on it. For gas power burner (Testo O2 3-6%) it is about 8.3-10% on natural gas and 9.8-11.7% on LP."
     },
     {
      "kind": "info",
-     "text": "Set burner / venting type for a typical range.",
      "status": "verified",
      "refs": [
       "C8"
-     ]
+     ],
+     "text": "Set burner / venting type for a typical range."
     }
    ]
   },
@@ -5516,6 +5732,96 @@
     "comprehensive",
     "operational"
    ]
+  },
+  {
+   "id": "cl_sat_mid",
+   "label": "Saturated condensing temp (midpoint, for the split)",
+   "short_label": "SCT mid",
+   "type": "computed",
+   "unit": "F",
+   "decimals": 1,
+   "compute": {
+    "fn": "sat_temp",
+    "args": [
+     "cl_psig",
+     "mid",
+     "asset:refrigerant",
+     "setting:site_elevation_ft"
+    ]
+   }
+  },
+  {
+   "id": "gh_meter_cf",
+   "label": "Gas meter test dial (cu ft per revolution)",
+   "short_label": "Dial cu ft",
+   "type": "number",
+   "unit": "cu ft",
+   "decimals": 1,
+   "help": "Residential meters usually have a 1/2, 1 or 2 cu ft test dial."
+  },
+  {
+   "id": "gh_meter_s",
+   "label": "Seconds for one revolution (high fire, all other gas appliances off)",
+   "short_label": "Dial s",
+   "type": "number",
+   "unit": "s",
+   "decimals": 1
+  },
+  {
+   "id": "gh_heat_value",
+   "label": "Gas heating value from the supplier (at this altitude)",
+   "short_label": "Heating value",
+   "type": "number",
+   "unit": "Btu/cu ft",
+   "decimals": 0
+  },
+  {
+   "id": "gh_input_clocked",
+   "label": "Clocked input",
+   "short_label": "Clocked input",
+   "type": "computed",
+   "unit": "Btu/h",
+   "decimals": 0,
+   "compute": {
+    "fn": "gas_input_clocked",
+    "args": [
+     "gh_meter_cf",
+     "gh_meter_s",
+     "gh_heat_value"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "status": "verified",
+    "refs": [
+     "C2-gas-value"
+    ],
+    "text": "Input = 3,600 x cu ft per revolution x heating value / seconds (Goodman GMS8). Time the test dial at high fire with every other gas appliance on the meter off."
+   }
+  },
+  {
+   "id": "gh_input_pct",
+   "label": "Clocked input, % of rating plate",
+   "short_label": "Input % of plate",
+   "type": "computed",
+   "unit": "%",
+   "decimals": 0,
+   "compute": {
+    "fn": "ratio_pct",
+    "args": [
+     "gh_input_clocked",
+     "asset:input_btuh"
+    ]
+   },
+   "target": {
+    "kind": "info",
+    "status": "secondary",
+    "refs": [
+     "C2-gas-value",
+     "C2"
+    ],
+    "text": "Compare with the input required at this altitude. US rule quoted by makers: above 2,000 ft, 4% less per 1,000 ft above sea level, about 80% of the plate at 5,000 ft (Goodman's example: 90,000 Btu/h at 6,000 ft is 68,400). Follow the maker's high-altitude table where it differs (Rheem R97V/R98V: 2% per 1,000 ft). Carrier 58CVA: within +/-2% of the required input."
+   }
   }
  ],
  "rules": [
@@ -6350,10 +6656,11 @@
   {
    "id": "gh_ki_altitude",
    "title": "Altitude derate at 5,000 ft",
-   "text": "Above 2,000 ft the code rule quoted by manufacturers reduces input 4% per 1,000 ft of elevation above sea level (about 20% at 5,000 ft). Goodman 80% furnaces naturally derate without a kit for NG up to 7,000 ft; Lennox EL180UHE needs a pressure switch kit above 4,500 ft and lower manifold pressure; Goodman GR9S96 needs a 3-inch vent at or above 5,000 ft.",
+   "text": "Above 2,000 ft the code rule quoted by manufacturers reduces input 4% per 1,000 ft of elevation above sea level (about 20% at 5,000 ft). Goodman 80% furnaces naturally derate without a kit for NG up to 7,000 ft; Lennox EL180UHE needs a pressure switch kit above 4,500 ft and lower manifold pressure; Goodman GR9S96 needs a 3-inch vent at or above 5,000 ft. Some gas suppliers deliver gas already derated at altitude (fewer Btu per cubic foot), and orifices are then picked from that heating value and the altitude: get the heating value from the supplier (Goodman GMS8; Carrier 58CVA: average yearly heat value at the installed altitude), then clock the meter to check the input.",
    "status": "secondary",
    "refs": [
-    "C2"
+    "C2",
+    "C2-gas-value"
    ]
   },
   {
@@ -6503,7 +6810,11 @@
   "P2-O2-O2-002",
   "TS-EMERSON-CHECKLIST",
   "TS-EMERSON-TABLE",
-  "TS-SP-BUDGET"
+  "TS-SP-BUDGET",
+  "B7-glide",
+  "C8-co2",
+  "C2-gas-value",
+  "B5-tesp-sign"
  ],
  "status_note": "Normal values by status: verified 72, secondary 15, training_sheet 1, practice 14, unverified 6. Hints by status: verified 8, secondary 9, practice 7. 'verified' = read in a manufacturer, standard or code document; 'secondary' = trade or quoted source; 'training_sheet' = Jake's training material; 'practice' = general field practice with no single source; 'unverified' and 'conflicting' are shown with a warning and never raise an alert above 'watch'. Manufacturer-specific limits are examples only: the nameplate / IOM value governs."
 }

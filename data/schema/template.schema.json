@@ -591,7 +591,7 @@
     "args"
    ],
    "additionalProperties": false,
-   "description": "A call into the app's fixed function library (APP-SPEC 'Compute functions'). Each arg is one of: a field id; 'asset:<key>' (asset attribute); 'setting:<key>' (app or site setting, e.g. setting:site_elevation_ft); a literal number or string; 'a|b' = use field a if it is filled, else field b; 'a+b' = sum of fields a and b (empty if either is empty). Inside a repeat section a field id means the same instance. A compute with any required input empty stays empty. ratio_pct(a, b) = |a| / |b| x 100 (absolute values, so negative return-side statics give positive percentages). scale(a, k) = a x k. abs_plus(a, k) = |a| + k. table_lookup_2d(table_id, row_value, col_value): reads a data_tables grid; each input is rounded to the nearest grid step (halves round up) and the cell returned; outside the grid or a blank cell = empty. 'table:<id>' names the table. max_ratio_pct(L1, L2, ..., rating) = highest leg / |rating| x 100; L1 and the rating are required, a leg left blank or hidden by a choice is skipped (audit ELEC-3). linear_derate(base, x, start, slope) = base - slope x (x - start) when x is above start, else base (audit M23 / VFD-2: altitude derates). expected_amps_resistive(power, volts, phase, 'W'|'kW'[, rated_volts]) = power at volts / volts (/ sqrt 3 on three phase); with rated_volts the power is scaled by (volts / rated_volts)^2 (audit M4).",
+   "description": "A call into the app's fixed function library (APP-SPEC 'Compute functions'). Each arg is one of: a field id; 'asset:<key>' (asset attribute); 'setting:<key>' (app or site setting, e.g. setting:site_elevation_ft); a literal number or string; 'a|b' = use field a if it is filled, else field b; 'a+b' = sum of fields a and b (empty if either is empty). Inside a repeat section a field id means the same instance. A compute with any required input empty stays empty. ratio_pct(a, b) = |a| / |b| x 100 (absolute values, so negative return-side statics give positive percentages). scale(a, k) = a x k. abs_plus(a, k) = |a| + k. table_lookup_2d(table_id, row_value, col_value): reads a data_tables grid; each input is rounded to the nearest grid step (halves round up) and the cell returned; outside the grid or a blank cell = empty. 'table:<id>' names the table. max_ratio_pct(L1, L2, ..., rating) = highest leg / |rating| x 100; L1 and the rating are required, a leg left blank or hidden by a choice is skipped (audit ELEC-3). linear_derate(base, x, start, slope) = base - slope x (x - start) when x is above start, else base (audit M23 / VFD-2: altitude derates). expected_amps_resistive(power, volts, phase, 'W'|'kW'[, rated_volts]) = power at volts / volts (/ sqrt 3 on three phase); with rated_volts the power is scaled by (volts / rated_volts)^2 (audit M4). sat_temp(psig, 'dew'|'bubble'|'mid', refrigerant, elevation): 'mid' is the average of dew and bubble, the reference condensing temperature for a glide blend (audit M1). tesp(outlet, inlet) = outlet - inlet, signed (audit M36; with the inlet negative this is the two readings added ignoring signs). gas_input_clocked(cu_ft_per_rev, seconds, heating_value) = 3600 x cu ft x heating value / seconds, Btu/h (audit M24).",
    "properties": {
     "fn": {
      "enum": [
@@ -621,7 +621,8 @@
       "abs_plus",
       "table_lookup_2d",
       "max_ratio_pct",
-      "linear_derate"
+      "linear_derate",
+      "gas_input_clocked"
      ]
     },
     "args": {
