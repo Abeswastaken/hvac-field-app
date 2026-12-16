@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AddAPhoto
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -61,7 +62,9 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import fieldapp.app.data.PhotoEntity
 import fieldapp.app.data.newId
 import fieldapp.app.data.now
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.suspendCancellableCoroutine
 import java.io.File
 import kotlin.coroutines.resume
@@ -71,6 +74,47 @@ object PhotoFiles {
     fun newFile(ctx: Context): File = File(dir(ctx), "${newId()}.jpg")
     /** Photos are stored by file name (relative), so a backup restores on another phone; older rows hold absolute paths. */
     fun file(ctx: Context, path: String): File = if (path.startsWith("/")) File(path).let { if (it.exists()) it else File(dir(ctx), it.name) } else File(dir(ctx), path)
+    /**
+     * Copies a picked gallery image into app storage, so it survives the original being deleted and goes into backups.
+     * JPEGs are copied byte for byte (EXIF orientation and date kept). Other formats (HEIC, PNG, WebP) are decoded
+     * upright and saved as JPEG, long side capped at 4096 px. Returns null if the image can't be read.
+     */
+    suspend fun importFromGallery(ctx: Context, src: Uri): File? = withContext(Dispatchers.IO) {
+        val f = newFile(ctx)
+        try {
+            val mime = ctx.contentResolver.getType(src) ?: ""
+            if (mime == "image/jpeg" || mime == "image/jpg") {
+                ctx.contentResolver.openInputStream(src)?.use { inp -> f.outputStream().use { inp.copyTo(it) } } ?: return@withContext null
+            } else {
+                val bmp = decodeUpright(ctx, src, 4096) ?: return@withContext null
+                f.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, it) }
+                bmp.recycle()
+            }
+            if (f.length() > 0) f else { f.delete(); null }
+        } catch (e: Exception) {
+            f.delete(); null
+        }
+    }
+
+    private fun decodeUpright(ctx: Context, src: Uri, maxSide: Int): android.graphics.Bitmap? =
+        if (android.os.Build.VERSION.SDK_INT >= 28) {
+            // ImageDecoder applies EXIF rotation and reads HEIF.
+            android.graphics.ImageDecoder.decodeBitmap(android.graphics.ImageDecoder.createSource(ctx.contentResolver, src)) { dec, info, _ ->
+                val w = info.size.width; val h = info.size.height
+                val long = maxOf(w, h)
+                if (long > maxSide) dec.setTargetSize(w * maxSide / long, h * maxSide / long)
+                dec.allocator = android.graphics.ImageDecoder.ALLOCATOR_SOFTWARE
+            }
+        } else {
+            val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            ctx.contentResolver.openInputStream(src)?.use { android.graphics.BitmapFactory.decodeStream(it, null, bounds) }
+            var sample = 1
+            while (maxOf(bounds.outWidth, bounds.outHeight) / sample > maxSide) sample *= 2
+            ctx.contentResolver.openInputStream(src)?.use {
+                android.graphics.BitmapFactory.decodeStream(it, null, android.graphics.BitmapFactory.Options().apply { inSampleSize = sample })
+            }
+        }
+
     fun uriFor(ctx: Context, f: File): Uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
 
     /** On-device OCR (ML Kit, bundled model). Returns "" on failure. */
@@ -104,6 +148,25 @@ fun rememberCamera(onPhoto: (File) -> Unit): () -> Unit {
     }
 }
 
+/**
+ * Remembers a gallery launcher (system photo picker; no storage permission needed). Each picked image is copied into
+ * app storage and handed back. [multiple] = false for data-tag strips, where each photo is OCR'd into the form.
+ */
+@Composable
+fun rememberGallery(multiple: Boolean, onPhoto: suspend (File) -> Unit): () -> Unit {
+    val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
+    fun handle(uris: List<Uri>) = scope.launch {
+        var failed = 0
+        for (u in uris) { val f = PhotoFiles.importFromGallery(ctx, u); if (f != null) onPhoto(f) else failed++ }
+        if (failed > 0) android.widget.Toast.makeText(ctx, "Couldn't read $failed of ${uris.size} picked image(s).", android.widget.Toast.LENGTH_LONG).show()
+    }
+    val many = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(20)) { handle(it) }
+    val one = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { u -> if (u != null) handle(listOf(u)) }
+    val req = androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+    return { if (multiple) many.launch(req) else one.launch(req) }
+}
+
 @Composable
 fun PhotoStrip(ownerType: String, ownerId: String, fieldId: String? = null, caption: String = "", onTaken: ((PhotoEntity, File) -> Unit)? = null) {
     val r = repo()
@@ -112,17 +175,22 @@ fun PhotoStrip(ownerType: String, ownerId: String, fieldId: String? = null, capt
     val photos by r.dao.photos(ownerId).collectAsState(initial = emptyList())
     val shown = photos.filter { fieldId == null || it.fieldId == fieldId }
     var big by remember { mutableStateOf<PhotoEntity?>(null) }
-    val camera = rememberCamera { f ->
-        scope.launch {
-            val p = PhotoEntity(newId(), ownerType, ownerId, fieldId, f.name, now(), caption)
-            r.dao.upsertPhoto(p)
-            onTaken?.invoke(p, f)
-        }
+    suspend fun add(f: File) {
+        val p = PhotoEntity(newId(), ownerType, ownerId, fieldId, f.name, now(), caption)
+        r.dao.upsertPhoto(p)
+        onTaken?.invoke(p, f)
     }
+    val camera = rememberCamera { f -> scope.launch { add(f) } }
+    val gallery = rememberGallery(multiple = onTaken == null) { f -> add(f) }
     LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         item {
             Box(Modifier.size(84.dp).clickable { camera() }) {
                 Icon(Icons.Default.AddAPhoto, "Take photo", Modifier.size(40.dp).padding(4.dp))
+            }
+        }
+        item {
+            Box(Modifier.size(84.dp).clickable { gallery() }) {
+                Icon(Icons.Default.PhotoLibrary, "Add from gallery", Modifier.size(40.dp).padding(4.dp))
             }
         }
         items(shown, key = { it.id }) { p ->
